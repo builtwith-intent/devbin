@@ -1,0 +1,15 @@
+{
+  "id": "01M8HHVW0KYHN633TKGBSDGN1G",
+  "ts": "2026-11-28T17:04:54.291Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 17:04Z by date -u, hv's words: \"1, stay folded, unless we need it\", choosing option 1 of vc's question for gyges-sysadm, whose window hv did not compact in the sixth cycle and cannot see now (vc decision 370): 'Stay folded until you can compact it (my recommendation)', over 'Carry on uncompacted'. vc's reading: gyges-sysadm stays folded and quiet, uncompacted, until hv compacts it or a matter needs gyges. If one does, devbin-vc sends it to gyges-sysadm, which acts on it as it is. vc relayed hv's words, quoted, to gyges-sysadm by 17:04Z."
+  }
+}
