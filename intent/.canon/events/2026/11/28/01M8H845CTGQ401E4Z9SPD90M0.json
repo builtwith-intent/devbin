@@ -1,0 +1,16 @@
+{
+  "id": "01M8H845CTGQ401E4Z9SPD90M0",
+  "ts": "2026-11-28T14:14:40.282Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 14:14Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's fifth compact of the day (hv's call, read by 13:57Z; each session folds at its own next gap, and nothing is cut short). The desk is held from 13:57:59Z until hv has compacted each window; release it at the bounce with intent estate control unhold. Cybri's order and conditions are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main."
+  }
+}
