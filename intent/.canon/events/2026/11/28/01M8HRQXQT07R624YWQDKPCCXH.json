@@ -1,0 +1,16 @@
+{
+  "id": "01M8HRQXQT07R624YWQDKPCCXH",
+  "ts": "2026-11-28T19:05:05.018Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 19:04Z by date -u: devbin-vc holds control (decision 352), and the desk is open, with no run in a slot. Cybri's order (vc decision 374, hv: 'fix first'): dc's light slot for 530a, after its trap test with no slot; then the bank with the four changes, each run on its own ask: a red run, a green run (test all), a build after cybri-vc's landing, and the second measure of arm two (heavy, alone, about 50 minutes); then step 3's live run on kovacs on the changed tools, heavy and alone, with a new time for kovacs-sysadm; later, each with hv's go, the environment pairs on kovacs and the setup on gyges. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
