@@ -1,0 +1,15 @@
+{
+  "id": "01M8HDNDX41NM7EWAMDGDVHJJF",
+  "ts": "2026-11-28T15:51:28.932Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's go for Cybri's step 3 job on kovacs (Cybri hv decision 50). hv typed three lines in kovacs-sysadm's window at 2026-11-28T15:41:24.497Z by that session's transcript: '1: go', '2: ok', '3: ok'. They answer the list that closed kovacs-sysadm's reply to hv of 15:36:53Z by the same transcript. kovacs-sysadm copied the screen text and the input from its transcript, and cybri-vc relayed both, read by 15:51Z by date -u. The list, word for word: '1. Cybri's job for step 3 on kovacs needs a new notice to me and a new go from you. A later replay of step 2 first needs a new record run, because the upkeep changed the tools. 2. When the spike ends, I read remove.zsh in full before it runs. 3. cybri-vc still puts the three environment settings to you, with RUSTUP_AUTO_INSTALL=0 first.' vc's reading, with kovacs-sysadm's and cybri-vc's: (1) hv's go for one Cybri job on kovacs, step 3's live run (AC-cc55ce53.1). It runs only after a new notice, kovacs-sysadm's read of its files by sha256 and its ACK, and the Desk's grant of kovacs to that job alone, with nothing else on rhadamanth. It does not cover a replay of step 2. hv still rules on the live run's plan, its cost on the key and its cap, inside Cybri hv decisions 16, 29 and 33. (2) kovacs-sysadm reads remove.zsh in full before the spike's remove runs. (3) A yes to cybri-vc putting the three environment pairs to hv, with no ruling on their values."
+  }
+}
