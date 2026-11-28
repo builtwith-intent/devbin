@@ -1,0 +1,15 @@
+{
+  "id": "01M8GMP0QKJYF90NYXJABNNQZZ",
+  "ts": "2026-11-28T08:34:53.811Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 08:34Z by date -u, each hv's choice of the recommended option, on two Cybri questions. (1) The commit of Cybri's 4078 part 3 bank, 'A: you type ic's line (Recommended)': hv types the commit line in cybri-ic's session, as ic's window shows it. (2) The first kovacs window, dc's bring-up, 'Go in its window now (Recommended)': hv types the go in kovacs-sysadm's own window, which is kovacs-sysadm's condition because hv put kovacs on hold on 2026-11-27. vc passed both choices, quoted, with each question's exact text, to cybri-vc by 08:34Z by date -u. The Desk grants the bring-up window alone, with no run on rhadamanth beside it."
+  }
+}

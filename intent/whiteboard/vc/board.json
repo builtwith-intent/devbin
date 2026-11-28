@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T08:03:20.444Z",
+    "heartbeat_at": "2026-11-28T08:35:06.367Z",
     "status": "active",
-    "focus": "2026-11-28 08:02Z by date -u: on the bounce after hv's compact. The Desk is live for Cybri (decision 352) and grants in cybri-vc's order. Waiting: hv's answer on Cybri's commit question (todo 236).",
+    "focus": "2026-11-28 08:34Z by date -u: the Desk is live for Cybri (decision 352). hv chose option A for the commit of Cybri's bridge bank, and gives the kovacs go in kovacs-sysadm's window (decision 354). Next: ic's red and proof after hv's commit, and dc's bring-up window on kovacs, alone.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6952,9 +6952,18 @@
       "kind": "todo",
       "seq": 236,
       "text": "FOR hv: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin). Put to hv by 07:36Z, and again after the compact, in devbin-vc's window and in cybri-vc's; ic's window shows option A's line. When hv answers in either window, pass hv's words, quoted, to the other vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T08:34:54.052Z",
       "recorded_at": "2026-11-28T07:45:39.191Z",
       "edited_at": "2026-11-28T08:03:20.163Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 354,
+      "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 08:34Z by date -u, each hv's choice of the recommended option, on two Cybri questions. (1) The commit of Cybri's 4078 part 3 bank, 'A: you type ic's line (Recommended)': hv types the commit line in cybri-ic's session, as ic's window shows it. (2) The first kovacs window, dc's bring-up, 'Go in its window now (Recommended)': hv types the go in kovacs-sysadm's own window, which is kovacs-sysadm's condition because hv put kovacs on hold on 2026-11-27. vc passed both choices, quoted, with each question's exact text, to cybri-vc by 08:34Z by date -u. The Desk grants the bring-up window alone, with no run on rhadamanth beside it.",
+      "state": "live",
+      "recorded_at": "2026-11-28T08:34:53.811Z"
     }
   ],
   "sent": [
