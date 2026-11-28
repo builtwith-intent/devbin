@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 19:47Z
+heartbeat_at: 2026-11-28 19:56Z
 status: active
-focus: "2026-11-28 19:47Z by date -u: folded for hv's ninth compact, not released. The desk is held until hv has compacted each window. ic's chain goes on to its END."
+focus: "2026-11-28 19:56Z by date -u: back from hv's ninth compact, and the desk hold is released. Next: cybri-vc lands the cceb bank, then ic's build and the second measure of arm two."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 19:47Z by date -u: devbin-vc holds control (decision 352). The desk is HELD from 19:46Z (hold 01M8HV3VA2RJT8X11CKVK4CRZM) for hv's ninth compact: no new grant until hv has compacted each window that hv can see; release it at the bounce with intent estate control unhold, and tell the Cybri seats. ic's cceb chain (01M8HT9ES0SQAR7XYHSHMTC9KK, cargo and bats, granted 19:33Z) goes on to its END. Cybri's order after it (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): cybri-vc lands the bank; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, if the pass line holds, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), after cybri-vc's line and kovacs-sysadm's ACK of the START. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
+- THE DESK, 2026-11-28 19:56Z by date -u: devbin-vc holds control (decision 352). The desk hold of the ninth compact is released at 19:55:58Z, and every lane is open. ic's cceb chain ended green by 19:48:45Z. Cybri's order (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): cybri-vc lands the bank; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, if the pass line holds, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), after cybri-vc's line and kovacs-sysadm's ACK of the START. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
 
 ## TODO
 

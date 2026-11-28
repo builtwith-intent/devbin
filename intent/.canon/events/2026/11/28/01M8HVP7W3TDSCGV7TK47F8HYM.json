@@ -1,0 +1,16 @@
+{
+  "id": "01M8HVP7W3TDSCGV7TK47F8HYM",
+  "ts": "2026-11-28T19:56:35.587Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 19:56Z by date -u: devbin-vc holds control (decision 352). The desk hold of the ninth compact is released at 19:55:58Z, and every lane is open. ic's cceb chain ended green by 19:48:45Z. Cybri's order (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): cybri-vc lands the bank; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, if the pass line holds, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), after cybri-vc's line and kovacs-sysadm's ACK of the START. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
