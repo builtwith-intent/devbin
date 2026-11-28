@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 12:32Z by date -u: devbin-vc holds control (decision 352). The fourth compact cycle is over, and Cybri was up by 12:31Z. Cybri's order to the Desk, as the asks come: (1) on rhadamanth, side by side, dc's light proof of its no-brew bank and ic's 6fe5 chain (one heavy ask); (2) on kovacs, alone, dc's install with --policy alone, then cc's record run of the gates; (3) ic's dry run of the measure, after 6fe5 is on main and hv's cost cap; (4) on kovacs, alone, cc's second replay, with a stamped request id; (5) cc's seven reds and the proof, then the measure's 12 runs, alone. A ready rhadamanth ask goes before a kovacs window. Each kovacs act needs kovacs-sysadm's read and hv's one go for the three, which cybri-vc relays quoted with its time (Cybri hv decision 42). At most two heavy runs; a third waits. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main.",
+      "text": "THE DESK, 2026-11-28 13:00Z by date -u: devbin-vc holds control (decision 352). Cybri's order of asks, and the conditions of each kovacs act, are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md), which devbin-vc keeps current. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list, which cybri-vc relays quoted with its time (Cybri hv decision 42). Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T12:33:08.035Z"
+      "edited_at": "2026-11-28T13:00:18.304Z"
     },
     {
       "node": "vc",

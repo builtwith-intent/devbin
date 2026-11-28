@@ -1,0 +1,16 @@
+{
+  "id": "01M8H3VZZZPM9CRRJ93HTQSCZ3",
+  "ts": "2026-11-28T13:00:18.304Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 13:00Z by date -u: devbin-vc holds control (decision 352). Cybri's order of asks, and the conditions of each kovacs act, are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md), which devbin-vc keeps current. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list, which cybri-vc relays quoted with its time (Cybri hv decision 42). Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main."
+  }
+}
