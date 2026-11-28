@@ -7118,6 +7118,14 @@
       "text": "hv in vc's window, read by 2026-11-28 18:21Z and 18:22Z by date -u, hv's words: \"push what we can\"; then \"Do we need molt-* any more?\" and \"If not, lets close it.\" vc's reading: (1) A push goes by name to local and upstream only, fast-forward, after a scan of the range. By 18:21Z vc pushed devbin main (2e56778e) and the 0.1.36 sweep commits of 19 repos. Gtools waits, because each Gtools push needs hv's own word in gtools-vc's window (Gtools hv decision 73). Cards has no remote. vc pushes no other repo's own work. molt-vc pushes Molt. (2) No queued work needs a Molt seat: molt-dc and molt-vc release and commit their boards, molt-vc pushes Molt main, and hv closes both windows.",
       "state": "live",
       "recorded_at": "2026-11-28T18:23:09.775Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 373,
+      "text": "hv by the question dialog in vc's window, read by 2026-11-28 18:30Z by date -u, hv's choice: 'Edit, push, close (Recommended)'. The question: while it closed Molt's seats, molt-vc found that Molt's public history names another estate's remote, whose name is on the deny list. It is in Molt's archived hv decision 3, an archived message of molt-dc's, their two event files and 10 commits, so release tags v1.4.7 to v1.4.15 hold it. Molt's 5 unpushed record commits did not. The ruling: molt-dc and molt-vc edit the two records to neutral words; molt-vc records the history rewrite as a future Molt thread for hv to schedule, scans, and pushes Molt main to local and upstream; both seats release; hv closes both windows. vc told molt-vc by 18:30Z.",
+      "state": "live",
+      "recorded_at": "2026-11-28T18:30:52.923Z"
     }
   ],
   "sent": [
