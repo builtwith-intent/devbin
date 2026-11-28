@@ -1,0 +1,15 @@
+{
+  "id": "01M8HERXZPD7AZDSQM77TVKBGF",
+  "ts": "2026-11-28T16:10:52.278Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's order for Cybri's three environment pairs on kovacs. hv's words, typed in kovacs-sysadm's window and relayed by kovacs-sysadm, read by 16:10Z by date -u: 'ok, coordinre that thru devbin-vc please'. The 'ok' answers kovacs-sysadm's position, as it reported it to cybri-vc: RUSTUP_AUTO_INSTALL=0 is the most important of the three pairs, because a job's rustup writes to ~/.rustup, hv's own toolchain home. It need not be in the policy before the live run's job, because devbin's tree at 2a8c48c6 names no toolchain, and the installed default (stable, rustc 1.100.1) covers the job. So all three pairs go in together after the live run, with a record run that shows their effect. kovacs-sysadm's one condition: cc's read before the session stays in the live run's plan. That read runs cargo --version and cargo clippy --version under env -i with RUSTUP_AUTO_INSTALL=0, and a failure stops the run before any job. vc's reading, with kovacs-sysadm's: (1) no policy act goes on kovacs before the live run; (2) the three pairs go in together after the live run, with a record run, by an act that needs its own notice, kovacs-sysadm's read, the Desk's grant and hv's go; (3) it is no ruling on the pairs' values, which go to hv with that act (Cybri hv decision 50 (3), vc decision 367 (3)), and no ruling on the live run's plan, its cost on hv's API key or its cap, which still go to hv; (4) devbin-vc routes the matter: it passes hv's words, quoted, to cybri-vc, and kovacs-sysadm sends nothing to cybri-vc on it."
+  }
+}
