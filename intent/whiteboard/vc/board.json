@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 09:11Z by date -u: devbin-vc holds control (decision 352). The second fold cycle is over (hv in vc's window, read by 09:11Z: \"I've compacted them all. They're coming back up now.\"), and the three sysadms' holds are lifted. No slot is held. Grants go in cybri-vc's order, each when its seat says it picked up after hv's compact: ic's hang fix, ic's trace flag, ic's client send, cc's graceful stop, then dc's kovacs window 1 rerun after its final bank and kovacs-sysadm's read. ic's chains run with no other Cybri test run beside them. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant.",
+      "text": "THE DESK, 2026-11-28 09:55Z by date -u: devbin-vc holds control (decision 352). The second fold cycle is over, and the three sysadms' holds are lifted. No slot is held. Grants go in cybri-vc's order: ic's stack first, then cc's 3ee0 once ic's 4b71 and 4cfb are on main, and dc's kovacs window 1 rerun after its final bank and kovacs-sysadm's read, when no ready rhadamanth ask waits. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T09:12:51.252Z"
+      "edited_at": "2026-11-28T09:55:23.466Z"
     },
     {
       "node": "vc",
