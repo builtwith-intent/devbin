@@ -1,0 +1,16 @@
+{
+  "id": "01M8H2A7Y3S0H17CQEXB82WJ9B",
+  "ts": "2026-11-28T12:33:08.036Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 12:32Z by date -u: devbin-vc holds control (decision 352). The fourth compact cycle is over, and Cybri was up by 12:31Z. Cybri's order to the Desk, as the asks come: (1) on rhadamanth, side by side, dc's light proof of its no-brew bank and ic's 6fe5 chain (one heavy ask); (2) on kovacs, alone, dc's install with --policy alone, then cc's record run of the gates; (3) ic's dry run of the measure, after 6fe5 is on main and hv's cost cap; (4) on kovacs, alone, cc's second replay, with a stamped request id; (5) cc's seven reds and the proof, then the measure's 12 runs, alone. A ready rhadamanth ask goes before a kovacs window. Each kovacs act needs kovacs-sysadm's read and hv's one go for the three, which cybri-vc relays quoted with its time (Cybri hv decision 42). At most two heavy runs; a third waits. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main."
+  }
+}
