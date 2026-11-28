@@ -6981,6 +6981,14 @@
       "text": "hv in vc's window, read by 2026-11-28 10:35Z by date -u, hv's words: \"I am on my ipad and only have two herdr sessions here: cybri-vc and devbin-vc, so if anyone else needs me to do something, then can it be routed thru here, please?\" vc's reading: while hv works from the iPad, hv sees only cybri-vc's and devbin-vc's windows. Each other session sends what it needs from hv to devbin-vc, and each Cybri seat to cybri-vc, as before. devbin-vc puts each matter to hv in its window, with its context, the question and the options, and relays hv's answer word for word with its time. This covers the sysadms: hv's go for a kovacs window comes in one of the two windows, and reaches kovacs-sysadm by relay, quoted. vc told cybri-vc, the three sysadms, molt-vc and the one other estate session still running, by 10:36Z.",
       "state": "live",
       "recorded_at": "2026-11-28T10:36:16.685Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 357,
+      "text": "hv in vc's window, read by 2026-11-28 10:42Z by date -u, two answers. (1) hv's words: \"1: yes\", to gyges-sysadm's question: devbin-vc's Remote Control session is the one that reaches it as rhadamanth-concurrent-kite. (2) hv's words: \"2: a, b, c\", to rhadamanth-sysadm's three asks. vc's reading: rhadamanth-sysadm lands the Intranet doc for the iPad's Blink and mosh set-up (docs/rhadamanth.md, 84bde9f) by a fast-forward. It pushes Molt-matts 9149aac (mosh in rhadamanth's Brewfile) and that Intranet commit. It adds hv's Blink Ed25519 public key line to ~/.ssh/authorized_keys when hv gives the line. Each acts at the bounce. vc passed both answers, quoted, by 10:42Z.",
+      "state": "live",
+      "recorded_at": "2026-11-28T10:42:54.427Z"
     }
   ],
   "sent": [
