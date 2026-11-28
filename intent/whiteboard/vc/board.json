@@ -6916,9 +6916,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 234,
-      "text": "Held for intent-vc, which is not running (from molt-vc, read by 2026-11-27 20:15Z by date -u): on Intent 3.5.6, intent at new with a short label (AT-87d6.1, --covers) stores the row under the full id (AT-87d66d23.1), then exits 1 with 'was created and is not in the contract', because it reads back the short label it was given. intent ac new with a short label exits 0. Molt worked past it; nothing waits on a fix. Send it to intent-vc when its session runs.",
+      "text": "Held for intent-vc, which is not running: two Intent findings, to send when its session runs. (1) From molt-vc (read by 2026-11-27 20:15Z by date -u): on Intent 3.5.6, intent at new with a short label (AT-87d6.1, --covers) stores the row under the full id (AT-87d66d23.1), then exits 1 with 'was created and is not in the contract', because it reads back the short label it was given. intent ac new with a short label exits 0. Molt worked past it; nothing waits on a fix. (2) From cybri-vc (read by 2026-11-28 08:23Z by date -u), on hv's ruling (Cybri's hv decision 31): wb announce is refused for every seat when the sender's inbox to a seat that was never started is at its bound (severity low). Its text, as cybri-vc wrote it, is in devbin-vc's scratch for 28 Nov. Intent's issue list held no match at 08:23Z.",
       "state": "live",
-      "recorded_at": "2026-11-27T20:15:25.175Z"
+      "recorded_at": "2026-11-27T20:15:25.175Z",
+      "edited_at": "2026-11-28T08:23:49.948Z"
     },
     {
       "node": "vc",
