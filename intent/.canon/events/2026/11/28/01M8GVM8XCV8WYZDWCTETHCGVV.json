@@ -1,0 +1,15 @@
+{
+  "id": "01M8GVM8XCV8WYZDWCTETHCGVV",
+  "ts": "2026-11-28T10:36:16.685Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 10:35Z by date -u, hv's words: \"I am on my ipad and only have two herdr sessions here: cybri-vc and devbin-vc, so if anyone else needs me to do something, then can it be routed thru here, please?\" vc's reading: while hv works from the iPad, hv sees only cybri-vc's and devbin-vc's windows. Each other session sends what it needs from hv to devbin-vc, and each Cybri seat to cybri-vc, as before. devbin-vc puts each matter to hv in its window, with its context, the question and the options, and relays hv's answer word for word with its time. This covers the sysadms: hv's go for a kovacs window comes in one of the two windows, and reaches kovacs-sysadm by relay, quoted. vc told cybri-vc, the three sysadms, molt-vc and the one other estate session still running, by 10:36Z."
+  }
+}

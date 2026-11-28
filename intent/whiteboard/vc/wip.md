@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 09:12Z
+heartbeat_at: 2026-11-28 10:36Z
 status: active
-focus: "2026-11-28 09:11Z by date -u: on the bounce after hv's second compact. The Desk holds control and grants in cybri-vc's order, each on its seat's pickup word."
+focus: "2026-11-28 10:36Z by date -u: folded for hv's third compact, not released. The Desk holds control and grants nothing until the bounce."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 09:55Z by date -u: devbin-vc holds control (decision 352). The second fold cycle is over, and the three sysadms' holds are lifted. No slot is held. Grants go in cybri-vc's order: ic's stack first, then cc's 3ee0 once ic's 4b71 and 4cfb are on main, and dc's kovacs window 1 rerun after its final bank and kovacs-sysadm's read, when no ready rhadamanth ask waits. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 10:36Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's third compact of the day (hv's call, read by 10:35Z). No slot is held, and the Desk grants nothing until the bounce. Held for it: dc's step 6 alone on kovacs (01M8GVKMSY, heavy and alone, after kovacs-sysadm's read of window1b.zsh 61baf8d1), dc's proof of 530a's bank on main's tip (01M8GVH1, light), and ic's a5eb whole chain on f67e7a7b (01M8GVH8, light, its new plant.zsh not read yet). On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, give each vc its word, lift the sysadms' holds, and grant in cybri-vc's order. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 
@@ -61,6 +61,7 @@ _(none)_
 - hv in vc's window, read by 2026-11-27 08:46Z by date -u, hv's words: "Ok, one other thing: as for closing out intent, molt, utilz, and gtools; that's what I am hoping for. I will leave the VCs open and I will also leave devbin's VC open with The Pen and The Desk. But if we're not doing any work on the others, then there's no need for those other Claudes in those four teams to just be hanging around." vc's reading, with decisions 335 and 336: after its close-out, each of Intent, Molt, Utilz and Gtools keeps its vc open, and devbin-vc stays open with the Pen and the Desk. Every other seat in those teams, and devbin-cc and devbin-dc, shuts down after its part of the close-out. A seat's last acts: its work committed by path, its board leaned, then `intent wb release --node <seat>`, then SHUT-DOWN-READY to its vc. Each vc passes the names to devbin-vc, and vc gives hv the list of windows to close.
 - hv in vc's window, read by 2026-11-28 05:01Z by date -u, hv's words: "You are still The Desk. There's just cybri-* running this morning, so all attention is on that. I'm about to AFK for a little while, so push on in collaboration with cybri-vc." vc took control at 05:01Z on the first sentence (intent estate control take --hv). vc's reading: Cybri is the only estate at the Desk this morning. vc grants Cybri's asks as they come, under the Desk's standing rules, and sets their order with cybri-vc. hv's words in vc's window are the Desk's go for Cybri today, so decision 230's relay from cybri-vc's window is not needed. While hv is away, nothing public goes, and a step that needs hv's hands waits for hv.
 - hv in vc's window, read at 2026-11-28 10:30Z by date -u, choosing option 1 of vc's question on the sysadm sessions after hv's second compact, hv's words: "1, the new sessions are the sysadms". vc's reading: the Remote Control session that was kovacs-shimmying-pike [350c6a], now listed as Claude Code session link, is kovacs-sysadm, and gyges-mutable-cake [3a0670] is gyges-sysadm. The old rows of both names are offline. hv had answered the kovacs half in cybri-vc's window at 10:22Z with that session's link. A sysadm's session name can change again, and its own reply from its address settles which session it is. vc told cybri-vc and both sessions by 10:31Z.
+- hv in vc's window, read by 2026-11-28 10:35Z by date -u, hv's words: "I am on my ipad and only have two herdr sessions here: cybri-vc and devbin-vc, so if anyone else needs me to do something, then can it be routed thru here, please?" vc's reading: while hv works from the iPad, hv sees only cybri-vc's and devbin-vc's windows. Each other session sends what it needs from hv to devbin-vc, and each Cybri seat to cybri-vc, as before. devbin-vc puts each matter to hv in its window, with its context, the question and the options, and relays hv's answer word for word with its time. This covers the sysadms: hv's go for a kovacs window comes in one of the two windows, and reaches kovacs-sysadm by relay, quoted. vc told cybri-vc, the three sysadms, molt-vc and the one other estate session still running, by 10:36Z.
 
 ---
 
