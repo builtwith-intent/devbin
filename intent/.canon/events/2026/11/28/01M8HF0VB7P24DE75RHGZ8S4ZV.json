@@ -1,0 +1,15 @@
+{
+  "id": "01M8HF0VB7P24DE75RHGZ8S4ZV",
+  "ts": "2026-11-28T16:15:11.719Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's four rulings on Cybri's step 3 live run on kovacs, by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 16:12:18Z by its clock and relayed to vc, read by 16:14Z by date -u (Cybri hv decision 51, which also holds vc decision 368's relay), each hv's choice of cybri-vc's recommended option. (1) The three environment pairs: 'After the live run (Recommended)': all three together, as one small unit with a record run, and its act on kovacs comes back to hv for its go. (2) The cap of the live run on hv's API key: 'USD 6 (Recommended)'. (3) The fix of cybri_submit: 'No wait (Recommended)': the live run uses the interface as it is on Cybri's main. (4) The 12 crates in the cargo cache on kovacs: 'They stay (Recommended)'. vc's reading: hv has ruled on the live run's plan, its cost and its cap. One premise stays open: ic reads the plan for the limits of headless mode while the 12 runs go. Then cybri-vc sends kovacs-sysadm the live run's notice with its sha256 (Cybri hv decisions 37 and 50). The run needs kovacs-sysadm's read and ACK, and then the Desk's grant of kovacs to that job alone, with nothing else on rhadamanth. cc's plan holds kovacs-sysadm's condition as its third read before the session (vc decision 368)."
+  }
+}

@@ -6987,7 +6987,8 @@
       "kind": "decision",
       "seq": 357,
       "text": "hv in vc's window, read by 2026-11-28 10:42Z by date -u, two answers. (1) hv's words: \"1: yes\", to gyges-sysadm's question: devbin-vc's Remote Control session is the one that reaches it as rhadamanth-concurrent-kite. (2) hv's words: \"2: a, b, c\", to rhadamanth-sysadm's three asks. vc's reading: rhadamanth-sysadm lands the Intranet doc for the iPad's Blink and mosh set-up (docs/rhadamanth.md, 84bde9f) by a fast-forward. It pushes Molt-matts 9149aac (mosh in rhadamanth's Brewfile) and that Intranet commit. It adds hv's Blink Ed25519 public key line to ~/.ssh/authorized_keys when hv gives the line. Each acts at the bounce. vc passed both answers, quoted, by 10:42Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:01.923Z",
       "recorded_at": "2026-11-28T10:42:54.427Z"
     },
     {
@@ -6995,7 +6996,8 @@
       "kind": "decision",
       "seq": 358,
       "text": "hv in vc's window, read by 2026-11-28 11:18Z by date -u, hv's words: \"ill do the blink stuff later\". vc's reading: rhadamanth-sysadm's (b) and (c) of decision 357 wait for hv: the pushes of Intranet main af71ed4 and of Molt-matts 9149aac, which its own session's auto-mode check refused, and the Blink Ed25519 key line, which hv's 'Done.' of 11:07Z did not add (rhadamanth's authorized_keys held no new line at 11:09:05Z). rhadamanth-sysadm holds both, and (a) is done (af71ed4). Told rhadamanth-sysadm by 11:18Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:02.131Z",
       "recorded_at": "2026-11-28T11:18:23.246Z"
     },
     {
@@ -7003,7 +7005,8 @@
       "kind": "decision",
       "seq": 359,
       "text": "hv in vc's window, read by 2026-11-28 11:21:16Z by date -u, hv's words: \"go for window 2\". vc's reading, under decision 356: hv's second go for window 2 on kovacs for Cybri, which covers dc's install of window 2 and cc's one replay of tests/step2.bats through kovacs's sshd (ask 01M8GY1S8T). It does not replace kovacs-sysadm's read of dc's notice or its ack of cc's part, and the Desk grants each run alone after its own read of the driver. vc relayed hv's words, quoted, to cybri-vc and kovacs-sysadm by 11:22Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:02.339Z",
       "recorded_at": "2026-11-28T11:21:27.624Z"
     },
     {
@@ -7011,7 +7014,8 @@
       "kind": "decision",
       "seq": 360,
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 11:23:05Z by date -u, hv's choice: 'Go stands (Recommended)'. kovacs-sysadm had asked whether hv saw four points before decision 359's go: through the bridge, the gates run as hv's user with the real HOME and ~/.local/bin on PATH; the gates' cold downloads go into hv's caches and stay after the spike; cc's replay restarts cybrid's unit while a job runs; devbin's full history and one empty commit stay in cybrid's mirror until the spike is removed. cybri-vc then found the first two points wrong by dc's bank 8d6ed41, so decision 361 puts the corrected form to hv.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:02.537Z",
       "recorded_at": "2026-11-28T11:23:17.955Z",
       "edited_at": "2026-11-28T11:25:24.166Z"
     },
@@ -7020,7 +7024,8 @@
       "kind": "decision",
       "seq": 361,
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 11:25:07Z by date -u, hv's choice: 'Go stands (Recommended)', on the corrected points of window 2 (cybri-vc's reading of dc's bank 8d6ed41, checked by vc against spike/kovacs/policy.json.in and install.zsh): (1) through the bridge, cybrid runs devbin's gates as hv's user on kovacs, with a HOME of their own (gates-home, an empty 0700 dir under cybri's data dir), hv's ~/.local/bin and ~/.cargo/bin on PATH, and RUSTUP_HOME at hv's ~/.rustup; (2) no CARGO_HOME, so the cold downloads go into the gates' own HOME and cybri's cache dir, with one possible exception not yet checked: a toolchain part that rustup must add goes into ~/.rustup; (3) cc's replay restarts cybrid's unit once while a job runs; (4) devbin's full history and one empty commit stay in cybrid's mirror until the spike is removed. So decision 359's go stands. dc or cc answers the rustup question in the install's notice. vc relayed hv's words, quoted, to kovacs-sysadm and cybri-vc by 11:26Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:02.743Z",
       "recorded_at": "2026-11-28T11:25:24.455Z"
     },
     {
@@ -7028,7 +7033,8 @@
       "kind": "decision",
       "seq": 362,
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:03:35Z by date -u, hv's choice: 'Go stands (Recommended)'. Reruns of window 2 go ahead, each alone after kovacs-sysadm's reads, and brew may update its own vendored gems in linuxbrew again, which stays after the spike. The question said that during devbin's test 944 (brew style) bundler installed 43 gems and removed 9 in Homebrew's vendor/bundle. kovacs-sysadm's count is 10 installed and 9 removed, with 43 the total of gem dirs and each new version at Homebrew's lock. So the question overstated the change, and the answer stands. In cybri-vc's window hv also chose 'Keep the gems' and 'No brew, replay again' (Cybri hv decision 42): the gates get a bin dir of links with no brew, so test 944 skips there. vc filed devbin's finding as issue Id4e6fa4 and told cybri-vc and kovacs-sysadm.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:02.943Z",
       "recorded_at": "2026-11-28T12:05:05.999Z"
     },
     {
@@ -7044,7 +7050,8 @@
       "kind": "decision",
       "seq": 364,
       "text": "hv's go for Cybri's window 3 on kovacs. hv typed 'go' in kovacs-sysadm's window at 2026-11-28T13:18:02Z, and kovacs-sysadm relayed it, read by 13:18:52Z by date -u. kovacs-sysadm's reading: the go covers window 3's three acts, act 1 dc's install with --policy alone, act 2 cc's record run of the gates, and act 3 cc's second replay. hv then wrote in vc's window, read by 13:19:01Z: 'i gave it the go'. vc's reading: hv's go of Cybri hv decision 42 for the three acts. Each act still needs kovacs-sysadm's read (act 1 its read of dc's notice, act 3 its ACK of the GATES.tsv sums), and the Desk grants each alone, with rhadamanth idle, after its driver is read. vc relayed it to cybri-vc and kovacs-sysadm by 13:19Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T16:15:03.142Z",
       "recorded_at": "2026-11-28T13:19:14.755Z"
     },
     {
@@ -7078,6 +7085,14 @@
       "text": "hv's order for Cybri's three environment pairs on kovacs. hv's words, typed in kovacs-sysadm's window and relayed by kovacs-sysadm, read by 16:10Z by date -u: 'ok, coordinre that thru devbin-vc please'. The 'ok' answers kovacs-sysadm's position, as it reported it to cybri-vc: RUSTUP_AUTO_INSTALL=0 is the most important of the three pairs, because a job's rustup writes to ~/.rustup, hv's own toolchain home. It need not be in the policy before the live run's job, because devbin's tree at 2a8c48c6 names no toolchain, and the installed default (stable, rustc 1.100.1) covers the job. So all three pairs go in together after the live run, with a record run that shows their effect. kovacs-sysadm's one condition: cc's read before the session stays in the live run's plan. That read runs cargo --version and cargo clippy --version under env -i with RUSTUP_AUTO_INSTALL=0, and a failure stops the run before any job. vc's reading, with kovacs-sysadm's: (1) no policy act goes on kovacs before the live run; (2) the three pairs go in together after the live run, with a record run, by an act that needs its own notice, kovacs-sysadm's read, the Desk's grant and hv's go; (3) it is no ruling on the pairs' values, which go to hv with that act (Cybri hv decision 50 (3), vc decision 367 (3)), and no ruling on the live run's plan, its cost on hv's API key or its cap, which still go to hv; (4) devbin-vc routes the matter: it passes hv's words, quoted, to cybri-vc, and kovacs-sysadm sends nothing to cybri-vc on it.",
       "state": "live",
       "recorded_at": "2026-11-28T16:10:52.278Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 369,
+      "text": "hv's four rulings on Cybri's step 3 live run on kovacs, by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 16:12:18Z by its clock and relayed to vc, read by 16:14Z by date -u (Cybri hv decision 51, which also holds vc decision 368's relay), each hv's choice of cybri-vc's recommended option. (1) The three environment pairs: 'After the live run (Recommended)': all three together, as one small unit with a record run, and its act on kovacs comes back to hv for its go. (2) The cap of the live run on hv's API key: 'USD 6 (Recommended)'. (3) The fix of cybri_submit: 'No wait (Recommended)': the live run uses the interface as it is on Cybri's main. (4) The 12 crates in the cargo cache on kovacs: 'They stay (Recommended)'. vc's reading: hv has ruled on the live run's plan, its cost and its cap. One premise stays open: ic reads the plan for the limits of headless mode while the 12 runs go. Then cybri-vc sends kovacs-sysadm the live run's notice with its sha256 (Cybri hv decisions 37 and 50). The run needs kovacs-sysadm's read and ACK, and then the Desk's grant of kovacs to that job alone, with nothing else on rhadamanth. cc's plan holds kovacs-sysadm's condition as its third read before the session (vc decision 368).",
+      "state": "live",
+      "recorded_at": "2026-11-28T16:15:11.719Z"
     }
   ],
   "sent": [
