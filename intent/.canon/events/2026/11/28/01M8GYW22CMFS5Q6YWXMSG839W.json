@@ -1,0 +1,16 @@
+{
+  "id": "01M8GYW22CMFS5Q6YWXMSG839W",
+  "ts": "2026-11-28T11:32:57.548Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 11:32Z by date -u: devbin-vc holds control (decision 352). Running: cc's window 2 replay on kovacs for Cybri (01M8GYK28D, heavy and alone, granted at 11:31:09Z, bound 4530 s; hv's go is decisions 359 to 361). Next: cc's seven reds and the proof on rhadamanth (step2-reds.zsh a287363e, no call to kovacs), on its ask, after the replay's END. The estate plan's top block holds each grant and END. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 11:06Z
+heartbeat_at: 2026-11-28 11:32Z
 status: active
-focus: "2026-11-28 11:06Z by date -u: on the bounce after hv's third compact. The Desk grants in cybri-vc's order: dc's step 6 on kovacs, then ic's a5eb chain, then dc's 530a proof."
+focus: "2026-11-28 11:32Z by date -u: the Desk runs Cybri's window 2 on kovacs: cc's replay, alone, then cc's reds and proof on rhadamanth."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 11:06Z by date -u: devbin-vc holds control (decision 352), on the bounce after hv's third compact of the day (hv compacted devbin-vc last, by 11:01Z). Granted at 11:05:17Z: dc's step 6 alone on kovacs (01M8GVKMSY, heavy and alone; window1b.zsh 61baf8d1, read by vc and by kovacs-sysadm). Next, at its END: ic's a5eb whole chain on f67e7a7 (01M8GVH8, light; plant.zsh 2fca0549 read; 12 new tests equal the plan). Then dc's proof of 530a, when dc asks again with --place-of after Cybri's fix (Cybri hv decision 39, cybri-vc's, no slot). Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 11:32Z by date -u: devbin-vc holds control (decision 352). Running: cc's window 2 replay on kovacs for Cybri (01M8GYK28D, heavy and alone, granted at 11:31:09Z, bound 4530 s; hv's go is decisions 359 to 361). Next: cc's seven reds and the proof on rhadamanth (step2-reds.zsh a287363e, no call to kovacs), on its ask, after the replay's END. The estate plan's top block holds each grant and END. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 
