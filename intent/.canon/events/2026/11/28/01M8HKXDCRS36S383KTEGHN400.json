@@ -1,0 +1,16 @@
+{
+  "id": "01M8HKXDCRS36S383KTEGHN400",
+  "ts": "2026-11-28T17:40:42.008Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 17:40Z by date -u: devbin-vc holds control (decision 352). hv compacted each window that hv can see, devbin-vc last, and vc released the desk hold at the bounce. Cybri's 12 runs of step 3's measure hold the heavy and bats lanes alone: granted at 17:39:07Z, started at 17:39:23Z by ic's clock, for about 2 hours. Grant no other heavy run beside them. After their END: dc's light slot, then step 3's live run on kovacs. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 17:20Z
+heartbeat_at: 2026-11-28 17:40Z
 status: active
-focus: "2026-11-28 17:20Z by date -u: folded for hv's seventh compact, not released. The desk is held until hv has compacted each window."
+focus: "2026-11-28 17:40Z by date -u: the desk is open after hv's seventh compact. Cybri's 12 measure runs hold the heavy and bats lanes alone, for about 2 hours."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 17:20Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's seventh compact of the day (hv's call, read by 17:18Z; each session folds at its own next gap, and nothing is cut short). The desk is held from 17:18Z until hv has compacted each window that hv can see; release it at the bounce with intent estate control unhold. ic's dry run of arm one runs to its END. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md): after the bounce, the 12 runs on one ask, alone, then dc's light slot, then step 3's live run on kovacs. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
+- THE DESK, 2026-11-28 17:40Z by date -u: devbin-vc holds control (decision 352). hv compacted each window that hv can see, devbin-vc last, and vc released the desk hold at the bounce. Cybri's 12 runs of step 3's measure hold the heavy and bats lanes alone: granted at 17:39:07Z, started at 17:39:23Z by ic's clock, for about 2 hours. Grant no other heavy run beside them. After their END: dc's light slot, then step 3's live run on kovacs. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
 
 ## TODO
 
