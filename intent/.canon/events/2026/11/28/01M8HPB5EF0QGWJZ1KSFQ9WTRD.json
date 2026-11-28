@@ -1,0 +1,15 @@
+{
+  "id": "01M8HPB5EF0QGWJZ1KSFQ9WTRD",
+  "ts": "2026-11-28T18:23:09.775Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 18:21Z and 18:22Z by date -u, hv's words: \"push what we can\"; then \"Do we need molt-* any more?\" and \"If not, lets close it.\" vc's reading: (1) A push goes by name to local and upstream only, fast-forward, after a scan of the range. By 18:21Z vc pushed devbin main (2e56778e) and the 0.1.36 sweep commits of 19 repos. Gtools waits, because each Gtools push needs hv's own word in gtools-vc's window (Gtools hv decision 73). Cards has no remote. vc pushes no other repo's own work. molt-vc pushes Molt. (2) No queued work needs a Molt seat: molt-dc and molt-vc release and commit their boards, molt-vc pushes Molt main, and hv closes both windows."
+  }
+}

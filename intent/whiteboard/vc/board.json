@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T17:40:42.307Z",
+    "heartbeat_at": "2026-11-28T18:25:20.907Z",
     "status": "active",
-    "focus": "2026-11-28 17:40Z by date -u: the desk is open after hv's seventh compact. Cybri's 12 measure runs hold the heavy and bats lanes alone, for about 2 hours.",
+    "focus": "2026-11-28 18:25Z by date -u: folded for hv's eighth compact, not released. The desk is held until hv has compacted each window. The 12 runs go on to their END.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 17:40Z by date -u: devbin-vc holds control (decision 352). hv compacted each window that hv can see, devbin-vc last, and vc released the desk hold at the bounce. Cybri's 12 runs of step 3's measure hold the heavy and bats lanes alone: granted at 17:39:07Z, started at 17:39:23Z by ic's clock, for about 2 hours. Grant no other heavy run beside them. After their END: dc's light slot, then step 3's live run on kovacs. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
+      "text": "THE DESK, 2026-11-28 18:25Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's eighth compact (hv's call in cybri-vc's window, relayed by 18:14Z). The desk is held from 18:14Z until hv has compacted each window that hv can see; release it at the bounce with intent estate control unhold, and tell cybri-vc. Cybri's 12 runs of step 3's measure hold the heavy and bats lanes and go on to their END in the background; tell hv at the END. After the bounce, in cybri-vc's order: dc's trap test with no slot, dc's light slot, then step 3's live run on kovacs. Molt's two seats close on hv's word (decision 372). Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T17:40:42.008Z"
+      "edited_at": "2026-11-28T18:25:20.630Z"
     },
     {
       "node": "vc",
@@ -7110,6 +7110,14 @@
       "text": "hv in vc's window, read by 2026-11-28 17:04Z by date -u, hv's words: \"1, stay folded, unless we need it\", choosing option 1 of vc's question for gyges-sysadm, whose window hv did not compact in the sixth cycle and cannot see now (vc decision 370): 'Stay folded until you can compact it (my recommendation)', over 'Carry on uncompacted'. vc's reading: gyges-sysadm stays folded and quiet, uncompacted, until hv compacts it or a matter needs gyges. If one does, devbin-vc sends it to gyges-sysadm, which acts on it as it is. vc relayed hv's words, quoted, to gyges-sysadm by 17:04Z.",
       "state": "live",
       "recorded_at": "2026-11-28T17:04:54.291Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 372,
+      "text": "hv in vc's window, read by 2026-11-28 18:21Z and 18:22Z by date -u, hv's words: \"push what we can\"; then \"Do we need molt-* any more?\" and \"If not, lets close it.\" vc's reading: (1) A push goes by name to local and upstream only, fast-forward, after a scan of the range. By 18:21Z vc pushed devbin main (2e56778e) and the 0.1.36 sweep commits of 19 repos. Gtools waits, because each Gtools push needs hv's own word in gtools-vc's window (Gtools hv decision 73). Cards has no remote. vc pushes no other repo's own work. molt-vc pushes Molt. (2) No queued work needs a Molt seat: molt-dc and molt-vc release and commit their boards, molt-vc pushes Molt main, and hv closes both windows.",
+      "state": "live",
+      "recorded_at": "2026-11-28T18:23:09.775Z"
     }
   ],
   "sent": [

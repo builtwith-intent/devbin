@@ -1,0 +1,16 @@
+{
+  "id": "01M8HPF57P3RJ1KXFYP5ASNRQE",
+  "ts": "2026-11-28T18:25:20.630Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 18:25Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's eighth compact (hv's call in cybri-vc's window, relayed by 18:14Z). The desk is held from 18:14Z until hv has compacted each window that hv can see; release it at the bounce with intent estate control unhold, and tell cybri-vc. Cybri's 12 runs of step 3's measure hold the heavy and bats lanes and go on to their END in the background; tell hv at the END. After the bounce, in cybri-vc's order: dc's trap test with no slot, dc's light slot, then step 3's live run on kovacs. Molt's two seats close on hv's word (decision 372). Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
