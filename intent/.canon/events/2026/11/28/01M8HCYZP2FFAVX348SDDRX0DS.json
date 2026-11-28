@@ -1,0 +1,15 @@
+{
+  "id": "01M8HCYZP2FFAVX348SDDRX0DS",
+  "ts": "2026-11-28T15:39:13.474Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 15:38:42Z by its clock and relayed to vc, read by 15:39Z by date -u (Cybri hv decision 49), hv's choice of cybri-vc's recommended option, after the premise of decision 365's arm one proved false (the sandboxed shell's TMPDIR stayed in the shared temp dir, which stayed writable): 'Block the others' files (Recommended)'. The sandbox stays. At each run's start it also denies the shell reads and writes of each other session's dir and of each loose file in the shared temp dir, and the shell can still make new entries there. A probe checks the block in the real sandbox before each run. What stays open, as hv read it: a file that another session writes at the top of that dir during a run. vc's reading: after the bounce, with no new word of hv, the Desk grants ic's new dry run of arm one alone, after its change and a stub try. Then, if its answer equals the expected one, the Desk grants the 12 runs alone, at USD 2 a run (decision 365). At each grant the Desk reads the harness's changes as a diff."
+  }
+}
