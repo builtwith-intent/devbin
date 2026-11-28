@@ -1,0 +1,15 @@
+{
+  "id": "01M8HHQQ340R6DT1W0544Y4RS7",
+  "ts": "2026-11-28T17:02:38.180Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 17:02Z by date -u, hv's words: \"ok, heads up: i cant see gyges or kovacs from here, so if there are issues there, you;ll need to route them thru here, ok?\" vc's reading: from where hv works now, hv cannot see kovacs-sysadm's or gyges-sysadm's windows. Each matter on kovacs or gyges that needs hv goes to devbin-vc, and devbin-vc puts it to hv in its own window, with its context, the question and the options, and relays hv's answer to the sysadm word for word with its time. This confirms vc decision 356 for the two sysadms. So until hv says otherwise, hv's word for a kovacs or gyges act does not come in that sysadm's window, as it did at 15:41Z and 16:09Z (vc decisions 367 and 368). It comes in devbin-vc's window, or in cybri-vc's for a Cybri act, and reaches the sysadm by relay, quoted. A sysadm waits for no answer in its own window. vc told kovacs-sysadm, gyges-sysadm and cybri-vc."
+  }
+}
