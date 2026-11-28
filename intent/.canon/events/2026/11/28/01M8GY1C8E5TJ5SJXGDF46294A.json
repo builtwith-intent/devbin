@@ -1,0 +1,15 @@
+{
+  "id": "01M8GY1C8E5TJ5SJXGDF46294A",
+  "ts": "2026-11-28T11:18:23.246Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 11:18Z by date -u, hv's words: \"ill do the blink stuff later\". vc's reading: rhadamanth-sysadm's (b) and (c) of decision 357 wait for hv: the pushes of Intranet main af71ed4 and of Molt-matts 9149aac, which its own session's auto-mode check refused, and the Blink Ed25519 key line, which hv's 'Done.' of 11:07Z did not add (rhadamanth's authorized_keys held no new line at 11:09:05Z). rhadamanth-sysadm holds both, and (a) is done (af71ed4). Told rhadamanth-sysadm by 11:18Z."
+  }
+}
