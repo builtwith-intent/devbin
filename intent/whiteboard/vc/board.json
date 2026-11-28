@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T10:36:41.351Z",
+    "heartbeat_at": "2026-11-28T11:06:36.384Z",
     "status": "active",
-    "focus": "2026-11-28 10:36Z by date -u: folded for hv's third compact, not released. The Desk holds control and grants nothing until the bounce.",
+    "focus": "2026-11-28 11:06Z by date -u: on the bounce after hv's third compact. The Desk grants in cybri-vc's order: dc's step 6 on kovacs, then ic's a5eb chain, then dc's 530a proof.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 10:36Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's third compact of the day (hv's call, read by 10:35Z). No slot is held, and the Desk grants nothing until the bounce. Held for it: dc's step 6 alone on kovacs (01M8GVKMSY, heavy and alone, after kovacs-sysadm's read of window1b.zsh 61baf8d1), dc's proof of 530a's bank on main's tip (01M8GVH1, light), and ic's a5eb whole chain on f67e7a7b (01M8GVH8, light, its new plant.zsh not read yet). On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, give each vc its word, lift the sysadms' holds, and grant in cybri-vc's order. Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant.",
+      "text": "THE DESK, 2026-11-28 11:06Z by date -u: devbin-vc holds control (decision 352), on the bounce after hv's third compact of the day (hv compacted devbin-vc last, by 11:01Z). Granted at 11:05:17Z: dc's step 6 alone on kovacs (01M8GVKMSY, heavy and alone; window1b.zsh 61baf8d1, read by vc and by kovacs-sysadm). Next, at its END: ic's a5eb whole chain on f67e7a7 (01M8GVH8, light; plant.zsh 2fca0549 read; 12 new tests equal the plan). Then dc's proof of 530a, when dc asks again with --place-of after Cybri's fix (Cybri hv decision 39, cybri-vc's, no slot). Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T10:36:41.053Z"
+      "edited_at": "2026-11-28T11:06:36.052Z"
     },
     {
       "node": "vc",

@@ -1,0 +1,16 @@
+{
+  "id": "01M8GXBSMM1JN2NS8ZWGWC3V7Y",
+  "ts": "2026-11-28T11:06:36.052Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 11:06Z by date -u: devbin-vc holds control (decision 352), on the bounce after hv's third compact of the day (hv compacted devbin-vc last, by 11:01Z). Granted at 11:05:17Z: dc's step 6 alone on kovacs (01M8GVKMSY, heavy and alone; window1b.zsh 61baf8d1, read by vc and by kovacs-sysadm). Next, at its END: ic's a5eb whole chain on f67e7a7 (01M8GVH8, light; plant.zsh 2fca0549 read; 12 new tests equal the plan). Then dc's proof of 530a, when dc asks again with --place-of after Cybri's fix (Cybri hv decision 39, cybri-vc's, no slot). Cybri's dev runs and chains go side by side where the lanes allow, ic's first when both wait. A bank that changes only comment lines from a measured bank runs only the proof again (cybri-vc's rule five). At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read; hv's go for it comes in devbin-vc's or cybri-vc's window and reaches kovacs-sysadm by relay (decision 356). Read a driver and its sha256 against each ask before its grant."
+  }
+}
