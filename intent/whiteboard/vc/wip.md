@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 14:51Z
+heartbeat_at: 2026-11-28 15:38Z
 status: active
-focus: "2026-11-28 14:50Z by date -u: on the bounce after hv's fifth compact. The Desk grants Cybri's runs in the estate plan's order."
+focus: "2026-11-28 15:38Z by date -u: folded for hv's sixth compact, not released. The desk is held until hv has compacted each window."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 14:50Z by date -u: devbin-vc holds control (decision 352), and grants Cybri's runs in the order of the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main. (edited)
+- THE DESK, 2026-11-28 15:38Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's sixth compact of the day (hv's call, read by 15:35Z; each session folds at its own next gap, and nothing is cut short). The desk is held from 15:35Z until hv has compacted each window; release it at the bounce with intent estate control unhold. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main. (edited)
 
 ## TODO
 
