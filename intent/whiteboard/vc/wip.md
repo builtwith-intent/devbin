@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 09:01Z
+heartbeat_at: 2026-11-28 09:12Z
 status: active
-focus: "2026-11-28 09:01Z by date -u: folded for hv's compact, not released. The Desk holds control and grants nothing until the bounce."
+focus: "2026-11-28 09:11Z by date -u: on the bounce after hv's second compact. The Desk holds control and grants in cybri-vc's order, each on its seat's pickup word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 09:01Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's second compact of the day (hv's call, read by 09:01Z). No slot is held, and the Desk grants nothing until the bounce. dc's grant for its kovacs window 1 rerun was revoked before START, on cybri-vc's hold (the critic's points on dc's install and remove scripts). On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, give each vc its word, lift the sysadms' holds, and grant in cybri-vc's order. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 09:11Z by date -u: devbin-vc holds control (decision 352). The second fold cycle is over (hv in vc's window, read by 09:11Z: "I've compacted them all. They're coming back up now."), and the three sysadms' holds are lifted. No slot is held. Grants go in cybri-vc's order, each when its seat says it picked up after hv's compact: ic's hang fix, ic's trace flag, ic's client send, cc's graceful stop, then dc's kovacs window 1 rerun after its final bank and kovacs-sysadm's read. ic's chains run with no other Cybri test run beside them. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 

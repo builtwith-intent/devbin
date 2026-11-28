@@ -1,0 +1,16 @@
+{
+  "id": "01M8GPVGSMPPYA9VCFF1373FHM",
+  "ts": "2026-11-28T09:12:51.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 09:11Z by date -u: devbin-vc holds control (decision 352). The second fold cycle is over (hv in vc's window, read by 09:11Z: \"I've compacted them all. They're coming back up now.\"), and the three sysadms' holds are lifted. No slot is held. Grants go in cybri-vc's order, each when its seat says it picked up after hv's compact: ic's hang fix, ic's trace flag, ic's client send, cc's graceful stop, then dc's kovacs window 1 rerun after its final bank and kovacs-sysadm's read. ic's chains run with no other Cybri test run beside them. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant."
+  }
+}
