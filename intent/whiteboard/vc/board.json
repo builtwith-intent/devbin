@@ -7038,6 +7038,14 @@
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:53:47Z by date -u, hv's choice: 'Go ahead as ruled (Recommended)'. The question: Cybri's step 3 measure runs 14 fresh test Claudes, 2 trial runs and then 12 full runs, at about USD 15 to 35 on hv's API key, with each trial run capped at USD 10; nothing was spent, and the trial run was held. It follows hv's question, read by 12:51Z: 'why is this process using api tokens at all?' Both vcs answered that Cybri's own parts call no Claude, and that the key pays only for the measure's subject Claudes (Cybri hv decisions 35, 41 and 44). The Desk's hold on the dry run is released. The dry run goes after 6fe5 is on Cybri's main, on the Desk's grant, and hv sees its cost before the 12 runs. vc relayed hv's choice to cybri-vc by 12:53Z.",
       "state": "live",
       "recorded_at": "2026-11-28T12:53:57.721Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 364,
+      "text": "hv's go for Cybri's window 3 on kovacs. hv typed 'go' in kovacs-sysadm's window at 2026-11-28T13:18:02Z, and kovacs-sysadm relayed it, read by 13:18:52Z by date -u. kovacs-sysadm's reading: the go covers window 3's three acts, act 1 dc's install with --policy alone, act 2 cc's record run of the gates, and act 3 cc's second replay. hv then wrote in vc's window, read by 13:19:01Z: 'i gave it the go'. vc's reading: hv's go of Cybri hv decision 42 for the three acts. Each act still needs kovacs-sysadm's read (act 1 its read of dc's notice, act 3 its ACK of the GATES.tsv sums), and the Desk grants each alone, with rhadamanth idle, after its driver is read. vc relayed it to cybri-vc and kovacs-sysadm by 13:19Z.",
+      "state": "live",
+      "recorded_at": "2026-11-28T13:19:14.755Z"
     }
   ],
   "sent": [

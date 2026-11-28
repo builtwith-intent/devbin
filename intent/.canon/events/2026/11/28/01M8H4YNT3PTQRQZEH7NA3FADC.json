@@ -1,0 +1,15 @@
+{
+  "id": "01M8H4YNT3PTQRQZEH7NA3FADC",
+  "ts": "2026-11-28T13:19:14.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's go for Cybri's window 3 on kovacs. hv typed 'go' in kovacs-sysadm's window at 2026-11-28T13:18:02Z, and kovacs-sysadm relayed it, read by 13:18:52Z by date -u. kovacs-sysadm's reading: the go covers window 3's three acts, act 1 dc's install with --policy alone, act 2 cc's record run of the gates, and act 3 cc's second replay. hv then wrote in vc's window, read by 13:19:01Z: 'i gave it the go'. vc's reading: hv's go of Cybri hv decision 42 for the three acts. Each act still needs kovacs-sysadm's read (act 1 its read of dc's notice, act 3 its ACK of the GATES.tsv sums), and the Desk grants each alone, with rhadamanth idle, after its driver is read. vc relayed it to cybri-vc and kovacs-sysadm by 13:19Z."
+  }
+}
