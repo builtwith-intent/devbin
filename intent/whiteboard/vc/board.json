@@ -7030,6 +7030,14 @@
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:03:35Z by date -u, hv's choice: 'Go stands (Recommended)'. Reruns of window 2 go ahead, each alone after kovacs-sysadm's reads, and brew may update its own vendored gems in linuxbrew again, which stays after the spike. The question said that during devbin's test 944 (brew style) bundler installed 43 gems and removed 9 in Homebrew's vendor/bundle. kovacs-sysadm's count is 10 installed and 9 removed, with 43 the total of gem dirs and each new version at Homebrew's lock. So the question overstated the change, and the answer stands. In cybri-vc's window hv also chose 'Keep the gems' and 'No brew, replay again' (Cybri hv decision 42): the gates get a bin dir of links with no brew, so test 944 skips there. vc filed devbin's finding as issue Id4e6fa4 and told cybri-vc and kovacs-sysadm.",
       "state": "live",
       "recorded_at": "2026-11-28T12:05:05.999Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 363,
+      "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:53:47Z by date -u, hv's choice: 'Go ahead as ruled (Recommended)'. The question: Cybri's step 3 measure runs 14 fresh test Claudes, 2 trial runs and then 12 full runs, at about USD 15 to 35 on hv's API key, with each trial run capped at USD 10; nothing was spent, and the trial run was held. It follows hv's question, read by 12:51Z: 'why is this process using api tokens at all?' Both vcs answered that Cybri's own parts call no Claude, and that the key pays only for the measure's subject Claudes (Cybri hv decisions 35, 41 and 44). The Desk's hold on the dry run is released. The dry run goes after 6fe5 is on Cybri's main, on the Desk's grant, and hv sees its cost before the 12 runs. vc relayed hv's choice to cybri-vc by 12:53Z.",
+      "state": "live",
+      "recorded_at": "2026-11-28T12:53:57.721Z"
     }
   ],
   "sent": [

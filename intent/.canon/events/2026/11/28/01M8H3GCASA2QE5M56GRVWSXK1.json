@@ -1,0 +1,15 @@
+{
+  "id": "01M8H3GCASA2QE5M56GRVWSXK1",
+  "ts": "2026-11-28T12:53:57.721Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:53:47Z by date -u, hv's choice: 'Go ahead as ruled (Recommended)'. The question: Cybri's step 3 measure runs 14 fresh test Claudes, 2 trial runs and then 12 full runs, at about USD 15 to 35 on hv's API key, with each trial run capped at USD 10; nothing was spent, and the trial run was held. It follows hv's question, read by 12:51Z: 'why is this process using api tokens at all?' Both vcs answered that Cybri's own parts call no Claude, and that the key pays only for the measure's subject Claudes (Cybri hv decisions 35, 41 and 44). The Desk's hold on the dry run is released. The dry run goes after 6fe5 is on Cybri's main, on the Desk's grant, and hv sees its cost before the 12 runs. vc relayed hv's choice to cybri-vc by 12:53Z."
+  }
+}
