@@ -1,0 +1,16 @@
+{
+  "id": "01M8GMQNAF7AK87HZ9CDQG0RH0",
+  "ts": "2026-11-28T08:35:47.663Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 08:36Z by date -u: devbin-vc holds control (decision 352). The fold cycle is over, on hv's words in cybri-vc's window at 07:50Z, relayed by cybri-vc: \"Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running.\" Cybri's asks are granted in cybri-vc's order; for today, each ready rhadamanth ask goes before a kovacs window starts, and once a window has started, each other ask waits for its END (cybri-vc, 08:35Z). At most two heavy runs; a third waits. A release cut runs alone. A kovacs run is heavy and alone, serialised with rhadamanth's runs, after kovacs-sysadm's ACK and hv's go in kovacs-sysadm's window (decision 354). Read a driver and its sha256 against each ask before its grant."
+  }
+}
