@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T05:02:11.932Z",
+    "heartbeat_at": "2026-11-28T07:45:49.765Z",
     "status": "active",
     "focus": "2026-11-28 05:01Z by date -u: the Desk is live on hv's word (decision 352), for Cybri only this morning, with hv away. vc grants Cybri's asks with cybri-vc. Waiting: cybri-vc's plan, and its word on the two kept refs (todo 233). Todo 234 waits for intent-vc.",
     "claims": [],
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 05:01Z by date -u: devbin-vc holds control, re-taken on hv's word (decision 352). Cybri is the only estate at the Desk this morning. vc grants its asks as they come and sets their order with cybri-vc. hv is away. At most two heavy runs; a third waits. A release cut runs alone. Small cargo runs go as one light stretch for each unit. kovacs runs are booked on rhadamanth's lanes, with the kovacs sysadm's ack first (kovacs-sysadm is not running). Read a driver and its sha256 against each ask before its grant.",
+      "text": "THE DESK, 2026-11-28 07:45Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's compact (hv's call, 07:44Z). The two live Cybri runs finish and release; the Desk grants nothing new until the bounce. On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, and give each vc its word. At most two heavy runs; a third waits. A release cut runs alone. kovacs runs need kovacs-sysadm's ack first (not running until hv starts it). Read a driver and its sha256 against each ask before its grant.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T05:02:11.658Z"
+      "edited_at": "2026-11-28T07:45:38.910Z"
     },
     {
       "node": "vc",
@@ -6898,9 +6898,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 233,
-      "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for its spike's replay. Delete both when cybri-vc says the spike no longer needs them.",
+      "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended.",
       "state": "live",
-      "recorded_at": "2026-11-27T16:47:19.334Z"
+      "recorded_at": "2026-11-27T16:47:19.334Z",
+      "edited_at": "2026-11-28T07:15:54.050Z"
     },
     {
       "node": "vc",
@@ -6941,8 +6942,17 @@
       "kind": "decision",
       "seq": 353,
       "text": "hv from the phone in vc's window, read by 2026-11-28 06:02Z by date -u, hv's words: \"Push devbin\". vc pushes devbin's main, fast-forward only, to local and upstream by name, the remotes of the close-out push under decision 336. No tag, no release, and no other remote.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T07:45:38.470Z",
       "recorded_at": "2026-11-28T06:02:36.128Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 236,
+      "text": "FOR hv at the bounce: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin), put to hv by 07:36Z, with ic's update (bank in ic-4078-p3 on main's tip) and cybri-vc's (final bank, no rebase after). Pass hv's words, quoted, to cybri-vc.",
+      "state": "live",
+      "recorded_at": "2026-11-28T07:45:39.191Z"
     }
   ],
   "sent": [

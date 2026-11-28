@@ -1,0 +1,15 @@
+{
+  "id": "01M8GHVVBQMPAH34AKBAWTXQBR",
+  "ts": "2026-11-28T07:45:39.191Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "FOR hv at the bounce: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin), put to hv by 07:36Z, with ic's update (bank in ic-4078-p3 on main's tip) and cybri-vc's (final bank, no rebase after). Pass hv's words, quoted, to cybri-vc."
+  }
+}

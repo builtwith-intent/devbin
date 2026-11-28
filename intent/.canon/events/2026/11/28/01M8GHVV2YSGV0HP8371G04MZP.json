@@ -1,0 +1,16 @@
+{
+  "id": "01M8GHVV2YSGV0HP8371G04MZP",
+  "ts": "2026-11-28T07:45:38.910Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 07:45Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's compact (hv's call, 07:44Z). The two live Cybri runs finish and release; the Desk grants nothing new until the bounce. On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, and give each vc its word. At most two heavy runs; a third waits. A release cut runs alone. kovacs runs need kovacs-sysadm's ack first (not running until hv starts it). Read a driver and its sha256 against each ask before its grant."
+  }
+}

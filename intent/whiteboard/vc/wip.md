@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 05:02Z
+heartbeat_at: 2026-11-28 07:45Z
 status: active
 focus: "2026-11-28 05:01Z by date -u: the Desk is live on hv's word (decision 352), for Cybri only this morning, with hv away. vc grants Cybri's asks with cybri-vc. Waiting: cybri-vc's plan, and its word on the two kept refs (todo 233). Todo 234 waits for intent-vc."
 claims: []
@@ -13,12 +13,13 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 05:01Z by date -u: devbin-vc holds control, re-taken on hv's word (decision 352). Cybri is the only estate at the Desk this morning. vc grants its asks as they come and sets their order with cybri-vc. hv is away. At most two heavy runs; a third waits. A release cut runs alone. Small cargo runs go as one light stretch for each unit. kovacs runs are booked on rhadamanth's lanes, with the kovacs sysadm's ack first (kovacs-sysadm is not running). Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 07:45Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's compact (hv's call, 07:44Z). The two live Cybri runs finish and release; the Desk grants nothing new until the bounce. On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, and give each vc its word. At most two heavy runs; a third waits. A release cut runs alone. kovacs runs need kovacs-sysadm's ack first (not running until hv starts it). Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 
-- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for its spike's replay. Delete both when cybri-vc says the spike no longer needs them.
+- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - Held for intent-vc, which is not running (from molt-vc, read by 2026-11-27 20:15Z by date -u): on Intent 3.5.6, intent at new with a short label (AT-87d6.1, --covers) stores the row under the full id (AT-87d66d23.1), then exits 1 with 'was created and is not in the contract', because it reads back the short label it was given. intent ac new with a short label exits 0. Molt worked past it; nothing waits on a fix. Send it to intent-vc when its session runs.
+- FOR hv at the bounce: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin), put to hv by 07:36Z, with ic's update (bank in ic-4078-p3 on main's tip) and cybri-vc's (final bank, no rebase after). Pass hv's words, quoted, to cybri-vc.
 
 ## Holds
 
@@ -60,7 +61,6 @@ _(none)_
 - hv by AskUserQuestion in vc's window, read by 2026-11-27 08:42Z by date -u, each hv's choice of vc's recommended option, on the close-out of decision 335. (1) The Desk, 'devbin-vc stays (Recommended)': devbin-vc keeps the Desk, the estate plan's pen and the route to hv for the focus projects (devvm, AE and the [client] projects). devbin-cc and devbin-dc shut down after their close-out, and no hand-over is needed. (2) Pushes, 'Pre-approve them (Recommended)': each vc pushes its project's main, fast-forward only, once its close-out is committed and its gate is green, to the remotes it used this week (Gtools to local only). No tag, no release, and no client remote. Where a seat cannot push, hv types it. Intent's push stays intent-vc's own under decision 284. For devbin, vc pushes main to local and upstream after its close-out. hv did not correct vc's two readings put with the question: an item with no work done also moves into a future, unstarted ST or WP (which replaces decision 46's "every open item is an issue" for devbin), and the Desk puts the focus projects first.
 - hv in vc's window, read by 2026-11-27 08:46Z by date -u, hv's words: "Ok, one other thing: as for closing out intent, molt, utilz, and gtools; that's what I am hoping for. I will leave the VCs open and I will also leave devbin's VC open with The Pen and The Desk. But if we're not doing any work on the others, then there's no need for those other Claudes in those four teams to just be hanging around." vc's reading, with decisions 335 and 336: after its close-out, each of Intent, Molt, Utilz and Gtools keeps its vc open, and devbin-vc stays open with the Pen and the Desk. Every other seat in those teams, and devbin-cc and devbin-dc, shuts down after its part of the close-out. A seat's last acts: its work committed by path, its board leaned, then `intent wb release --node <seat>`, then SHUT-DOWN-READY to its vc. Each vc passes the names to devbin-vc, and vc gives hv the list of windows to close.
 - hv in vc's window, read by 2026-11-28 05:01Z by date -u, hv's words: "You are still The Desk. There's just cybri-* running this morning, so all attention is on that. I'm about to AFK for a little while, so push on in collaboration with cybri-vc." vc took control at 05:01Z on the first sentence (intent estate control take --hv). vc's reading: Cybri is the only estate at the Desk this morning. vc grants Cybri's asks as they come, under the Desk's standing rules, and sets their order with cybri-vc. hv's words in vc's window are the Desk's go for Cybri today, so decision 230's relay from cybri-vc's window is not needed. While hv is away, nothing public goes, and a step that needs hv's hands waits for hv.
-- hv from the phone in vc's window, read by 2026-11-28 06:02Z by date -u, hv's words: "Push devbin". vc pushes devbin's main, fast-forward only, to local and upstream by name, the remotes of the close-out push under decision 336. No tag, no release, and no other remote.
 
 ---
 
