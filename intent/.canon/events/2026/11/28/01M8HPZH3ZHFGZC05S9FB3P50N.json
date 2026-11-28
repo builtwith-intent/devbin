@@ -1,0 +1,16 @@
+{
+  "id": "01M8HPZH3ZHFGZC05S9FB3P50N",
+  "ts": "2026-11-28T18:34:17.087Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 373,
+    "text": "hv by the question dialog in vc's window, read by 2026-11-28 18:30Z by date -u, hv's choice: 'Edit, push, close (Recommended)'. The question: while it closed Molt's seats, molt-vc found that Molt's public history names another estate's remote, whose name is on the deny list. It is in Molt's archived hv decision 3, an archived message of molt-dc's, their two event files and 10 commits, so release tags v1.4.7 to v1.4.15 hold it. Molt's 5 unpushed record commits did not. The ruling: molt-dc and molt-vc edit the two records to neutral words; molt-vc records the history rewrite as a future Molt thread for hv to schedule, scans, and pushes Molt main to local and upstream; both seats release; hv closes both windows. vc told molt-vc by 18:30Z. Then molt-dc's session ended before its edit, so vc put the choice to hv again. hv by the question dialog, read by 18:33Z: 'Push now, dc edits later (Recommended)'. molt-vc pushes Molt main and closes, and a board message in molt-dc's inbox asks dc to edit its message at its next session. The rewrite is Molt thread ST46aca38, not started. vc told molt-vc by 18:34Z."
+  }
+}
