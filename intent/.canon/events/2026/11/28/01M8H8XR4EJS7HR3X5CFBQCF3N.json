@@ -1,0 +1,16 @@
+{
+  "id": "01M8H8XR4EJS7HR3X5CFBQCF3N",
+  "ts": "2026-11-28T14:28:38.670Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-28 14:28Z by date -u: devbin-vc holds control (decision 352). The fifth fold cycle is over: the desk hold was released at 14:23Z, and Cybri's act 3, cc's second replay on kovacs, was granted alone at 14:27Z. Cybri's order and conditions are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go on its list. Before each grant, read the driver and its sha256 against the ask, and check that the bank's parent is on main."
+  }
+}
