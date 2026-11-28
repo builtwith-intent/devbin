@@ -7046,6 +7046,14 @@
       "text": "hv's go for Cybri's window 3 on kovacs. hv typed 'go' in kovacs-sysadm's window at 2026-11-28T13:18:02Z, and kovacs-sysadm relayed it, read by 13:18:52Z by date -u. kovacs-sysadm's reading: the go covers window 3's three acts, act 1 dc's install with --policy alone, act 2 cc's record run of the gates, and act 3 cc's second replay. hv then wrote in vc's window, read by 13:19:01Z: 'i gave it the go'. vc's reading: hv's go of Cybri hv decision 42 for the three acts. Each act still needs kovacs-sysadm's read (act 1 its read of dc's notice, act 3 its ACK of the GATES.tsv sums), and the Desk grants each alone, with rhadamanth idle, after its driver is read. vc relayed it to cybri-vc and kovacs-sysadm by 13:19Z.",
       "state": "live",
       "recorded_at": "2026-11-28T13:19:14.755Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 365,
+      "text": "hv by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 15:15:58Z by its clock and relayed to vc, read by 15:16Z by date -u (Cybri hv decision 48), each hv's choice of cybri-vc's recommended option. (1) Arm one of Cybri's step 3 measure: 'Sandbox, two calls out (Recommended)'. The sandbox and its read block stay. The two calls of the red job that hold the 4 tests that fail in the sandbox (18 and 20) come out of the red job in both arms, so both arms run the same 20 calls. The run gets a temp dir of its own, and it sees no estate, so a subject's slot ask cannot reach the Desk. (2) The cap: 'USD 2 a run (Recommended)', for each of the 12 runs and for the new dry run of arm one. vc's reading: the Desk grants ic's new dry run of arm one alone after dc's light proof. If its answer equals the expected one, the Desk grants the 12 runs alone, with no new word of hv. At each grant the Desk reads the harness's changes as a diff and checks the cap of USD 2.",
+      "state": "live",
+      "recorded_at": "2026-11-28T15:16:49.864Z"
     }
   ],
   "sent": [

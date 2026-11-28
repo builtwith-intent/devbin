@@ -1,0 +1,15 @@
+{
+  "id": "01M8HBNZJ8N7XWVKH6T68M4KFW",
+  "ts": "2026-11-28T15:16:49.864Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 15:15:58Z by its clock and relayed to vc, read by 15:16Z by date -u (Cybri hv decision 48), each hv's choice of cybri-vc's recommended option. (1) Arm one of Cybri's step 3 measure: 'Sandbox, two calls out (Recommended)'. The sandbox and its read block stay. The two calls of the red job that hold the 4 tests that fail in the sandbox (18 and 20) come out of the red job in both arms, so both arms run the same 20 calls. The run gets a temp dir of its own, and it sees no estate, so a subject's slot ask cannot reach the Desk. (2) The cap: 'USD 2 a run (Recommended)', for each of the 12 runs and for the new dry run of arm one. vc's reading: the Desk grants ic's new dry run of arm one alone after dc's light proof. If its answer equals the expected one, the Desk grants the 12 runs alone, with no new word of hv. At each grant the Desk reads the harness's changes as a diff and checks the cap of USD 2."
+  }
+}
