@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 20:56Z
+heartbeat_at: 2026-11-28 21:36Z
 status: active
-focus: "2026-11-28 20:56Z by date -u: Cybri's second measure met hv's pass line. Next: the live run on kovacs, on ic's heavy ask, under vc decision 376."
+focus: "2026-11-28 21:36Z by date -u: Cybri's live run on kovacs ended with no stop. Go or stop on the spike is hv's; the Desk holds no slot."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 20:56Z by date -u: devbin-vc holds control (decision 352), and every lane is open. Cybri's order (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): the cceb bank landed at 19:56Z; the build ended green at 20:07Z; the second measure of arm two ended at 20:47:15Z, and cybri-vc's case is that hv's pass line holds on both jobs. Next: the live run on kovacs on ic's heavy ask, after its read, alone, cap USD 6, under vc decision 376, and the session starts only after kovacs-sysadm's ACK of cybri-vc's START line. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
+- THE DESK, 2026-11-28 21:36Z by date -u: devbin-vc holds control (decision 352), every lane is open, and no slot is held. Cybri's order (vc decisions 374, 375 and 376; hv is away, and nothing public goes from the Desk) is done to its last run: the cceb bank landed at 19:56Z, the build ended green at 20:07Z, the second measure met hv's pass line at 20:47Z, and the live run on kovacs ended at 21:34:30Z with no stop and its check passed. Next, each hv's: go or stop on Cybri's spike, which cybri-vc puts to hv with its case after kovacs-sysadm's check of kovacs; then any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
 
 ## TODO
 
