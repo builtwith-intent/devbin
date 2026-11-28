@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 08:50Z
+heartbeat_at: 2026-11-28 09:01Z
 status: active
-focus: "2026-11-28 08:50Z by date -u: the Desk is live for Cybri (decision 352). Cybri's kovacs window 1 runs alone, and the Desk grants nothing on rhadamanth until its END. Its banks before it ended green."
+focus: "2026-11-28 09:01Z by date -u: folded for hv's compact, not released. The Desk holds control and grants nothing until the bounce."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 08:36Z by date -u: devbin-vc holds control (decision 352). The fold cycle is over, on hv's words in cybri-vc's window at 07:50Z, relayed by cybri-vc: "Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running." Cybri's asks are granted in cybri-vc's order; for today, each ready rhadamanth ask goes before a kovacs window starts, and once a window has started, each other ask waits for its END (cybri-vc, 08:35Z). At most two heavy runs; a third waits. A release cut runs alone. A kovacs run is heavy and alone, serialised with rhadamanth's runs, after kovacs-sysadm's ACK and hv's go in kovacs-sysadm's window (decision 354). Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 09:01Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's second compact of the day (hv's call, read by 09:01Z). No slot is held, and the Desk grants nothing until the bounce. dc's grant for its kovacs window 1 rerun was revoked before START, on cybri-vc's hold (the critic's points on dc's install and remove scripts). On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, give each vc its word, lift the sysadms' holds, and grant in cybri-vc's order. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 
@@ -60,7 +60,6 @@ _(none)_
 - hv by AskUserQuestion in vc's window, read by 2026-11-27 08:42Z by date -u, each hv's choice of vc's recommended option, on the close-out of decision 335. (1) The Desk, 'devbin-vc stays (Recommended)': devbin-vc keeps the Desk, the estate plan's pen and the route to hv for the focus projects (devvm, AE and the [client] projects). devbin-cc and devbin-dc shut down after their close-out, and no hand-over is needed. (2) Pushes, 'Pre-approve them (Recommended)': each vc pushes its project's main, fast-forward only, once its close-out is committed and its gate is green, to the remotes it used this week (Gtools to local only). No tag, no release, and no client remote. Where a seat cannot push, hv types it. Intent's push stays intent-vc's own under decision 284. For devbin, vc pushes main to local and upstream after its close-out. hv did not correct vc's two readings put with the question: an item with no work done also moves into a future, unstarted ST or WP (which replaces decision 46's "every open item is an issue" for devbin), and the Desk puts the focus projects first.
 - hv in vc's window, read by 2026-11-27 08:46Z by date -u, hv's words: "Ok, one other thing: as for closing out intent, molt, utilz, and gtools; that's what I am hoping for. I will leave the VCs open and I will also leave devbin's VC open with The Pen and The Desk. But if we're not doing any work on the others, then there's no need for those other Claudes in those four teams to just be hanging around." vc's reading, with decisions 335 and 336: after its close-out, each of Intent, Molt, Utilz and Gtools keeps its vc open, and devbin-vc stays open with the Pen and the Desk. Every other seat in those teams, and devbin-cc and devbin-dc, shuts down after its part of the close-out. A seat's last acts: its work committed by path, its board leaned, then `intent wb release --node <seat>`, then SHUT-DOWN-READY to its vc. Each vc passes the names to devbin-vc, and vc gives hv the list of windows to close.
 - hv in vc's window, read by 2026-11-28 05:01Z by date -u, hv's words: "You are still The Desk. There's just cybri-* running this morning, so all attention is on that. I'm about to AFK for a little while, so push on in collaboration with cybri-vc." vc took control at 05:01Z on the first sentence (intent estate control take --hv). vc's reading: Cybri is the only estate at the Desk this morning. vc grants Cybri's asks as they come, under the Desk's standing rules, and sets their order with cybri-vc. hv's words in vc's window are the Desk's go for Cybri today, so decision 230's relay from cybri-vc's window is not needed. While hv is away, nothing public goes, and a step that needs hv's hands waits for hv.
-- hv by AskUserQuestion in vc's window, read by 2026-11-28 08:34Z by date -u, each hv's choice of the recommended option, on two Cybri questions. (1) The commit of Cybri's 4078 part 3 bank, 'A: you type ic's line (Recommended)': hv types the commit line in cybri-ic's session, as ic's window shows it. (2) The first kovacs window, dc's bring-up, 'Go in its window now (Recommended)': hv types the go in kovacs-sysadm's own window, which is kovacs-sysadm's condition because hv put kovacs on hold on 2026-11-27. vc passed both choices, quoted, with each question's exact text, to cybri-vc by 08:34Z by date -u. The Desk grants the bring-up window alone, with no run on rhadamanth beside it.
 
 ---
 

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T08:50:05.506Z",
+    "heartbeat_at": "2026-11-28T09:01:59.312Z",
     "status": "active",
-    "focus": "2026-11-28 08:50Z by date -u: the Desk is live for Cybri (decision 352). Cybri's kovacs window 1 runs alone, and the Desk grants nothing on rhadamanth until its END. Its banks before it ended green.",
+    "focus": "2026-11-28 09:01Z by date -u: folded for hv's compact, not released. The Desk holds control and grants nothing until the bounce.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 08:36Z by date -u: devbin-vc holds control (decision 352). The fold cycle is over, on hv's words in cybri-vc's window at 07:50Z, relayed by cybri-vc: \"Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running.\" Cybri's asks are granted in cybri-vc's order; for today, each ready rhadamanth ask goes before a kovacs window starts, and once a window has started, each other ask waits for its END (cybri-vc, 08:35Z). At most two heavy runs; a third waits. A release cut runs alone. A kovacs run is heavy and alone, serialised with rhadamanth's runs, after kovacs-sysadm's ACK and hv's go in kovacs-sysadm's window (decision 354). Read a driver and its sha256 against each ask before its grant.",
+      "text": "THE DESK, 2026-11-28 09:01Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's second compact of the day (hv's call, read by 09:01Z). No slot is held, and the Desk grants nothing until the bounce. dc's grant for its kovacs window 1 rerun was revoked before START, on cybri-vc's hold (the critic's points on dc's install and remove scripts). On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, give each vc its word, lift the sysadms' holds, and grant in cybri-vc's order. At most two heavy runs; a third waits. A kovacs run is heavy and alone, after kovacs-sysadm's read and hv's go in its window. Read a driver and its sha256 against each ask before its grant.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T08:35:47.663Z"
+      "edited_at": "2026-11-28T09:01:58.695Z"
     },
     {
       "node": "vc",
@@ -6962,7 +6962,8 @@
       "kind": "decision",
       "seq": 354,
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 08:34Z by date -u, each hv's choice of the recommended option, on two Cybri questions. (1) The commit of Cybri's 4078 part 3 bank, 'A: you type ic's line (Recommended)': hv types the commit line in cybri-ic's session, as ic's window shows it. (2) The first kovacs window, dc's bring-up, 'Go in its window now (Recommended)': hv types the go in kovacs-sysadm's own window, which is kovacs-sysadm's condition because hv put kovacs on hold on 2026-11-27. vc passed both choices, quoted, with each question's exact text, to cybri-vc by 08:34Z by date -u. The Desk grants the bring-up window alone, with no run on rhadamanth beside it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-28T09:01:59.035Z",
       "recorded_at": "2026-11-28T08:34:53.811Z"
     }
   ],
