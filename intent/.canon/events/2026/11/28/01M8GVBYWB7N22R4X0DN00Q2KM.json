@@ -1,0 +1,15 @@
+{
+  "id": "01M8GVBYWB7N22R4X0DN00Q2KM",
+  "ts": "2026-11-28T10:31:44.267Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read at 2026-11-28 10:30Z by date -u, choosing option 1 of vc's question on the sysadm sessions after hv's second compact, hv's words: \"1, the new sessions are the sysadms\". vc's reading: the Remote Control session that was kovacs-shimmying-pike [350c6a], now listed as Claude Code session link, is kovacs-sysadm, and gyges-mutable-cake [3a0670] is gyges-sysadm. The old rows of both names are offline. hv had answered the kovacs half in cybri-vc's window at 10:22Z with that session's link. A sysadm's session name can change again, and its own reply from its address settles which session it is. vc told cybri-vc and both sessions by 10:31Z."
+  }
+}
