@@ -1,0 +1,15 @@
+{
+  "id": "01M8H0PXAF37SJ44GPP02191VX",
+  "ts": "2026-11-28T12:05:05.999Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:03:35Z by date -u, hv's choice: 'Go stands (Recommended)'. Reruns of window 2 go ahead, each alone after kovacs-sysadm's reads, and brew may update its own vendored gems in linuxbrew again, which stays after the spike. The question said that during devbin's test 944 (brew style) bundler installed 43 gems and removed 9 in Homebrew's vendor/bundle. kovacs-sysadm's count is 10 installed and 9 removed, with 43 the total of gem dirs and each new version at Homebrew's lock. So the question overstated the change, and the answer stands. In cybri-vc's window hv also chose 'Keep the gems' and 'No brew, replay again' (Cybri hv decision 42): the gates get a bin dir of links with no brew, so test 944 skips there. vc filed devbin's finding as issue Id4e6fa4 and told cybri-vc and kovacs-sysadm."
+  }
+}
