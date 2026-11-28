@@ -1,0 +1,15 @@
+{
+  "id": "01M8GY70A83KZ2MAMN0M47B4VZ",
+  "ts": "2026-11-28T11:21:27.624Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-11-28 11:21:16Z by date -u, hv's words: \"go for window 2\". vc's reading, under decision 356: hv's second go for window 2 on kovacs for Cybri, which covers dc's install of window 2 and cc's one replay of tests/step2.bats through kovacs's sshd (ask 01M8GY1S8T). It does not replace kovacs-sysadm's read of dc's notice or its ack of cc's part, and the Desk grants each run alone after its own read of the driver. vc relayed hv's words, quoted, to cybri-vc and kovacs-sysadm by 11:22Z."
+  }
+}

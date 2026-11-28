@@ -1,0 +1,15 @@
+{
+  "id": "01M8GYAC23SZ5E2FT61PKT8ABV",
+  "ts": "2026-11-28T11:23:17.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 11:23:05Z by date -u, hv's choice: 'Go stands (Recommended)'. kovacs-sysadm had asked whether hv saw four points before decision 359's go: through the bridge, the gates run as hv's user with the real HOME and ~/.local/bin on PATH; the gates' cold downloads go into hv's caches and stay after the spike; cc's replay restarts cybrid's unit while a job runs; devbin's full history and one empty commit stay in cybrid's mirror until the spike is removed. cybri-vc then found the first two points wrong by dc's bank 8d6ed41, so decision 361 puts the corrected form to hv."
+  }
+}
