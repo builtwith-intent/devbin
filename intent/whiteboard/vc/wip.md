@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-28 07:45Z
+heartbeat_at: 2026-11-28 08:03Z
 status: active
-focus: "2026-11-28 05:01Z by date -u: the Desk is live on hv's word (decision 352), for Cybri only this morning, with hv away. vc grants Cybri's asks with cybri-vc. Waiting: cybri-vc's plan, and its word on the two kept refs (todo 233). Todo 234 waits for intent-vc."
+focus: "2026-11-28 08:02Z by date -u: on the bounce after hv's compact. The Desk is live for Cybri (decision 352) and grants in cybri-vc's order. Waiting: hv's answer on Cybri's commit question (todo 236)."
 claims: []
 ---
 
@@ -13,13 +13,13 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-28 07:45Z by date -u: devbin-vc holds control (decision 352), and the estate folds for hv's compact (hv's call, 07:44Z). The two live Cybri runs finish and release; the Desk grants nothing new until the bounce. On the bounce: re-read intent estate status and slots pending, arm the Desk waiter, and give each vc its word. At most two heavy runs; a third waits. A release cut runs alone. kovacs runs need kovacs-sysadm's ack first (not running until hv starts it). Read a driver and its sha256 against each ask before its grant. (edited)
+- THE DESK, 2026-11-28 08:02Z by date -u: devbin-vc holds control (decision 352). The fold cycle is over, on hv's words in cybri-vc's window at 07:50Z, relayed by cybri-vc: "Let's continue on the bounce. All three {rhad,gyges,kovacs}-sysadm Claudes are now running." Cybri's asks are granted in cybri-vc's order. At most two heavy runs; a third waits. A release cut runs alone. A kovacs run is heavy and alone, serialised with rhadamanth's runs, after kovacs-sysadm's ACK. Read a driver and its sha256 against each ask before its grant. (edited)
 
 ## TODO
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - Held for intent-vc, which is not running (from molt-vc, read by 2026-11-27 20:15Z by date -u): on Intent 3.5.6, intent at new with a short label (AT-87d6.1, --covers) stores the row under the full id (AT-87d66d23.1), then exits 1 with 'was created and is not in the contract', because it reads back the short label it was given. intent ac new with a short label exits 0. Molt worked past it; nothing waits on a fix. Send it to intent-vc when its session runs.
-- FOR hv at the bounce: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin), put to hv by 07:36Z, with ic's update (bank in ic-4078-p3 on main's tip) and cybri-vc's (final bank, no rebase after). Pass hv's words, quoted, to cybri-vc.
+- FOR hv: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin). Put to hv by 07:36Z, and again after the compact, in devbin-vc's window and in cybri-vc's; ic's window shows option A's line. When hv answers in either window, pass hv's words, quoted, to the other vc. (edited)
 
 ## Holds
 

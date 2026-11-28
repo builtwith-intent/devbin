@@ -1,0 +1,16 @@
+{
+  "id": "01M8GJW7F3NH0S79TKXSH6C3S1",
+  "ts": "2026-11-28T08:03:20.163Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 236,
+    "text": "FOR hv: cybri-vc's question on the commit of Cybri's 4078 part 3 bank (A: hv types ic's commit line in ic's session; B: hv rules the one message goes with no (C) line; C: hv changes ic's privacy plugin). Put to hv by 07:36Z, and again after the compact, in devbin-vc's window and in cybri-vc's; ic's window shows option A's line. When hv answers in either window, pass hv's words, quoted, to the other vc."
+  }
+}
