@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T19:56:35.847Z",
+    "heartbeat_at": "2026-11-28T20:56:14.935Z",
     "status": "active",
-    "focus": "2026-11-28 19:56Z by date -u: back from hv's ninth compact, and the desk hold is released. Next: cybri-vc lands the cceb bank, then ic's build and the second measure of arm two.",
+    "focus": "2026-11-28 20:56Z by date -u: Cybri's second measure met hv's pass line. Next: the live run on kovacs, on ic's heavy ask, under vc decision 376.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 19:56Z by date -u: devbin-vc holds control (decision 352). The desk hold of the ninth compact is released at 19:55:58Z, and every lane is open. ic's cceb chain ended green by 19:48:45Z. Cybri's order (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): cybri-vc lands the bank; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, if the pass line holds, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), after cybri-vc's line and kovacs-sysadm's ACK of the START. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
+      "text": "THE DESK, 2026-11-28 20:56Z by date -u: devbin-vc holds control (decision 352), and every lane is open. Cybri's order (vc decisions 374 and 375; hv is away, and nothing public goes from the Desk): the cceb bank landed at 19:56Z; the build ended green at 20:07Z; the second measure of arm two ended at 20:47:15Z, and cybri-vc's case is that hv's pass line holds on both jobs. Next: the live run on kovacs on ic's heavy ask, after its read, alone, cap USD 6, under vc decision 376, and the session starts only after kovacs-sysadm's ACK of cybri-vc's START line. Cybri's state and order are in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T19:56:35.587Z"
+      "edited_at": "2026-11-28T20:56:14.680Z"
     },
     {
       "node": "vc",
@@ -7146,6 +7146,14 @@
       "state": "live",
       "recorded_at": "2026-11-28T19:09:29.364Z",
       "edited_at": "2026-11-28T19:10:52.106Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 376,
+      "text": "Desk reading, 2026-11-28 20:55Z by date -u, on the premise of vc decision 374 for Cybri's live run on kovacs (the live run runs on the fixed tools): it holds in substance. cybri-vc's facts, read by 20:54:45Z by date -u: three of the four changes are in the client alone (the schema of a work in cybri_submit, the wait cap of 240 s, and the lens's sentence with its enum), and the older host takes a wait of 240 s. The fourth, the counts of each task in a status, has a host half that the cybrid installed on kovacs does not have, so the kovacs job's status gives its task with no counts. That job's answer form needs no count from a status: its verdict and totals come from cybri_result, as before the bank. Jobs A and B run on rhadamanth on a cybrid of the bank's build, so the session runs each change in full. A new cybrid on kovacs was in neither plan, and it needs hv's go. So the Desk grants the live run on ic's heavy ask, after its read, alone, with a cap of USD 6, and the session starts only after kovacs-sysadm's ACK of cybri-vc's START line. cybri-vc tells hv in its window, and devbin-vc in its own, so that hv can stop the run with one word before the session starts. cybri-vc corrected its own record: hv had not been told that kovacs keeps its cybrid; at 19:10Z hv saw only 'A new install on kovacs, if the changed client cannot read the cybrid that is there now.'",
+      "state": "live",
+      "recorded_at": "2026-11-28T20:55:41.237Z"
     }
   ],
   "sent": [

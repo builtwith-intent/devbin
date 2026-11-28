@@ -1,0 +1,15 @@
+{
+  "id": "01M8HZ2EDNY56YSXZFWPKY2QPM",
+  "ts": "2026-11-28T20:55:41.237Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Desk reading, 2026-11-28 20:55Z by date -u, on the premise of vc decision 374 for Cybri's live run on kovacs (the live run runs on the fixed tools): it holds in substance. cybri-vc's facts, read by 20:54:45Z by date -u: three of the four changes are in the client alone (the schema of a work in cybri_submit, the wait cap of 240 s, and the lens's sentence with its enum), and the older host takes a wait of 240 s. The fourth, the counts of each task in a status, has a host half that the cybrid installed on kovacs does not have, so the kovacs job's status gives its task with no counts. That job's answer form needs no count from a status: its verdict and totals come from cybri_result, as before the bank. Jobs A and B run on rhadamanth on a cybrid of the bank's build, so the session runs each change in full. A new cybrid on kovacs was in neither plan, and it needs hv's go. So the Desk grants the live run on ic's heavy ask, after its read, alone, with a cap of USD 6, and the session starts only after kovacs-sysadm's ACK of cybri-vc's START line. cybri-vc tells hv in its window, and devbin-vc in its own, so that hv can stop the run with one word before the session starts. cybri-vc corrected its own record: hv had not been told that kovacs keeps its cybrid; at 19:10Z hv saw only 'A new install on kovacs, if the changed client cannot read the cybrid that is there now.'"
+  }
+}
