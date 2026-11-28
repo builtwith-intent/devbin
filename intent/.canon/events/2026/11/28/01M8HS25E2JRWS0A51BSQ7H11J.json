@@ -1,0 +1,16 @@
+{
+  "id": "01M8HS25E2JRWS0A51BSQ7H11J",
+  "ts": "2026-11-28T19:10:40.579Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 375,
+    "text": "hv in vc's window, read by 2026-11-28 19:07Z by date -u, hv's words: 'ok, keep me posted. push on and do what you can without me now, i'm off to bed.' hv gave cybri-vc the same words, read by 19:07:51Z (Cybri hv decision 56). vc's reading: hv is away until hv's next word. 'push on' means carry on, not a git push: while hv is away, nothing public goes from the Desk, with no push, tag or release (vc decision 352). The Desk grants Cybri's asks in cybri-vc's order (vc decision 374) under the Desk's standing rules, each after its read: dc's light slot for 530a (granted at 19:08Z); the bank of the four changes, with its red run, green run and landing; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, when the pass line holds in the second measure, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), only if cybrid on kovacs needs no new install, and only after a new notice to kovacs-sysadm and its ACK (cybri-vc, read by 19:10Z by date -u). What waits for hv, by cybri-vc's lists: a pass line that fails in the second measure, and then the live run too; go or stop on the spike, which hv rules with the second measure and the live run both in hand; a new install on kovacs; the plan of the two workers and each act on gyges (GNU parallel's install with them); the act on kovacs for the environment pairs; each spend or act that no decision covers; and a step whose premise proves false. vc posts each milestone in its window for hv to read."
+  }
+}
