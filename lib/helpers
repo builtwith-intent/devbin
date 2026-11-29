@@ -4903,6 +4903,22 @@ tool_unmanifested_keg() {
   [ "$a" = "$b" ]
 }
 
+# publish_prefix_refusal <prefix> <tool> <manifest> -- die, naming <prefix>,
+# where a publish of <tool> may not write (docs/dev-opt-brew.md, T2: a prefix
+# holding anything else is refused): a path that is no directory, or a
+# directory that holds files and no <manifest>, which are another's. A prefix
+# that is not there, an empty directory and one that holds <manifest> pass, to
+# the caller's own checks of the install there. The one statement of the rule
+# for devbin's own publish and a tool's (_tool_publish_target).
+publish_prefix_refusal() {
+  local p="$1" name="$2" m="$3"
+  [ ! -e "$p" ] || [ -d "$p" ] || die "$p is not a directory, so $name cannot be published there"
+  if [ -d "$p" ] && [ ! -f "$p/$m" ] && [ -n "$(ls -A -- "$p" 2>/dev/null)" ]; then
+    die "$p holds files no install of $name wrote (it has no $m), so it is left as it is -- move it aside, or publish to another prefix"
+  fi
+  return 0
+}
+
 # devbin_tree_line <root> -- the one line that says which devbin is running:
 # `devbin <version> (<tree>, <sha12>[+dirty])` (T4). In brew and opt the
 # version and the commit are the manifest's; in dev they are the checkout's

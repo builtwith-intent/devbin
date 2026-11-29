@@ -440,25 +440,22 @@ _tool_publish_facts() {
 }
 
 # _tool_publish_target <prefix> <name> <manifest> <force> -- refuse a prefix the
-# publish may not write: a file, Homebrew's keg (its manifest says
-# `managed_by: brew`), another tool's install, this tool's without --force, or
-# a directory holding files and no manifest of this tool's (T2).
+# publish may not write: a file, or a directory holding files and no manifest
+# of this tool's (publish_prefix_refusal), Homebrew's keg (its manifest says
+# `managed_by: brew`), another tool's install, or this tool's without --force
+# (T2).
 _tool_publish_target() {
   local p="$1" name="$2" m="$3" force="$4" owner t
-  [ ! -e "$p" ] || [ -d "$p" ] || die "$p is not a directory, so $name cannot be published there"
-  if [ -f "$p/$m" ]; then
-    owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
-    t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
-    [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
+  publish_prefix_refusal "$p" "$name" "$m"
+  [ -f "$p/$m" ] || return 0
+  owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
+  t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
+  [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
        to update it:  brew upgrade $name"
-    [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
-    [ "$force" = yes ] || die "$name is already published at $p
+  [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
+  [ "$force" = yes ] || die "$name is already published at $p
        to replace it:  $DEVBIN_INVOKE install --force"
-    return 0
-  fi
-  if [ -d "$p" ] && [ -n "$(ls -A -- "$p" 2>/dev/null)" ]; then
-    die "$p holds files no install of $name wrote (it has no $m), so it is left as it is -- move it aside, or publish to another prefix"
-  fi
+  return 0
 }
 
 # _tool_publish_write <prefix> <manifest> <set> -- each place of <set> copied

@@ -317,9 +317,10 @@ publish_install() {
   return 0
 }
 
-# install_managed_refusal <root> -- a refusal, rc 1, when the install at <root>
-# is the one Homebrew placed, which its manifest says when the formula published
-# it with --managed-by brew (issue 0195); rc 0, saying nothing, otherwise.
+# install_managed_refusal <root> [<managed>] -- a refusal, rc 1, when the
+# install at <root> is the one Homebrew placed, which its manifest says when the
+# formula published it with --managed-by brew (issue 0195); rc 0, saying
+# nothing, otherwise. <managed> is the publish's own --managed-by.
 #
 # A KEG IS HOMEBREW'S TO REPLACE. brew writes one whole at each version and
 # deletes the last, so bytes devbin wrote into one would be lost at the next
@@ -333,8 +334,20 @@ publish_install() {
 # publish_install), publish-upgrade and install --into (issue 0144) -- so the
 # refusal is theirs, once, and localinstall.bats holds a keg unchanged under it.
 # So the guard fails closed through the writers rather than in this check.
+#
+# A KEG WITH NO MANIFEST IS HOMEBREW'S TOO: one from before kegs carried a
+# manifest, which devbin_tree reads as brew by its place under Homebrew's opt
+# link (_devbin_unmanifested_keg, T3). It has no mark to read, and was written
+# into by `install --force --prefix` and `install --into --force`. EXCEPT BY THE
+# FORMULA'S OWN PUBLISH, <managed> brew: Homebrew builds each keg fresh, with no
+# manifest until that publish writes one, and `brew reinstall` builds the new
+# keg at the place its opt link leads to.
 install_managed_refusal() {
-  [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" = brew ] || return 0
+  if [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" != brew ]; then
+    if [ "${2:-}" = brew ] || ! _devbin_unmanifested_keg "$1"; then
+      return 0
+    fi
+  fi
   warn "$1 is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
   warn "  to update it:  brew upgrade devbin"
   return 1

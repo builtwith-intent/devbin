@@ -1237,6 +1237,62 @@ vendored_later() {
   assert_output_contains "--managed-by applies only when publishing"
 }
 
+@test "918eff02-2: a devbin keg with no manifest is Homebrew's too: install --force --prefix and install --into --force refuse to write into it, and name brew upgrade" {
+  # devbin_tree reads such a keg as brew by its place under Homebrew's opt link,
+  # and the refusal read only a manifest's mark, so both writes went into it.
+  # devbin_brew_root names the keg, so brew_keg stays the one builder (0270).
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  local src keg
+  src="$(mkdevsrc)"
+  brew_keg --from "$src" 0.1.0
+  keg="$(devbin_brew_root)" || fail "Homebrew's opt link leads to no keg"
+  rm "$(manifest_of "$keg")"
+  [ "$(devbin_tree "$keg")" = brew ] || fail "the fixture is no keg without a manifest: it reads $(devbin_tree "$keg")"
+  run devbin_run "$src" install --force --prefix "$keg"
+  assert_failure
+  assert_output_contains "$keg is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
+  assert_output_contains "to update it:  brew upgrade devbin"
+  run devbin_run "$src" install --into "$keg" --force
+  assert_failure
+  assert_output_contains "to update it:  brew upgrade devbin"
+  [ ! -e "$(manifest_of "$keg")" ] || fail "a write into the keg left a manifest there"
+}
+
+@test "918eff02-2: the formula's own publish into the fresh keg that brew reinstall builds where the opt link leads is not refused" {
+  # brew reinstall moves the old keg aside and builds the new one at the same
+  # Cellar path, so the opt link leads to a keg with no manifest yet, as
+  # brew_keg --empty lays it. The formula's publish, --managed-by brew, is the
+  # write that gives it one, and brew_keg's publish is that write.
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  local src keg
+  src="$(mkdevsrc)"
+  brew_keg --empty 0.1.0
+  keg="$(devbin_brew_root)" || fail "the opt link does not lead to the fresh keg"
+  [ ! -e "$(manifest_of "$keg")" ] || fail "the fresh keg holds a manifest already"
+  brew_keg --from "$src" 0.1.0
+  [ "$(header_of "$keg" managed_by)" = brew ] || fail "the fresh keg's manifest records managed_by: $(header_of "$keg" managed_by)"
+}
+
+@test "918eff02-2: a publish refuses, by name, a prefix that is a file or that holds files no install of devbin wrote, and writes nothing" {
+  local src p
+  src="$(mkdevsrc)"
+  p="$DEVBIN_TEST_TMPDIR/afile"
+  printf 'not a prefix\n' >"$p"
+  run devbin_run "$src" install --prefix "$p"
+  assert_failure
+  assert_output_contains "$p is not a directory, so devbin cannot be published there"
+  [ "$(cat "$p")" = "not a prefix" ] || fail "the publish changed the file at its prefix"
+  p="$DEVBIN_TEST_TMPDIR/held"
+  mkdir -p "$p"
+  printf 'theirs\n' >"$p/README"
+  run devbin_run "$src" install --force --prefix "$p"
+  assert_failure
+  assert_output_contains "$p holds files no install of devbin wrote (it has no bin/.devbin/manifest.sha256), so it is left as it is"
+  [ "$(ls -A "$p")" = README ] || fail "the publish wrote into a prefix that held other files: $(ls -A "$p")"
+}
+
 @test "an install whose manifest cannot be read is not taken as no keg: publish and publish-upgrade refuse to write into it (0195)" {
   # The check that keeps devbin out of a keg reads only a mark it can read; a
   # manifest that cannot be read is refused by each writer itself (0144), and

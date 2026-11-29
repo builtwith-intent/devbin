@@ -355,7 +355,9 @@ main() {
 
   # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
   # neither `upgrade` nor `--force`, the remedies below, may write into one.
-  install_managed_refusal "$dstroot" || return 1
+  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
+  # builds, which has no manifest until it does.
+  install_managed_refusal "$dstroot" "$managed" || return 1
 
   # AN EXISTING INSTALL IS REPLACED ONLY WITH --force, in both modes, and in
   # PUBLISH that is the one re-publish route (docs/dev-opt-brew.md, T2; issue
@@ -377,6 +379,14 @@ main() {
     warn "  to re-vendor the runtime:   $DEVBIN_INVOKE install --into $dstroot --force"
     warn "  to update it in place:      cd $dstroot && bin/devbin upgrade"
     return 1
+  fi
+
+  # A PREFIX THAT HOLDS ANYTHING ELSE IS REFUSED (docs/dev-opt-brew.md, T2), in
+  # the words a tool's publish uses: a path that is no directory, and a
+  # directory that holds files and no manifest of devbin's, which the publish
+  # would write among. The blocks above handle a prefix that holds devbin.
+  if [ "$mode" = publish ]; then
+    publish_prefix_refusal "$dstroot" "$DEVBIN_SELF" "$DEVBIN_MANIFEST_REL"
   fi
 
   # A project that already has a config has already declared who it is, and that
