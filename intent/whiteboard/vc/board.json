@@ -7258,7 +7258,8 @@
       "kind": "decision",
       "seq": 386,
       "text": "Under the pen (vc decision 382), on hv's go for the useful FleetLayer insights, devbin-vc's rulings on cybri-vc's FleetLayer note (Cybri's main 6e10551, docs/research/fleetlayer-deepdive.md, eleven insights), read by 2026-11-29 06:38Z by date -u. (1) Build now insight 1, the time that jobs lose to waits, from the comlog (XS, ic's harness, with cc for the meaning): each run's report gives each job's time from accepted to admitted, from admitted to workspace ready, and in its tasks, summed for each host in the test on two workers. The measure batch's pinned harness does not change while the batch runs: after its END, ic reports the waits from the batch's comlogs, with no run and no spend. (2) Build now insight 8, liveness on the client's ssh (XS, ic, client code, no change of the wire): ssh gets ServerAliveInterval and ServerAliveCountMax, and the client reads each answer within the call's bound and a margin. It goes as a new XS package on ST1d6c2e2, with a red test first (a bridge that goes silent after hello, and the client must end with a connection error within the bound), then green, stacked with dc's B1 (ST1d6c2e2/977d) in one proof chain after the batch's END. (3) The other nine insights go to hv's next round, where the note places them: 3, 5, 6, 7 and 10 in the host bank of step 5, and 2, 4, 9 and 11 in the swarm. The note finds that placement by the first free lane (insight 2) gives no gain for 8 equal jobs. hv may reverse each ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T20:12:14.671Z",
       "recorded_at": "2026-11-29T06:38:06.173Z"
     },
     {
@@ -7275,7 +7276,8 @@
       "kind": "decision",
       "seq": 388,
       "text": "hv in devbin-vc's window, read by 2026-11-29 07:11Z by date -u, hv's words: '1: Gyges: Go; 2: A; 3: Yes'. They answer devbin-vc's three short questions in that window, which followed hv's 'Ok. Go on.' (read by 07:04:45Z by date -u). (1) 'Gyges: Go' is hv's own go for the acts on gyges of Cybri's test on two workers, as dc's list gives them (cybri-dc's scratch, 20261129/gyges/acts.md; vc decision 384): two read-only ssh logins, the work dir ~/work/cybri-dc, Cybri's binaries, policy and data in ~/.local and ~/.config/cybri, a launchd agent in hv's user domain, one restricted key line with kovacs's public key, a read-only probe, one proof job, and the remove at the spike's end. Each act still waits for gyges-sysadm's ACK of its notice and the Desk's grant, and an act outside the list comes back to hv. (2) 'A' is hv's choice of option A for one submit for several revisions (cc's meaning XS and ic's shape S, with no change of the wire, a host or kovacs): it is built now, before the arms of the test run, while dc sets up gyges (cybri-cc's scratch, 20261129/two-workers/several-revisions-for-hv.md, sha256 35c96e0be261476f). (3) 'Yes' is hv's yes to the reader of test output that is not TAP, as devbin-vc put it: a host recognises a project that uses devbin and takes the counts and the failure lines from devbin's seal, and other projects keep TAP; each host's policy names each accepted devbin by its manifest digest; and Cybri's dc writes devbin's part as a bank, which devbin-vc lands. A devbin release still needs hv's word, as the question said. Wording: vc's; the words in quotes are hv's.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T20:12:14.885Z",
       "recorded_at": "2026-11-29T07:12:17.105Z"
     },
     {
@@ -7470,7 +7472,8 @@
       "kind": "decision",
       "seq": 410,
       "text": "hv's four answers by the question dialog in devbin-vc's window, read by 2026-11-29 13:03Z by date -u, on hv's words there: 'give me the q's here in the tui, please?'. Each is hv's choice of vc's recommended option, and the questions and the option labels are vc's wording. (1) 'Split by file (Recommended)': dc builds the leg-start lock (b4ff), Ccusage's gate option on it, Id4e6fa4, the doc sync, the release note and the pre-cut kits. cc builds the fix of the seal ledger, I18714e5, the exit for a refused verdict with the reading rule, cce6, 955b, 0c9e, the code side of 918e, and cda1. Both seats agreed before hv chose. (2) 'Builders propose (Recommended)': the new shapes are the builders' pages, with no devbin-ic. (3) 'rhadamanth-sysadm installs (Recommended)': rhadamanth's Homebrew style gems go to Homebrew's lock outside any test. devbin-vc then read that they are at the lock already: rubocop 1.92.3 and rubocop-ast 1.53.0 were installed at 12:27:23Z by date -u, during the test all of the first seal chain. That is issue Id4e6fa4's own fault, seen on rhadamanth. So no install runs unless dc's probe finds a style gem still behind the lock. (4) 'All A (Recommended)': bin/devbin devbin bash (955b); deps elixir, deps rust and deps all (0c9e); and --undeclared, --keep-going, --only and --at on release gates --leg, with one output line for each gate (I2d204af).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T20:11:15.346Z",
       "recorded_at": "2026-11-29T13:03:53.761Z"
     },
     {
