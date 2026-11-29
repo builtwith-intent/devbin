@@ -206,8 +206,8 @@ show_overview() {
   if [ -n "$vendored" ]; then
     printf "  bin/devbin, %s/     devbin's -- replaced wholesale by upgrade\n" "$(lib_rel)"
   else
-    # The checkout has no vendored copy to replace: lib/ IS the source, and
-    # upgrade here replaces the machine install instead.
+    # The checkout has no vendored copy to replace: lib/ IS the source. upgrade
+    # refuses here, and install --force replaces the opt install instead.
     printf "  bin/devbin, %s/                 devbin's source -- this tree; nothing vendored\n" "$(lib_rel)"
   fi
   printf '  config.yaml, cmd/, help/, howto/ yours -- never written by install or upgrade\n\n'

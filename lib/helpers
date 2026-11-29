@@ -10,7 +10,7 @@
 #
 # THIS FILE HAS NO DEPENDENCIES, and that is a load-bearing rule rather than a
 # happy accident. Command handlers are separate processes that source this file
-# ALONE (see bin/.devbin/cmd/check). The moment a primitive here needs config,
+# ALONE (see lib/tmpl/handler, the scaffold of a project's handler). The moment a primitive here needs config,
 # every handler in every project has to load the config reader to print a
 # warning. So the rule is: needs config, belongs in lib/resolve; needs nothing,
 # belongs here. `is_command` and `parse_common_opts` live in lib/resolve for
@@ -999,7 +999,7 @@ stage_beside() {
 # passed while `bin/devbin test all` from a human's terminal stopped dead at
 # `replace_file replaces a read-only file` and stayed quiet for eight hours.
 # A false green that is green for everyone who can see it.
-# lib/install:379 already wrote `mv -f` for its own rename; this one had not.
+# lib/install's copy_vendored already wrote `mv -f` for its own rename; this one had not.
 rename_staged() {
   local file="${1%.??????}"
   if ! mv -f "$1" "$file"; then
@@ -1682,7 +1682,7 @@ version_unread() {
 # EXTRACTED BECAUSE A SECOND COPY HAD ALREADY DIVERGED. A copy of the
 # digest elsewhere called `shasum -a 256` directly, and `shasum` is the name
 # that does NOT exist on a minimal Linux image -- the exact case the comment
-# below was written to cover. The knowledge was documented in one place and
+# above was written to cover. The knowledge was documented in one place and
 # re-implemented in another: the Highlander failure in its ordinary form, not
 # two algorithms but two copies of one DECISION, only one carrying the fix.
 #
@@ -2222,8 +2222,9 @@ cargo_walk() {
 
 # cargo_carrier_present <dir> -- 0 when a cargo config that could move the
 # build tree of the crate in <dir> is present: a .cargo/config.toml or
-# .cargo/config naming target-dir in <dir> or any directory above it, or a
-# config.toml or config naming it in CARGO_HOME (issue 0150).
+# .cargo/config naming target-dir in <dir> or any directory above it, or the
+# config cargo reads in CARGO_HOME (cargo_config_file) naming it (issues 0150,
+# 0164).
 #
 # PRESENCE ONLY: it asks whether a file names the key, never what the key
 # sets, so cargo stays the one resolver (cargo_build_dir): it decides WHETHER
@@ -2698,7 +2699,8 @@ unset FIND_WALK_HOLES FIND_WALK_QUIET
 #   suppresses find's implicit -print; otherwise status 2, naming it.
 #
 # find_list is built on this: find_walk, sorted, read into an array. The locals
-# carry their own prefix, as find_list's do.
+# carry their own prefix, _fw_, since _find_walk_find reads them through bash's
+# dynamic scope.
 find_walk() {
   local -a _fw_pre=() _fw_paths=() _fw_glob=() _fw_expr=() _fw_marks=() _fw_prune=() _fw_sel=() _fw_args=("$@")
   local _fw_rc _fw_d _fw_p _fw_rel _fw_max="" _fw_fd _fw_efd _fw_act=0 _fw_a _fw_in _fw_dn _fw_pn _fw_prog

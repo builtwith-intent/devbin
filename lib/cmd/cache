@@ -482,7 +482,7 @@ cmd_rm() {
 
 # cache_seal_keys -- set CS_SEALED to every key the newest release seal names,
 # one a line, from its `cache<TAB><artefact><TAB><key>` lines (the line a cut
-# writes for each artefact it used, through note_line, so it may carry the log's
+# writes for each artefact the build: block declares, through note_line, so it may carry the log's
 # tag before it). The newest is the one newest_run_stems names, by its time, as
 # every reader of a kept run reads it. Status 1, CS_SEALED empty, when no seal
 # names a key, nothing at all at the directory the release's runs are kept in

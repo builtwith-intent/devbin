@@ -7,7 +7,7 @@
 #
 # The rules that live here are the framework:
 #
-#   resolution order: project handler -> config mapping -> built-in -> fail
+#   resolution order: command_tier's, stated once below
 #   the synthesised `all`: built from the declared option list, never
 #       hand-written
 #   activation: a built-in is active when its language is declared, unless
@@ -770,9 +770,9 @@ command_active() {
   # deactivation is visible; running the wrong toolchain is the opposite of
   # visible.
   #
-  # A command with no catalogue row stays active -- `which`, `macos` and the
-  # other shared-optional names are language-agnostic and gated on enablement
-  # instead, which is WP-18's second activation axis, built just below.
+  # Every command here has a catalogue row (is_builtin_command, above). `which`,
+  # `macos` and the other shared-optional names carry opt-in in it, which is
+  # WP-18's second activation axis, built just below.
   lang="$(builtin_command_lang "$cmd" 2>/dev/null)" || return 0
   # THE SECOND ACTIVATION AXIS (WP-18). The activation rule scopes a built-in by
   # LANGUAGE, which is the wrong test for `which`, `macos`, `precommit`,
@@ -793,7 +793,9 @@ command_active() {
 }
 
 # resolve_handler <command> -- print the executable path for a command, or
-# return non-zero when it does not resolve. Implements the resolution order.
+# return non-zero when it does not resolve: the file of command_tier's handler
+# tiers. A config run: sits between the mapping and lib/cmd, and this function
+# does not see it.
 resolve_handler() {
   local cmd="$1" mapped
   # 1. project handler, auto-discovered -- shadows a built-in of the same name
@@ -1990,9 +1992,10 @@ _framework_option_lang() {
 
 # framework_option_consumers <name> -- every command that reads this option
 # here, one per line: devbin's own from the table, plus whatever the project
-# declares for its own handlers. Empty output with status 0 is impossible --
-# devbin never ships an option with no consumer -- so callers may treat an
-# empty list as "devbin does not own this name".
+# declares for its own handlers. Empty output with status 0 means nothing here
+# reads the option: devbin does not own the name, or a command-level run:
+# displaces each consumer devbin ships (issue 0128). _framework_option_lang
+# says whether devbin owns the name.
 #
 # Public because both the dispatcher (to refuse) and help (to say what the flag
 # applies to) need the same answer, and two derivations of one fact drift.
@@ -2218,7 +2221,8 @@ apply_shared_option() {
 _assert_option_reaches_command() {
   local cmd="$1" name="$2" takers
   # No command in hand means nothing to scope against -- help's own flags are
-  # parsed before this point and a bare `devbin --iex` has no command at all.
+  # parsed before this point, and bin/devbin always passes a command: a bare
+  # `devbin --iex` takes --iex as its command and is refused as unknown, exit 2.
   [ -n "$cmd" ] || return 0
   framework_option_takes "$cmd" "$name" && return 0
   takers="$(framework_option_consumers "$name" | tr '\n' ' ')"

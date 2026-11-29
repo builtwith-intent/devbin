@@ -269,7 +269,7 @@ $ bin/devbin upgrade            # re-sync the runtime from where it came from
 $ bin/devbin doctor             # is this install sound?
 ```
 
-`doctor` checks the dispatcher, the runtime, the config, the declared languages, the vendored checksums, the declared `devbin_version` constraint, every declared command's resolution, orphaned handlers, any project name standing where devbin ships its own, the `bin/devbin` launcher, a retired `bin/<project>` alias and a `bin/<alias>` shortcut, whether the devbin you vendored from has moved, and the bash floor -- then runs every executable in `bin/.devbin/cmd/doctor.d/` as a project check, counted into the same summary (`doctor <check>` runs one alone). It reports three outcomes rather than two -- a **failure** is broken, a **note** is true and worth saying -- and **it prints how many checks it ran**, because a checker that examines nothing and exits 0 is the most expensive bug a tool like this can have.
+`doctor` checks the install, its config and the tree around it, one check for each thing that can be wrong there (`bin/devbin help doctor` says what each checks), then runs every executable in `bin/.devbin/cmd/doctor.d/` as a project check, counted into the same summary (`doctor <check>` runs one alone). It reports three outcomes rather than two -- a **failure** is broken, a **note** is true and worth saying -- and **it prints how many checks it ran**, because a checker that examines nothing and exits 0 is the most expensive bug a tool like this can have.
 
 **It tells you, rather than waiting to be asked.** When the devbin your project vendored has moved on, the launcher says so -- once a day, on a terminal only, on stderr:
 
@@ -316,18 +316,18 @@ $HOMEBREW_PREFIX/opt/devbin   brew   the formula, published from a release tag
 
 The dev checkout is the bleeding edge. The opt publish is a working copy of it, which keeps what works apart from what is mid-development, and the maintainer's own projects can vendor from it to try a build before it is released. The brew formula is the one publish to prod: what users install, and what every project seeds from. ("opt" names the tier; Homebrew's own `opt/` path, on the brew line, is a different thing.)
 
-A publish refuses a dirty tree, and that is why the opt tier exists: bytes vendored from a dirty working tree are stamped `+dirty -- THESE BYTES MATCH NO COMMIT`, and two vendorings of one dirty tree can carry the same provenance over different files.
+A publish refuses a tree whose `bin/devbin` or `lib/` is not committed, and that is why the opt tier exists: bytes vendored from a dirty working tree are stamped `+dirty (<state>) -- THESE BYTES MATCH NO COMMIT`, and two vendorings of one dirty tree can carry the same provenance over different files. A change anywhere else in the checkout does not refuse a publish.
 
 **The opt location is configuration, not devbin's.** It comes from `install.prefix` in devbin's own `bin/.devbin/config.yaml`, and there is no built-in default: `install` and `use opt` refuse by name when the key is unset rather than guess a directory under `$HOME`. `install` takes `--prefix <dir>` for a single run, but only when it publishes: inside devbin's own source tree, or in a project that declares its own tool. Passing it to a vendoring run is refused by name rather than ignored, because silently discarding it would publish to the configured location while the operator believed they had redirected it. See `docs/configuration.md`.
 
 ```zsh
 cd <checkout>
-bin/devbin install          # publish to opt -- refuses on a dirty tree
+bin/devbin install          # publish to opt, refused while bin/devbin or lib/ has a change
 bin/devbin install --force  # replace the opt install, the one way to re-publish
 bin/devbin use opt          # this machine runs opt (or: use dev, use brew)
 ```
 
-An install is a project-shaped tree with the **project half missing** -- no `config.yaml`, no `cmd/`, no `help/` -- so `bin/devbin` refuses every project verb in it, and it can only be vendored FROM. Only `install`, `shell-init`, `use`, help and the version forms run there. That refusal is structural rather than a check anyone can disable.
+An install is a project-shaped tree with the **project half missing** -- no `config.yaml`, no `cmd/`, no `help/`, no `howto/` -- so `bin/devbin` refuses every project verb in it, and it can only be vendored FROM. Only `install`, `shell-init`, `use`, help, the version forms and `devbin bash` run there. That refusal is structural rather than a check anyone can disable.
 
 **Which tree the machine runs is `devbin use`'s alone** (`bin/devbin help use`). It keeps one link, `~/.local/bin/devbin`: `use dev` and `use opt` point it at the checkout or its opt install, and `use brew` removes it, so no link means brew. Every project on the machine reads the same switch for its next upgrade -- `DEVBIN_INSTALL_PREFIX`, else the tree the link leads to, else the brew install -- so a publish to opt moves nothing until `use opt` says so, and installing the formula moves nothing while the link names another tree. `use dev` and `use opt` run in the checkout, which knows where it is and its `install.prefix`. A project's own `bin/devbin` does not offer devbin's `use`: the switch is thrown from devbin itself, so a project's copy refuses it, naming `devbin use`. A project that declares its own tool is offered `use`, which switches only that tool's links. A bare `use`, and `doctor`, fail when `~/.local/bin` is not ahead of Homebrew's bin on PATH.
 

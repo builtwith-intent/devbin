@@ -23,7 +23,7 @@ The test stub is written only if the project already has a bats suite. `new` wil
 
 ## How a command is found
 
-One resolution order, applied at every level and at any depth:
+One resolution order for a command, and for a sub-command at any depth (Sub-commands, below). A declared option resolves by an order of its own (Sub-options, below):
 
 | Order | Source                                        | For                                                                                |
 | ----- | --------------------------------------------- | ---------------------------------------------------------------------------------- |
@@ -62,7 +62,7 @@ Help shows a command's `summary`, `group` and `args`. Each is read from exactly 
 | 2     | the handler's own `# devbin:` header | commands **you** ship              |
 | 3     | the built-in catalogue               | commands **devbin** ships          |
 
-The load-bearing part is that the handler's header and the catalogue never both answer. A command devbin ships is declared by its catalogue row; a command you ship is declared by your handler file. The two sets are disjoint by construction, so there is no precedence question between them to get wrong later.
+A command devbin ships is declared by its catalogue row; a command you ship is declared by your handler file. The two sets overlap only where your handler shadows a built-in. There your header answers before the catalogue row, field by field, and the row answers `summary` and `group` only where the header is silent.
 
 That is why `lib/cmd/*` carries no header, and a test enforces it: a header that nothing reads is a second copy of its catalogue row's sentence, free to drift from it.
 
@@ -189,7 +189,7 @@ This table is the one place devbin's exit codes are listed.
 | ---- | -------------------------------------------------------------------------------------------------------- |
 | 0    | it worked                                                                                                |
 | 1    | the command's own failure, **or a usage error**                                                          |
-| 2    | unknown command, or one scoped out of this project                                                       |
+| 2    | unknown command, help topic or help flag, or one scoped out of this project                              |
 | 3    | resolves, but nothing here implements it                                                                 |
 | 4    | wrong tree: the dispatcher refusing to act on a project you are not standing in                          |
 | 5    | install tree: the dispatcher refusing to run from a machine install                                      |

@@ -184,8 +184,8 @@ _DEVBIN_BUILTIN_NOT_IN_ALL="db.reset"
 # WHICH BUILT-IN OPTIONS TAKE NO ARGUMENTS (issue If738d64), one
 # `<command>.<option>` a word. `<command> all <args>` hands every option the
 # same arguments, so run_all asks this before any option runs, and refuses when
-# an option it would run is here: the four check gates refuse arguments
-# themselves, and `docs agents` and `fmt swift` would drop them unread. Every
+# an option it would run is here: all six refuse arguments themselves, so this
+# list lets `all` refuse before any option runs, not after some have run. Every
 # other option takes them, a catalogue line by appending them. Config's
 # `takes_args:` wins, and this is only the default its silence gets. Beside the
 # table for the reason _DEVBIN_BUILTIN_NOT_IN_ALL is.

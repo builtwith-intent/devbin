@@ -66,7 +66,8 @@ _fullcycle_usage() {
 # binary every commit guard on the machine resolves through and not put it
 # back -- an outage, reproduced by the command written to prevent its cause.
 #
-# So `build all` is a phase again, and it is UNCONDITIONAL. It used to be
+# So `build all` became a phase again, UNCONDITIONAL until issue 0134 (below)
+# made it what build runs here. It used to be
 # emitted only when `_fullcycle_can_rebuild` passed, and that guard is gone from
 # here for a reason worth the paragraph (issue 0051).
 #
@@ -92,7 +93,8 @@ _fullcycle_usage() {
 # So the list is a list. The guard is a guard, it lives in `cmd_fullcycle`, and
 # there is exactly one of it.
 #
-# THE TEST PHASE IS `test all` (issue 0083). It was `test rust`, so a project's
+# THE TEST PHASE BECAME `test all` (issue 0083), and since issue 0134 (below) it
+# is what test runs here. It was `test rust`, so a project's
 # other declared test options never ran in a full cycle, and nothing a project
 # declared could change that short of editing this vendored file. One project
 # found it with tests that need a real toolchain, run by a second declared
@@ -299,8 +301,9 @@ _fullcycle_no_phase_why() {
   return 0
 }
 
-# _fullcycle_path_links -- PATH symlinks that CURRENTLY RESOLVE into this tree,
-# as `<link><TAB>` lines. The before-half of a two-sided control.
+# _fullcycle_path_links [live|dead] -- the PATH symlinks into this tree that
+# resolve now (live, the default) or do not (dead), one path a line; rc 1 when
+# a PATH directory cannot be read. The before-half of a two-sided control.
 #
 # WHY MEASURED AND NOT PREDICTED. Every attempt to decide in advance whether a
 # cycle will restore what it deletes is a proxy for the thing that matters, and
@@ -524,10 +527,6 @@ _fullcycle_header() {
   done <<<"$dead"
 }
 
-# _fullcycle_run <force> -- the real cycle. Wrapped by run_gate, so its output
-# is sealed and the heartbeat covers its silences -- which is the whole reason
-# this is not a plain handler: the clean is the longest silent operation devbin
-# has, and a silent 35 minutes is indistinguishable from a hang.
 # _fullcycle_rebuild_remedy -- the ONE rebuild remedy line. Every branch that
 # prints it (the loop's failed-build warning and the link check after a failed
 # clean) calls this, and
@@ -546,7 +545,7 @@ _fullcycle_launcher() {
   printf '%s' "$l"
 }
 
-# _fullcycle_clean_flags <force> -- the flags this verb hands `clean`, and the
+# _fullcycle_clean_flags -- the flags this verb hands `clean`, and the
 # ONE place that decision is made (issue 0054).
 #
 # TWO HOMES IS HOW THE DRY RUN STARTED LYING. The real invocation built its
@@ -916,6 +915,11 @@ _fullcycle_refuse_config_tree() {
   esac
 }
 
+# _fullcycle_run <force> <waited> [<cargo tree>...] -- the real cycle. Wrapped
+# by run_gate, so its output is sealed and the heartbeat covers its silences --
+# which is the whole reason this is not a plain handler: the clean is the
+# longest silent operation devbin has, and a silent 35 minutes is
+# indistinguishable from a hang.
 _fullcycle_run() {
   local force="$1" waited="${2:-0}" launcher phase rc=0 prc start elapsed cleaned=0 rebuilt="" link broken=0 restore_cmd
   local -a kept=() cargo_trees=("${@:3}")
@@ -1056,9 +1060,9 @@ _fullcycle_run() {
       else
         # A FAILED CLEAN IS NOT AN UNTOUCHED TREE (issue 0072). `clean` removes
         # trees one at a time and dies on the first it cannot remove, so this
-        # failure can follow deletions -- and it just as often follows none: its
-        # no-tty refusal dies before any removal, and that is the refusal a cycle
-        # without --force meets. So this names no damage and no
+        # failure can follow deletions -- and it just as often follows none:
+        # under --refuse-partial a scan that could not read everything refuses
+        # before any removal (issue 0131). So this names no damage and no
         # remedy, which would be 0068's false alarm on the commonest failed clean.
         # It points at the evidence instead: clean prints a `removed` line for
         # each tree it finished BEFORE it can die on the next, and `rm -rf` can

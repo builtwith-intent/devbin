@@ -7,8 +7,8 @@
 #
 # ONE reader, no yq. The parse is a single awk pass that flattens
 # the document into `path<TAB>value` lines; every subsequent lookup is pure bash
-# over that cached text. A whole dispatch therefore costs one fork, not one per
-# key -- which matters for a launcher that sits in front of every command a
+# over that cached text. cfg_load runs that pass twice, to refuse a torn read,
+# so a load costs two awk runs, not one per key, and a lookup runs no program -- which matters for a launcher that sits in front of every command a
 # developer runs all day.
 #
 # The accepted grammar is a RESTRICTED SUBSET of YAML, and input outside it is
@@ -40,7 +40,7 @@
 #   cfg_formula_list <key>   a formula: list, one item per line
 #   cfg_formula_name         the formula's name: formula.name, else project.name
 #   cfg_ident <v> [<n> <e>]  `Name <email>` as git writes an identity, split (issue 0239)
-#   cfg_dump                 the flattened form (debugging, doctor)
+#   cfg_dump                 the flattened form (debugging)
 #
 [ -n "${_DEVBIN_CONFIG_LOADED:-}" ] && return 0
 _DEVBIN_CONFIG_LOADED=1
@@ -60,8 +60,8 @@ _DEVBIN_CFG_FILE=""
 # the dispatcher rather than producing a config that is quietly half-read
 # (IN-AG-NO-SILENT-001).
 # Held in a variable rather than produced by a function: a `cat <<EOF` helper
-# would fork once per load, and the whole point of the single-pass design is
-# that a dispatch costs one fork total.
+# would fork once per load, and the point of the design is that a load costs
+# its two awk runs and no more.
 IFS='' read -r -d '' _DEVBIN_CFG_AWK <<'AWK' || true
 function err(msg) {
   printf("config: %s:%d: %s\n", FILENAME, NR, msg) > "/dev/stderr"
@@ -274,8 +274,9 @@ cfg_load() {
   return 0
 }
 
-# cfg_load_string -- parse from stdin. Used by the tests and by `doctor --check`
-# so a config can be validated without being installed anywhere.
+# cfg_load_string -- parse from stdin. Used by the tests, and by release_list_at
+# and leg_config_lines (lib/cmd/release), which read a commit's own config.yaml
+# from git, not from the tree.
 #
 # FEED IT BY REDIRECTION, NEVER BY PIPE:
 #
@@ -355,8 +356,7 @@ EOF
   return 0
 }
 
-# cfg_dump -- the flattened form, for doctor and for debugging a config that is
-# not behaving. Seeing the parse is usually enough to explain it.
+# cfg_dump -- the flattened form, for debugging a config that is not behaving. Seeing the parse is usually enough to explain it.
 cfg_dump() {
   printf '%s\n' "$_DEVBIN_CFG"
 }
@@ -418,15 +418,15 @@ _cfg_path_known() {
         # config as an unknown key. **A gate that rejects the configuration its
         # own runtime honours is worse than no gate**, because the failure names
         # the project's file and the defect is here. Same shape as the
-        # `log`/`grammar` omission recorded above it: the feature landed, the
+        # `log`/`grammar` omission recorded below, in the `commands` branch: the feature landed, the
         # allowlist did not follow. `cargo_root`: issue 0225's key, added in
         # the same change as its reader, cargo_root (lib/helpers).
         case "${p[1]}" in name | alias | cli_task | root_var | version_from | referent | cargo_root) return 0 ;; esac
         return 1
       fi
       # project.languages.<N> -- drives which built-ins are active by default
-      # (the activation rule). Same axis as Intent's own config.json languages
-      # array.
+      # (the activation rule). Gate scope: by design a different fact from
+      # Intent's own config.json languages array, which is project composition.
       [ "$n" -eq 3 ] && [ "${p[1]}" = languages ] && _cfg_is_index "${p[2]}" && return 0
       # project.version_sidecars.<N> -- files that mirror the version (WP-17).
       [ "$n" -eq 3 ] && [ "${p[1]}" = version_sidecars ] && _cfg_is_index "${p[2]}" && return 0
@@ -533,7 +533,9 @@ _cfg_path_known() {
       return 1
       ;;
     build)
-      # ST0011 WP-16's build: block, read by lib/cmd/cache alone:
+      # ST0011 WP-16's build: block, read by lib/cmd/cache, and through
+      # cfg_build_input_paths and cfg_macos_artefact by validation, doctor,
+      # lib/tool's dev line, the macOS stage and a cut:
       # `inputs.<N>`, the input paths every artefact's key reads, and
       # `artefacts.<name>` with its `tool` (a row of the toolchain table, held
       # to it by cfg_validate), its `path` and its own `inputs.<N>`. Added in
@@ -612,8 +614,8 @@ _cfg_path_known() {
 # EXPLICITLY EMPTY as the single item `-` (devbin's no-default sentinel): the
 # grammar has no `[]`, and without it `gates` could not be overridden to none.
 # An undeclared `remotes` means every remote `git remote` lists, in that order,
-# which only the release command can read -- so `remotes` is the one list that
-# cannot be declared `-`: a reader who learned `gates: -` means no gates would
+# which only the release command can read -- so `remotes` cannot be declared
+# `-` (nor can `verbs`, for its own reason): a reader who learned `gates: -` means no gates would
 # take `remotes: -` to mean no remotes, and the release would push everywhere.
 #
 # A SCALAR DECLARED `-` READS AS `-`, which only a reader that asks for it
@@ -863,9 +865,10 @@ cfg_release_verbs() {
 # branch above and cfg_macos_get both read it. A key with no default here has
 # no sound one: the app and its bundle id are the project's, and the built-in
 # refuses to sign without them. The asset's default, the app's own name with
-# `.zip`, is derived by lib/cmd/macos from `app`, so it is empty here, as are
-# the defaults of version_from (project.version_from) and build_root (the
-# directory holding `app`), each derived there from another key (issue 0243).
+# `.zip`, and version_from's (project.version_from) are derived by
+# cfg_macos_app_asset and cfg_macos_version_file below, so both are empty here,
+# as is build_root's, the directory holding `app`, which lib/cmd/macos derives
+# (issue 0243).
 # A path may open with `~`, `$HOME` or an XDG base-directory variable
 # (path_expand, lib/helpers).
 #
@@ -877,7 +880,7 @@ cfg_release_verbs() {
 #   notary_profile  the notarytool keychain profile every notarisation submits under
 #   asset         the release asset's name
 #   version_from  the file the app's version is read from, when it versions apart
-#   commit_stamp  the Info.plist key the build writes its commit into; none: not checked
+#   commit_stamp  the Info.plist key the build writes its commit into; none: not checked, and refused where macos.version_from names a file other than the project's
 #   kind_stamp    the Info.plist key the build writes its kind into; none: not checked
 #   kind_value    the value kind_stamp must carry; read only with kind_stamp
 #   build_root    where publish's last Launch Services drop looks
@@ -1143,8 +1146,9 @@ cfg_macos_artefact() {
 #
 # THE ONE STATEMENT OF THE FORMULA KEYS, the built-in formula's settings: shape,
 # the key under `formula.`, and its default. The schema branch above and the two
-# readers below read it. A key with no default here has one lib/cmd/formula
-# derives (name, template, tap, repo), or none that is sound (assets, cask:
+# readers below read it. A key with no default here has one derived elsewhere,
+# name's by cfg_formula_name below and template's, tap's and repo's by
+# lib/cmd/formula, or none that is sound (assets, cask:
 # the project's own). The keg's manifest is the tool's own,
 # install.manifest (cfg_tool_manifest, issue 0326), and so are its
 # executables, the tool's link set, install.links (cfg_tool_links).

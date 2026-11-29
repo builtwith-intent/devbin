@@ -131,7 +131,7 @@ infra_dns_have_tool() { command -v dig >/dev/null 2>&1; }
 # all, and then the last line printed is `dig exit <n>: <its first non-empty
 # stderr line>`, tabs made spaces since init keeps it in a tab-separated row.
 # It starts on a line of its own, so a reply that ended without a newline
-# cannot run into it. Only the authority read reports it; the record read's
+# cannot run into it. The authority read and the interception probe report it; the record read's
 # callers name the facet that could not be read and drop the why. Exit 9 is
 # no reply after the budget, which says all there is to say; on 0 the stderr
 # is dig's chatter and is dropped.

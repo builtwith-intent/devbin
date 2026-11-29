@@ -48,11 +48,11 @@ _HELP_COL=24
 #   2. the HANDLER's own `# devbin: <field> = ` header
 #   3. the CATALOGUE row, for a command devbin ships
 #
-# The handler's header and the catalogue row never both answer, and that is the point of the one-source rule
-# rather than an accident: a command devbin ships is declared by its catalogue
-# row, a command a project ships is declared by its handler file, and the two
-# sets are disjoint. So there is no precedence question between them to get
-# wrong later.
+# A command devbin ships is declared by its catalogue row, and a command a
+# project ships by its handler file. The two sets overlap only where a project
+# handler shadows a built-in: there the handler's header answers first, field
+# by field, and the catalogue row answers summary and group where the header
+# is silent (cmd_meta).
 #
 # It was not always so. Every lib/cmd handler carried a `# devbin: summary =`
 # header AND had a catalogue row carrying the same sentence, with nothing
@@ -126,7 +126,7 @@ opt_meta() {
 
 # --- groups ------------------------------------------------------------------
 
-# _group_label <entry> -- the heading printed for a declared group entry.
+# _group_label <name>  -- the heading printed for group <name> (below).
 # _group_name <entry>  -- the name commands match against.
 #
 # They differ so an annotation survives. The corpus heads its test section

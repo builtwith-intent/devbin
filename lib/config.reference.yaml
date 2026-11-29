@@ -19,8 +19,9 @@
 # An unknown key is an error, not a warning. A BOOLEAN key -- `enabled`,
 # `in_all`, `takes_args`, an option's `flag` -- takes `true`, `yes` or `1`,
 # or `false`, `no` or `0`, and nothing else: `enabled: off` is neither, and
-# only `devbin doctor` says so, because the command you run does not validate
-# the file (the `release` verbs aside). Run doctor after editing it.
+# only `devbin doctor` and the `release`, `macos`, `cache` and `ci-state` verbs
+# say so, because no other command validates the file. Run doctor after editing
+# it.
 
 # --- project identity ------------------------------------------------------
 
@@ -166,8 +167,9 @@ project:
   #
   # One built-in reads INTENT's list rather than this one, deliberately:
   # `check critic` (lib/cmd/check), because a critic reviews SOURCE and the
-  # rules belong to the language the source is written in. That is also the only
-  # place devbin needs jq, and it requires it by name at the point of use.
+  # rules belong to the language the source is written in. devbin needs jq here,
+  # in check targetdir and fullcycle, to read cargo's metadata, and in infra's
+  # DMARC report; each place requires it by name at the point of use.
   #
   # (This comment previously claimed devbin never reads Intent's config at all,
   # while `check critic` had been reading it with jq for as long as it existed;
@@ -201,7 +203,7 @@ devbin_version: "^1.0.0"
 # declares the tool `bin/devbin install` publishes and `bin/devbin use`
 # switches, both run in the project's checkout; its name is the formula's
 # (formula.name, or project.name). `prefix` is its opt prefix (T1). devbin's
-# own checkout declares devbin's, which `upgrade` reads there too, and there
+# own checkout declares devbin's, which `use opt` reads there too, and there
 # alone `shell-init` writes it into `dvb` as the machine-install fallback.
 #
 # REQUIRED TO PUBLISH, AND THERE IS NO DEFAULT. `lib/install` once fell back to
@@ -209,7 +211,7 @@ devbin_version: "^1.0.0"
 # runtime every project vendors. A publish from any of them would have gone to a
 # path named after somebody else's home directory and would have SUCCEEDED,
 # because a publish to the wrong place is indistinguishable from a publish to
-# the right one. Unset, `install` and `upgrade` refuse by name.
+# the right one. Unset, `install` and `use opt` refuse by name.
 #
 # The point of the key is that the location is CONFIGURATION rather than a path
 # written into code -- and a default is not an exception to that, it just moves
@@ -458,7 +460,8 @@ commands:
     #   1. here, in config -- a project's own wording always wins
     #   2. the HANDLER's own header, `# devbin: summary = ...`, so a script
     #      dropped into cmd/ appears in help with no config edit at all
-    #   3. the built-in catalogue, for a command devbin ships
+    #   3. the built-in catalogue, for a command devbin ships (summary and
+    #      group; it holds no args)
     #
     # The handler's header and the catalogue never both answer: a command devbin ships is declared by its
     # catalogue row, one a project ships is declared by its handler file. So
@@ -587,14 +590,14 @@ commands:
   precommit:
     enabled: false
 
-  # An OPT-IN built-in, switched on. `which`, `macos`, `precommit`, `publish`,
-  # `content` and `release` are absent until a project asks for them -- they are
+  # An OPT-IN built-in, switched on. `which`, `macos`, `formula`, `precommit`,
+  # `publish`, `content` and `release` are absent until a project asks for them -- they are
   # language-agnostic, so the language scoping above cannot hide them, and most
   # projects should never see them. Asking is `enabled: true`, or a `run:` or
   # options declared here, or a handler of that name in cmd/.
   #
-  # devbin implements `release` and `macos` itself (see `release:` and `macos:`
-  # below). It ships no command line for the others: each is in only some of the
+  # devbin implements `release`, `macos` and `formula` itself (see `release:`,
+  # `macos:` and `formula:` below). It ships no command line for the others: each is in only some of the
   # source projects and encodes that project's shape. Enabling one means supplying what
   # it runs, here or as a handler in cmd/.
   #

@@ -27,8 +27,9 @@
 # present-but-empty is `[{...}]` with empty strings inside. No sentinel string
 # can be mistaken for data, and a multi-signature message needs no special case.
 #
-# PURE BY CONTRACT: no profile, no network, no config. `report` and `check` are
-# tested against this output with no profile in existence, so a reach for one
+# PURE BY CONTRACT: no profile, no network, no config. `report` is tested
+# against this output with no profile in existence, and the planned `check` is
+# to read it too, so a reach for one
 # here would coerce a pure stage into an impure one and take their tests with
 # it.
 #

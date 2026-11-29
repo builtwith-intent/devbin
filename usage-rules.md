@@ -41,7 +41,7 @@ The terse DO / NEVER contract for working in this repository. `AGENTS.md` is the
 - **NEVER** keep a list of devbin's consumers, in its runtime or its tests. `tests/unit/neutral.bats` refuses by shape; a name in prose, the manifest, git history and a phrase split across two lines are review's to catch.
 - **DO** ask `vendor` whether a tree is level with its SOURCE and `doctor` whether it is level with what was INSTALLED; a green from one says nothing about the other.
 - **NEVER** read convergence from `upgrade`'s exit status (it stays 0 over refused files); `vendor`'s status answers "is this level".
-- **DO** ask the stamp's dirty question of devbin's half (`source_commit_of` stamps the vendored bytes); the publish gate asks it of the whole tree.
+- **DO** ask the dirty question of devbin's half alone: the stamp (`source_commit_of`) and the publish gate (`publish_gate`) each ask `seam_state_of`, over `vendored_scope`.
 - **NEVER** shadow a built-in command when an `options:` row would express the difference; a shadow displaces the whole built-in option set. Declare the verb under `commands.<cmd>.options.<verb>` with `run:`, pointing at a project script for real logic.
 - **DO** read `doctor`'s `SUPPORTED overrides` note as a question, not a clearance.
 - **NEVER** build a `git status` pathspec from a `find`-derived file list (a deleted, uncommitted file drops out and reads clean); point it at the directory.
@@ -65,7 +65,7 @@ The terse DO / NEVER contract for working in this repository. `AGENTS.md` is the
 - **DO** invoke devbin as `bin/devbin` in every project.
 - **NEVER** create `bin/<project>` as a symlink to devbin (retired; it shadows the project's own binary). A `bin/<alias>` pointing direct at `devbin` is a permitted project choice; devbin creates neither.
 - **DO** use `DEVBIN_NAME` for the project's IDENTITY and `DEVBIN_INVOKE` for what you TYPE.
-- **DO** set `DEVBIN_SOURCE` to a devbin checkout when bootstrapping a project that has no devbin yet; `dvb` otherwise walks up from `$PWD` and finally falls back to the machine install. Through the fallback only `install`, `shell-init`, `use` and the version queries run, and from the machine install its help too.
+- **DO** set `DEVBIN_SOURCE` to a devbin checkout when bootstrapping a project that has no devbin yet; `dvb` otherwise walks up from `$PWD` and finally falls back to the machine install. Through the fallback only `install`, `shell-init`, `use`, the version queries and `devbin bash` run, and from the machine install its help too.
 - **NEVER** reimplement the cwd guard's exemption list in the shell function.
 - **DO** install the shortcut with `eval "$(bin/devbin shell-init zsh)"` (or `bash`) in your shell config, never in a project. **NEVER** hand-copy the function body.
 

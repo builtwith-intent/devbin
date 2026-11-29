@@ -154,6 +154,8 @@ A stage whose app is no `build:` artefact builds it uncached, and `bin/devbin do
 release: cache: app <key> at <sha12>
 ```
 
+For the macOS stage's app the line is `release: cache: app <key>, the macOS stage's app at <sha12>`.
+
 A key that cannot be read is said with why, and the seal names no key for that artefact. These lines are what `gc` reads to keep every key the newest release seal names.
 
 **Where it saves a build.** A `put` records under HEAD's key only when every input is committed. So where the release's stamp writes into an artefact's inputs, a build made before the stamp is committed records nothing, and the first build a cut can record for it is the one at the release commit. A build at the tag reads the release commit's tree, so it pulls. A re-cut after a red leg whose fix touched no input pulls. A second leg on the same inputs, on the same machine, pulls.

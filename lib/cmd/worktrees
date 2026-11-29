@@ -6,7 +6,8 @@
 #
 #   worktrees [report] [--repo <dir>] [<path>...]
 #                       one block per linked worktree, or only the ones named:
-#                       its verdict, landed, held or unknown, and the evidence
+#                       its verdict, landed, held, unknown, unread or
+#                       prunable, and the evidence
 #                       for it; then the plain directories beside them
 #   worktrees remove-landed <path>...
 #                       remove each named worktree that reads landed, by the
@@ -24,12 +25,14 @@
 # process stands in it (and the check could tell), every own commit is on the
 # branch or has an equivalent there by patch-id, and a staged diff, when there
 # is one, is content the branch holds AND a change a branch commit or a bank
-# carries. held when a check fails over content the branch lacks. unknown, with
+# carries. held when a check fails over content the branch lacks, or when a
+# stash entry names the worktree. unknown, with
 # the evidence, where only the author can say: a staged diff a bank has and the
 # branch lacks (the bank may be live or superseded), one that matches nothing,
 # own commits that read not-on-the-branch though their content landed, landed
 # content left unstaged, untracked files, a process inside. Every reason found
-# is printed; the verdict is the strongest, held over unknown over landed.
+# is printed; the verdict is the strongest: unread (a read failed) over held
+# over unknown over landed. A worktree whose directory is gone is prunable.
 #
 # THE TWO LANDED TESTS ARE DIFFERENT QUESTIONS, and both are shown. The content
 # test asks whether the branch holds a diff: reverse-applied to an index of the
@@ -44,9 +47,11 @@
 # report shows the lock, and remove-landed refuses a locked worktree.
 #
 # READ-ONLY, BUT FOR remove-landed's WRITES. Every git read goes through
-# git_readonly, or git_readonly_index for the one scratch index (an index of the
-# branch's tree, under a scratch directory outside the project, removed by the
-# exit trap). remove-landed's only git writes are `git -C <path> reset --hard`,
+# git_readonly, or git_readonly_index for a scratch index: one of the branch's
+# tree, and a copy of each worktree's own index (_wt_eval), each under a scratch
+# directory outside every worktree and removed by the exit trap. The ancestry
+# reads of commit_direction run plain git, after git's local variables are
+# cleared from this shell. remove-landed's only git writes are `git -C <path> reset --hard`,
 # which drops a staged diff the branch has just been shown to hold, and a plain
 # `git worktree remove <path>`, never `--force`; its one other write is the
 # `rm --` of a linked build target's link, the link alone. A refusal by git is
@@ -69,7 +74,8 @@ usage: $ME [report] [--repo <dir>] [<path>...]
        $ME remove-landed <path>...
 
   report          One block per linked worktree of this repository, or only
-                  the ones named: landed, held or unknown, with the evidence --
+                  the ones named: landed, held, unknown, unread or prunable,
+                  with the evidence --
                   its HEAD and whether the branch holds it, its own commits by
                   patch-id (git cherry), its staged and unstaged diffs (their
                   patch-ids, whether a branch commit or a bank has them, and

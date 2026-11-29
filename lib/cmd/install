@@ -46,13 +46,16 @@ Writes bin/devbin and bin/.devbin/lib/, scaffolds bin/.devbin/{cmd,help}, and
 writes a starter config.yaml IF THERE IS NONE. Your config, handlers and
 authored help are never overwritten, with or without --force.
 
-TWO MODES, chosen by the tree you are standing in:
+THREE MODES, chosen by the bin/devbin you ran and by --into:
 
-  PUBLISH   run inside devbin's own source tree with no --into. Publishes this
+  PUBLISH   in devbin's own source tree with no --into. Publishes this
             runtime to the install prefix, which is what every consumer then
-            vendors from. Refuses on a dirty tree, and replaces an existing
-            install only with --force.
-  VENDOR    everywhere else, and unchanged: install devbin into a project.
+            vendors from. Refuses while bin/devbin or lib/ has a change, and
+            replaces an existing install only with --force.
+  TOOL      in a project that declares its own tool, with no --into.
+            Publishes that tool to its opt prefix.
+  VENDOR    everywhere else, and always when --into is given: install devbin
+            into a project.
 
 The mode is printed before anything is written.
 EOF
@@ -284,7 +287,7 @@ main() {
 
   if [ "$mode" = publish ]; then
     # The devbin config the dispatcher loaded lives in ITS process; handlers are
-    # reached by `exec` (lib/resolve:173) so nothing survives into this one.
+    # reached by `exec` (exec_handler, lib/resolve) so nothing survives into this one.
     # Loaded HERE and read HERE, before the target's config is loaded further
     # down over the top of it.
     cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 ||
@@ -329,8 +332,8 @@ main() {
   # hop and gives them the LOOK of provenance, which is worse than today, since
   # today's manifest at least says THESE BYTES MATCH NO COMMIT out loud.
   #
-  # The gate itself is publish_gate in lib/install, which upgrade's publish
-  # passes through too.
+  # The gate itself is publish_gate in lib/install, which install --force's
+  # replace (publish_replace) passes through too.
   if [ "$mode" = publish ]; then
     publish_gate "$srcroot"
   fi
@@ -435,7 +438,7 @@ main() {
   fi
 
   # PUBLISH goes through `publish_install` -- the single writer shared with
-  # `upgrade`'s dev-tree mode -- so the two verbs cannot drift about what an
+  # `publish_replace`, install --force's path -- so the two cannot drift about what an
   # install tree contains. VENDOR keeps its own loop because it writes a project
   # half that an install never gets.
   if [ "$mode" = publish ]; then
@@ -487,9 +490,11 @@ main() {
 
   # THE PROJECT HALF IS EXACTLY WHAT AN INSTALL DOES NOT GET.
   #
-  # No config.yaml, no cmd/, no help/ -- and that absence is not tidiness, it is
-  # the mechanism. `bin/devbin` dies without a config.yaml, so an install tree
-  # cannot be run FROM; it can only be vendored from. The rule "always a --from,
+  # No config.yaml, no cmd/, no help/, no howto/ -- and that absence is not
+  # tidiness, it is the mechanism. Without a config.yaml, `bin/devbin` runs only
+  # install, shell-init, use, the version forms, help and `devbin bash` in an
+  # install tree, and refuses every other verb, so an install tree cannot be run
+  # FROM; it can only be vendored from. The rule "always a --from,
   # never a cwd" therefore needs no check of its own and has no flag that turns
   # it off, which is the only kind of rule this project trusts.
   if [ "$mode" = publish ]; then

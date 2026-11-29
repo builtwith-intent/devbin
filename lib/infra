@@ -24,8 +24,8 @@
 # explicit rule. A constraint the format was carrying is the kind that
 # disappears in a mechanical fix precisely because nobody ever had to state it.
 #
-# EVERY KEY IS ONE SOMETHING READS (issue 0143). `_INFRA_PROFILE_KEYS`, at the
-# foot of this file, is the one statement of the keys a profile may carry, and a
+# EVERY KEY IS ONE SOMETHING READS (issue 0143). `_INFRA_PROFILE_KEYS`, in the
+# profile's keys section below, is the one statement of the keys a profile may carry, and a
 # key it has no row for is refused before anything is checked. Until 0143 no
 # such list existed, so a key the schema had no field for parsed, validated and
 # was never read: a profile declaring a DMARC sp=, a sender's second
@@ -425,7 +425,8 @@ infra_manual_keys() {
 # cannot be evaluated against: without the selector there is no DKIM name to
 # look up, so the half-pair check -- the one that finds a domain whose own
 # legitimate mail is indistinguishable from a forgery of it -- silently covers
-# nothing. Reported by `check` as an unmeasurable rather than passed over.
+# nothing. infra_validate_profile refuses it, before any record is read, as an
+# incomplete target.
 infra_sender_defined() {
   local name="$1" senders
   senders="$(cfg_list senders 2>/dev/null)" || return 1
