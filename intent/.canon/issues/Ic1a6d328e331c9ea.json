@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic1a6d328e331c9ea",
+  "origin": "01M8KX7G9E9F2Z57RH0QQ6A6PQ",
+  "realised": true,
+  "slug": "devbin-s-own-manifest-path-is-stated-twice-in-it",
+  "title": "devbin's own manifest path is stated twice, in its code and in its own config's install: block",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\ndevbin's own manifest path, `bin/.devbin/manifest.sha256`, is stated in two places:\n\n- `DEVBIN_MANIFEST_REL` in lib/helpers, which devbin's bootstrap reads, since devbin's opt and brew trees carry no config.\n- `install.manifest` in devbin's own `bin/.devbin/config.yaml`, which `cfg_tool_manifest` gives the formula's render for its post-install step.\n\nA test in tool.bats (\"0326-2: devbin's own checkout declares the manifest path its bootstrap reads\") holds the two to one value.\n\n## Where it was seen\n\nThe triage of ST7c3a851/918eff02 on 2026-11-29, against the contract's line 45, which says that a tool's code holds no second copy of its manifest's name.\n\n## What it costs\n\nOne setting in two places. A change to the path must be made in both, and only a test run says when one was missed.\n\n## What fixes it\n\ndevbin's code holds the path once. devbin's own config declares no `install.manifest`, and `cfg_tool_manifest` answers `DEVBIN_MANIFEST_REL` in devbin's own checkout. The 0326-2 arm then holds that devbin's config declares none and that its checkout reads the code's path. It is red at the base, where the config declares the path, and red on a mutant whose config declares none while the reader keeps the default `.<name>-install`.\n"
+}
