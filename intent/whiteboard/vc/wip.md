@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-29 09:27Z
+heartbeat_at: 2026-11-29 09:38Z
 status: active
-focus: "2026-11-29 09:27Z by date -u: the Desk is held for hv's twelfth compact. After it, Cybri's two-worker arms go, then the host bank's plan."
+focus: "2026-11-29 09:38Z by date -u: the Desk is open after hv's twelfth compact. Next: Cybri's two-worker arms, then the host bank's plan."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-29 09:27Z by date -u: devbin-vc holds control (decision 352) and wears the pen while hv is away (decision 382). The desk is HELD from 09:27:03Z by date -u (hold 01M8KA28GAQHZMBHSRC8Y9MYTH) for hv's twelfth compact (decision 395): no new grant until hv has compacted each window and devbin-vc is back. Nothing runs. At the bounce, release it with intent estate control unhold 01M8KA28GAQHZMBHSRC8Y9MYTH --node vc, and tell the Cybri seats and the sysadms. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md); the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-12.md. Today's results: part 1 of hv's thesis passes on all three jobs (the harder job's tools arm with the log tail: 13 of 13, 6 API calls, USD 0.147, against the shell's 13 calls and USD 0.172), and hv said go on the spike (Cybri decision 80). gyges is set up as the second worker (G3 to G6 green). After the bounce, in order: cc's split from G6's status, the two-worker arms (two arms, three runs each, USD 2 a run and USD 5 in all, vc decision 385), then cc's plan of the host bank, whose kovacs install is hv's. Standing rules: at most two heavy runs; no timing run beside anything else, after an idle check of macOS's mediaanalysisd and spotlightknowledged.updater; each kovacs act needs hv's own go; each gyges act needs gyges-sysadm's ACK of its notice. Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
+- THE DESK, 2026-11-29 09:38Z by date -u: devbin-vc holds control (decision 352) and wears the pen while hv is away (decision 382). The Desk is open: devbin-vc released the hold of hv's twelfth compact (decision 395) by 09:37:08Z by date -u and sent the bounce to the seven sessions by 09:38Z. Next: ic merges its stage for the two-worker test into cc55; dc sends its host file and lanes to cc for cc's four reads; then ic's one ask for the two-worker arms, granted after a read of its driver, an idle check and a start notice to gyges-sysadm. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md); the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-12.md. (edited)
 
 ## TODO
 
