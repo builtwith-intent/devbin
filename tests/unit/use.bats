@@ -913,7 +913,7 @@ versioned() {
 }
 
 @test "the contract says use brew refuses, removing nothing, when no brew-managed copy would answer (T5, 0235)" {
-  local refusal="\`use brew\` refuses, removing nothing, when no brew-managed copy would answer once the links are gone (the formula is not installed, its keg is not linked, or another copy comes first on PATH): it names each link it would have removed and the tree that link serves, why no Homebrew copy would answer, and the tool's own remedy (install or link the formula, or stay on dev or opt)."
+  local refusal="\`use brew\` refuses, removing nothing, when no brew-managed copy would answer once the links are gone (the formula is not installed, its keg is not linked, another copy comes first on PATH, Homebrew's bin is not on PATH, Homebrew's copy will not run, or Homebrew's link reaches the keg only through a link that \`use brew\` would remove): it names each link it would have removed and the tree that link serves, why no Homebrew copy would answer, and the tool's own remedy (install or link the formula, or stay on dev or opt)."
   grep -qF -- "$refusal" "$DEVBIN_HOME/docs/dev-opt-brew.md" || fail "T5 does not carry use brew's refusal (0235)"
 }
 
