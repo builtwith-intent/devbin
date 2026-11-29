@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id576a6256b9b2fb5",
+  "origin": "01M8MECY4K5FCWGCV15ATGFT9X",
+  "realised": true,
+  "slug": "the-vendored-runtime-s-place-bin-devbin-lib-has",
+  "title": "The vendored runtime's place, bin/.devbin/lib, has no constant in lib/",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe literal is at lib/helpers:4709-4710 and 4740, lib/install:397, 406, 523, 552 and 569-571, lib/cmd/doctor:479 and lib/cmd/new:163. `devbin_lib_dir`'s comment \"Everything else asks here\" (lib/helpers:4705-4706) is false for these. Issue I7ebd0a6 is the same concern for fleet's copies, with the same home.\n\n## What fixes it\n\n`DEVBIN_LIB_REL` beside `DEVBIN_MANIFEST_REL` (lib/helpers:4762), read at each place. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

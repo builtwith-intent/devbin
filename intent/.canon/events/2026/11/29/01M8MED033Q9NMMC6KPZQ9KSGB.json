@@ -1,0 +1,15 @@
+{
+  "id": "01M8MED033Q9NMMC6KPZQ9KSGB",
+  "ts": "2026-11-29T20:02:04.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3986c9befc75e14d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Some macos keys and defaults sit outside _DEVBIN_MACOS_SCHEMA"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ibcc0870a4fcfe3f2",
+  "origin": "01M8MED1MRFG8WJCPQC7HB5B4N",
+  "realised": true,
+  "slug": "the-two-values-of-formula-mode-are-checked-in-tw",
+  "title": "The two values of formula.mode are checked in two places",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/config:2137-2138 (validation) and lib/cmd/formula:336-365 each check `formula.mode` against its two values.\n\n## What fixes it\n\nThe schema's row holds the values, and formula reads them from it. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

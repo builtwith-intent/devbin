@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECW50PDJ10CXQNNXC3NT4",
+  "ts": "2026-11-29T20:02:00.484Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifed08fd71fb38e4c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Rendering a dotted key as nested YAML is written twice in infra init"
+  }
+}

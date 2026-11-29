@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iaec446980998c0fb",
+  "origin": "01M8MED2ANVCW70TWJCDZ41VVV",
+  "realised": true,
+  "slug": "the-yaml-subset-s-refusals-are-in-the-code-and-i",
+  "title": "The YAML subset's refusals are in the code and in two docs, and both docs miss one",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/config:20-26 states the subset's refusals, and lib/config.reference.yaml:11-14 and docs/configuration.md:15-22 restate them. Neither doc says that a key nested under a key that has a value is refused (lib/config:26, issue 0143).\n\n## What fixes it\n\nThe docs gain the missing refusal, and a documentation.bats arm holds each doc's list to the code's. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

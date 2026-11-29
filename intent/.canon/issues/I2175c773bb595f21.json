@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I2175c773bb595f21",
+  "origin": "01M8MED15T4FB39CWF331KEN93",
+  "realised": true,
+  "slug": "the-gate-commands-usage-line-is-printed-in-two-p",
+  "title": "The gate commands' usage line is printed in two places",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`gate_usage_line` (lib/builtins:410, \"THE ONE STATEMENT\") prints `usage: <invoke> <cmd> <opts|all>`, and `run_command` prints it again (lib/resolve:1698-1700).\n\n## What fixes it\n\n`run_command` calls `gate_usage_line`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

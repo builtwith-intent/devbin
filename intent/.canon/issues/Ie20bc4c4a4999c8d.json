@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie20bc4c4a4999c8d",
+  "origin": "01M8MECVFNESBSKXWYM58FCSFZ",
+  "realised": true,
+  "slug": "the-dmarc-report-s-container-magic-bytes-are-wri",
+  "title": "The DMARC report's container magic bytes are written twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_dmarc_unpack` (lib/cmd/infra.d/mail.d/dmarc:112-114) and `_dmarc_is_report` (:511-513) each hold the leading bytes of a report container (504b zip, 1f8b gzip). A format added to the unpacker only makes `parse_dir` skip it as \"not a report\".\n\n## What fixes it\n\nOne function that both call. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

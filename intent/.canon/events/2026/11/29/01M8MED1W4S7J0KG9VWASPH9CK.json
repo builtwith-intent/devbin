@@ -1,0 +1,15 @@
+{
+  "id": "01M8MED1W4S7J0KG9VWASPH9CK",
+  "ts": "2026-11-29T20:02:06.345Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic30218eea611ae54"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "macos composes its own path reader beside cfg_macos_path"
+  }
+}

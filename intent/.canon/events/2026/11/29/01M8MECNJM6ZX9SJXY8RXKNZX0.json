@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECNJM6ZX9SJXY8RXKNZX0",
+  "ts": "2026-11-29T20:01:53.753Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I985f69adcf6dd10a"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "lib/cmd/devbin prints its own version line and spells the manifest path, beside devbin_tree_line and manifest_path"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ifa9b1af977c7d139",
+  "origin": "01M8MECJZA0KN6SVT27A1J3ZCG",
+  "realised": true,
+  "slug": "the-dispatcher-s-own-words-are-listed-in-bin-dev",
+  "title": "The dispatcher's own words are listed in bin/devbin and again in help's Global block",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nbin/devbin:668-681 handles `help`, `-h`, `--help`, `-v` and `--version`, and help's Global block lists them again (lib/help:555-558). docs/authoring-commands.md:297 says of help that there is no list to maintain.\n\n## What fixes it\n\nOne table of the dispatcher's words and their summaries in lib/resolve, read by the dispatcher and by `print_help`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECM22A82ZB6BXDM6MDNR7",
+  "ts": "2026-11-29T20:01:52.198Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I4168a90c6e002001"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The scaffolded handler writes its own stub refusal beside not_yet"
+  }
+}

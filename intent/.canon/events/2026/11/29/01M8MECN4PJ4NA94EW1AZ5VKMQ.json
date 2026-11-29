@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECN4PJ4NA94EW1AZ5VKMQ",
+  "ts": "2026-11-29T20:01:53.306Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id7232c1e0ba2a3cf"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The project config's path is written as a literal at each use"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id4d1667002d9febe",
+  "origin": "01M8MECVXP32RWR3W3CSD72DZK",
+  "realised": true,
+  "slug": "two-rrset-forms-are-compared-in-infra-and-only-c",
+  "title": "Two RRset forms are compared in infra, and only CNAME folds case",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_ic_rdata_set` (lib/infra.check:263-267) sorts and lowercases a CNAME's name and drops its root dot. `infra_mx_form` (lib/infra.dns:508-510) sorts, with names as printed. An MX host is a name too, but its case is not folded, so two domains whose MX records differ only in case read as two forms: `check` reports DRIFT, and init's census shows two values.\n\n## What fixes it\n\nOne type-aware normaliser in lib/infra.dns that both call. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

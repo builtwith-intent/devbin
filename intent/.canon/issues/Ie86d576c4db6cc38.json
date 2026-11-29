@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie86d576c4db6cc38",
+  "origin": "01M8MECZE41D2KJV0TFGJW6NH8",
+  "realised": true,
+  "slug": "the-names-of-cargo-s-config-file-config-and-conf",
+  "title": "The names of cargo's config file, config and config.toml, are written in several places",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nOnly `cargo_config_file` (lib/helpers:2156-2163) holds which one cargo reads. The pair is written again at lib/helpers:2258-2259, 2390 and 2408, and at lib/cmd/check:833, 1040 and 1043.\n\n## What fixes it\n\nOne list beside `cargo_config_file`, read at each place. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

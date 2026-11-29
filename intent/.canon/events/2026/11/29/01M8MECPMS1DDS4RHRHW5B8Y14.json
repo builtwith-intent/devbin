@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECPMS1DDS4RHRHW5B8Y14",
+  "ts": "2026-11-29T20:01:54.845Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iac42b66786487465"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "lib/tool removes the files a publish no longer ships without the case-twin guard"
+  }
+}

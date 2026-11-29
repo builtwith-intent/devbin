@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECWSTHKV9W1TXS9Y6KPFK",
+  "ts": "2026-11-29T20:02:01.151Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia64b798bed37fce2"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "is_cache_tool matches a substring, so a two-word value passes as a cache tool"
+  }
+}

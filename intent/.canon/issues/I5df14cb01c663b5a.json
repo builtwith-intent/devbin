@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5df14cb01c663b5a",
+  "origin": "01M8MED23KVSNATZ3HPEET1GFB",
+  "realised": true,
+  "slug": "the-functions-cfg-validate-needs-are-listed-twic",
+  "title": "The functions cfg_validate needs are listed twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe `declare -F` chain at lib/config:2082-2087 and the message at :2088 each list the functions `cfg_validate` needs.\n\n## What fixes it\n\nOne list, read by the check and by the message. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

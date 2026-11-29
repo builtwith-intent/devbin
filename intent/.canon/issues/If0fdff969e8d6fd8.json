@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "If0fdff969e8d6fd8",
+  "origin": "01M8MECJRKZ0EVSQBMPZ2SG843",
+  "realised": true,
+  "slug": "help-s-own-arguments-are-parsed-twice-for-a-proj",
+  "title": "help's own arguments are parsed twice, for a project and for an install",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`help_main` (lib/help:801-856) and `install_help` (lib/help:748-762) each parse `-h`, `--help`, `--why`, `why` and topics. The comment at :744-747 says an install's forms are a project's help's.\n\n## What fixes it\n\nOne parser in lib/help that both call; for an install it sees no declared shared option. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

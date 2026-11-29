@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5771f890daecccd9",
+  "origin": "01M8MECXFBWSN3CSBQ4N08MS6M",
+  "realised": true,
+  "slug": "whether-a-path-is-at-or-below-the-project-root-i",
+  "title": "Whether a path is at or below the project root is asked three ways, one by text",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`cargo_tree_outside_why` (lib/helpers:2031-2035) walks the ancestors with `-ef`; the snapshot at lib/cmd/release:5439-5446 has the same loop again; `scratch_outside` (lib/helpers:3095-3100) compares a text prefix of two `pwd -P` spellings, which keep the typed case (:738-742). So on APFS a TMPDIR inside the project, typed in another case, passes. lib/cmd/release:5426-5430 rejects a text compare for this reason.\n\n## What fixes it\n\nOne helper in lib/helpers, built on `cargo_place` and the `-ef` loop. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

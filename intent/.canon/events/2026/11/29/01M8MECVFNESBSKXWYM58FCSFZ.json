@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECVFNESBSKXWYM58FCSFZ",
+  "ts": "2026-11-29T20:01:59.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie20bc4c4a4999c8d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The DMARC report's container magic bytes are written twice"
+  }
+}

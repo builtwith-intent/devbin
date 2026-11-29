@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ia20e8562be9c70be",
+  "origin": "01M8MECR4QMMDYSAW452HHSRFV",
+  "realised": true,
+  "slug": "install-s-vendor-mode-repeats-publish-install-s",
+  "title": "install's VENDOR mode repeats publish_install's copy loop",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nThe VENDOR loop (lib/cmd/install:449-485) lists the files, checks they can be read, copies each, counts them and removes what the source stopped shipping, as `publish_install` does (lib/install:304-331). The reason at lib/cmd/install:439-440, that VENDOR writes a project half an install never gets, does not hold: the project half is written after the loop (:495-509). The two differ only in which files may be removed and in the manifest's kind. The \"removed ... (devbin no longer ships it)\" line is printed in three places (lib/install:498; lib/cmd/install:446, 484).\n\n## What fixes it\n\n`publish_install`, taking the removable set and the manifest's kind as arguments. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

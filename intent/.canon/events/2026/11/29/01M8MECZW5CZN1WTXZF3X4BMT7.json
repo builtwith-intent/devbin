@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECZW5CZN1WTXZF3X4BMT7",
+  "ts": "2026-11-29T20:02:04.298Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ib61203f7b28678b7"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The boolean and command-line classifiers each miss a release key that is judged elsewhere"
+  }
+}

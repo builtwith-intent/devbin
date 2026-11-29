@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I4cb7845e13f91941",
+  "origin": "01M8MECJHM85BFHR9T0QDRG02Y",
+  "realised": true,
+  "slug": "the-path-shown-for-a-project-handler-is-rendered",
+  "title": "The path shown for a project handler is rendered in several ways",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- `command_origin` (lib/help:274-275) builds `devbin_dir_shown` plus `/cmd/<cmd>`, or the raw config value for a mapped handler.\n- `option_origin` (lib/help:315-319) and `nonexec_handler_hint` (lib/resolve:501-502) strip `\"$PROJECT_ROOT\"/` inline, without the empty-root guard that `devbin_dir_shown` keeps (lib/resolve:430-438).\n- `howto_rel` (lib/cmd/howto:188-193) is a third copy.\n\n`help --why` shows a mapped `ls` as `project handler myls (mapped)` on its own line and as `project handler bin/.devbin/cmd/myls` on each option's line.\n\n## What fixes it\n\nOne `path_shown <path>` in lib/resolve (`devbin_dir_shown` made general), and one handler-origin renderer in lib/help. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECP7BTR68MDXR07ABSPY8",
+  "ts": "2026-11-29T20:01:54.416Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I4126128f5f06c579"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "T5's switch over a link set has its command layer twice, for devbin in lib/cmd/use and for a tool in lib/tool"
+  }
+}

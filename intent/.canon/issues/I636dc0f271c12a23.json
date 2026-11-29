@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I636dc0f271c12a23",
+  "origin": "01M8MECX191VDBNNM5JSDWQ3P7",
+  "realised": true,
+  "slug": "the-sentence-for-a-declared-command-line-with-no",
+  "title": "The sentence for a declared command line with no words is written twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`warn_no_words` (lib/helpers:595) prints it, and lib/helpers:592-594 says a caller that may not glob says it through `has_words` and this. `cfg_validate` is that caller, and it writes the sentence again in its own frame (lib/config:2150-2152).\n\n## What fixes it\n\n`warn_no_words`, or one sentence function that both print. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

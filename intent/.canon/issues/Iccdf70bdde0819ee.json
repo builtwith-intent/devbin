@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iccdf70bdde0819ee",
+  "origin": "01M8MECYSMQCE3Z2K7N54AXBG9",
+  "realised": true,
+  "slug": "the-keg-that-holds-a-libexec-root-is-worked-out",
+  "title": "The keg that holds a libexec root is worked out inline beside brew_keg_root",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`brew_keg_root` (lib/helpers:5384-5386) gives it, as part of the layout's one spelling (:5372). lib/helpers:5491 and :6168 strip `/libexec` inline.\n\n## What fixes it\n\nBoth call `brew_keg_root`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

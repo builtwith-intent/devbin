@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECYJP7HS1FWZWGAVS5KC9",
+  "ts": "2026-11-29T20:02:02.971Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If35d505962e91efd"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Whether a directory holds cargo's .rustc_info.json is tested twice, and only one copy refuses a link"
+  }
+}

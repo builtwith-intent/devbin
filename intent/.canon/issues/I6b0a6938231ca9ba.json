@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I6b0a6938231ca9ba",
+  "origin": "01M8MECZN77MYRZ2AJGPNTTNDS",
+  "realised": true,
+  "slug": "two-rules-decide-when-home-can-start-a-path",
+  "title": "Two rules decide when HOME can start a path",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/helpers:5180-5182, 5199-5201, 5341-5346 and 5810-5812 use HOME when it is not empty; 5236-5239, 5263-5271 and 5313-5314 use it only when it is absolute. `install.prefix` goes through `home_expand` (lib/install:153), and macos paths through `path_expand` (lib/config:940). With a relative HOME, `~/x` gives a relative path in one and a refusal in the other.\n\n## What fixes it\n\n`home_expand`, with `path_expand`'s absolute rule. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

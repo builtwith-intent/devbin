@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I77680a5c8c9117ac",
+  "origin": "01M8MECT357D72K2HABG5AE5XE",
+  "realised": true,
+  "slug": "four-places-parse-a-sha256-name-line-in-differen",
+  "title": "Four places parse a \"<sha256>  <name>\" line, in different ways",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`cache_entry_verifies` (lib/cmd/cache:275) also accepts ` *`; `sums_problem` (lib/cmd/formula:537) and `release_sums_agree` (lib/release.steps:2107) accept two spaces only; the manifest's awk in `_two_space_to_tab` (lib/install:1175) splits on any space. `_two_space_to_tab` says it is the one implementation for `sha256_files`' output, but cache reads that output with its own regex.\n\n## What fixes it\n\nOne parser in lib/helpers beside `sha256_run`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

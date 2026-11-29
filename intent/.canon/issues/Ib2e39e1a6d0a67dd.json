@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ib2e39e1a6d0a67dd",
+  "origin": "01M8MECX8CH6D4ZHSP769PMB8W",
+  "realised": true,
+  "slug": "where-a-path-lands-when-its-tail-does-not-exist",
+  "title": "Where a path lands when its tail does not exist yet is worked out four ways",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`cargo_place` (lib/helpers:2060-2090), `_gate_out_ignore_file` (lib/runlog:2242-2256), `_fullcycle_link_in_tree` (lib/cmd/fullcycle:426-450) and `cache_root_problem`'s nearest existing ancestor (lib/helpers:3910-3913) each step up a path. They differ: runlog and fullcycle climb while `! -d`, so a file or a dangling link in the way reads as absent; fullcycle refuses `..` and keeps `.`, and `cargo_place` refuses both. lib/helpers:2093 says `_path_parent` is the one step every walk up a path takes (issue 0150).\n\n## What fixes it\n\n`cargo_place` under a neutral name, with `_path_parent` as its step. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

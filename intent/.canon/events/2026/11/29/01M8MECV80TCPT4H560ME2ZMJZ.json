@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECV80TCPT4H560ME2ZMJZ",
+  "ts": "2026-11-29T20:01:59.556Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I8bff6c27366f4417"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Each built-in handler loads the project config and handles a failed load its own way"
+  }
+}

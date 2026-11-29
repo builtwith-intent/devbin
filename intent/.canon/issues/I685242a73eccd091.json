@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I685242a73eccd091",
+  "origin": "01M8MECMG8BYAQSBGPAMJR6SHN",
+  "realised": true,
+  "slug": "framework-option-names-are-kept-twice-in-lib-res",
+  "title": "Framework option names are kept twice in lib/resolve",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_DEVBIN_FRAMEWORK_OPTIONS` (lib/resolve:1973) lists the names, and the case in `framework_option_summary` (:2097-2106) lists them again. A new member with no case arm prints an empty summary, with no warning.\n\n## What fixes it\n\nA summary field in `_DEVBIN_FRAMEWORK_OPTIONS`, as the catalogue rows carry theirs. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

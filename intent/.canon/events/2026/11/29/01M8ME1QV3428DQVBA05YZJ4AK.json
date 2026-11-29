@@ -1,0 +1,15 @@
+{
+  "id": "01M8ME1QV3428DQVBA05YZJ4AK",
+  "ts": "2026-11-29T19:55:55.623Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic191a5861a1f546a"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "devbin's core docs state things its code no longer does, at 0.1.37"
+  }
+}

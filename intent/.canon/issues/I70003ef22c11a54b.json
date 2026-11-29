@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I70003ef22c11a54b",
+  "origin": "01M8MED1D2HWN6Q3AJNS3KTCQ9",
+  "realised": true,
+  "slug": "the-name-devbin-active-cmd-is-built-in-two-place",
+  "title": "The name DEVBIN_ACTIVE_<CMD> is built in two places",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nbin/devbin:741 and lib/builtins:395 each build the variable's name from the command.\n\n## What fixes it\n\nOne function in lib/builtins that gives the name, called by both. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

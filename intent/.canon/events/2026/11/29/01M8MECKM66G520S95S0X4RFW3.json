@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECKM66G520S95S0X4RFW3",
+  "ts": "2026-11-29T20:01:51.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ide32a80e1f8ec39c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Three predicates are written inline at several places in lib/resolve"
+  }
+}

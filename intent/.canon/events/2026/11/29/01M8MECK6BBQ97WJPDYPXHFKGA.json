@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECK6BBQ97WJPDYPXHFKGA",
+  "ts": "2026-11-29T20:01:51.312Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I0a1b656283cc4e91"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A command's active options and its all row are rendered twice in lib/help"
+  }
+}

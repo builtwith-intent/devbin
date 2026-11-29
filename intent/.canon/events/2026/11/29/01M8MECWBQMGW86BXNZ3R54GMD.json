@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECWBQMGW86BXNZ3R54GMD",
+  "ts": "2026-11-29T20:02:00.700Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic64d464adca7ec11"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "fullcycle's message and page restate the trees cargo_walk prunes"
+  }
+}

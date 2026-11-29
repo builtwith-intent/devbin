@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECRJAQRWJREZ9RY32RPH3",
+  "ts": "2026-11-29T20:01:56.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic2d363dc3818ec70"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "doctor's note says a row fails an unreadable project file, but no row does"
+  }
+}

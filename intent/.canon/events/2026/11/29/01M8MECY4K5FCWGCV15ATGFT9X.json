@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECY4K5FCWGCV15ATGFT9X",
+  "ts": "2026-11-29T20:02:02.520Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id576a6256b9b2fb5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The vendored runtime's place, bin/.devbin/lib, has no constant in lib/"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ifa79c59072f9c425",
+  "origin": "01M8MED0QT5ZW9ZJ78A2F913Y4",
+  "realised": true,
+  "slug": "the-schema-table-reader-and-its-shape-check-are",
+  "title": "The schema-table reader and its shape check are written three times in lib/config",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_cfg_release_row` (lib/config:668-678), `_cfg_macos_row` (:903-913) and `_cfg_formula_row` (:1184-1194) are one reader. The shape refusal is also written three times: `_cfg_release_shape_is` (:704-714), `cfg_formula_get` (:1201-1204) and `cfg_formula_list` (:1212-1215).\n\n## What fixes it\n\nOne `_cfg_table_row <table> <key>` and one shape check, called by the three blocks' getters. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

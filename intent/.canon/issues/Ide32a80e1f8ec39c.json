@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ide32a80e1f8ec39c",
+  "origin": "01M8MECKM66G520S95S0X4RFW3",
+  "realised": true,
+  "slug": "three-predicates-are-written-inline-at-several-p",
+  "title": "Three predicates are written inline at several places in lib/resolve",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- An option switched off (`enabled: false`): lib/resolve:213, :391, :484.\n- A command switched off: :516, :737.\n- A command that has option candidates: :598, :760, which `command_option_candidates` (:626, \"THE ONE ENUMERATION\") already answers.\n\n## What fixes it\n\n`option_switched_off` and `command_switched_off` beside `option_declared`, and `[ -n \"$(command_option_candidates \"$cmd\")\" ]` for the third. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I985f69adcf6dd10a",
+  "origin": "01M8MECNJM6ZX9SJXY8RXKNZX0",
+  "realised": true,
+  "slug": "lib-cmd-devbin-prints-its-own-version-line-and-s",
+  "title": "lib/cmd/devbin prints its own version line and spells the manifest path, beside devbin_tree_line and manifest_path",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- `runtime_version`, `runtime_identity` and `show_version` (lib/cmd/devbin:46-108) print `devbin devbin --version`. `devbin_tree_line` (lib/helpers:4934-4956) prints T4's line, which `--version` prints through `version_identity`. In devbin's checkout the two verbs print `devbin V (dev, <sha12>)` and `devbin V (<40-hex sha>)`. lib/helpers:4170-4171 says no third site prints such a line.\n- lib/cmd/devbin:93-94 tests the literal `\"${DEVBIN_DIR}/manifest.sha256\"`, where :50 asks `manifest_path`, which reads `DEVBIN_MANIFEST_REL` (lib/helpers:4762, 4772). This breaks the contract's T3 line 45, that devbin holds its own manifest path once in its code.\n\n## What fixes it\n\n`devbin_tree_line`, or `install_line` over a consumer's manifest, for the line; `manifest_path` for the path. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

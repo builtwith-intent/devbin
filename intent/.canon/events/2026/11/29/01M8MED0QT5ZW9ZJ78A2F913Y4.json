@@ -1,0 +1,15 @@
+{
+  "id": "01M8MED0QT5ZW9ZJ78A2F913Y4",
+  "ts": "2026-11-29T20:02:05.183Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifa79c59072f9c425"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The schema-table reader and its shape check are written three times in lib/config"
+  }
+}

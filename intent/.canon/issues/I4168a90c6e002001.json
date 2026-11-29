@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I4168a90c6e002001",
+  "origin": "01M8MECM22A82ZB6BXDM6MDNR7",
+  "realised": true,
+  "slug": "the-scaffolded-handler-writes-its-own-stub-refus",
+  "title": "The scaffolded handler writes its own stub refusal beside not_yet",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/tmpl/handler:52-60 prints \"not implemented yet\" and returns 3. lib/helpers:281-296 has `not_yet` and `report_not_yet`, which lib/resolve:1858-1861 names as the refusal project handlers use for their unbuilt verbs. Each scaffolded handler carries its own copy of the stub contract.\n\n## What fixes it\n\nThe template calls `not_yet`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

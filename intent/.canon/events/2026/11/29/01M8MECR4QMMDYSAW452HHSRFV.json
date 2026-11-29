@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECR4QMMDYSAW452HHSRFV",
+  "ts": "2026-11-29T20:01:56.379Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia20e8562be9c70be"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "install's VENDOR mode repeats publish_install's copy loop"
+  }
+}

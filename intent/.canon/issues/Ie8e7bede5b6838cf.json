@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie8e7bede5b6838cf",
+  "origin": "01M8MECM9A9EVTEZCPTRAR28BX",
+  "realised": true,
+  "slug": "the-is-not-available-here-refusal-is-written-in",
+  "title": "The \"is not available here\" refusal is written in several files",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nFor a command: lib/help:675, bin/devbin:815 and :817, and lib/cmd/dormancy:118. For an option: bin/devbin:906. For a flag: lib/resolve:2225, whose comment (:2208-2213) asks for one wording.\n\n## What fixes it\n\nOne printer in lib/resolve beside `language_absence_reason` (:449-452). Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

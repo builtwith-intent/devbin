@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie1a6b383e219da15",
+  "origin": "01M8MECSN3EW0JX1WE3T466PF9",
+  "realised": true,
+  "slug": "the-release-seal-s-cache-line-is-written-in-one",
+  "title": "The RELEASE seal's cache line is written in one file and parsed in another",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`legs_cache_lines` (lib/cmd/release:1964) writes `devbin| cache<TAB><artefact><TAB><key>`, and `cache_seal_keys` (lib/cmd/cache:504) parses it. The tag is at lib/runlog:71. The reader's awk takes any field that ends in \"cache\" and does not use `_DEVBIN_INVOKE_TAG`, as runlog's own readers do (lib/runlog:663, 737). If the writer changes, `cache gc` can remove keys that a release names.\n\n## What fixes it\n\nThe writer and the reader side by side in lib/runlog. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

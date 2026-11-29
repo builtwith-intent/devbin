@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECZ0GSBC7EXHXZE2CNR8Y",
+  "ts": "2026-11-29T20:02:03.412Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ief33ca54e2872767"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Squeezing a path's slashes is written twice in lib/helpers"
+  }
+}

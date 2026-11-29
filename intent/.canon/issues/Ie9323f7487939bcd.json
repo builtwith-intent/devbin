@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie9323f7487939bcd",
+  "origin": "01M8MECYBN2XKB41NWA6WJXB6F",
+  "realised": true,
+  "slug": "tool-link-shadow-finds-the-command-path-runs-wit",
+  "title": "tool_link_shadow finds the command PATH runs with type -P alone, beside path_hit",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`path_hit` (lib/helpers:5555-5565) runs `type -P` and then tests `-x` (issue 0249). `tool_link_shadow` (:6047-6054) runs `type -P` alone. When no devbin on PATH is executable, `type -P` prints one that is not: `path_hit` refuses it, and the shadow check names it.\n\n## What fixes it\n\n`tool_link_shadow` calls `path_hit`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

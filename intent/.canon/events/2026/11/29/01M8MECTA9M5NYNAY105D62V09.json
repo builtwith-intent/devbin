@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECTA9M5NYNAY105D62V09",
+  "ts": "2026-11-29T20:01:58.606Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If2b6e1be6254735a"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "doctor tests whether a T4 line names a commit with its own glob, beside tool_line_parse"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECTRVDV2N1S46RNG7A0FT",
+  "ts": "2026-11-29T20:01:59.073Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id9803f71f12ad53c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Loading and validating an infra profile is written three times"
+  }
+}

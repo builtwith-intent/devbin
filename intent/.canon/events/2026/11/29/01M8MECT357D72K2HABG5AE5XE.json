@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECT357D72K2HABG5AE5XE",
+  "ts": "2026-11-29T20:01:58.377Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I77680a5c8c9117ac"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Four places parse a \"<sha256>  <name>\" line, in different ways"
+  }
+}

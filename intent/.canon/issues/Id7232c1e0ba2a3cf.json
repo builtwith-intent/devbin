@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id7232c1e0ba2a3cf",
+  "origin": "01M8MECN4PJ4NA94EW1AZ5VKMQ",
+  "realised": true,
+  "slug": "the-project-config-s-path-is-written-as-a-litera",
+  "title": "The project config's path is written as a literal at each use",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`\"$(devbin_dir_shown)/config.yaml\"` is at lib/resolve:392, 410, 451, 517, 547, 567, 604, 608, 1298 and 1329, and lib/help:548. With the `$DEVBIN_DIR/config.yaml` form it is 64 lines in 16 files under lib/ and bin/devbin.\n\n## What fixes it\n\nOne config path, and one `config_shown` helper, in lib/helpers. Size M.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

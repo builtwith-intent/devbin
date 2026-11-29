@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iaacd0f6619342b46",
+  "origin": "01M8MECTHEWJB5D3AWJ97AX2HC",
+  "realised": true,
+  "slug": "a-profile-s-domains-are-walked-in-three-places-b",
+  "title": "A profile's domains are walked in three places, beside infra_domain_pairs",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`infra_domain_pairs` (lib/infra:201-208) says it is the one place that knows how a profile spells its domains (lib/infra:189-196). `infra_validate_profile` (:291-292) and `infra show` (lib/cmd/infra:133-134) each walk `cfg_list domains` and `domains.<h>.name` themselves.\n\n## What fixes it\n\nBoth call `infra_domain_pairs`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECSW34CRPFRQ0M7H1QCT4",
+  "ts": "2026-11-29T20:01:58.152Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia243bed4a54194d5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A directory's size is read from du in four places, each handling a partial read its own way"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECJZA0KN6SVT27A1J3ZCG",
+  "ts": "2026-11-29T20:01:51.087Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifa9b1af977c7d139"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The dispatcher's own words are listed in bin/devbin and again in help's Global block"
+  }
+}

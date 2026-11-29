@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECS76Y7JY8H29BSGRTHXM",
+  "ts": "2026-11-29T20:01:57.482Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I234e19f2ab21bae2"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Whether an input path has an object at a commit is asked twice, by cache and by doctor"
+  }
+}

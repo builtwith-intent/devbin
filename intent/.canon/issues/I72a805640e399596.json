@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I72a805640e399596",
+  "origin": "01M8MECSE2EAKBBP97QBDM1428",
+  "realised": true,
+  "slug": "the-cache-root-and-a-project-s-directory-under-i",
+  "title": "The cache root and a project's directory under it are computed in several places",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n- `cache_root` and `cache_project` (lib/cmd/cache:168-176, 185-191) use project.name and refuse an empty name, `.`, `..` or a name with `/`.\n- `check_cache` (lib/cmd/doctor:1521-1526) works it out again.\n- The release's `gates_cache_dir` (lib/cmd/release:695-717) uses `legs_project_name` (:1275-1279), which falls back to the root's basename, and tests \"absolute\" itself, not through `cache_root_problem`.\n\nAll three split `cache_root_resolved`'s `<root><TAB><how>` line themselves.\n\n## What fixes it\n\nOne function beside `cache_root_resolved` in lib/helpers that gives the checked root and the project's directory, with one rule for the name. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

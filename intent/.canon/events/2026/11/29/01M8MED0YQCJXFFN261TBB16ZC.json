@@ -1,0 +1,15 @@
+{
+  "id": "01M8MED0YQCJXFFN261TBB16ZC",
+  "ts": "2026-11-29T20:02:05.404Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I6e77787b9db6d697"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Lists in the code that the two config docs restate, with no test to hold them"
+  }
+}

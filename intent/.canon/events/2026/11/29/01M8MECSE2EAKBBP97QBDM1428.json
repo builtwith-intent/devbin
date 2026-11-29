@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECSE2EAKBBP97QBDM1428",
+  "ts": "2026-11-29T20:01:57.703Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I72a805640e399596"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The cache root and a project's directory under it are computed in several places"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECZ7AVZZ8Q9FHW4JZHGGJ",
+  "ts": "2026-11-29T20:02:03.630Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iaf9c9960cbf6a95b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A remote url is split into host and path twice"
+  }
+}

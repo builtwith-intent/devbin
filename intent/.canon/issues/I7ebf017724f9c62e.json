@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7ebf017724f9c62e",
+  "origin": "01M8MECRSFSJDH53MQRMP4426A",
+  "realised": true,
+  "slug": "doctor-checks-and-counts-the-bin-devbin-launcher",
+  "title": "doctor checks and counts the bin/devbin launcher twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`check_dispatcher` (lib/cmd/doctor:64-77) and the launcher row of `check_symlinks` (:824-829) each ask whether `bin/devbin` is there and executable, so a bad launcher fails two rows with two remedies.\n\n## What fixes it\n\n`check_dispatcher` holds it; `check_symlinks` keeps only the aliases. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

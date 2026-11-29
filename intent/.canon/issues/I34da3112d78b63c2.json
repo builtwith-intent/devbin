@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I34da3112d78b63c2",
+  "origin": "01M8MECHWMRT5G2EKHQF681TKT",
+  "realised": true,
+  "slug": "the-gate-command-list-leaves-out-deps-so-deps-mi",
+  "title": "The gate-command list leaves out deps, so deps misses the gate commands' handling",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`is_gate_command` (lib/builtins:375-380) lists six gate commands by hand: check, clean, db, docs, fmt and test. Seven handlers drive `run_builtin_gate`: those six and lib/cmd/deps:19, which came with the deps verb in 0.1.37. These are also the seven commands with option rows in the catalogue. The list is read at bin/devbin:740 and :886, lib/resolve:1011 and lib/builtins:394. docs/configuration.md:599 and docs/authoring-commands.md:101 repeat the six.\n\n## What it costs\n\n- The dispatcher exports no `DEVBIN_ACTIVE_DEPS`, so a bare `deps` and its unknown-option refusal list every catalogue option, active or not (issue 0007's defect).\n- The dispatcher does not answer `deps <option> --help`, so `run_builtin_gate` hands `--help` to `cargo fetch --locked` or `mix deps.get` as a sealed run (issue 0356's defect).\n\n## What fixes it\n\nDerive the set from the catalogue's option rows, as `_DEVBIN_BUILTIN_COMMANDS` is derived (lib/builtins:158-165), and add a builtins.bats arm that holds every caller of `run_builtin_gate` in lib/cmd to it. The two docs then name deps. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

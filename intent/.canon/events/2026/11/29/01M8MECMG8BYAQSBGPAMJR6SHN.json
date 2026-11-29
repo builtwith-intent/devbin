@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECMG8BYAQSBGPAMJR6SHN",
+  "ts": "2026-11-29T20:01:52.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I685242a73eccd091"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Framework option names are kept twice in lib/resolve"
+  }
+}

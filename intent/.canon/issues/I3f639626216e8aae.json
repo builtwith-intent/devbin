@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I3f639626216e8aae",
+  "origin": "01M8MECRBEXV2XG9XKPPVFMK78",
+  "realised": true,
+  "slug": "doctor-checks-the-cache-root-only-with-a-build-b",
+  "title": "doctor checks the cache root only with a build: block, but an unusable root refuses a cut",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/cmd/doctor:1514-1517 says an unusable registry costs a build and nothing else, and that there is no row without a `build:` block. Since issue 0335, every `release gates` run, a cut's included, resolves the root through `gates_cache_dir` to make `<root>/<project>/.gate-cache`, with or without a `build:` block (lib/cmd/release:691-722), and refuses the gates when it cannot (:772-774). So an unusable root stops a cut, and in a release project with no `build:` block doctor says nothing about it.\n\n## What fixes it\n\ndoctor checks the root where release is enabled, and fails it, since a cut refuses; the comment then says why. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

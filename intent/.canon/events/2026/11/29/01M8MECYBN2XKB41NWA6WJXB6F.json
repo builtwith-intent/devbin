@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECYBN2XKB41NWA6WJXB6F",
+  "ts": "2026-11-29T20:02:02.745Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie9323f7487939bcd"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "tool_link_shadow finds the command PATH runs with type -P alone, beside path_hit"
+  }
+}

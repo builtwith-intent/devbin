@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0a1b656283cc4e91",
+  "origin": "01M8MECK6BBQ97WJPDYPXHFKGA",
+  "realised": true,
+  "slug": "a-command-s-active-options-and-its-all-row-are-r",
+  "title": "A command's active options and its all row are rendered twice in lib/help",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_print_command` (lib/help:376-389) and `print_topic`'s generated answer (lib/help:709-718) make the same `opt_meta` calls and print the same literal, `every option above, one pass`.\n\n## What fixes it\n\nOne `_print_options <command> <indent>` in lib/help. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

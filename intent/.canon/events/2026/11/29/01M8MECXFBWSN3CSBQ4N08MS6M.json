@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECXFBWSN3CSBQ4N08MS6M",
+  "ts": "2026-11-29T20:02:01.840Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I5771f890daecccd9"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Whether a path is at or below the project root is asked three ways, one by text"
+  }
+}

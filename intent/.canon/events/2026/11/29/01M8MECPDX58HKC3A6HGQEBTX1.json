@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECPDX58HKC3A6HGQEBTX1",
+  "ts": "2026-11-29T20:01:54.626Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ied21981e9affe29a"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "lib/tool parses a manifest's body with its own awk, beside tool_manifest_entries"
+  }
+}

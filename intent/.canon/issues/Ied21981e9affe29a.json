@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ied21981e9affe29a",
+  "origin": "01M8MECPDX58HKC3A6HGQEBTX1",
+  "realised": true,
+  "slug": "lib-tool-parses-a-manifest-s-body-with-its-own-a",
+  "title": "lib/tool parses a manifest's body with its own awk, beside tool_manifest_entries",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/tool:472 reads a manifest's body inline. `tool_manifest_entries` and `_two_space_to_tab` (lib/install:1092-1104, 1175-1177) do this already, and lib/install:1281-1283 calls them the one parser. The two give different paths for a name that holds two spaces in a row, and the inline copy reports no unreadable manifest.\n\n## What fixes it\n\nlib/tool calls `tool_manifest_entries`; it already needs lib/install (lib/tool:135). Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECV0GAW4T3H89N1VH5HT7",
+  "ts": "2026-11-29T20:01:59.316Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I1f0071317989b602"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "\"One FQDN, one entry\" is checked three ways, and only init folds case"
+  }
+}

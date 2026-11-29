@@ -1,0 +1,15 @@
+{
+  "id": "01M8MECJAQWTCGG5JVD2CQQM3F",
+  "ts": "2026-11-29T20:01:50.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iaa13da511134cb32"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Three predicates decide which files in bin/.devbin/cmd are commands, and they disagree"
+  }
+}

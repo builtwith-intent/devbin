@@ -1,0 +1,15 @@
+{
+  "id": "01M8MED1D2HWN6Q3AJNS3KTCQ9",
+  "ts": "2026-11-29T20:02:05.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I70003ef22c11a54b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The name DEVBIN_ACTIVE_<CMD> is built in two places"
+  }
+}

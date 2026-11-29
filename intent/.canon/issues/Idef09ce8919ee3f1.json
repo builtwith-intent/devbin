@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Idef09ce8919ee3f1",
+  "origin": "01M8MECXXJNKPTBQ1018TKGFZN",
+  "realised": true,
+  "slug": "two-messages-name-devbin-s-guides-under-the-read",
+  "title": "Two messages name devbin's guides under the reader's directory, beside devbin_docs_place",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`devbin_docs_place` (lib/helpers:5699-5740) says every message naming a guide asks it (:5695-5696). lib/cmd/release:5393 and lib/cmd/formula:844 name `docs/configuration.md` and `docs/dev-opt-brew.md` directly, under the reader's directory, which a consumer or a brew user cannot open.\n\n## What fixes it\n\nBoth messages ask `devbin_docs_place`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

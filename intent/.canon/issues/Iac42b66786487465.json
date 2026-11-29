@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Iac42b66786487465",
+  "origin": "01M8MECPMS1DDS4RHRHW5B8Y14",
+  "realised": true,
+  "slug": "lib-tool-removes-the-files-a-publish-no-longer-s",
+  "title": "lib/tool removes the files a publish no longer ships without the case-twin guard",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\nlib/tool:485-497 removes the files a tool's new publish no longer ships, beside `remove_unshipped` (lib/install:391-412). The lib/tool copy has no case-twin guard (`keep_case_twin`, lib/install:1462-1481; issues 0123 and 0140). On a disk that folds case, a case-only rename in a tool's set passes the existence test at lib/tool:489 for the file just copied, so the publish deletes that file and leaves it out of the manifest.\n\n## What fixes it\n\n`remove_unshipped`, with the scope as a parameter. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}

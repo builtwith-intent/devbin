@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I20c47e193a3ef614",
+  "origin": "01M8MECQXN37SY4PTTK5BT33CY",
+  "realised": true,
+  "slug": "a-tool-s-runtime-set-is-read-from-its-declaratio",
+  "title": "A tool's runtime set is read from its declaration twice, and the two readers disagree",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`tool_runtime_set` (lib/tool:143-155) says it is \"THE ONE LIST\", and the contract's T1 says one function lists it. `tool_set_pathspecs` (lib/tool:272-291) reads the same declaration again and makes the same tracked and directory tests. A file entry that lists excludes is refused by the first (:174-176) and accepted by the second (:285-286).\n\n## What fixes it\n\nOne walk of the declaration, with both outputs built from it. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+}
