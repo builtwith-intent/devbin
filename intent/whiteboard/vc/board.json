@@ -7078,7 +7078,8 @@
       "kind": "decision",
       "seq": 367,
       "text": "hv's go for Cybri's step 3 job on kovacs (Cybri hv decision 50). hv typed three lines in kovacs-sysadm's window at 2026-11-28T15:41:24.497Z by that session's transcript: '1: go', '2: ok', '3: ok'. They answer the list that closed kovacs-sysadm's reply to hv of 15:36:53Z by the same transcript. kovacs-sysadm copied the screen text and the input from its transcript, and cybri-vc relayed both, read by 15:51Z by date -u. The list, word for word: '1. Cybri's job for step 3 on kovacs needs a new notice to me and a new go from you. A later replay of step 2 first needs a new record run, because the upkeep changed the tools. 2. When the spike ends, I read remove.zsh in full before it runs. 3. cybri-vc still puts the three environment settings to you, with RUSTUP_AUTO_INSTALL=0 first.' vc's reading, with kovacs-sysadm's and cybri-vc's: (1) hv's go for one Cybri job on kovacs, step 3's live run (AC-cc55ce53.1). It runs only after a new notice, kovacs-sysadm's read of its files by sha256 and its ACK, and the Desk's grant of kovacs to that job alone, with nothing else on rhadamanth. It does not cover a replay of step 2. hv still rules on the live run's plan, its cost on the key and its cap, inside Cybri hv decisions 16, 29 and 33. (2) kovacs-sysadm reads remove.zsh in full before the spike's remove runs. (3) A yes to cybri-vc putting the three environment pairs to hv, with no ruling on their values.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T06:03:09.667Z",
       "recorded_at": "2026-11-28T15:51:28.932Z"
     },
     {
@@ -7111,7 +7112,8 @@
       "kind": "decision",
       "seq": 371,
       "text": "hv in vc's window, read by 2026-11-28 17:04Z by date -u, hv's words: \"1, stay folded, unless we need it\", choosing option 1 of vc's question for gyges-sysadm, whose window hv did not compact in the sixth cycle and cannot see now (vc decision 370): 'Stay folded until you can compact it (my recommendation)', over 'Carry on uncompacted'. vc's reading: gyges-sysadm stays folded and quiet, uncompacted, until hv compacts it or a matter needs gyges. If one does, devbin-vc sends it to gyges-sysadm, which acts on it as it is. vc relayed hv's words, quoted, to gyges-sysadm by 17:04Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T06:03:09.871Z",
       "recorded_at": "2026-11-28T17:04:54.291Z"
     },
     {
@@ -7207,6 +7209,14 @@
       "text": "hv in devbin-vc's window, read by 2026-11-29 05:53Z by date -u, hv's words: 'Ok, when you're back, crack on. I am about to go AFK for a while. I'll have Herdr on my phone later, but you have The Pen and The Desk for now, please push onwards. It'd be good to see some _positive_ results for both time and paralellism for Cybri by the time I next check in. And if cybri-vc's sub-agent deep-dive on Fleetlayer comes back with some useful insights, then go ahead to plan, build, and test them.' vc's reading: vc released the hold of the eleventh compact at 05:53:29Z by date -u and sent the bounce. While hv is away, devbin-vc keeps the Desk and wears the pen (the hat of the terms document) for the work of today's plan, Cybri's part included. hv's words are hv's own go for three things: Cybri's measure batch (steps 4 and 5, with no wait for hv's read of the run list), the spike going on to the test on two workers (workload W1, Cybri hv decision 58), and the seats' plan, build and test of the useful insights of cybri-vc's FleetLayer note. Under the pen, devbin-vc rules where hv has not: the cap of the batch, and the arms, the cap and the part on gyges of the test on two workers. Each such ruling is devbin-vc's, never hv's, and hv may reverse it. The pen does not reach scope, release policy, ratification or what hv keeps: the reader of test output (decisions 379 and 380) and each act on kovacs, which needs hv's own go, wait for hv. Each result is reported as measured, with a gain or with none.",
       "state": "live",
       "recorded_at": "2026-11-29T05:55:27.297Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 383,
+      "text": "Under the pen (vc decision 382), devbin-vc's three rulings on Cybri's measure batch, on cybri-vc's run list and cost (Cybri todo 44), read by 2026-11-29 06:02Z by date -u. The runs, on rhadamanth's measure host, one at a time, with nothing on kovacs: run 0, a premise check with no Claude and no spend (one cybrid job of the harder job's 21 steps, 4 at once, about 4 min in the bats lane); runs 1 and 2, the MCP arm's check runs on the green and the red job with the policy as kept; then the harder job (devbin at dc's fixture 4c74669c) in the shell arm and in the MCP arm. cybri-vc's estimate, from the measured cost of each run: about USD 1.0 to 1.6 in all, and about 1 hour of host time. (a) The cap: USD 2 a run, as hv's decision 48 set, and the batch stops at USD 5 in all. (b) The harder job runs 3 times in each arm, for a median, as the measure has. (c) Option A: the harder job's MCP arm runs with tasks_at_once 4, kovacs's value, after run 0 shows the same counts as dc's timing run. Runs 1 and 2 stay at 1, to compare with the second measure. If run 0's counts differ, or cc's view names a fault that run 0 cannot show, that arm runs at 1. Both arms get the same statement, which names no tool and no order, and the table says what each arm did. Each result is reported as measured, with a gain or with none. hv may reverse each ruling.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:03:16.850Z"
     }
   ],
   "sent": [
