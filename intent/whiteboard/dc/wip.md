@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 19:46Z
+heartbeat_at: 2026-11-29 20:07Z
 status: active
-focus: "hv's day-end tasks: dc's doc unit is banked and its Highlander issues are filed; the stack's run waits for devbin-cc's doc unit"
+focus: "hv's day-end tasks done for dc: its doc unit landed, its issues are filed, and its 0.1.37 closes are made; dc holds for the wrap"
 claims: []
 ---
 

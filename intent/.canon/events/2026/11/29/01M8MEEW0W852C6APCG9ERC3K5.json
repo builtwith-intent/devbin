@@ -1,0 +1,14 @@
+{
+  "id": "01M8MEEW0W852C6APCG9ERC3K5",
+  "ts": "2026-11-29T20:03:05.886Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "I3886dc4169cd1cf5"
+  },
+  "payload": {
+    "title": "notes.run's paths and ci-state --fires's paths each have their own relative-path check beside relative_path_problem"
+  }
+}

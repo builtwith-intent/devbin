@@ -3,11 +3,11 @@
   "id": "I3886dc4169cd1cf5",
   "origin": "01M8MD1TQ692X9EH8SW256RAPQ",
   "realised": true,
-  "slug": "notes-run-paths-have-their-own-relative-path-che",
-  "title": "notes.run paths have their own relative-path check beside relative_path_problem, and it accepts paths the helper refuses",
+  "slug": "notes-run-s-paths-and-ci-state-fires-s-paths-eac",
+  "title": "notes.run's paths and ci-state --fires's paths each have their own relative-path check beside relative_path_problem",
   "status": "open",
   "severity": "low",
   "created": "2026-11-29",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/release.notes:1061-1083 (`_notes_command_paths_ok`) checks each path that `notes.run` prints: it refuses an absolute path, a `..` segment and surrounding space. lib/helpers:3945-3966 (`relative_path_problem`) holds the rule for a path relative to the project root, and it also refuses an empty, `.` or doubled segment and the repository's own `.git`. So the notes check accepts `./CHANGELOG.md`, `a//b` and `.git/x`, and the helper refuses each one.\n\n## One home\n\n`relative_path_problem`, called for each printed path. The notes check keeps only its surrounding-space rule.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/release.notes:1061-1083 (`_notes_command_paths_ok`) checks each path that `notes.run` prints: it refuses an absolute path, a `..` segment and surrounding space. lib/helpers:3945-3966 (`relative_path_problem`) holds the rule for a path relative to the project root, and it also refuses an empty, `.` or doubled segment and the repository's own `.git`. So the notes check accepts `./CHANGELOG.md`, `a//b` and `.git/x`, and the helper refuses each one.\n\nlib/cmd/ci-state:1019-1030 checks each `--fires` path the same way, with its own case: no empty, `.` or `..` segment, and no newline, which the helper does not refuse. Found by devbin-cc.\n\n## One home\n\n`relative_path_problem`, called for each path, with a newline refused there too. The notes check keeps only its surrounding-space rule, and ci-state keeps none.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
 }

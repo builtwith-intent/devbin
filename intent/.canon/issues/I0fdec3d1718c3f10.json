@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I0fdec3d1718c3f10",
+  "origin": "01M8MEF3EFADN4V2NFGY9AG58C",
+  "realised": true,
+  "slug": "an-infra-bats-comment-cites-help-test-for-a-stor",
+  "title": "An infra.bats comment cites help test for a story that I1a2cf1b moved out of that page",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is wrong\n\ntests/unit/infra.bats:214-216, in the arm that requires the parser's \"malformed XML\" refusal, says the trap is \"verbatim the trap this project already wrote down in `help test`\": a non-zero exit read as \"devbin declined\" when it meant \"the thing devbin should not have run broke\". I1a2cf1b's doc unit cut that story from devbin's own test help (bin/.devbin/help/test.md), since usage-rules.md's Tests section holds its rule (\"ask what ELSE would make a test green\"). The comment now points at text that is not there. No test reads it.\n\n## What fixes it\n\nChange the comment to keep the story and name usage-rules.md's Tests section as the rule's home. Change tests/unit/infra.bats only. Size XS.\n"
+}
