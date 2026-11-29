@@ -199,6 +199,20 @@ teardown() {
   assert_output_contains "REFUSING A VERDICT"
 }
 
+@test "I23f3790: a gate whose verdict devbin refuses returns 1 outside all, where nothing later refuses it" {
+  if [ "$(id -u)" = "0" ]; then
+    skip "running as root -- chmod cannot make a file unwritable, so the state cannot be built"
+  fi
+  unset DEVBIN_SEAL_LEDGER DEVBIN_SEAL_LEDGER_RUN
+  # The gated command makes its own seal unwritable, so the run ends 0 over a
+  # seal that is still the in-flight marker: a verdict devbin refuses.
+  # shellcheck disable=SC2016 # the gated command's own expansion, made when it runs
+  run run_gate --suffix demo --out-dir logs -- bash -c 'chmod 0444 "${DEVBIN_GATE_LOG%.out}.errors"'
+  [ "$status" -eq 1 ] || fail "the refused gate returned $status, not 1: $output"
+  assert_output_contains "REFUSING A VERDICT"
+  assert_output_contains '"verdict":"refused"'
+}
+
 @test "ANNOTATE, NEVER SUPPRESS: a red that also disagrees still reports as red" {
   # A guard that quietly downgraded a failure would be a bypass wearing a safety
   # label. This drives the red path and asserts the red survives.

@@ -489,6 +489,36 @@ printf "ran:%s\n" "$1"'
 # EXCLUDED, because command_options is non-empty and the filtering happens in
 # the loop. Before this, such a run printed "all gate options passed" and
 # returned 0 -- and `devbin gate all && deploy` deploys on that.
+@test "I23f3790: inside all, a gate whose verdict devbin refuses is named once, under REFUSING A VERDICT and not under FAILED, and all exits 1" {
+  if [ "$(id -u)" = "0" ]; then
+    skip "running as root -- chmod cannot make a file unwritable, so the state cannot be built"
+  fi
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+commands:
+  gate:
+    summary: gates
+    options:
+      refused:
+        summary: ends 0 over a seal it cannot write
+        run: ./refuse
+        grammar: generic
+        log: REFUSED
+YAML
+  )"
+  # The gated command makes its own seal unwritable, so it ends 0 over a seal
+  # that is still the in-flight marker: a verdict devbin refuses. A gate run
+  # alone returns 1 for it, and inside all the summary is what refuses it.
+  # shellcheck disable=SC2016 # the gated command's own expansion, made when it runs
+  printf '%s\n' '#!/usr/bin/env bash' 'chmod 0444 "${DEVBIN_GATE_LOG%.out}.errors"' >"$proj/refuse"
+  chmod +x "$proj/refuse"
+  run devbin_run "$proj" gate all
+  assert_failure
+  assert_output_contains "REFUSING A VERDICT -- a return code and its seal disagree"
+  refute_output_contains "FAILED: refused"
+}
+
 @test "all REFUSES when every option it offers is excluded -- it ran nothing" {
   proj="$(mkproj demo <<'YAML'
 project:

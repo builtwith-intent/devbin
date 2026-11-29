@@ -1823,7 +1823,6 @@ print_run_verdict() {
 # means no ledger written, so a gate run directly is unaffected.
 record_seal() {
   local rc="$1" label="$2" errors="$3"
-  [ -n "${DEVBIN_SEAL_LEDGER:-}" ] || return 0
   # A ROW FROM ANOTHER RUN IS NOT WRITTEN (ported from a fix in one project's
   # vendored copy). run_all EXPORTS its ledger, so a nested devbin inherits
   # it: a witness run failing on purpose put its red row into the PARENT's
@@ -1836,14 +1835,23 @@ record_seal() {
   # A first cut keyed on the witness flag. The flag is inherited, so it also
   # emptied a witness `all`'s OWN ledger -- no FAILED seal lines and no
   # disagreement check, a false green. A ledger with no owner recorded -- one
-  # not set by run_all -- takes every row, as before.
-  if [ -n "${DEVBIN_SEAL_LEDGER_RUN:-}" ] && [ "$DEVBIN_SEAL_LEDGER_RUN" != "$(run_identity)" ]; then
-    return 0
-  fi
+  # not set by run_all -- takes every row, as before (seal_ledger_owned).
+  seal_ledger_owned || return 0
   [ -n "$errors" ] || return 0
   printf '%s\t%s\t%s\n' "$rc" "$label" "$(abs_path "$errors")" >>"$DEVBIN_SEAL_LEDGER" ||
     warn "could not record the seal for $label in the run ledger"
   return 0
+}
+
+# seal_ledger_owned -- true when the environment holds a seal ledger that this
+# run owns: DEVBIN_SEAL_LEDGER is set, and DEVBIN_SEAL_LEDGER_RUN names this run
+# (run_identity), or names no run, as a ledger that run_all did not make does
+# not. THE ONE READING of whose ledger it is: record_seal writes a row only to
+# such a ledger, and run_gate leaves a verdict it refuses to the `all` that owns
+# one.
+seal_ledger_owned() {
+  [ -n "${DEVBIN_SEAL_LEDGER:-}" ] || return 1
+  [ -z "${DEVBIN_SEAL_LEDGER_RUN:-}" ] || [ "$DEVBIN_SEAL_LEDGER_RUN" = "$(run_identity)" ]
 }
 
 # ============================================================================
@@ -2667,7 +2675,7 @@ run_gate() {
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
   local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0
   local rc=0 counter="" executed=0 count_rc=0 count_why=""
-  local code="" split="" seal="" seal_log="" verdict=""
+  local code="" split="" seal="" seal_log="" verdict="" refused=0
   local -a rcs=() seal_v=()
 
   while [ $# -gt 0 ]; do
@@ -2976,7 +2984,10 @@ run_gate() {
   # file exists to refuse. So the console copy, the one a reader takes, says
   # refused, with no counts, from the same values. In this case only, the two
   # copies differ, and the console's rules.
-  ! seal_refuses "$rc" "$errors" || seal="$(seal_line refused "${seal_v[@]}")"
+  if seal_refuses "$rc" "$errors"; then
+    seal="$(seal_line refused "${seal_v[@]}")"
+    refused=1
+  fi
 
   # A RUN A SIGNAL ENDED REPORTS FROM A SUBSHELL (issue 0360). The signal can
   # have taken the readers of both streams, and each write to them then fails:
@@ -2995,6 +3006,16 @@ run_gate() {
   # goes back to the default. Then the signal this run caught is sent to this
   # process again (above).
   traps_restore "$traps_were" INT TERM HUP PIPE
+  # A VERDICT DEVBIN REFUSES IS NO PASS (issue I23f3790). Its return code was
+  # the tool's 0, and a reader of the exit alone, eg CI or
+  # `bin/devbin test x && deploy`, took the run as green although devbin
+  # refused its verdict. Inside an `all` that owns
+  # the seal ledger (seal_ledger_owned), the return stays the tool's: the
+  # summary refuses the gate once, under REFUSING A VERDICT, and never under
+  # FAILED, and `all` exits 1. Anywhere else nothing later refuses it, so the
+  # gate returns 1. A run that a signal ended is red already, so its verdict is
+  # never refused.
+  [ "$refused" = 0 ] || seal_ledger_owned || rc=1
   [ "$errexit_was_on" = 0 ] || set -e
   [ -z "$caught" ] || kill -s "$caught" "$BASHPID"
   return "$rc"
