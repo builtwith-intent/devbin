@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 12:39Z
+heartbeat_at: 2026-11-29 13:59Z
 status: active
-focus: "holds every build until hv draws the line between cc and dc; I218a062 and I2d204af filed; Id4e6fa4 designed, not built; no slot, no run"
+focus: "fold 15, holding: at the bounce, the lock unit run (asked, vc grants it then), the kovacs probe of test 944 on hv go, then the gate option last arms and page (dc scratch I2d204af/STATE.md); no slot, no run in flight"
 claims: []
 ---
 
@@ -13,13 +13,13 @@ claims: []
 
 ## DOING
 
-- ST7c3a851/b4ffc553, the leg-start lock: building in its own worktree off main, on devbin-vc GO of 13:04Z by date -u (vc decision 410).
-- Id4e6fa4, test 944: probes P1 and P2 on rhadamanth, each in a light slot, then the fix; the cause of the kovacs red is not yet known, since rhadamanth passed 944 under rubocop 1.92.3.
+- ST7c3a851/b4ffc553, the leg-start lock: banked at refs/bank/dc/b4ff, its unit run asked (01M8KRJ8HA7DJJ7JQ5EJEPEBF0) and held in the queue for fold 15. devbin-vc grants it at the bounce; run-b4ff.sh stays as vc read it. (edited)
+- Id4e6fa4, test 944: rhadamanth gives no offense under rubocop 1.92.3 (probe 01M8KQ42). hv gave the go for the probe on kovacs (vc decision 412): after the bounce, write the kit, send kovacs-sysadm its text and sha256 through devbin-vc, and ask the Desk after its ACK. (edited)
+- I2d204af, the gate option: in its worktree on the lock, uncommitted. The libraries and 5 cut arms are green; left are 2 legs arms, 1 core arm and the page, then the bank and the ask (state in I2d204af/STATE.md in dc scratch).
 
 ## TODO
 
-- I2d204af, the gate option: build on the lock, by dc shape page as hv took it (vc decision 410).
-- The doc sync, RELEASES/0.1.37.md, the pre-cut kit and the kovacs leg kit, once every unit has landed.
+- The doc sync (README line 89 does not name devbin bash, by devbin-cc note), RELEASES/0.1.37.md, the pre-cut kit and the kovacs leg kit, once every unit has landed. (edited)
 
 ## Holds
 

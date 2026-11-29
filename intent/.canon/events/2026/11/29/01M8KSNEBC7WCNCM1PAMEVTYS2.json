@@ -1,0 +1,16 @@
+{
+  "id": "01M8KSNEBC7WCNCM1PAMEVTYS2",
+  "ts": "2026-11-29T13:59:41.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 93,
+    "text": "Id4e6fa4, test 944: rhadamanth gives no offense under rubocop 1.92.3 (probe 01M8KQ42). hv gave the go for the probe on kovacs (vc decision 412): after the bounce, write the kit, send kovacs-sysadm its text and sha256 through devbin-vc, and ask the Desk after its ACK."
+  }
+}

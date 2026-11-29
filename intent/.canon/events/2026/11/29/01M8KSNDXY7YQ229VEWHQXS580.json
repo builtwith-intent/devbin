@@ -1,0 +1,16 @@
+{
+  "id": "01M8KSNDXY7YQ229VEWHQXS580",
+  "ts": "2026-11-29T13:59:40.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 92,
+    "text": "ST7c3a851/b4ffc553, the leg-start lock: banked at refs/bank/dc/b4ff, its unit run asked (01M8KRJ8HA7DJJ7JQ5EJEPEBF0) and held in the queue for fold 15. devbin-vc grants it at the bounce; run-b4ff.sh stays as vc read it."
+  }
+}
