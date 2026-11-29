@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 20:07Z
-status: active
-focus: "hv's day-end tasks done for dc: its doc unit landed, its issues are filed, and its 0.1.37 closes are made; dc holds for the wrap"
+heartbeat_at: 2026-11-29 20:31Z
+status: paused
+focus: "wrapped for the day: hv's three tasks are done for dc; next session, pick up and take the next cycle's work as devbin-vc sequences it"
 claims: []
 ---
 
