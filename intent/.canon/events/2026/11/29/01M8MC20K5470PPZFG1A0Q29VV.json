@@ -1,0 +1,15 @@
+{
+  "id": "01M8MC20K5470PPZFG1A0Q29VV",
+  "ts": "2026-11-29T19:21:07.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 19:20Z by date -u, hv's words: 'weve done a ron of work today. i want to coordinate three things estate wide (for cybri-* and devbin-* for now): 1: ensure all as-written docs are in sync with as-built code: 2: review as-written code for obvious and subtle Highlander Violations; 3: lean out all project docs including inboxes and whitebaords. once done, and assuming there's nothing more to so, then wrap for the day. omce that's all done, i want a report on how effective Cybri is in time and tokens relative to the null hypothesis. Go.' vc's reading: each devbin and Cybri seat syncs the docs of its remit with the code as built, reviews its code for Highlander violations and files each finding as an issue with no code change today (the fixes go into the next release cycle, vc decision 408), and leans its board, inbox and docs. Doc fixes that need a run go as one Desk run for each project. Then the day wraps. Then devbin-vc gives hv the report on Cybri, from data that cybri-vc sends before Cybri wraps."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MBJB8M8Y7VX1E4P32H3SSJ",
+  "ts": "2026-11-29T19:12:34.068Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 18:31Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' vc's reading: after the devbin 0.1.37 release, each session folds and quiesces, hv compacts each window, and work goes on at devbin-vc's bounce. hv's later words, read by 18:40Z by date -u: 'i cant see gyges and kovaxs from here but all the others have folded and compacted now'. So gyges-sysadm and kovacs-sysadm fold and carry on with no compact until hv can reach their windows."
+  }
+}
