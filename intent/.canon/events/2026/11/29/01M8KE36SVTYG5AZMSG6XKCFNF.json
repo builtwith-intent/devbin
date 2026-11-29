@@ -1,0 +1,15 @@
+{
+  "id": "01M8KE36SVTYG5AZMSG6XKCFNF",
+  "ts": "2026-11-29T10:37:29.275Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 10:36Z by date -u, hv's words: 'run it now'. They answer devbin-vc's line of about 10:35Z: \"Say 'run it now' to start them at once, with the Spotlight load stated in the table.\" hv typed them after its answer 'Wait for idle (Recommended)' in cybri-vc's question dialog at 10:34:57Z (Cybri's hv decision 84 (1)), so the later word stands. It reverses the pen's ruling 401 and that answer. The arms of Cybri's test on two workers (ask 01M8KDG0KXT5M0AXYPJ9B0T8JK) go on gyges-sysadm's ACK of the start notice and the Desk's grant, with no wait for an idle gyges, and the table states gyges's Spotlight load as a condition. vc told gyges-sysadm, cybri-ic and cybri-vc."
+  }
+}

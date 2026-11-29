@@ -1,0 +1,16 @@
+{
+  "id": "01M8KE4ZPJZGJJ3EQBKT7XMRTX",
+  "ts": "2026-11-29T10:38:27.538Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 10:58Z by date -u: devbin-vc holds control (decision 397) and wears the pen while hv is away (decisions 382 and 397). Nothing runs, and nothing is queued. The arms of Cybri's test on two workers (01M8KDG0KXT5M0AXYPJ9B0T8JK) ended at 10:57:01Z, exit 0, USD 0.690 of 5: each of the 6 runs right; the session's wall time at the median 161 s for the shell on rhadamanth against 96 s for cybri on rhadamanth and gyges (1.68 times), with 4 API calls a run against 7 to 13. Conditions: gyges's Spotlight load, the kovacs VM on rhadamanth, hv's change on gyges after G6. Next: ic's table with the jobs' times from trace.log and insight 1's waits, with no run; dc's bank of devbin's seal line (plan-29.md f9183157) comes to the Desk with its driver; cc plans the host bank with no build. G7 waits for its own notice, gyges-sysadm's ACK, hv's word and the Desk's grant."
+  }
+}

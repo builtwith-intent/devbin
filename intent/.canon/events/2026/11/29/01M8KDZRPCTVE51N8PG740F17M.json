@@ -1,0 +1,15 @@
+{
+  "id": "01M8KDZRPCTVE51N8PG740F17M",
+  "ts": "2026-11-29T10:35:36.524Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 10:34Z by date -u, hv's words: 'btw i can only see rhad feom here so if gyges or kovacs need something then route it thru devbin-vc'. vc's reading: from where hv works now, hv sees only the windows on rhadamanth, so the route of vc decision 370 is back. Each matter on gyges or kovacs that needs hv goes to devbin-vc. devbin-vc puts it to hv in its own window, with its context, the question and the options, and relays hv's answer to the sysadm word for word, with its time. A sysadm waits for no answer in its own window. A Cybri matter still goes to cybri-vc, whose window is on rhadamanth. vc told gyges-sysadm, kovacs-sysadm and cybri-vc. kovacs-sysadm is back (10:35:06Z): policy 2cda3b16, cybrid active, 6 jobs, no cymgr unit, NTP synced, no change since fold 13; it holds until hv's go on Cybri's host bank."
+  }
+}

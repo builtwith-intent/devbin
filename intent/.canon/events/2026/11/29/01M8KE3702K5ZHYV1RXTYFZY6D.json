@@ -1,0 +1,15 @@
+{
+  "id": "01M8KE3702K5ZHYV1RXTYFZY6D",
+  "ts": "2026-11-29T10:37:29.474Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's ruling for devbin's part of the reader of test output, in devbin-vc's window, read by 2026-11-29 10:46Z by date -u, hv's word: '1'. It answers devbin-vc's three forms, which followed hv's question there, read by 10:45:38Z: 'did i misunderstand something here? why would a skip ever be a fail?'. Form 1, devbin-vc's recommendation and its wording: 'Ignored tests \"did not run\"'. A cargo test marked #[ignore] goes in no field of the seal line's counts, as cargo's 'filtered out' does, so a run of Intent's Rust tests, with its 12 ignored tests, can pass. A bats skip stays in skipped, and it stays Incomplete on Cybri's host. dc makes the XS change in its bank's cargo arm. This replaces hv's 'Skipped: Incomplete' in cybri-cc's dialog at 10:40:32Z (Cybri's hv decision 84 (5)), after hv's question showed that its premise was not the one hv meant: Incomplete is a third result, not a fail. Form 3 (a skip is a pass) would have changed Cybri's verdict rule for every lens. devbin-vc lands the bank, and a devbin release still needs hv's word. vc sent cybri-vc hv's words and the text that hv saw."
+  }
+}
