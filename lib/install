@@ -1174,7 +1174,7 @@ _two_space_to_tab() {
 # out is never checked again. Each caller refuses as early as its flow allows,
 # so this is the last line rather than the only one.
 manifest_write() {
-  local dstroot="$1" srcroot="$2" version="$3" preserve="${4:-}" kind="${5:-}" managed="${6:-}" path rel sum old old_sum line ancestry paths sums token
+  local dstroot="$1" srcroot="$2" version="$3" preserve="${4:-}" kind="${5:-}" managed="${6:-}" path rel sum old old_sum line ancestry paths sums token stamp
   path="$(manifest_path "$dstroot")"
   # The shipped list, read with its status BEFORE the redirect below: inside
   # the heredoc at the foot of the block a failed enumeration was a shorter
@@ -1184,6 +1184,10 @@ manifest_write() {
     warn "refusing to write $path: devbin cannot read the file(s) named above, and a manifest short of a file devbin ships would never check that file again"
     return 1
   fi
+  # THE BODY IS IN C ORDER BY PATH, as T3 fixes it (docs/dev-opt-brew.md),
+  # whatever order vendored_paths copies in: it puts bin/devbin first, and
+  # `bin/.devbin/` sorts before it.
+  sums="$(printf '%s\n' "$sums" | LC_ALL=C sort -t $'\t' -k2)"
   # Read the old entries BEFORE the redirect below truncates the file. None
   # when there is no manifest yet; one it cannot read refuses (issue 0144),
   # since a preserved file's recorded checksum comes from it, and without it an
@@ -1203,6 +1207,8 @@ manifest_write() {
   # said when it will not lead back to the tree it names (issue 0153).
   token="$(manifest_source_token "$srcroot")" || return 1
   [ "$kind" = install ] || source_token_note "$srcroot" "$token"
+  # And the stamp, read once, for `source_commit` and an install's `line`.
+  stamp="$(source_commit_of "$srcroot")"
   mkdir -p "$(dirname "$path")" || return 1
   {
     printf '# devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.\n'
@@ -1226,15 +1232,18 @@ manifest_write() {
     # `version` beside devbin's own, and `managed_by` always, `devbin` for an
     # install devbin wrote and `brew` for the keg the formula publishes (issue
     # 0195), which install_managed_refusal reads. devbin_tree reads `tool` and
-    # `managed_by` to tell opt from brew.
+    # `managed_by` to tell opt from brew. And `line`, the version line the
+    # install prints (T4), from the same rules and the same stamp as
+    # devbin_tree_line reads it with (tree_word_of, install_line).
     if [ "$kind" = install ]; then
       printf '# tool: devbin\n'
       printf '# version: %s\n' "$version"
       printf '# managed_by: %s\n' "${managed:-devbin}"
+      printf '# line: %s\n' "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
     fi
     # The KIND of source, never its place -- see manifest_source (issue 0153).
     printf '# source: %s\n' "$token"
-    printf '# source_commit: %s\n' "$(source_commit_of "$srcroot")"
+    printf '# source_commit: %s\n' "$stamp"
     # An install only: see install_ancestry. A consumer never writes one, because
     # a consumer has no history to vouch for -- it received a commit, it did not
     # publish one.

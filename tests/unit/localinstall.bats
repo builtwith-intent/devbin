@@ -1339,3 +1339,40 @@ vendored_later() {
   assert_success
   [[ "$output" =~ \(opt,\ ${rec:0:12}\)$ ]] || fail "an opt install recording a clean source printed: $output"
 }
+
+@test "918eff02-1: an install's manifest records line, the version line that the install prints, in opt and in brew" {
+  # T3's header carries `line`, and a reader takes it from the manifest without
+  # running the tree. So it must be the line the tree prints, word for word.
+  local src tree root keg="$DEVBIN_TEST_TMPDIR/keg/libexec"
+  src="$(mkdevsrc)"
+  run devbin_run "$src" install
+  assert_success
+  run devbin_run "$src" install --prefix "$keg" --managed-by brew
+  assert_success
+  for tree in opt brew; do
+    root="$PREFIX"
+    [ "$tree" = opt ] || root="$keg"
+    run devbin_run "$root" --version
+    assert_success
+    [[ "$output" =~ ^devbin\ [^\ ]+\ \($tree,\ [0-9a-f]{12}\)$ ]] || fail "the $tree install printed no $tree version line: $output"
+    [ "$(header_of "$root" line)" = "$output" ] ||
+      fail "the $tree install's manifest records line: '$(header_of "$root" line)', and its --version printed: $output"
+  done
+}
+
+@test "918eff02-1: a manifest's body is in C order by path, in an install and in a project vendored from it" {
+  # T3's body is sorted by LC_ALL=C sort. The copy order put bin/devbin first,
+  # where C order puts it after bin/.devbin/.
+  local src root body proj="$DEVBIN_TEST_TMPDIR/vendored"
+  src="$(mkdevsrc)"
+  run devbin_run "$src" install
+  assert_success
+  mkdir -p "$proj"
+  run devbin_run "$PREFIX" install --into "$proj"
+  assert_success
+  for root in "$PREFIX" "$proj"; do
+    body="$(grep -v '^#' "$(manifest_of "$root")" | sed 's/^[0-9a-f]*  //')"
+    grep -qx 'bin/devbin' <<<"$body" || fail "the manifest at $root records no bin/devbin:\n$body"
+    [ "$body" = "$(LC_ALL=C sort <<<"$body")" ] || fail "the manifest at $root is not in C order by path:\n$body"
+  done
+}
