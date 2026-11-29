@@ -1,0 +1,14 @@
+1..6
+ok 1 nothing outside lib/helpers reaches for a raw sha256 binary
+ok 2 nothing reaches for the BSD-only date epoch form outside utc_from_epoch
+ok 3 the runtime's mv lines are exactly the known mv -f lines, so no replace can stop on a terminal prompt or quietly not replace
+ok 4 0066: no file outside lib/helpers spells the word lists or the - sentinel test
+ok 5 devbin assigns neither GLOBIGNORE nor GLOBSORT, which is what keeps an inherited one inert (0082)
+not ok 6 the fixture ledger's total line is a number
+# tags: treescan
+# (from function `fail' in file tests/unit/../lib/test_helper.bash, line 1155,
+#  from function `assert_success' in file tests/unit/../lib/test_helper.bash, line 825,
+#  in test file tests/unit/helpers.bats, line 2658)
+#   `assert_success' failed
+# FAILURE: Expected success (exit 0) but got exit code: 1
+# Output:

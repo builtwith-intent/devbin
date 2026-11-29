@@ -925,6 +925,497 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   refute_output_contains "PROMOTED TO FAILED"
 }
 
+# ============================================================================
+# THE SEAL LINE -- devbin-seal/1
+# ============================================================================
+# One line of JSON for each top-level gate, behind the tag: in .out after the
+# commit at close, and as the gate's last console line. The fixtures under
+# tests/fixtures/cargo and tests/fixtures/shell are cut from real logs: a cargo
+# test run with failures and an ignored test, and two bats runs, one with a
+# skip and one with a failure. Each count a fixture test expects is read off
+# the fixture's own lines, never written down by hand. devbin_setup refuses a
+# TMPDIR inside a checkout, so a test's commit is "unknown" unless the test
+# makes a repository itself.
+
+SEAL_FIXTURES="$BATS_TEST_DIRNAME/../fixtures"
+
+# seal_prefix -- the bytes each seal line starts with.
+seal_prefix() { printf '%s%s%s ' "$_DEVBIN_INVOKE_TAG" "$_DEVBIN_SEAL_LABEL" "$_DEVBIN_SEAL_VERSION"; }
+
+# last_output_line -- the last line of $output, as bats split it.
+last_output_line() { printf '%s' "${lines[${#lines[@]} - 1]}"; }
+
+# seal_tap <file> <passed> <failed> <skipped> -- a TAP log with its plan and
+# that many passing, failing, and skipped tests, in that order, into <file>,
+# so a test derives the counts it expects from the numbers it asked for.
+seal_tap() {
+  local i n=0
+  {
+    printf '1..%s\n' "$(($2 + $3 + $4))"
+    for ((i = 0; i < $2; i += 1)); do
+      n=$((n + 1))
+      printf 'ok %s a pass\n' "$n"
+    done
+    for ((i = 0; i < $3; i += 1)); do
+      n=$((n + 1))
+      printf 'not ok %s a failure\n' "$n"
+    done
+    for ((i = 0; i < $4; i += 1)); do
+      n=$((n + 1))
+      printf 'ok %s a skip # skip not on this host\n' "$n"
+    done
+  } >"$1"
+}
+
+# seal_counts <passed> <failed> <skipped> -- the counts a seal line gives for them.
+seal_counts() { printf '{"passed":%s,"failed":%s,"skipped":%s}' "$1" "$2" "$3"; }
+
+# seal_build <verdict> <exit> <grammar> <gate> <split> <commit>
+#   <commit_at_close> <log> <errors> -- the line run_gate builds from those
+#   values: seal_values, then seal_line.
+seal_build() {
+  local -a v=()
+  seal_values v "${@:2}"
+  seal_line "$1" "${v[@]}"
+}
+
+@test "devbin-seal/1: each counter's default output is still its one integer, on the real logs" {
+  local f p n re='([0-9]+) passed; ([0-9]+) failed'
+  f="$SEAL_FIXTURES/cargo/failed-and-ignored.txt"
+  [[ "$(grep '^test result: ' "$f")" =~ $re ]] || fail "no cargo trailer in $f"
+  p="${BASH_REMATCH[1]}" n="${BASH_REMATCH[2]}"
+  run log_awk "$(count_for cargo)" "$f"
+  assert_success
+  assert_output "$((p + n))"
+  for f in "$SEAL_FIXTURES/shell/skip.txt" "$SEAL_FIXTURES/shell/not-ok.txt"; do
+    n="$(grep -c -E '^(ok|not ok) ' "$f")"
+    run log_awk "$(count_for shell)" "$f"
+    assert_success
+    assert_output "$n"
+  done
+}
+
+@test "devbin-seal/1: the cargo split reads passed and failed, and puts an ignored test in no field" {
+  # An ignored test did not run, as a filtered-out one did not, so cargo's
+  # skipped is 0. The fixture holds one, so a split that counted it shows.
+  local f="$SEAL_FIXTURES/cargo/failed-and-ignored.txt" t p n i
+  local re='([0-9]+) passed; ([0-9]+) failed; ([0-9]+) ignored'
+  t="$(grep '^test result: ' "$f")"
+  [[ $t =~ $re ]] || fail "not cargo's trailer: $t"
+  p="${BASH_REMATCH[1]}" n="${BASH_REMATCH[2]}" i="${BASH_REMATCH[3]}"
+  [ "$i" -gt 0 ] || fail "the fixture holds no ignored test, so it cannot show where one goes"
+  run log_awk "$(count_for cargo)" want=split "$f"
+  assert_success
+  assert_output "$((p + n)) $p $n 0"
+}
+
+@test "devbin-seal/1: the cargo and mix splits sum each trailer of a run" {
+  # A workspace's cargo test prints a trailer for each test binary, and an
+  # umbrella's mix test one for each app, so a split that kept the last
+  # trailer alone would read one binary's counts as the run's.
+  local p1=7 f1=1 p2=4 f2=2 s1=3 s2=1 p3=2 f3=3
+  {
+    printf 'test result: FAILED. %s passed; %s failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s\n' "$p1" "$f1"
+    printf 'test result: FAILED. %s passed; %s failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s\n' "$p2" "$f2"
+  } >cargo.out
+  run log_awk "$(count_for cargo)" want=split cargo.out
+  assert_success
+  assert_output "$((p1 + f1 + p2 + f2)) $((p1 + p2)) $((f1 + f2)) 0"
+  {
+    printf 'Result: %s passed, %s skipped, 2 excluded\n' "$p1" "$s1"
+    printf 'Result: %s passed, %s skipped\n' "$p2" "$s2"
+    printf 'Result: %s/%s passed\n' "$p3" "$((p3 + f3))"
+  } >mix.out
+  run log_awk "$(count_for mix)" want=split mix.out
+  assert_success
+  assert_output "$((p1 + p2 + p3 + f3)) $((p1 + p2 + p3)) $f3 $((s1 + s2))"
+}
+
+@test "devbin-seal/1: the shell split reads a skip apart from a pass, and a failure, on real bats output" {
+  local f ok skip notok
+  grep -q -i '^ok .*#[[:space:]]*skip' "$SEAL_FIXTURES/shell/skip.txt" || fail "skip.txt holds no skip"
+  grep -q '^not ok ' "$SEAL_FIXTURES/shell/not-ok.txt" || fail "not-ok.txt holds no failure"
+  for f in "$SEAL_FIXTURES/shell/skip.txt" "$SEAL_FIXTURES/shell/not-ok.txt"; do
+    ok="$(grep -c '^ok ' "$f")" || ok=0
+    skip="$(grep -c -i '^ok .*#[[:space:]]*skip' "$f")" || skip=0
+    notok="$(grep -c '^not ok ' "$f")" || notok=0
+    run log_awk "$(count_for shell)" want=split "$f"
+    assert_success
+    assert_output "$((ok + notok)) $((ok - skip)) $notok $skip"
+  done
+}
+
+@test "devbin-seal/1: the shell split reads TAP's SKIP directive, and not the word inside a description" {
+  # The directive is a #, blanks, and skip in any case, with no word
+  # character after it. Each line is put in the list it belongs to by hand,
+  # so the counts do not come from the counter's own pattern. The name of
+  # this test holds no #, so the suite's own TAP line for it holds no skip.
+  local -a pass=('ok 1 a ledger with a #skipped line reads' 'ok 2 the C#skip3 rule holds')
+  local -a skip=('ok 3 b # SKIP: not on this host' 'ok 4 c # skip (no network)' 'ok 5 d #skip')
+  printf '%s\n' "1..$((${#pass[@]} + ${#skip[@]}))" "${pass[@]}" "${skip[@]}" >tap.out
+  run log_awk "$(count_for shell)" want=split tap.out
+  assert_success
+  assert_output "$((${#pass[@]} + ${#skip[@]})) ${#pass[@]} 0 ${#skip[@]}"
+}
+
+@test "devbin-seal/1: the mix split reads ExUnit's passing and failing Result forms, with a skip apart" {
+  local p=13 s=2 x=9 q=3 t=5
+  printf 'Result: %s passed, %s skipped, %s excluded\n' "$p" "$s" "$x" >mix.out
+  run log_awk "$(count_for mix)" want=split mix.out
+  assert_output "$p $p 0 $s"
+  printf 'Result: %s/%s passed\n' "$q" "$t" >mix.out
+  run log_awk "$(count_for mix)" want=split mix.out
+  assert_output "$t $q $((t - q)) 0"
+  run log_awk "$(count_for mix)" mix.out
+  assert_output "$t"
+}
+
+@test "devbin-seal/1: the xcodebuild split reads the completions that passed and failed, and gives skipped as null" {
+  local f="$XC_FIXTURES/xctest-one-test.txt" p n
+  p="$(grep -c -E '^Test (Case|case) .* passed' "$f")" || p=0
+  n="$(grep -c -E '^Test (Case|case) .* failed' "$f")" || n=0
+  [ "$((p + n))" -gt 0 ] || fail "the fixture holds no completion"
+  run log_awk "$(count_for xcodebuild)" want=split "$f"
+  assert_success
+  assert_output "$((p + n)) $p $n null"
+}
+
+@test "devbin-seal/1: credo and critic give what they examined, with null for the three test fields" {
+  local n=12
+  printf 'Checking %s source files ...\n' "$n" >credo.out
+  run log_awk "$(count_for credo)" want=split credo.out
+  assert_output "$n null null null"
+  printf 'ok: no shell findings at severity >= warning across %s file(s)\n' "$n" >critic.out
+  run log_awk "$(count_for critic)" want=split critic.out
+  assert_output "$n null null null"
+  count_examines credo || fail "count_examines does not name credo"
+  count_examines critic || fail "count_examines does not name critic"
+  ! count_examines cargo || fail "count_examines names cargo, a test counter"
+}
+
+@test "devbin-seal/1: a counter that finds no trailer prints nothing in its split too" {
+  printf '    Checking devbin v0.1.0\n    Finished dev profile\n' >build.out
+  run log_awk "$(count_for cargo)" want=split build.out
+  assert_success
+  assert_output ""
+}
+
+@test "devbin-seal/1: a green gate's last console line is its seal line, whole" {
+  local name want p=1 f=0 s=1
+  seal_tap tap.txt "$p" "$f" "$s"
+  run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.txt
+  assert_success
+  name="$(readlink logs/LATEST_DEMO.out)"
+  want="$(seal_prefix){\"verdict\":\"green\",\"exit\":0,\"grammar\":\"shell\",\"gate\":\"demo\",\"counts\":$(seal_counts "$p" "$f" "$s"),\"examined\":null,\"commit\":\"unknown\",\"commit_at_close\":\"unknown\",\"log\":\"logs/$name\",\"errors\":\"logs/${name%.out}.errors\"}"
+  [ "$(last_output_line)" = "$want" ] || fail "the last console line:\n$(last_output_line)\nwanted:\n$want"
+}
+
+@test "devbin-seal/1: an out dir given as an absolute path under the root still gives paths relative to it" {
+  local name
+  run run_gate --suffix demo --grammar shell --out-dir "$PROJECT_ROOT/logs" -- bash -c 'printf "1..1\nok 1 a\n"'
+  assert_success
+  name="$(readlink "$PROJECT_ROOT/logs/LATEST_DEMO.out")"
+  [[ "$(last_output_line)" == *"\"log\":\"logs/$name\",\"errors\":\"logs/${name%.out}.errors\"}" ]] ||
+    fail "the paths: $(last_output_line)"
+}
+
+@test "devbin-seal/1: the .out copy is tagged, sits after the commit at close and before the end, and equals the console copy" {
+  local out=logs/LATEST_DEMO.out close seal end
+  run run_gate --suffix demo --grammar shell --out-dir logs -- bash -c 'printf "1..1\nok 1 a\n"'
+  assert_success
+  close="$(grep -n '^devbin| commit at close: ' "$out" | cut -d: -f1)"
+  seal="$(grep -n '^devbin| seal: devbin-seal/1 ' "$out" | cut -d: -f1)"
+  end="$(grep -n '^devbin| end: ' "$out" | cut -d: -f1)"
+  [ -n "$close" ] && [ -n "$seal" ] && [ -n "$end" ] || fail "a close line is missing: close [$close] seal [$seal] end [$end]"
+  [ "$close" -lt "$seal" ] && [ "$seal" -lt "$end" ] ||
+    fail "the seal line is at $seal, not between the commit at close ($close) and the end ($end)"
+  [ "$(grep '^devbin| seal: ' "$out")" = "$(last_output_line)" ] || fail "the .out copy and the console copy differ"
+}
+
+@test "devbin-seal/1: a promoted gate reads exit 0 and verdict red, with the counts it read" {
+  local p=0 f=0 s=0
+  seal_tap tap.txt "$p" "$f" "$s"
+  run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.txt
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED"
+  [[ "$(last_output_line)" == "$(seal_prefix){\"verdict\":\"red\",\"exit\":0,\"grammar\":\"shell\",\"gate\":\"demo\",\"counts\":$(seal_counts "$p" "$f" "$s"),"* ]] ||
+    fail "the last console line: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a red gate carries the counts its counter read" {
+  local p=1 f=1 s=0
+  seal_tap tap.txt "$p" "$f" "$s"
+  run run_gate --suffix demo --grammar shell --out-dir logs -- bash -c 'cat tap.txt; exit 1'
+  assert_exit_code 1
+  [[ "$(last_output_line)" == "$(seal_prefix){\"verdict\":\"red\",\"exit\":1,\"grammar\":\"shell\",\"gate\":\"demo\",\"counts\":$(seal_counts "$p" "$f" "$s"),"* ]] ||
+    fail "the last console line: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a red gate whose counter fails stays red, with each count null, whatever the failing awk printed" {
+  # A stand-in for an awk that fails after it printed a count: a split that
+  # failed is no reading, so none of what it printed reaches the line, and
+  # each count is null, which a reader tells apart from a gate that counts
+  # no tests (null counts).
+  stand_in="$(count_for shell)"
+  log_awk() {
+    if [ "$1" = "$stand_in" ]; then
+      printf '9 9 0 0\n'
+      printf 'awk: a stand-in failure\n' >&2
+      return 2
+    fi
+    LC_ALL=C awk "$@" # log_awk's own body, lib/helpers
+  }
+  run run_gate --suffix demo --grammar shell --out-dir logs -- bash -c 'printf "1..1\nnot ok 1 a\n"; exit 1'
+  assert_exit_code 1
+  assert_output_contains "the seal line gives each count as null: awk exited 2"
+  [[ "$(last_output_line)" == *"\"verdict\":\"red\",\"exit\":1,\"grammar\":\"shell\",\"gate\":\"demo\",\"counts\":$(seal_counts null null null),"* ]] ||
+    fail "the last console line: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a run a signal ended gives exit null and verdict red, in its .out and on a console that outlives the signal" {
+  local d="$DEVBIN_TEST_TMPDIR/sealterm" st line
+  st="$(group_term_run "$d" file)" || fail "$st"
+  [ "$st" = 143 ] || fail "the run ended $st, not 143: $(cat "$d/stderr" 2>&1)"
+  line="$(grep -h '^devbin| seal: ' "$d"/logs/*.PROBE.out)" || fail "no seal line in the run's .out"
+  [[ $line == *'"verdict":"red","exit":null,'* ]] || fail "the seal line after a TERM: $line"
+  [ "$(tail -n 1 "$d/console")" = "$line" ] ||
+    fail "the console's last line after a TERM is not the seal line: $(tail -n 1 "$d/console")"
+}
+
+@test "devbin-seal/1: the bytes of a seal line: no escape and no carriage return with colour on, the tag at byte 0, and one LF" {
+  local last rc=0
+  init_colors() { green=$'\033[32m' red=$'\033[31m' dim=$'\033[2m' reset=$'\033[0m'; }
+  run_gate --suffix demo --grammar shell --out-dir logs -- \
+    bash -c 'printf "1..1\nnot ok 1 a\n"; exit 1' >console.txt 2>/dev/null || rc=$?
+  [ "$rc" = 1 ] || fail "the gate exited $rc, not 1"
+  grep -q $'\033' console.txt || fail "colour was not on, so the test shows nothing"
+  last="$(tail -n 1 console.txt)"
+  [[ $last == "$(seal_prefix){"* ]] || fail "the last line does not open with the tag at byte 0: $last"
+  [[ $last != *$'\033'* ]] || fail "the seal line holds an escape: $last"
+  [[ $last != *$'\r'* ]] || fail "the seal line holds a carriage return"
+  [ "$(tail -c 2 console.txt | od -An -tx1 | tr -d ' \n')" = 7d0a ] || fail "the line does not end with its } and one LF"
+}
+
+@test "devbin-seal/1: a nested gate's seal line stays out of its parent's log, seal, and console" {
+  # The inner gate runs inside the outer gate's command, so its stdout is in
+  # the outer log. It finds DEVBIN_GATE_PARENT and keeps its line in its own
+  # .out. The outer command then exits 1 with no failure block, so the outer
+  # seal is its log's tail, the one path by which a seal carries a tagged
+  # line: the outer gate's own line there shows that it would carry an inner
+  # gate's line too.
+  run run_gate --suffix outer --grammar generic --out-dir logs -- bash -c '
+    . "$DEVBIN_LIB_DIR/helpers"; . "$DEVBIN_LIB_DIR/runlog"; init_colors off
+    run_gate --suffix inner --grammar shell --out-dir logs -- bash -c "printf \"1..1\nok 1 x\n\"" || exit 2
+    exit 1'
+  assert_exit_code 1
+  grep -q '^devbin| seal: devbin-seal/1 {"verdict":"green",' logs/LATEST_INNER.out ||
+    fail "the inner gate's .out holds no green seal line of its own"
+  ! grep -q '"gate":"inner"' logs/LATEST_OUTER.out || fail "the outer log holds the inner gate's seal line"
+  grep -q '"gate":"outer"' logs/LATEST_OUTER.errors ||
+    fail "the outer seal holds no seal line of its own, so it shows nothing of an inner one: $(cat logs/LATEST_OUTER.errors)"
+  ! grep -q '"gate":"inner"' logs/LATEST_OUTER.errors || fail "the outer seal holds the inner gate's seal line"
+  [ "$(grep -c '^devbin| seal: ' <<<"$output")" = 1 ] || fail "the console holds other than one seal line: $output"
+  [[ "$(last_output_line)" == *'"gate":"outer",'* ]] || fail "the last console line is not the outer gate's: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a devbin that a gate's command starts keeps the marker, and prints no seal line on the console" {
+  # bin/devbin drops DEVBIN_IN_GATE as it starts (0158), so a devbin started
+  # inside a gate is a new invocation. DEVBIN_GATE_PARENT must still reach it,
+  # or its gate's line would sit in the outer gate's log and on its console.
+  proj="$(mkproj nested <<'YAML'
+project:
+  name: nested
+commands:
+  check:
+    options:
+      inner:
+        run: sh ./inner.sh
+        log: true
+      outer:
+        run: ./bin/devbin check inner
+        log: true
+YAML
+  )"
+  printf 'echo "inner ran"\n' >"$proj/inner.sh"
+  run sh -c 'cd "$1" && ./bin/devbin check outer </dev/null' _ "$proj"
+  assert_success
+  assert_output_contains "inner ran"
+  [ "$(grep -c '^devbin| seal: ' <<<"$output")" = 1 ] || fail "the console holds other than one seal line: $output"
+  [[ "$(last_output_line)" == *'"gate":"OUTER",'* ]] || fail "the console's seal line is not the outer gate's: $(last_output_line)"
+  grep -q '^devbin| seal: devbin-seal/1 {"verdict":"green",.*"gate":"INNER",' "$proj/tmp/check/LATEST_INNER.out" ||
+    fail "the inner gate's .out holds no seal line of its own"
+}
+
+@test "devbin-seal/1: a --no-out gate prints its seal line with null paths, and its gate tells two apart" {
+  local one
+  run run_gate --suffix one --grammar shell --no-out -- bash -c 'printf "1..1\nok 1 a\n"'
+  assert_success
+  # Null because no pair is kept, not because a spool path fell outside its set.
+  refute_output_contains "the seal line gives"
+  one="$(last_output_line)"
+  [[ $one == "$(seal_prefix){\"verdict\":\"green\","*'"gate":"one",'*'"log":null,"errors":null}' ]] || fail "the --no-out line: $one"
+  run run_gate --suffix two --grammar shell --no-out -- bash -c 'printf "1..1\nok 1 a\n"'
+  assert_success
+  [[ "$(last_output_line)" == *'"gate":"two",'* ]] || fail "the second --no-out line: $(last_output_line)"
+  [ "$one" != "$(last_output_line)" ] || fail "two --no-out gates gave one line"
+}
+
+@test "devbin-seal/1: commit is read at the open and commit_at_close at the close, each with +dirty for a dirty tree" {
+  local sha
+  local -a g=(git -c user.name=devbin-test -c user.email=devbin-test@example.invalid)
+  git init -q .
+  "${g[@]}" add -A
+  "${g[@]}" commit -q --allow-empty -m base
+  sha="$(git rev-parse HEAD)"
+  # Clean at the open: an out dir under tmp/ ignores itself (0157), so only
+  # the command's own file makes the tree dirty, before the close.
+  [ -z "$(git status --porcelain --untracked-files=normal)" ] ||
+    fail "the fixture's tree is not clean before the run: $(git status --porcelain --untracked-files=normal)"
+  run run_gate --suffix demo --grammar shell --out-dir tmp/gate -- bash -c 'printf "1..1\nok 1 a\n"; printf "x\n" >untracked.txt'
+  assert_success
+  [[ "$(last_output_line)" == *"\"commit\":\"$sha\",\"commit_at_close\":\"$sha +dirty\","* ]] ||
+    fail "a tree the run made dirty: $(last_output_line)"
+  # Dirty at both ends.
+  run run_gate --suffix demo2 --grammar shell --out-dir tmp/gate -- bash -c 'printf "1..1\nok 1 a\n"'
+  assert_success
+  [[ "$(last_output_line)" == *"\"commit\":\"$sha +dirty\",\"commit_at_close\":\"$sha +dirty\","* ]] ||
+    fail "a tree dirty at both ends: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a gate whose seal cannot be written green prints its console line as refused, while its .out copy says green" {
+  # The command takes away its own seal's write bit, so write_errors_file
+  # cannot write it green and it keeps the in-flight marker: the return code
+  # and the seal disagree.
+  printf 'x\n' >probe
+  chmod a-w probe
+  if [ -w probe ]; then
+    chmod u+w probe
+    skip "running with permissions that write a read-only file: the refused line was NOT checked"
+  fi
+  chmod u+w probe
+  run run_gate --suffix demo --grammar shell --out-dir logs -- \
+    bash -c 'chmod a-w "${DEVBIN_GATE_LOG%.out}.errors"; printf "1..1\nok 1 a\n"'
+  chmod u+w logs/*.errors
+  assert_output_contains "REFUSING A VERDICT"
+  [[ "$(last_output_line)" == "$(seal_prefix){\"verdict\":\"refused\",\"exit\":0,\"grammar\":\"shell\",\"gate\":\"demo\",\"counts\":null,\"examined\":null,"* ]] ||
+    fail "the console line: $(last_output_line)"
+  grep -q '^devbin| seal: devbin-seal/1 {"verdict":"green",' logs/LATEST_DEMO.out || fail "the .out copy does not say green"
+}
+
+@test "devbin-seal/1: a green gate whose seal's directory cannot be made again prints its console line as refused" {
+  # The command puts a file where its out dir was, so write_errors_file
+  # cannot make the directory again, and the seal is absent, which every
+  # reader downstream takes for a gate that never ran. The grammar has no
+  # counter, so nothing reads the vanished log again, and the run stays at 0.
+  run run_gate --suffix demo --grammar generic --out-dir logs -- \
+    bash -c 'd="$(dirname "$DEVBIN_GATE_LOG")"; rm -rf "${d:?}"; printf "x\n" >"$d"'
+  [ -f logs ] || fail "the command did not put a file where the out dir was"
+  assert_output_contains "its directory is gone"
+  [[ "$(last_output_line)" == "$(seal_prefix){\"verdict\":\"refused\",\"exit\":0,\"grammar\":\"generic\",\"gate\":\"demo\",\"counts\":null,\"examined\":null,"* ]] ||
+    fail "the console line: $(last_output_line)"
+}
+
+@test "devbin-seal/1: a value outside its set is given as null, with a warning" {
+  local line f
+  line="$(seal_build green -1 'gra"mmar' demo "1 1 0 0" deadbeef unknown /elsewhere/x.out "logs/../x.errors" 2>warn.txt)"
+  [[ $line == *'"exit":null,'* ]] || fail "a negative exit: $line"
+  [[ $line == *'"grammar":null,'* ]] || fail "a grammar with a quote: $line"
+  [[ $line == *'"commit":null,'* ]] || fail "a short sha: $line"
+  [[ $line == *'"commit_at_close":"unknown",'* ]] || fail "unknown is in its set: $line"
+  [[ $line == *'"log":null,'* ]] || fail "a path outside the root: $line"
+  [[ $line == *'"errors":null}' ]] || fail "a path with ..: $line"
+  for f in exit grammar commit log errors; do
+    grep -q "gives $f as null" warn.txt || fail "no warning for $f: $(cat warn.txt)"
+  done
+  # A count with a leading zero, and one of 16 digits, one more than the set
+  # allows, beside a count in its set.
+  line="$(seal_build green 0 shell demo "3 01 1234567890123456 0" unknown unknown "" "" 2>warn.txt)"
+  [[ $line == *"\"counts\":$(seal_counts null null 0),"* ]] || fail "the counts: $line"
+  for f in passed failed; do
+    grep -q "gives $f as null" warn.txt || fail "no warning for $f: $(cat warn.txt)"
+  done
+}
+
+@test "devbin-seal/1: a split is read by its shape: one that is not four fields gives each count null, with a warning, and the caller's IFS changes nothing" {
+  local line p=2 f=1 s=0
+  line="$(seal_build green 0 shell demo "1 1 0" unknown unknown "" "" 2>warn.txt)"
+  [[ $line == *"\"counts\":$(seal_counts null null null),"* ]] || fail "a split of three fields: $line"
+  grep -q "the split '1 1 0' is not four fields" warn.txt || fail "no warning for a split of three fields: $(cat warn.txt)"
+  line="$(seal_build green 0 shell demo "1 1e+09 0 0" unknown unknown "" "" 2>warn.txt)"
+  [[ $line == *"\"counts\":$(seal_counts null null null),"* ]] || fail "a split with an exponent: $line"
+  grep -q "the split '1 1e+09 0 0' is not four fields" warn.txt || fail "no warning for a split with an exponent: $(cat warn.txt)"
+  line="$(IFS=$'\n\t' && seal_build green 0 shell demo "$((p + f + s)) $p $f $s" unknown unknown "" "" 2>warn.txt)"
+  [[ $line == *"\"counts\":$(seal_counts "$p" "$f" "$s"),"* ]] || fail "a split under an IFS of a newline and a tab: $line"
+  [ ! -s warn.txt ] || fail "a split in its shape warned: $(cat warn.txt)"
+}
+
+@test "devbin-seal/1: the longest real values fit the bound, and a longer line gives gate null, then errors, then log, each with a warning" {
+  local sha stamp=20261129-0511-32-200 gate=CHECK_CLIPPY grammar=xcodebuild line base k pad long
+  sha="$(printf '%064d' 0 | tr 0 a)"
+  # seal_at <dir> [<grammar>] -- the line for the longest real values, with
+  # <dir> as the out dir, its warnings in warn.txt.
+  seal_at() {
+    seal_build green 255 "${2:-$grammar}" "$gate" "99999 99999 99999 null" "$sha +unreadable" "$sha +unreadable" \
+      "$1/$stamp.$gate.out" "$1/$stamp.$gate.errors" 2>warn.txt
+  }
+  # The bytes the whole line takes, its tag and its LF with it, counted here
+  # and not by the code under test.
+  seal_bytes() { printf '%s' $((${#_DEVBIN_INVOKE_TAG} + ${#_DEVBIN_SEAL_LABEL} + ${#1} + 1)); }
+  # dropped -- the fields warn.txt says the line gave as null for its length.
+  dropped() { grep -o 'gives [a-z_]* as null: the line is longer' warn.txt | cut -d ' ' -f 2 | tr '\n' ' '; }
+
+  line="$(seal_at tmp/check)"
+  base="$(seal_bytes "$line")"
+  [ "$base" -le "$_DEVBIN_SEAL_BOUND" ] || fail "the longest real line is $base bytes"
+  [ ! -s warn.txt ] || fail "a line inside the bound warned: $(cat warn.txt)"
+
+  # Exactly at the bound, and one byte longer, by the grammar's length: it is
+  # in the line once, and no drop takes it.
+  pad=$((_DEVBIN_SEAL_BOUND - base))
+  [ $((${#grammar} + pad + 1)) -le 64 ] || fail "the grammar cannot take the $pad bytes to the bound"
+  line="$(seal_at tmp/check "$grammar$(printf "%${pad}s" '' | tr ' ' g)")"
+  [ "$(seal_bytes "$line")" -eq "$_DEVBIN_SEAL_BOUND" ] || fail "the line is $(seal_bytes "$line") bytes, not the bound"
+  [ ! -s warn.txt ] || fail "a line at the bound warned: $(cat warn.txt)"
+  line="$(seal_at tmp/check "$grammar$(printf "%$((pad + 1))s" '' | tr ' ' g)")"
+  [ "$(seal_bytes "$line")" -le "$_DEVBIN_SEAL_BOUND" ] || fail "gate's drop did not fit: $line"
+  [ "$(dropped)" = "gate " ] || fail "one byte over, it dropped: $(cat warn.txt)"
+
+  # Each extra byte of the out dir is two of the line (log, errors): k is the
+  # first dir still over with gate dropped, and a dir as long as the bound
+  # is over with errors dropped too.
+  line="$(seal_at tmp/x)"
+  base="$(seal_bytes "$line")"
+  k=$(((_DEVBIN_SEAL_BOUND - base + ${#gate} - 2) / 2 + 2))
+  line="$(seal_at "tmp/$(printf "%${k}s" '' | tr ' ' x)")"
+  [ "$(seal_bytes "$line")" -le "$_DEVBIN_SEAL_BOUND" ] || fail "errors's drop did not fit: $line"
+  [ "$(dropped)" = "gate errors " ] || fail "over with gate dropped, it dropped: $(cat warn.txt)"
+  long="tmp/$(printf "%${_DEVBIN_SEAL_BOUND}s" '' | tr ' ' x)"
+  line="$(seal_at "$long")"
+  [ "$(seal_bytes "$line")" -le "$_DEVBIN_SEAL_BOUND" ] || fail "log's drop did not fit: $line"
+  [ "$(dropped)" = "gate errors log " ] || fail "a dir as long as the bound dropped: $(cat warn.txt)"
+
+  # Each value at the limit of its set fits once the three are dropped, with
+  # no warning that it is still too long; a lower bound gives that warning.
+  k=999999999999999
+  line="$(seal_build red "$k" "$(printf '%064d' 0 | tr 0 g)" "$gate" "$k $k $k $k" "$sha +unreadable" "$sha +unreadable" \
+    "$long/a.out" "$long/a.errors" 2>warn.txt)"
+  [[ $line == *"\"counts\":$(seal_counts "$k" "$k" "$k"),"* ]] || fail "a count of 15 digits was not kept: $line"
+  [ "$(seal_bytes "$line")" -le "$_DEVBIN_SEAL_BOUND" ] || fail "the longest values do not fit: $(seal_bytes "$line") bytes"
+  ! grep -q 'with gate, errors, and log null' warn.txt || fail "the longest values warned: $(cat warn.txt)"
+  line="$(_DEVBIN_SEAL_BOUND=100 seal_build green 0 shell demo "1 1 0 0" "$sha" "$sha" "" "" 2>warn.txt)"
+  grep -q 'longer than 100 bytes with gate, errors, and log null' warn.txt ||
+    fail "a line still too long after the drops said nothing: $(cat warn.txt)"
+}
+
+@test "devbin-seal/1: the suite's isolation takes an outer gate's marker away from each test" {
+  # devbin's own suite runs inside a gate, so a test would inherit that gate's
+  # DEVBIN_GATE_PARENT, and each gate it ran would print no console line.
+  [ -z "${DEVBIN_GATE_PARENT+set}" ] || fail "devbin_setup left DEVBIN_GATE_PARENT set: $DEVBIN_GATE_PARENT"
+  export DEVBIN_GATE_PARENT="tests (bats)"
+  devbin_isolate_run
+  [ -z "${DEVBIN_GATE_PARENT+set}" ] || fail "devbin_isolate_run left DEVBIN_GATE_PARENT set: $DEVBIN_GATE_PARENT"
+}
+
 @test "run_gate does not change the caller's errexit" {
   # A library function must not switch errexit on for a caller that turned it
   # off -- the first red gate would then kill a loop written to run every gate.
@@ -2469,7 +2960,9 @@ YAML
 
 # group_term_run <dir> <how> -- run_gate in <dir>/run.sh's shell, in a group
 # of its own, its stdout into a fifo whose reader is its own job; its stderr
-# into the same fifo for `both`, or into <dir>/stderr for `out`. The caller's
+# into the same fifo for `both`, or into <dir>/stderr for `out`. For `file`,
+# its stdout goes into <dir>/console instead, which outlives the TERM, and its
+# stderr into <dir>/stderr; the fifo's reader then has no writer. The caller's
 # errexit is on, and its own TERM handler notes in <dir>/rec that it ran, by
 # a path set at the script's top: the handler runs inside run_gate, where $1
 # is run_gate's own first argument. Once the gated command's line is in the
@@ -2524,6 +3017,8 @@ group_term_run() {
     reader=$!
     if [ "$how" = both ]; then
       bash "$d/run.sh" "$d" "$lib" >"$d/fifo" 2>&1 &
+    elif [ "$how" = file ]; then
+      bash "$d/run.sh" "$d" "$lib" >"$d/console" 2>"$d/stderr" &
     else
       bash "$d/run.sh" "$d" "$lib" >"$d/fifo" 2>"$d/stderr" &
     fi

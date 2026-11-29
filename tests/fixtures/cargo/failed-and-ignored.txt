@@ -1,0 +1,42 @@
+     Running unittests src/lib.rs (native/fixture/target/debug/build/ledger-fixture/34747aca059b2290/out/ledger_fixture-34747aca059b2290)
+
+running 907 tests
+test cases::a_ledger_line_of_0896_units_reads_back_as_it_was_written ... ok
+test cases::a_ledger_line_of_0897_units_reads_back_as_it_was_written ... ok
+test cases::a_ledger_line_of_0898_units_reads_back_as_it_was_written ... ok
+test cases::a_ledger_line_of_0899_units_reads_back_as_it_was_written ... ok
+test tests::a_ledger_reads_back_from_its_archive ... ignored, the ledger's archive is not in this fixture
+test cases::a_ledger_line_of_0900_units_reads_back_as_it_was_written ... ok
+test tests::a_record_with_an_id_and_a_name_reads ... ok
+test tests::a_record_with_no_name_is_refused ... ok
+test tests::the_share_of_a_part_is_in_whole_per_cent ... ok
+test tests::the_share_of_an_empty_whole_is_refused - should panic ... FAILED
+test tests::the_total_of_a_ledger_counts_each_line_once ... FAILED
+test tests::a_record_with_a_space_after_its_semicolon_reads ... FAILED
+
+failures:
+
+---- tests::the_share_of_an_empty_whole_is_refused stdout ----
+note: test did not panic as expected at src/lib.rs:94:6
+---- tests::the_total_of_a_ledger_counts_each_line_once stdout ----
+
+thread 'tests::the_total_of_a_ledger_counts_each_line_once' (84349321) panicked at src/lib.rs:83:5:
+assertion `left == right` failed
+  left: 9
+ right: 12
+
+---- tests::a_record_with_a_space_after_its_semicolon_reads stdout ----
+
+thread 'tests::a_record_with_a_space_after_its_semicolon_reads' (84349316) panicked at src/lib.rs:88:51:
+called `Result::unwrap()` on an `Err` value: "a record has no field \" name\""
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    tests::a_record_with_a_space_after_its_semicolon_reads
+    tests::the_share_of_an_empty_whole_is_refused
+    tests::the_total_of_a_ledger_counts_each_line_once
+
+test result: FAILED. 903 passed; 3 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--lib`

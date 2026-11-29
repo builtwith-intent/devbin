@@ -401,6 +401,10 @@ devbin_isolate_run() {
   # inherit its view of the person (issue 0158): each arm reads the person
   # from its own stdin unless it says otherwise.
   unset DEVBIN_GATE_TTY DEVBIN_IN_GATE
+  # Nor that gate's marker (DEVBIN_GATE_PARENT, THE SEAL LINE in lib/runlog):
+  # with it, each gate an arm runs is a nested gate, and it prints no seal line
+  # on its console. An arm that means a nested gate sets it.
+  unset DEVBIN_GATE_PARENT
   # Nor a cut's target (issue 0327): a cut hands DEVBIN_RELEASE_VERSION and
   # DEVBIN_RELEASE_TARGET_TAG to each command it runs of the project's own, its
   # gates among them, and devbin's own gates run this suite, so every arm would

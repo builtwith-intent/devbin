@@ -1,0 +1,4 @@
+1..3
+ok 1 devbin's root .gitattributes holds every tracked file to LF, and text=auto leaves binaries alone (AC-1.1)
+ok 2 no tracked text file in devbin's tree carries a CR byte (AC-1.1)
+ok 3 the fixture ledger keeps its line endings on a host with no git attributes # skip this host reads git attributes, so the case cannot be set up here
