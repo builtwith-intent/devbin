@@ -1,0 +1,15 @@
+{
+  "id": "01M8K8R5A3H17K1NHN0PHKV0B5",
+  "ts": "2026-11-29T09:04:04.419Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc's ruling on dc's two fixes for G4's failure on gyges, read by 2026-11-29 09:03Z by date -u. G4 stopped at launchctl bootstrap with 'Bootstrap failed: 5: Input/output error'. By dc's and gyges-sysadm's read, launchd's user domain over ssh is a Background session, and an agent plist with no LimitLoadToSessionType loads only into an Aqua one. gyges-sysadm found authorized_keys unchanged, no agent in either domain and no cybrid process. Option 1, dc's recommendation, is ruled: the plist that layout-macos.zsh makes takes LimitLoadToSessionType Background, as a bank on 25cdaa5 that keeps B2's Rust tree and binaries, with a plant for the new key in try-macos.zsh and the fix of dc's wrapper, which printed exit 0 on the failure. Its proof is one run of try-macos.zsh --reds, and cybri-vc lands it after a push scan. Its acts on gyges stay in dc's list and hv's go (vc decision 388): the remove of G7's command on the partial install, G3b (the fix commit fetched into the clone by a thin bundle, with G3's checks), and G4 again, each after gyges-sysadm's ACK of its exact commands and the Desk's grant. Option 2, cybrid started by hand, leaves dc's list and is not taken. hv may reverse the ruling."
+  }
+}
