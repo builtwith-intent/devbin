@@ -1,0 +1,15 @@
+{
+  "id": "01M8JSK6738YQV82CSG9RZCD9J",
+  "ts": "2026-11-29T04:39:12.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's rulings on the Socratic pass on Cybri's architecture, relayed by cybri-vc, read by 2026-11-29 04:39Z by date -u (Cybri hv decisions 60 and 61). Channel: cybri-vc's window; the times are by that session's record, and the option labels are cybri-vc's wording. At 04:22:44Z hv typed: 'as i understand it, the Socratic review is ready and there are some questions to answer? i will review those when i get to my mac'. By the question dialog, opened at 04:22:46Z and answered at 04:29:16Z, hv chose the pass's first option in each decision, with which cc and ic agree: (1) a pass when a work names no test lens: 'Tool now, policy at step 5 (Recommended)'; (2) a job's end: 'cybri_wait gives the end (Recommended)'; (3) the next measure and the short form of a work: 'Check runs, then harder job (Recommended)'; (4) the wire's version: 'cybri/0.2, one install (Recommended)', and the install on kovacs needs hv's go at that time. Decisions 3 and 4 went as two questions side by side, because their nine pairs do not fit one question; cybri-vc told hv that before the dialog. At 04:31:01Z hv typed: 'one update: i dont need to see indivdual full runs for each small change. thats too expensive. make all of the recommended, reviewed, and agreed changes, and then do the expensive runs as one batch over all changes'. cybri-vc's reading, told to hv, which vc takes for the Desk: it is hv's word for the edits, and no measure run goes between two changes. The batch is the tool's three changes (each run names its lens, and a submit's answer counts the tasks whose verdict rests on an exit code alone; the wait that gives a job's end; the sentence for each), dc's XS fix of row 3, and the rule for several jobs in one wait, with no change of the wire and no act on kovacs. Row 4 goes in only if cc and ic both agree; if not, cybri-vc puts it to hv. All of it is one stack with one proof chain. Then one batch of measure runs goes (the two check runs and the harder job together), and cybri-vc gives hv its run list and cost in one message before it runs. Go or stop on the spike comes with that batch. The host bank (the policy's lens with step 5, cybri/0.2, and one install on kovacs) stays after it, on hv's go. cc's correction to section 5 of the file for hv, with which ic agrees: the lens-key check sits at the tool's edge and in the schema, the host's submit takes no key check, and in the host bank the host's submit refuses a run that names another test lens than the policy's. No option changes. For the Desk: ic asks for one proof chain for the whole batch, and later one ask goes for the batch of measure runs; each is read and granted under the standing rules. The update rules for Cybri only (hv watchout 1)."
+  }
+}

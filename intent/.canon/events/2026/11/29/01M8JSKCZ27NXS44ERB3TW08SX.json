@@ -1,0 +1,16 @@
+{
+  "id": "01M8JSKCZ27NXS44ERB3TW08SX",
+  "ts": "2026-11-29T04:39:19.778Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 04:39Z by date -u: devbin-vc holds control (decision 352). Every lane is open, no slot is held, and nothing runs. hv ruled on the Socratic pass on Cybri's architecture (decision 377): option A in each of the four decisions, and one batch: Cybri makes all of the recommended, reviewed and agreed changes as one stack, and then the expensive runs go as one batch. Next at the Desk: ic's one ask for the proof chain of the whole batch, then one ask for the batch of measure runs, whose run list and cost cybri-vc gives hv before it runs. Go or stop on Cybri's spike comes with that batch. Then, each hv's: the two-workers plan, the host bank with its one install on kovacs, and the act on kovacs for the three environment pairs. Any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
