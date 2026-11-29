@@ -320,8 +320,9 @@ main() {
 
   # --- the dirty gate ---------------------------------------------------------
   #
-  # WHOLE TREE, not just the vendored set. The manifest's claim is "these bytes
-  # are commit X", and that is only true when nothing in the tree is uncommitted.
+  # DEVBIN'S HALF, the runtime set the install ships (tree_dirty_paths). The
+  # manifest's claim is "these bytes are commit X", and that is true when
+  # nothing in the half is uncommitted, whatever the rest of the checkout holds.
   #
   # NO --force. This gate is the entire reason the install tree exists: an
   # install cut from a dirty checkout launders the same bytes through one more

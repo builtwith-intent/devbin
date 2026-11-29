@@ -190,7 +190,8 @@ die_install_prefix_unset() {
 }
 
 # publish_gate <srcroot> -- the dirty gate: refuse, by die, to publish an
-# install from <srcroot> unless git says the whole tree is exactly its commit.
+# install from <srcroot> unless git says devbin's half, the runtime set the
+# install ships, is exactly its commit (tree_dirty_paths).
 # install and upgrade both publish through it, so their refusals cannot drift
 # apart; each had a copy of the whole gate until issue 0185.
 #
@@ -218,12 +219,18 @@ publish_gate() {
   fi
 }
 
-# tree_dirty_paths <root> -- porcelain lines for an unclean tree, empty when clean.
+# tree_dirty_paths <root> -- porcelain lines for an unclean runtime set, empty
+# when it is clean.
 #
-# WHOLE TREE, not just the vendored set. The manifest's claim is "these
-# bytes are commit X", and that claim is only true when NOTHING in the tree is
-# uncommitted -- a dirty `.md` beside a clean `lib/` still means the recorded
-# commit does not describe the checkout the bytes came out of.
+# DEVBIN'S HALF, NOT THE WHOLE TREE (docs/dev-opt-brew.md, T2: only the runtime
+# set counts, so live project records do not block a publish). The manifest's
+# claim is "these bytes are commit X", and a file outside the seam cannot change
+# those bytes. The stamp was narrowed to the seam for the same reason (issue
+# 0033), and a tool's publish counts its runtime set alone. The gate asked the
+# whole tree, so a changed planning file beside a clean `lib/` refused the
+# publish. `vendored_scope` is a DIRECTORY pathspec, so a vendored file deleted
+# and not committed is still seen; where the half cannot be located, the whole
+# tree is asked, as the stamp asks it, so absent is never read as clean.
 #
 # A tree that is not a git repository at all returns non-zero rather than empty:
 # "no changes" and "cannot tell" must not render as the same answer. So does a
@@ -233,13 +240,19 @@ publish_gate() {
 # status lists no ignored file and reads no assume-unchanged mark, and those
 # are bytes that ship: an ignored `lib/.DS_Store` passed this gate and the
 # stamp, which asks seam_state_of, recorded `+dirty` on the install it let
-# through. The plain status still covers the rest of the tree; one extra line
+# through. The plain status names the half's changed paths; one extra line
 # names the seam's state whenever it is anything but committed, and the gate
 # refuses on it like any other.
 tree_dirty_paths() {
-  local root="$1" out state
+  local root="$1" out state scope_lines p
+  local -a scope=()
   git_readonly -C "$root" rev-parse --git-dir >/dev/null 2>&1 || return 2
-  out="$(git_readonly -C "$root" status --porcelain 2>/dev/null)" || return 2
+  if scope_lines="$(vendored_scope "$root")"; then
+    while IFS= read -r p; do
+      [ -n "$p" ] && scope+=("$p")
+    done <<<"$scope_lines"
+  fi
+  out="$(git_readonly -C "$root" status --porcelain -- ${scope[@]+"${scope[@]}"} 2>/dev/null)" || return 2
   state="$(seam_state_of "$root")"
   if [ "$state" != committed ]; then
     out="${out:+$out

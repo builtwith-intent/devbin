@@ -31,8 +31,10 @@ setup() {
 }
 teardown() { devbin_teardown; }
 
-# `git status --porcelain` non-empty, by adding a file the fixture committed none of.
-dirty_it() { printf 'uncommitted\n' >"$1/NOTES.md"; }
+# `git status --porcelain` non-empty in devbin's half, by adding a file under
+# lib/ that the fixture committed none of. The gate reads that half alone, the
+# runtime set the install ships (ST7c3a851/918eff02-6).
+dirty_it() { printf 'uncommitted\n' >"$1/lib/NOTES.md"; }
 
 # --- the dirty gate ---------------------------------------------------------
 
@@ -45,8 +47,23 @@ dirty_it() { printf 'uncommitted\n' >"$1/NOTES.md"; }
   run devbin_run "$src" install
   assert_failure
   assert_output_contains "the source tree is dirty"
-  assert_output_contains "NOTES.md"
+  assert_output_contains "lib/NOTES.md"
   assert_directory_not_exists "$PREFIX"
+}
+
+@test "918eff02-6: a change outside devbin's half does not refuse its publish, and the install records the clean commit" {
+  # docs/dev-opt-brew.md, T2: only the runtime set counts, so live project
+  # records do not block a publish. The gate asked the whole tree, so a planning
+  # file beside a clean lib/ refused it. The stamp asks the half alone (0033).
+  local head
+  src="$(mkdevsrc)"
+  printf 'planning, mid-edit\n' >"$src/NOTES.md"
+  printf '\n# a record changed and not committed\n' >>"$src/bin/.devbin/config.yaml"
+  head="$(git -C "$src" rev-parse HEAD)"
+  run devbin_run "$src" install
+  assert_success
+  [ "$(header_of "$PREFIX" source_commit)" = "$head" ] ||
+    fail "the install records source_commit: $(header_of "$PREFIX" source_commit), and the half is clean at $head"
 }
 
 # THE GATE ASKS THE STAMP'S QUESTION OF DEVBIN'S HALF (issue 0056). A plain
