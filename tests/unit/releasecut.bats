@@ -4812,7 +4812,7 @@ $output"
   assert_output_contains "release: gates: legs.near at ${head:0:12} is not green: failed"
   run release_in "$proj" gates --leg far
   assert_failure
-  assert_output_contains "release gates --leg: far is no host release.legs names (near)"
+  assert_output_contains "release gates --leg: far is no host release.legs names at ${head:0:12} (near)"
 }
 
 @test "0337: pre-flight refuses a reached leg that has not gone green since the previous release with HEAD's leg config, naming the host and the rehearsal: a leg new since the tag, one whose last run is red, and one reconfigured since its green; a green rehearsal at HEAD passes" {
@@ -5043,4 +5043,149 @@ release_commit_paths() { git -C "$1" diff-tree --no-commit-id --name-only -r 'v1
   assert_stopped_at pre-flight
   [[ "$(row_of pre-flight)" == *"release.unread names paths this release owns: CHANGELOG.md -- the release commit must carry them"* ]] ||
     fail "pre-flight does not refuse the owned path under release.unread: $(row_of pre-flight)"
+}
+
+# ============================================================================
+# I2d204af: RELEASE GATES' OWN WORDS. --keep-going runs each gate past a red,
+# --only runs a part of release.gates under a GATESPART seal no cut reads,
+# --undeclared runs on a host the run's commit does not declare, and --at
+# runs a named commit. The probe gate is three lines of release.gates here,
+# `probe one`, `probe two` and `probe three`, so gate.sh fails them by name.
+# ============================================================================
+
+# three_gates [<legs>] -- cut_project with release.gates the three probes, and
+# release.legs naming <legs> where given.
+three_gates() {
+  cut_project "  gates:
+    - probe one
+    - probe two
+    - probe three${1:+
+  legs:
+    - $1}"
+}
+
+@test "I2d204af: release gates --keep-going runs each gate past a red, each gate's exit a line of its record, and fails naming each red gate; without it the gates stop at the first red" {
+  local calls="$DEVBIN_TEST_TMPDIR/gate.calls"
+  proj="$(three_gates)"
+  gate_does '[ "$1" != one ] || exit 1; [ "$1" != three ] || exit 2'
+  run release_in "$proj" gates
+  assert_failure
+  assert_output_contains 'release: gates: gate "probe one": exit 1'
+  [ "$(cat "$calls")" = "probe one" ] || fail "the gates went on past the first red with no --keep-going: $(cat "$calls")"
+  : >"$calls"
+  run release_in "$proj" gates --keep-going
+  assert_failure
+  assert_output_contains 'release: gates: gate "probe two": exit 0'
+  assert_output_contains 'release: gates: gate "probe three": exit 2'
+  assert_output_contains "release: gates: each gate ran, and these failed: 'probe one' (exit 1), 'probe three' (exit 2)"
+  [ "$(cat "$calls")" = $'probe one\nprobe two\nprobe three' ] || fail "--keep-going did not run each gate in order: $(cat "$calls")"
+  grep -lF ', keep-going -- release_gates_run in this process' "$proj"/tmp/release/*.GATES.out >/dev/null ||
+    fail "no GATES record names its keep-going mode in its from: line"
+}
+
+@test "I2d204af: release gates --only runs the lines it names alone, in release.gates' order, sealed under GATESPART, which no cut reads; a line release.gates does not hold, or one named twice, is refused before anything runs" {
+  local calls="$DEVBIN_TEST_TMPDIR/gate.calls" parts=() wholes=()
+  proj="$(three_gates)"
+  run release_in "$proj" gates --only "probe three" --only "probe one"
+  assert_success
+  assert_output_contains "release: gates: only 2 of 3, so this run seals under GATESPART, a record no cut reads"
+  [ "$(cat "$calls")" = $'probe one\nprobe three' ] || fail "--only did not run its lines in release.gates' order: $(cat "$calls")"
+  parts=("$proj"/tmp/release/*.GATESPART.out)
+  [ -f "${parts[0]}" ] || fail "a part of release.gates kept no GATESPART pair"
+  wholes=("$proj"/tmp/release/*.GATES.out)
+  [ ! -e "${wholes[0]}" ] || fail "a part of release.gates sealed under GATES: ${wholes[*]}"
+  : >"$calls"
+  run release_in "$proj" gates
+  assert_success
+  [ "$(cat "$calls")" = $'probe one\nprobe two\nprobe three' ] || fail "a green part stood for every gate: $(cat "$calls")"
+  : >"$calls"
+  run release_in "$proj" gates --only "probe four"
+  assert_failure
+  assert_output_contains "--only names 'probe four', which is no whole line of release.gates (probe one, probe two, probe three), so nothing ran"
+  run release_in "$proj" gates --only "probe one" --only "probe one"
+  assert_failure
+  assert_output_contains "--only names the gate 'probe one' twice, so nothing ran"
+  [ ! -s "$calls" ] || fail "a refused --only ran a gate: $(cat "$calls")"
+}
+
+@test "I2d204af: release gates --leg --undeclared runs one run on a host its commit's release.legs does not name, which no pre-flight reads, even once release.legs names that host; without the word the host is refused, and with it a declared one is" {
+  local head
+  legs_env
+  mkdir -p "$HOSTS/other"
+  proj="$(cut_project "  gates:
+    - probe
+  legs:
+    - near")"
+  head="$(git -C "$proj" rev-parse HEAD)"
+  run release_in "$proj" gates --leg other
+  assert_failure
+  assert_output_contains "release gates --leg: other is no host release.legs names at ${head:0:12} (near) -- the rehearsal runs a declared leg, and --undeclared runs one it does not name, for one run no cut reads"
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" gates --leg other --undeclared
+  assert_success
+  assert_output_contains "release: gates: release.legs does not name other at ${head:0:12}, so this run is no rehearsal of a declared leg, and no cut reads it"
+  assert_output_contains "release: gates: legs.other is green at ${head:0:12}"
+  run release_in "$proj" gates --leg near --undeclared
+  assert_failure
+  assert_output_contains "release gates --leg: release.legs names near at ${head:0:12}, so this run is that leg's rehearsal -- drop --undeclared"
+  # From the next commit release.legs names other too: the record at the last
+  # one was made under another leg config, so the pre-flight takes none.
+  perl -0pi -e 's/\n    - near\n/\n    - near\n    - other\n/' "$proj/bin/.devbin/config.yaml"
+  grep -qx '    - other' "$proj/bin/.devbin/config.yaml" || fail "the fixture's release.legs does not name other"
+  git -C "$proj" commit -qam "other is a leg"
+  git -C "$proj" push -q origin main
+  run release_in "$proj" v1.0.1 --dry-run
+  assert_stopped_at pre-flight
+  [[ "$(row_of pre-flight)" == *"release.legs: other: it has not gone green since v1.0.0 with the leg config HEAD declares"* ]] ||
+    fail "pre-flight read the undeclared run as other's rehearsal: $(row_of pre-flight)"
+}
+
+@test "I2d204af: release gates --leg --at <sha> runs the commit it names, whatever the tree holds and wherever HEAD stands; an abbreviation, and a sha that names no commit, are refused" {
+  local first
+  legs_env
+  proj="$(cut_project "  gates:
+    - probe
+  legs:
+    - near")"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  printf 'board\n' >"$proj/board.txt"
+  git -C "$proj" add board.txt
+  git -C "$proj" commit -qm "a board commit"
+  printf 'dirty\n' >"$proj/scratch.txt"
+  run release_in "$proj" gates --leg near
+  assert_failure
+  assert_output_contains "commit or stash first, or name the commit with --at"
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" gates --leg near --at "$first"
+  assert_success
+  assert_output_contains "release: gates: --at ${first:0:12}: near is sent that commit alone, so this tree and its HEAD are not read"
+  assert_output_contains "release: gates: legs.near is green at ${first:0:12}"
+  run release_in "$proj" gates --leg near --at "${first:0:12}"
+  assert_failure
+  assert_output_contains "--at takes a commit's full sha, and '${first:0:12}' is none"
+  run release_in "$proj" gates --leg near --at "$(printf '%040d' 0)"
+  assert_failure
+  assert_output_contains "is no commit in this repository"
+}
+
+@test "I2d204af: release gates --leg hands --keep-going and --only to the host's run in its environment: one line for each gate of release.gates says its exit or why it did not run, a part is sealed under GATESPART, and only a green record exits 0" {
+  local head parts=()
+  legs_env
+  proj="$(three_gates near)"
+  head="$(git -C "$proj" rev-parse HEAD)"
+  gate_does '[ "$1" != two ] || exit 1'
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" gates --leg near --keep-going
+  assert_failure
+  assert_output_contains "release: gates: legs.near at ${head:0:12}, gate 1 of 3, \"probe one\": exit 0"
+  assert_output_contains "release: gates: legs.near at ${head:0:12}, gate 2 of 3, \"probe two\": exit 1"
+  assert_output_contains "release: gates: legs.near at ${head:0:12}, gate 3 of 3, \"probe three\": exit 0"
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" gates --leg near --only "probe three" --only "probe one"
+  assert_success
+  assert_output_contains "release: gates: legs.near at ${head:0:12}, gate 2 of 3, \"probe two\": not run, outside --only"
+  assert_output_contains "release: gates: legs.near is green at ${head:0:12} (only 2 of 3)"
+  assert_output_contains "release: gates: legs.near ran a part of release.gates, sealed under GATESPART, which no cut reads as the leg's green"
+  parts=("$proj"/tmp/release/legs/near/*.GATESPART.out)
+  [ -f "${parts[0]}" ] || fail "the part run kept no GATESPART pair under tmp/release/legs/near/"
+  run release_in "$proj" v1.0.1 --dry-run
+  assert_stopped_at pre-flight
+  [[ "$(row_of pre-flight)" == *"release.legs: near: its last run since v1.0.0 with the leg config HEAD declares, at ${head:0:12}, is failed"* ]] ||
+    fail "pre-flight did not read the whole red run, or read the green part: $(row_of pre-flight)"
 }

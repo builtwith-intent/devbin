@@ -1650,3 +1650,63 @@ YAML
   left="$(ls -A "$tmp")"
   [ -z "$left" ] || fail "the killed call left in its caller's TMPDIR: ${left//$'\n'/, }"
 }
+
+@test "I2d204af: gates_leg_table gives each gate of release.gates one line from a leg's sealed record: its exit, or why it did not run, outside --only, after the red the gates stopped at, or before the run's first gate; an older devbin's record is read from its start and failure lines, and the mode it ran, not the one asked, is named" {
+  local sha=0123456789abcdef0123456789abcdef01234567 list=$'probe one\nprobe two\nprobe three' r="$DEVBIN_TEST_TMPDIR"
+  local at="legs.far at 0123456789ab"
+  # rec <file> <gates> <mode> <body line>... -- a record as the gates' run
+  # writes one: its header, whose from: line names the gates it was handed and
+  # its mode, then its body.
+  rec() {
+    local f="$1" gates="$2" mode="$3"
+    shift 3
+    {
+      printf 'devbin| invocation, one argument per line:\n'
+      printf 'devbin|   commit: %s\n' "$sha"
+      printf 'devbin|   from: release.gates (%s)%s -- release_gates_run in this process, not a command line\n' "$gates" "${mode:+, $mode}"
+      printf 'devbin| \n\n'
+      printf '%s\n' "$@"
+    } >"$f"
+  }
+  # table <record> <asked> -- gates_leg_table over <record>, the caller having
+  # asked for <asked>.
+  table() {
+    run bash -c 'set -euo pipefail; . "$1/helpers"; . "$1/release.notes"; . "$1/release.steps"; gates_leg_table "$2" legs.far "$3" "$4" "$5"' \
+      _ "$DEVBIN_LIB_DIR" "$1" "$sha" "$list" "$2"
+  }
+  rec "$r/keep.out" "probe one, probe two, probe three" keep-going \
+    'release: gate: bin/devbin probe one' 'release: gates: gate "probe one": exit 0' \
+    'release: gate: bin/devbin probe two' 'release: gates: gate "probe two": exit 1' \
+    'release: gate: bin/devbin probe three' 'release: gates: gate "probe three": exit 0' \
+    "release: gates: each gate ran, and these failed: 'probe two' (exit 1)"
+  table "$r/keep.out" keep-going
+  assert_success
+  assert_output "release: gates: $at, gate 1 of 3, \"probe one\": exit 0
+release: gates: $at, gate 2 of 3, \"probe two\": exit 1
+release: gates: $at, gate 3 of 3, \"probe three\": exit 0"
+  rec "$r/old.out" "probe one, probe two, probe three" "" \
+    'release: gate: bin/devbin probe one' \
+    'release: gate: bin/devbin probe two' \
+    "release: gates: gate 'probe two' failed (exit 1)"
+  table "$r/old.out" keep-going
+  assert_success
+  assert_output "release: gates: $at ran every gate to its first red, not keep-going as asked: the devbin at 0123456789ab is older than --keep-going and --only
+release: gates: $at, gate 1 of 3, \"probe one\": exit 0
+release: gates: $at, gate 2 of 3, \"probe two\": exit 1
+release: gates: $at, gate 3 of 3, \"probe three\": not run, the gates stopped at the red of gate 2"
+  rec "$r/part.out" "probe one, probe three" "only 2 of 3" \
+    'release: gate: bin/devbin probe one' 'release: gates: gate "probe one": exit 0' \
+    'release: gate: bin/devbin probe three' 'release: gates: gate "probe three": exit 0'
+  table "$r/part.out" "only 2 of 3"
+  assert_success
+  assert_output "release: gates: $at, gate 1 of 3, \"probe one\": exit 0
+release: gates: $at, gate 2 of 3, \"probe two\": not run, outside --only
+release: gates: $at, gate 3 of 3, \"probe three\": exit 0"
+  rec "$r/refused.out" "probe one, probe two, probe three" keep-going \
+    'release: gates: the tree is not clean, so no gate ran'
+  table "$r/refused.out" keep-going
+  assert_success
+  assert_output "release: gates: $at, gate 1 of 3, \"probe one\": not run, the run stopped before it
+release: gates: $at, gate 2 of 3, \"probe two\": not run, the run stopped before it
+release: gates: $at, gate 3 of 3, \"probe three\": not run, the run stopped before it"
+}

@@ -62,9 +62,12 @@ LEG_WAIT_SECONDS=20
 # gate that keeps a step's output there does, and a file below a directory
 # there, as a private build's target holds. gates-pids makes them write their
 # runner's pid and their own, `<runner> <gates>`, to <worktree>.pids as they
-# start, so an arm can kill the run as a host's reboot does (kill_run). The
-# project does not ignore tmp/, so dirt a read leaves there is seen. Prints
-# the project's path.
+# start, so an arm can kill the run as a host's reboot does (kill_run).
+# Handed the lines of a part of release.gates in DEVBIN_RELEASE_GATES_ONLY, as
+# the start hands them, the pair is GATESPART, as R's gates seal a part;
+# gates-old makes it GATES whatever they are handed, as the gates of a devbin
+# older than --only seal every run (issue I2d204af). The project does not
+# ignore tmp/, so dirt a read leaves there is seen. Prints the project's path.
 leg_project() {
   local proj="$DEVBIN_TEST_TMPDIR/proj"
   mkdir -p "$proj/bin" || return 1
@@ -94,7 +97,9 @@ if [ -e gates-gatecache ]; then
 fi
 sha="$(git rev-parse HEAD)" || exit 1
 mkdir -p tmp/release || exit 1
-stem=tmp/release/20260101-0000.GATES
+suffix=GATES
+[ -z "${DEVBIN_RELEASE_GATES_ONLY-}" ] || [ -e gates-old ] || suffix=GATESPART
+stem="tmp/release/20260101-0000.$suffix"
 {
   printf 'devbin| invocation, one argument per line:\n'
   printf 'devbin|   platform: fake host / bash 5\n'
@@ -948,12 +953,14 @@ leg_kept_log() { printf '%s/%s.log\n' "$(release_leg_dir "$proj" kov)" "${1:0:12
 # other.err, and other.done made once it has answered. With <hold>, the process
 # lives on until <hold> exists, or to LEG_WAIT_SECONDS, so the lock it took
 # names a starter that is alive; without it, the process ends once it has
-# answered, so its starter is gone. It closes bats's own descriptor 3, as every
-# process an arm leaves running must, so neither it nor a runner it launched
-# holds the suite open.
+# answered, so its starter is gone. The start runs in the mode this process
+# has in RELEASE_LEG_KEEP_GOING and RELEASE_LEG_ONLY, exported or not, as a
+# cut's own start would. It closes bats's own descriptor 3, as every process an
+# arm leaves running must, so neither it nor a runner it launched holds the
+# suite open.
 other_start() {
   rm -f "$DEVBIN_TEST_TMPDIR/other.out" "$DEVBIN_TEST_TMPDIR/other.err" "$DEVBIN_TEST_TMPDIR/other.done"
-  bash -c '
+  RELEASE_LEG_KEEP_GOING="${RELEASE_LEG_KEEP_GOING:-}" RELEASE_LEG_ONLY="${RELEASE_LEG_ONLY:-}" bash -c '
     . "$1/helpers" && . "$1/runlog" && . "$1/release.legs" || exit 2
     init_colors off
     release_leg_token_make
@@ -1190,4 +1197,75 @@ going yes alive refuse
 going yes gone break
 ended yes untested untested
 TABLE
+}
+
+# THE RUN'S MODE (issue I2d204af): --keep-going and --only reach a host's run
+# as RELEASE_LEG_KEEP_GOING and RELEASE_LEG_ONLY, and its lock records them.
+
+@test "I2d204af: a start at the commit of a run on the host in another mode refuses, failed, naming that run's mode, whether its starter is alive or gone, and changes nothing there; a start in that run's own mode joins it, and its read frees the lock" {
+  local proj sha wt hold only=$'probe one\nprobe three'
+  proj="$(leg_project)"
+  sha="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  wt="$(leg_wt kov "$sha")"
+  hold="$DEVBIN_TEST_TMPDIR/let-go"
+  RELEASE_LEG_KEEP_GOING=1 RELEASE_LEG_ONLY="$only" other_start "$proj" kov "$sha" "$hold" &
+  other_answer
+  [ "$(leg_word)" = pending ] || fail "the start of a keep-going part, in another process: $output"
+  grep -qxF "mode=keep-going only probe one"$'\t'"probe three" "$(leg_lock kov)/holder" ||
+    fail "the lock does not hold the run's mode: $(cat "$(leg_lock kov)/holder")"
+  cp -p "$(leg_lock kov)/holder" "$DEVBIN_TEST_TMPDIR/holder.before"
+  : >"$DEVBIN_TEST_TMPDIR/ssh.calls"
+  run release_leg_start "$proj" kov demo "$sha"
+  [ "$(leg_word)" = failed ] || fail "a start of every gate to its first red, beside a keep-going part whose starter is alive: $output"
+  assert_output_contains "kov holds a run of demo at ${sha:0:12}, started at "
+  assert_output_contains "so this start ran no gate and changed nothing there; that run's mode is keep-going only probe one, probe three, and one worktree holds one run of a commit: run in that mode to read it, or wait until a read or a later start clears it"
+  ! grep -qF git-receive-pack "$DEVBIN_TEST_TMPDIR/ssh.calls" ||
+    fail "the refused start sent the commit: $(cat "$DEVBIN_TEST_TMPDIR/ssh.calls")"
+  : >"$hold"
+  wait
+  RELEASE_LEG_KEEP_GOING=1 run release_leg_start "$proj" kov demo "$sha"
+  [ "$(leg_word)" = failed ] || fail "a keep-going start of every gate, beside a keep-going part whose starter is gone: $output"
+  assert_output_contains "that run's mode is keep-going only probe one, probe three"
+  cmp -s "$(leg_lock kov)/holder" "$DEVBIN_TEST_TMPDIR/holder.before" ||
+    fail "a refused start changed the lock: $(cat "$(leg_lock kov)/holder")"
+  [ -d "$wt" ] || fail "a refused start cleared the run"
+  RELEASE_LEG_KEEP_GOING=1 RELEASE_LEG_ONLY="$only" run release_leg_start "$proj" kov demo "$sha"
+  assert_success
+  assert_output_matches $'(^|\n)pending\t'
+  assert_output_contains "whose start is gone, so this start broke it and goes on"
+  assert_output_contains "a run at ${sha:0:12} was started there before, and its seal is the record"
+  grep -qxF "token=$RELEASE_LEG_TOKEN" "$(leg_lock kov)/holder" ||
+    fail "the start in the run's own mode does not hold the lock: $(cat "$(leg_lock kov)/holder")"
+  release_gates "$wt"
+  run release_leg_read "$proj" kov demo "$sha" GATESPART
+  [ "$(leg_word)" = green ] || fail "the read of the part joined: $output"
+  [ ! -e "$(leg_lock kov)" ] || fail "the read that cleared the run left the lock"
+  every_call_batch
+}
+
+@test "I2d204af: the read of a part copies back the GATESPART pair its gates sealed, and a host whose gates seal a part under GATES, as an older devbin's do, is read from that GATES pair, its word naming it" {
+  local proj first second dir
+  proj="$(leg_project)"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  dir="$(release_leg_dir "$proj" kov)"
+  RELEASE_LEG_ONLY="probe one" run release_leg_start "$proj" kov demo "$first"
+  [ "$(leg_word)" = pending ] || fail "the start of a part: $output"
+  release_gates "$(leg_wt kov "$first")"
+  run release_leg_read "$proj" kov demo "$first" GATESPART
+  [ "$(leg_word)" = green ] || fail "the read of the part: $output"
+  [[ "$output" == *"/20260101-0000.GATESPART.errors" ]] || fail "the read's word does not name the GATESPART pair: $output"
+  [ -f "$dir/20260101-0000.GATESPART.out" ] || fail "the read kept no GATESPART pair in $dir"
+  : >"$proj/gates-old"
+  leg_commit "$proj" "a devbin older than --only"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  RELEASE_LEG_ONLY="probe one" run release_leg_start "$proj" kov demo "$second"
+  [ "$(leg_word)" = pending ] || fail "the start of a part on the older devbin: $output"
+  release_gates "$(leg_wt kov "$second")"
+  run release_leg_read "$proj" kov demo "$second" GATESPART
+  [ "$(leg_word)" = green ] || fail "the read of the older devbin's part: $output"
+  [[ "$output" == *"/20260101-0000.GATES.errors" ]] || fail "the read's word does not name the GATES pair: $output"
+  [ -f "$dir/20260101-0000.GATES.out" ] || fail "the read kept no GATES pair in $dir"
+  every_call_batch
 }

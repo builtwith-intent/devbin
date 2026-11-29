@@ -4,7 +4,7 @@
     bin/devbin release check
     bin/devbin release attach <vX.Y.Z> [--from <dir>]
     bin/devbin release snapshot <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]
-    bin/devbin release gates [--rerun] [--leg <host>]
+    bin/devbin release gates [--rerun] [--keep-going] [--only <gate>]... [--leg <host> [--undeclared] [--at <sha>]]
     bin/devbin release target [--ref <ref>]
 
 Cut a release: confirm once, then stamp, commit, run every leg (the gates, here and on each host release.legs names, the macOS stage where it is declared, and the candidate's CI) under one wait loop, tag and push once all are green, make the release object, publish the formula where `release.formula` is true, and run `after:`, all under that one yes. `release` is opt-in: a project enables it with `commands.release.enabled: true` and declares how it releases in the `release:` block of `bin/.devbin/config.yaml`, where every key has a default. Every `release:` key is annotated in devbin's reference config, and `bin/devbin devbin` names where that file and devbin's releasing guide are.
@@ -205,7 +205,7 @@ A commit is never left out. HEAD moving while the gates or a pre-flight command 
                  must be snapshots, or with no parent under --no-parent or when
                  there is no tip. --commit <rev> in place of <v> makes it of any
                  commit. Prints its tree and commit; a refusal writes nothing
-    gates [--rerun] [--leg <host>]
+    gates [--rerun] [--keep-going] [--only <gate>]... [--leg <host> [--undeclared] [--at <sha>]]
                  run release.gates in order, in place, on the commit HEAD
                  is, under one sealed run of their own under tmp/release/,
                  as a cut's legs step runs them, each handed the version the
@@ -223,7 +223,17 @@ A commit is never left out. HEAD moving while the gates or a pre-flight command 
                  there, the gates started, waited for under ci.wait, and
                  the pair kept under tmp/release/legs/<host>/, the record
                  a cut's pre-flight reads; exit 0 only on green, and a
-                 green kept for HEAD runs nothing again, unless --rerun
+                 green kept for HEAD runs nothing again, unless --rerun.
+                 --keep-going runs each gate past a red, and fails at the
+                 end, naming each red gate. --only <gate>, a whole line of
+                 release.gates, once for each, runs those lines alone, in
+                 release.gates' order, sealed under GATESPART, which no cut
+                 reads. Under --leg, both reach the host's run, and one
+                 line for each gate says its exit or why it did not run.
+                 --undeclared runs --leg on a host release.legs does not
+                 name, for one run no cut reads. --at <sha> runs --leg at
+                 that commit, whatever the tree holds, with release.legs
+                 and release.gates read at it
 
 ## Exit codes
 
@@ -239,6 +249,8 @@ A commit is never left out. HEAD moving while the gates or a pre-flight command 
 A real cut is itself a sealed gate: its full log goes to a file under `tmp/release/` rather than being left to scroll past. A dry run makes no release and runs no gate, so it seals nothing. Every sealed log says when it ran, a `start:` line and an `end:` line in UTC, and which host it ran on, as information only; a cut's own log adds one `leg:` line for each leg when the legs step ends or stops, a leg that never started and a host absent at pre-flight included: the leg, its last word, the commit it ran on, the seconds from the legs step's start to its last change of word, and its detail. When every leg is green, the cut's log also adds one `cache` line for each build artefact, with its key at the release commit.
 
 A real cut's gates run under one seal of their own, `tmp/release/<stamp>.GATES.{out,errors}`, whose log names the commit the tree stood on when the run opened and again before its seal. A later cut of the same release commit on this platform (the operating system, its release and architecture, and bash's version, as the log's `platform:` line records them) reads the newest such pair, and where it is green and names that commit at both lines, with no `+dirty`, the local gates are `already` and are not run again. A pair whose tree was dirty when it opened is not a record of the commit: the cut reads the next older pair instead. A pair whose tree moved before its seal stands for no commit. So do two pairs of one commit with one modification time, since neither is the newer: the gates run again, and the row says why. A record that cannot be read is named, with what could not be read: `release status` reports it as `UNREADABLE`, and a cut runs the gates over it. `release gates` reads the same pair first and makes it, and `release status` reads it.
+
+Every run of the gates has one line in its record for each gate it ran, `release: gates: gate "<gate>": exit <n>`. `release gates --keep-going` runs each gate of `release.gates` past a red one, and fails at the end, naming each gate that failed; without it the gates stop at the first red, as a cut's do. `--only <gate>`, given once for each line, runs those whole lines of `release.gates` alone, in its order, and refuses a line it does not hold, or one named twice, before anything runs. A part is sealed under `tmp/release/<stamp>.GATESPART.{out,errors}`, which no cut, pre-flight or `release status` reads, so a green part never stands for the gates. A green record of every gate stands for a part and for a run past a red, so either answers `already` where one is kept, unless `--rerun`. Under `--leg <host>`, both words reach the host's run in its environment, and once its record is read, one line for each gate of `release.gates` at the run's commit says its exit, or why it did not run: outside `--only`, after the red that the gates stopped at, or before the run's first gate. A devbin at that commit older than these words runs every gate to its first red, whatever it is handed, and a line names the mode its record shows. `--undeclared` runs `--leg` on a host that the commit's `release.legs` does not name, for one run no cut reads, and is refused for a host that it names. `--at <sha>` runs `--leg` at that commit, given as a full sha, in place of HEAD, whatever the tree holds, and `release.legs` and `release.gates` are read at that commit. Without `--leg`, `--undeclared` and `--at` are refused. A start on a host whose lock holds a run of the same commit in another mode refuses, naming that mode, since one worktree holds one run of a commit.
 
 The cut, `release status` and `release gates` each work in the repository at the project root. Git's repository variables an outer command left set, such as `GIT_DIR` in a hook, are cleared at the start, and each one cleared is named, with the repository used instead.
 
