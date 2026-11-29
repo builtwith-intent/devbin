@@ -1,0 +1,16 @@
+{
+  "id": "01M8KGPX46N68ZNSMQSXFTYQ4S",
+  "ts": "2026-11-29T11:23:11.878Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 11:23Z by date -u: devbin-vc holds control (decision 397) and wears the pen while hv is away (decisions 382 and 397). The Desk is HELD by 11:21:36Z (hold 01M8KGKZG0S2AKHFP1XH18DWQJ) for hv's localfold and compact cycle, fold 14 (decision 406): no new grant until each session has folded and hv has compacted each window. Nothing runs, and nothing is queued. At the bounce: release it with intent estate control unhold 01M8KGKZG0S2AKHFP1XH18DWQJ --node vc, send the bounce, and give gyges-sysadm its read of /tmp for names of bats, cybri, cymgr, cywkr or devbin (cybri-vc's ask, to close G7's record). Then dc's chain for devbin's seal line (plan-29.md, with hv's #[ignore] rule, decision 404) comes to the Desk with its driver; cc plans the host bank with no build; ic reports the waits from the comlogs. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-14.md, and the plan is ~/Devel/scratch/estate-plan/PLAN.md."
+  }
+}

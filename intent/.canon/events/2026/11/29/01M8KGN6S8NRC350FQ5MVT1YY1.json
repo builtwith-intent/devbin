@@ -1,0 +1,15 @@
+{
+  "id": "01M8KGN6S8NRC350FQ5MVT1YY1",
+  "ts": "2026-11-29T11:22:16.232Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 11:21Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: fold 14. No run was in flight: the arms ended at 10:57:01Z, and G7 closed at 11:19:51Z. The Desk is HELD by 11:21:36Z by date -u (hold 01M8KGKZG0S2AKHFP1XH18DWQJ). Each session localfolds and holds, with no board released, because this is a compact and not a close. vc sent the fold orders to cybri-vc, cybri-cc, cybri-dc, cybri-ic, rhadamanth-sysadm, gyges-sysadm and kovacs-sysadm. When each is FOLDED, vc tells hv, and hv compacts each window, devbin-vc last. Then vc releases the hold and sends the bounce. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-14.md."
+  }
+}

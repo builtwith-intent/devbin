@@ -1,0 +1,15 @@
+{
+  "id": "01M8KG57HM7ZAN5J8HCDJT0RR7",
+  "ts": "2026-11-29T11:13:32.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's two answers by the question dialog in cybri-vc's window at 2026-11-29 11:12:24Z by that session's record, relayed by cybri-vc and read by 11:13Z by date -u (Cybri's hv decision 85); the option labels are hv's choices. (1) gyges: 'Remove now (Recommended)'. G7, the remove of Cybri's setup on gyges (dc's acts.md c0c90b48), goes now, before dc's chain for devbin's seal line, on hv's go of vc decision 388 (1). It is light. dc sends its notice; it needs gyges-sysadm's new ACK and the Desk's grant. The rest of the spike goes on, so the kovacs remove and the deletion of Cybri's two refs in devbin's canon (todo 233) do not go now. (2) Who owns a host's lanes: 'cybrid; a seat books (Recommended)'. cybrid admits the jobs on each host. On rhadamanth, a seat books the host, or a share of it, at the Desk for each cybrid window, as ic booked the arms. So the Desk's practice of the arms is the rule. devbin-vc's lease option, put to hv in its words as 'cybrid; it leases', was not chosen. cc writes the rule in section 9 of Cybri's design. (3) hv in cybri-vc's window at 11:13:11Z, after the dialog, relayed by cybri-vc (Cybri's hv decision 85, part three), hv's words: '1: agree. at scale, with a cloud host hosting a pool of dyamic workers, The Desk doesn't really make sense as its purelyh an llm/agent concept. At scale, cybrid is doing a very different thing.' It changes no answer: on hv's hosts a seat books each cybrid window at the Desk, and at scale, on a cloud host with a pool of dynamic workers, cybrid admits alone, with no Desk."
+  }
+}

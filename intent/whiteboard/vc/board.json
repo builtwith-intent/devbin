@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-11-29T10:58:07.302Z",
+    "heartbeat_at": "2026-11-29T11:23:12.134Z",
     "status": "active",
-    "focus": "2026-11-29 10:58Z by date -u: Cybri's two-worker arms ended green, 96 s against 161 s at the median. Next: dc's seal-line chain at the Desk.",
+    "focus": "2026-11-29 11:23Z by date -u: the Desk is held for hv's localfold and compact cycle (fold 14). After it: the bounce, then dc's seal-line chain.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6303,10 +6303,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-29 10:58Z by date -u: devbin-vc holds control (decision 397) and wears the pen while hv is away (decisions 382 and 397). Nothing runs, and nothing is queued. The arms of Cybri's test on two workers (01M8KDG0KXT5M0AXYPJ9B0T8JK) ended at 10:57:01Z, exit 0, USD 0.690 of 5: each of the 6 runs right; the session's wall time at the median 161 s for the shell on rhadamanth against 96 s for cybri on rhadamanth and gyges (1.68 times), with 4 API calls a run against 7 to 13. Conditions: gyges's Spotlight load, the kovacs VM on rhadamanth, hv's change on gyges after G6. Next: ic's table with the jobs' times from trace.log and insight 1's waits, with no run; dc's bank of devbin's seal line (plan-29.md f9183157) comes to the Desk with its driver; cc plans the host bank with no build. G7 waits for its own notice, gyges-sysadm's ACK, hv's word and the Desk's grant.",
+      "text": "THE DESK, 2026-11-29 11:23Z by date -u: devbin-vc holds control (decision 397) and wears the pen while hv is away (decisions 382 and 397). The Desk is HELD by 11:21:36Z (hold 01M8KGKZG0S2AKHFP1XH18DWQJ) for hv's localfold and compact cycle, fold 14 (decision 406): no new grant until each session has folded and hv has compacted each window. Nothing runs, and nothing is queued. At the bounce: release it with intent estate control unhold 01M8KGKZG0S2AKHFP1XH18DWQJ --node vc, send the bounce, and give gyges-sysadm its read of /tmp for names of bats, cybri, cymgr, cywkr or devbin (cybri-vc's ask, to close G7's record). Then dc's chain for devbin's seal line (plan-29.md, with hv's #[ignore] rule, decision 404) comes to the Desk with its driver; cc plans the host bank with no build; ic reports the waits from the comlogs. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-14.md, and the plan is ~/Devel/scratch/estate-plan/PLAN.md.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-29T10:58:07.000Z"
+      "edited_at": "2026-11-29T11:23:11.878Z"
     },
     {
       "node": "vc",
@@ -7237,7 +7237,8 @@
       "kind": "decision",
       "seq": 384,
       "text": "Under the pen (vc decision 382), devbin-vc's rulings on dc's list of acts for gyges (cybri-dc's scratch, 20261129/gyges/acts.md, sha256 12e871ff9e10105a, read by 2026-11-29 06:09Z by date -u), for the test on two workers. (1) B1, dc's bank of the macOS branch of the kovacs scripts with a policy template and the record of each write, and B2, one booked bin/devbin build at the tip of Cybri's main, go now on rhadamanth with the Desk's grants. They write nothing on gyges. B2 goes first, and the measure batch takes B2's binaries, so it waits for B2's END. B1's try runs never go beside the measure batch. (2) B1 sits in a new work package on ST1d6c2e2, which cybri-vc makes. (3) dc's list, with its three changes to section 3.4 of cc's plan (no git config in a task's HOME for W1, ProcessType Interactive for the launchd agent, and a remove that ends each job first), is the pen's choice for the notice to gyges-sysadm and for hv's go. The setup stays on gyges until the spike ends, and then G7 removes it. (4) Each act on gyges, G1 to G7 and the client's known-hosts file with it, waits for gyges-sysadm's ACK of its notice, hv's own go, and the Desk's grant. hv may reverse each ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:22:58.327Z",
       "recorded_at": "2026-11-29T06:09:48.782Z",
       "edited_at": "2026-11-29T06:09:59.015Z"
     },
@@ -7246,7 +7247,8 @@
       "kind": "decision",
       "seq": 385,
       "text": "Under the pen (vc decision 382), devbin-vc's rulings on cc's open choices for Cybri's test on two workers (cybri-cc's scratch, 20261129/two-workers/choices.md, sha256 574aba523518247c), read by 2026-11-29 06:13Z by date -u. hv's workload stands: W1 at 8 revisions (Cybri hv decision 58). (1) Two arms, three runs of each: a shell on rhadamanth, and cybri's tools on rhadamanth and gyges. (2) The statements name the split by revision id: 6 on rhadamanth and 2 on gyges, or 7 and 1 if the bring-up's proof job on gyges takes more than 1.5 times a rhadamanth job of the answer run, as cc gives it from the two measured times before the arms run. (3) USD 2 a run, and the test stops at USD 5 in all; a run that its cap cuts is void. (4) The policy values are cc's: 8 x 3 on rhadamanth and 4 x 4 on gyges. (5) No second build: W1's answer run, the measure batch, gyges's copy and arm two take B2's binaries, by their sha256s from B2's END. (6) On rhadamanth, the measure batch and W1's answer run never run at the same time; if both asks are ready, the measure batch goes first. (7) One submit for several revisions, the one lever for the session's wall time by cc's model, stays for hv: hv's ruling three of Cybri hv decision 60 put the short form of a work later. Each result is reported as measured, with a gain or with none. hv may reverse each ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:22:58.517Z",
       "recorded_at": "2026-11-29T06:13:40.393Z"
     },
     {
@@ -7298,7 +7300,8 @@
       "kind": "decision",
       "seq": 391,
       "text": "Under the pen (vc decision 382), devbin-vc confirms cybri-vc's order of Cybri's next work, read by 2026-11-29 07:29Z by date -u (hv's answers are Cybri decision 74; the log fix of vc decision 390 is package ST1d6c2e2/d81b, size S). (1) Chain 1, now: dc's B1 and ic's f40e, run by dc; cybri-vc lands them, and dc's G3 to G5 go on gyges. (2) Chain 2, when banked: cc's model part and ic's shape of 6afe, the one submit for several revisions, and ic's d81b log tail, in one proof chain; cybri-vc lands them. (3) One bin/devbin build at main's tip after chain 2, B3. Its cybri is the client for G6, for the tools arm's three new runs of the harder job, and for the arms of the test on two workers. Both hosts keep B2's cybrid and cywkr. This moves the one build of decision 387 from after chain 1 to after chain 2, so that one build serves all three. (4) After hv's word that the credit is added: the shell's three runs of the harder job, the tools arm's three, and then the arms of the test on two workers, each alone on rhadamanth. hv may reverse the ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:22:58.713Z",
       "recorded_at": "2026-11-29T07:29:40.879Z",
       "edited_at": "2026-11-29T07:29:48.353Z"
     },
@@ -7387,7 +7390,8 @@
       "kind": "decision",
       "seq": 401,
       "text": "Under the pen (vc decisions 382 and 397), devbin-vc's ruling on the start of the arms of Cybri's test on two workers (ask 01M8KDG0KXT5M0AXYPJ9B0T8JK by cybri-ic), read by 2026-11-29 10:30Z by date -u. The Desk read the driver tw.zsh (sha256 2f6cd7b944d15381) against the ask, and it is sound: each named sum matches, the 56 files of batch.sha256 match, gyges's facts are read first by the bare name with no retry, a failure stops the chain before any Claude, the caps are USD 2 a run and USD 5 in all, and timeout bounds it at 14400 s. rhadamanth was idle at 10:30:29Z. gyges-sysadm, at 10:29:30Z: gyges is not idle, with spotlightknowledged.updater at 101% CPU, corespotlightd at 149% and mediaanalysisd at 35%; gyges's clock is UTC+0, so the window keeps away from 00:00 there. The ruling: a bounded wait. gyges-sysadm reads gyges at about 10:35Z, 10:40Z, 10:45Z and 10:50Z and ACKs at the first minute in which the three daemons each read at most 1% CPU. At 10:50Z it ACKs anyway, and the arms go with gyges's Spotlight load as a stated condition of the table. Nobody stops Spotlight. Why: by cc's model the gain at 8 revisions is small (about 1.29 times in the jobs' time), so a load on gyges can hide it, and the wait is bounded so that it cannot stall the test. hv may reverse the ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:22:58.915Z",
       "recorded_at": "2026-11-29T10:31:15.494Z"
     },
     {
@@ -7403,7 +7407,8 @@
       "kind": "decision",
       "seq": 403,
       "text": "hv in devbin-vc's window, read by 2026-11-29 10:36Z by date -u, hv's words: 'run it now'. They answer devbin-vc's line of about 10:35Z: \"Say 'run it now' to start them at once, with the Spotlight load stated in the table.\" hv typed them after its answer 'Wait for idle (Recommended)' in cybri-vc's question dialog at 10:34:57Z (Cybri's hv decision 84 (1)), so the later word stands. It reverses the pen's ruling 401 and that answer. The arms of Cybri's test on two workers (ask 01M8KDG0KXT5M0AXYPJ9B0T8JK) go on gyges-sysadm's ACK of the start notice and the Desk's grant, with no wait for an idle gyges, and the table states gyges's Spotlight load as a condition. vc told gyges-sysadm, cybri-ic and cybri-vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T11:22:59.104Z",
       "recorded_at": "2026-11-29T10:37:29.275Z"
     },
     {
@@ -7414,6 +7419,23 @@
       "state": "live",
       "recorded_at": "2026-11-29T10:37:29.474Z",
       "edited_at": "2026-11-29T10:46:55.414Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 405,
+      "text": "hv's two answers by the question dialog in cybri-vc's window at 2026-11-29 11:12:24Z by that session's record, relayed by cybri-vc and read by 11:13Z by date -u (Cybri's hv decision 85); the option labels are hv's choices. (1) gyges: 'Remove now (Recommended)'. G7, the remove of Cybri's setup on gyges (dc's acts.md c0c90b48), goes now, before dc's chain for devbin's seal line, on hv's go of vc decision 388 (1). It is light. dc sends its notice; it needs gyges-sysadm's new ACK and the Desk's grant. The rest of the spike goes on, so the kovacs remove and the deletion of Cybri's two refs in devbin's canon (todo 233) do not go now. (2) Who owns a host's lanes: 'cybrid; a seat books (Recommended)'. cybrid admits the jobs on each host. On rhadamanth, a seat books the host, or a share of it, at the Desk for each cybrid window, as ic booked the arms. So the Desk's practice of the arms is the rule. devbin-vc's lease option, put to hv in its words as 'cybrid; it leases', was not chosen. cc writes the rule in section 9 of Cybri's design. (3) hv in cybri-vc's window at 11:13:11Z, after the dialog, relayed by cybri-vc (Cybri's hv decision 85, part three), hv's words: '1: agree. at scale, with a cloud host hosting a pool of dyamic workers, The Desk doesn't really make sense as its purelyh an llm/agent concept. At scale, cybrid is doing a very different thing.' It changes no answer: on hv's hosts a seat books each cybrid window at the Desk, and at scale, on a cloud host with a pool of dynamic workers, cybrid admits alone, with no Desk.",
+      "state": "live",
+      "recorded_at": "2026-11-29T11:13:32.724Z",
+      "edited_at": "2026-11-29T11:14:07.127Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 406,
+      "text": "hv in devbin-vc's window, read by 2026-11-29 11:21Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: fold 14. No run was in flight: the arms ended at 10:57:01Z, and G7 closed at 11:19:51Z. The Desk is HELD by 11:21:36Z by date -u (hold 01M8KGKZG0S2AKHFP1XH18DWQJ). Each session localfolds and holds, with no board released, because this is a compact and not a close. vc sent the fold orders to cybri-vc, cybri-cc, cybri-dc, cybri-ic, rhadamanth-sysadm, gyges-sysadm and kovacs-sysadm. When each is FOLDED, vc tells hv, and hv compacts each window, devbin-vc last. Then vc releases the hold and sends the bounce. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-14.md.",
+      "state": "live",
+      "recorded_at": "2026-11-29T11:22:16.232Z"
     }
   ],
   "sent": [
