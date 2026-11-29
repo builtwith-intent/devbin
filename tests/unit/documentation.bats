@@ -28,7 +28,13 @@ teardown() {
   devbin_teardown
 }
 
-# schema_keys -- every key name the config validator accepts, one per line.
+# schema_scan -- every word the schema names, and every path length it tests,
+# one per line, tab-separated:
+#
+#   word <branch> <place> <word>   a word the schema tests at that place in a
+#                                  path: the branch label at place 0, and a
+#                                  dotted word fills a place for each segment
+#   len  <branch> <n>              a path length the branch tests
 #
 # Read out of `_cfg_path_known` in lib/config, which is the ONE place the schema
 # is stated. Every shape that appears in that function is read here:
@@ -38,78 +44,175 @@ teardown() {
 #   [ "${p[1]}" = languages ]                   an equality test on one key
 #   [ "${p[1]}.${p[2]}" = pack.files ]          an equality test on a dotted
 #                                               path, each segment a key
+#   [ "$n" -eq 3 ]                              a test of the path's length
+#
+# The release:, macos: and formula: keys are TABLES, _DEVBIN_RELEASE_SCHEMA,
+# _DEVBIN_MACOS_SCHEMA (issue 0226) and _DEVBIN_FORMULA_SCHEMA (issue 0227),
+# which their branches of _cfg_path_known read rather than restating, so each
+# key of each is a word at place 1 of its branch. A binary's fields under
+# macos.binaries.<label> are the one list _DEVBIN_MACOS_BINARY_FIELDS, which
+# the macos branch reads at the place its call names.
 #
 # Scoped to that function's body so an unrelated case statement elsewhere in the
 # file cannot contribute a key that is not part of the schema.
-schema_keys() {
-  {
+schema_scan() {
   awk '
-    /^_cfg_path_known\(\)/ { inf = 1 }
-    inf && /^}/            { inf = 0 }
-    !inf                   { next }
-
-    /^    [a-z_]+\)$/ {
-      t = $0; sub(/^ +/, "", t); sub(/\)$/, "", t); print t; next
-    }
-
-    /case "\$\{p\[[0-9]\]\}" in .*\) return 0/ {
-      t = $0; sub(/^.* in /, "", t); sub(/\).*$/, "", t)
-      n = split(t, a, /\|/)
-      for (i = 1; i <= n; i++) { gsub(/ /, "", a[i]); if (a[i] != "") print a[i] }
-      next
-    }
-
-    {
+    /^_cfg_path_known\(\)/ { inf = 1; next }
+    inf && /^}/            { inf = 0; next }
+    inf {
+      if ($0 ~ /^    [a-z_]+\)$/) {
+        b = $0; sub(/^ +/, "", b); sub(/\)$/, "", b)
+        branch[b] = 1
+        printf "word\t%s\t0\t%s\n", b, b
+        next
+      }
       s = $0
-      while (match(s, /\$\{p\[[0-9]\]\}" = [a-z_.]+/)) {
-        t = substr(s, RSTART, RLENGTH); sub(/^.* = /, "", t)
-        n = split(t, a, ".")
-        for (i = 1; i <= n; i++) if (a[i] != "") print a[i]
+      while (match(s, /"\$n" -(eq|ge) [0-9]+/)) {
+        t = substr(s, RSTART, RLENGTH); sub(/^.* /, "", t)
+        printf "len\t%s\t%s\n", b, t
         s = substr(s, RSTART + RLENGTH)
       }
-    }
-  ' "$DEVBIN_LIB_DIR/config"
-  # The release:, macos: and formula: keys are TABLES, _DEVBIN_RELEASE_SCHEMA,
-  # _DEVBIN_MACOS_SCHEMA (issue 0226) and _DEVBIN_FORMULA_SCHEMA (issue 0227),
-  # which their branches of _cfg_path_known
-  # read rather than restating, so every segment of every key in each is a
-  # schema key too. A binary's fields under macos.binaries.<label> are the one
-  # list _DEVBIN_MACOS_BINARY_FIELDS, which the macos branch reads the same way.
-  awk '
-    /^_DEVBIN_MACOS_BINARY_FIELDS="/ {
-      s = $0; sub(/^[^"]*"/, "", s); sub(/".*$/, "", s)
-      n = split(s, a, " "); for (i = 1; i <= n; i++) print a[i]
+      if (match($0, /case "\$\{p\[[0-9]+\]\}" in [^)]*\) return 0/)) {
+        t = substr($0, RSTART, RLENGTH)
+        i = t; sub(/^case "\$\{p\[/, "", i); sub(/\].*$/, "", i)
+        sub(/^.* in /, "", t); sub(/\).*$/, "", t)
+        n = split(t, a, /\|/)
+        for (k = 1; k <= n; k++) { gsub(/ /, "", a[k]); if (a[k] != "") printf "word\t%s\t%s\t%s\n", b, i, a[k] }
+      }
+      s = $0
+      while (match(s, /"\$\{p\[[0-9]+\]\}(\.\$\{p\[[0-9]+\]\})*" = [a-z_.]+/)) {
+        t = substr(s, RSTART, RLENGTH)
+        i = t; sub(/^"\$\{p\[/, "", i); sub(/\].*$/, "", i)
+        sub(/^.*" = /, "", t)
+        printf "word\t%s\t%s\t%s\n", b, i, t
+        s = substr(s, RSTART + RLENGTH)
+      }
+      if (match($0, /_cfg_macos_binary_field "\$\{p\[[0-9]+\]\}"/)) {
+        t = substr($0, RSTART, RLENGTH); sub(/^.*p\[/, "", t); sub(/\].*$/, "", t)
+        fieldat = b "\t" t
+      }
       next
     }
-    /^_DEVBIN_(RELEASE|MACOS|FORMULA)_SCHEMA="/ { inr = 1; next }
-    inr && /^"/                 { inr = 0 }
-    inr && NF >= 2              { n = split($2, a, "."); for (i = 1; i <= n; i++) print a[i] }
+    /^_DEVBIN_MACOS_BINARY_FIELDS="/ {
+      s = $0; sub(/^[^"]*"/, "", s); sub(/".*$/, "", s); nf = split(s, fields, " "); next
+    }
+    /^_DEVBIN_[A-Z]+_SCHEMA="/ { tb = $0; sub(/^_DEVBIN_/, "", tb); sub(/_SCHEMA=.*$/, "", tb); tb = tolower(tb); next }
+    tb != "" && /^"/    { tb = ""; next }
+    tb != "" && NF >= 2 { rows[++nr] = tb "\t" $2; next }
+    END {
+      if (fieldat != "") for (k = 1; k <= nf; k++) printf "word\t%s\t%s\n", fieldat, fields[k]
+      for (k = 1; k <= nr; k++) { split(rows[k], r, "\t"); if (r[1] in branch) printf "word\t%s\t1\t%s\n", r[1], r[2] }
+    }
   ' "$DEVBIN_LIB_DIR/config"
-  } | LC_ALL=C sort -u
 }
 
-# documented_keys -- every key SEGMENT docs/configuration.md actually documents,
-# read from the backticked dotted paths in its table rows and its section
-# headings, one per line.
+# schema_keys -- every key name the config validator accepts, one per line:
+# each segment of each word schema_scan reads.
+schema_keys() {
+  schema_scan | awk -F'\t' '$1 == "word" { n = split($4, a, "."); for (i = 1; i <= n; i++) print a[i] }' |
+    LC_ALL=C sort -u
+}
+
+# schema_paths -- every path the validator accepts, one per line, with `<>` for
+# a segment the project names and `<N>` for a list index. Needs lib/helpers and
+# lib/config.
 #
-# Not a bare grep for the key name. The first version of this test did that and
-# stayed GREEN when `options.<name>.flag` was renamed out of the page, because
-# the word "flag" still occurred in the surrounding prose -- it was asserting
-# that the page mentions a word, which any page about config inevitably does.
-# Reading the documented PATHS is what makes the assertion mean what it says.
-documented_keys() {
-  {
-    grep -oE '^\| `[a-z_]+(\.[a-z_<>]+)*`' "$DEVBIN_HOME/docs/configuration.md" || true
-    grep -oE '^## `[a-z_]+`' "$DEVBIN_HOME/docs/configuration.md" || true
-  } | tr -d '|#` ' | tr '.' '\n' | grep -vE '^<|^$' | LC_ALL=C sort -u
+# THE VALIDATOR DECIDES, so nothing here restates a rule. For each branch, and
+# each length up to the longest it tests or one place past its last word,
+# _schema_walk builds every path from the words schema_scan reads at each place,
+# `<>` and `0`, and asks _cfg_path_known of it. A word is tried only at the
+# place where the schema tests it, so the number of paths asked stays small.
+schema_paths() {
+  local scan kind b place word k end dots
+  local -A at=() longest=()
+  local -a branches=()
+  scan="$(schema_scan)" || return 1
+  while IFS=$'\t' read -r kind b place word; do
+    case "$kind" in
+      len) [ "$place" -le "${longest[$b]:-0}" ] || longest[$b]="$place" ;;
+      word)
+        if [ "$place" = 0 ]; then
+          branches+=("$b")
+          continue
+        fi
+        at[$b.$place]+="$word "
+        # One place past the word's last segment, where an index or a name can
+        # follow it.
+        dots="${word//[^.]/}"
+        end=$((place + ${#dots} + 2))
+        [ "$end" -le "${longest[$b]:-0}" ] || longest[$b]="$end"
+        ;;
+    esac
+  done <<<"$scan"
+  for b in "${branches[@]}"; do
+    for ((k = 1; k <= ${longest[$b]:-1}; k++)); do _schema_walk "$b" "$k" 1 "$b"; done
+  done | LC_ALL=C sort -u
 }
 
-# documented_paths -- every dotted path a table row of docs/configuration.md
-# documents, its placeholders kept, one per line. The page's paths are held to
-# the validator by "the configuration reference names no key the schema
-# rejects", and the schema key extractor is held to them.
+# _schema_walk <branch> <n> <place> <path> -- for schema_paths: each path of <n>
+# segments that starts with <path> and that the validator accepts, in the form
+# _schema_canon gives it. Reads schema_paths' map `at` of the words at a place.
+_schema_walk() {
+  local b="$1" n="$2" place="$3" path="$4" word dots
+  local -a words
+  if [ "$place" -ge "$n" ]; then
+    if [ "$place" -eq "$n" ] && _cfg_path_known "$path"; then _schema_canon "$path"; fi
+    return 0
+  fi
+  read -ra words <<<"${at[$b.$place]:-}"
+  for word in "${words[@]}" '<>' 0; do
+    dots="${word//[^.]/}"
+    _schema_walk "$b" "$n" $((place + ${#dots} + 1)) "$path.$word"
+  done
+}
+
+# _schema_canon <path> -- a path the validator accepts, read place by place: a
+# place where it also accepts `<>` is a segment the project names, written
+# `<>`, and a `0` where it does not is a list index, written `<N>`.
+_schema_canon() {
+  local -a s o
+  local i w q
+  IFS=. read -ra s <<<"$1"
+  o=("${s[@]}")
+  for ((i = 1; i < ${#s[@]}; i++)); do
+    w="${s[i]}"
+    [ "$w" != '<>' ] || continue
+    s[i]='<>'
+    printf -v q '%s.' "${s[@]}"
+    if _cfg_path_known "${q%.}"; then
+      o[i]='<>'
+    else
+      s[i]="$w"
+      [ "$w" != 0 ] || o[i]='<N>'
+    fi
+  done
+  printf -v q '%s.' "${o[@]}"
+  printf '%s\n' "${q%.}"
+}
+
+# schema_page_paths -- schema_paths in the form the page writes them, a list
+# key without its index, sorted.
+schema_page_paths() {
+  schema_paths | sed 's/\.<N>$//' | LC_ALL=C sort -u
+}
+
+# documented_paths [file] -- every path a key table of docs/configuration.md
+# documents, its placeholders kept, one per line: the first cell of each row of
+# a table whose first column is Key. The page's other tables hold no keys. The
+# page's paths are held to the validator by "the configuration reference names
+# no key the schema rejects", and the schema extractors are held to them.
 documented_paths() {
-  grep -oE '^\| `[a-z_]+(\.[a-z_<>]+)+`' "$DEVBIN_HOME/docs/configuration.md" | tr -d '|` '
+  awk '
+    /^\|/ && !intab { intab = 1; keys = ($0 ~ /^\| *Key *\|/); next }
+    !/^\|/          { intab = 0; next }
+    keys && /^\| `/ { t = $0; sub(/^\| `/, "", t); sub(/`.*$/, "", t); print t }
+  ' "${1:-$DEVBIN_HOME/docs/configuration.md}"
+}
+
+# page_paths [file] -- documented_paths with each placeholder, eg `<cmd>`,
+# written `<>` as schema_paths writes it, sorted.
+page_paths() {
+  documented_paths "$@" | sed -E 's/<[a-z]+>/<>/g' | LC_ALL=C sort -u
 }
 
 # reference_comment_keys [file] -- every key the annotated reference config
@@ -338,12 +441,12 @@ contract_exit_codes() {
   local keys segs lost
   keys="$(schema_keys)"
 
-  # A REFERENT, NOT A COUNT: every segment of every dotted path the
-  # configuration reference documents, placeholders dropped, is a key the
-  # extractor finds. Adding a key is normal and breaks nothing; a reformat that
-  # loses a documented key is named, and an empty set cannot pass.
+  # A REFERENT, NOT A COUNT: every segment of every path the configuration
+  # reference documents, placeholders dropped, is a key the extractor finds.
+  # Adding a key is normal and breaks nothing; a reformat that loses a
+  # documented key is named, and an empty set cannot pass.
   segs="$(documented_paths | tr '.' '\n' | grep -v -E '^<[a-z]+>$|^$' | LC_ALL=C sort -u)"
-  [ -n "$segs" ] || fail "no dotted path read out of docs/configuration.md -- nothing to hold the extractor to"
+  [ -n "$segs" ] || fail "no path read out of a key table of docs/configuration.md -- nothing to hold the extractor to"
   lost="$(LC_ALL=C comm -23 <(printf '%s\n' "$segs") <(LC_ALL=C sort -u <<<"$keys"))"
   [ -z "$lost" ] || fail "docs/configuration.md documents keys the schema key extractor does not find:\n$lost"
 
@@ -357,6 +460,30 @@ contract_exit_codes() {
   # above then stayed green, taking them out of both "every schema key appears"
   # tests.
   grep -qx "object_wait" <<<"$keys" # a row of _DEVBIN_RELEASE_SCHEMA
+}
+
+@test "cce6cbe9: the schema path extractor finds each path the configuration reference documents, and a path for each schema key" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/config
+  . "$DEVBIN_LIB_DIR/config"
+  local paths page lost k unplaced=""
+  paths="$(schema_page_paths)"
+  [ -n "$paths" ] || fail "schema_paths read no path out of lib/config"
+
+  # A REFERENT, NOT A COUNT: every path the configuration reference documents is
+  # one the extractor finds, so a branch or a shape it cannot build is named.
+  page="$(page_paths)"
+  [ -n "$page" ] || fail "no path read out of a key table of docs/configuration.md -- nothing to hold the extractor to"
+  lost="$(LC_ALL=C comm -13 <(printf '%s\n' "$paths") <(printf '%s\n' "$page"))"
+  [ -z "$lost" ] || fail "docs/configuration.md documents paths the schema path extractor does not find:\n$lost"
+
+  # And every schema key is in a path it finds, so a key read at the wrong
+  # place, or under a length it does not try, is named.
+  for k in $(schema_keys); do
+    grep -qE "(^|\.)${k}(\.|$)" <<<"$paths" || unplaced="$unplaced $k"
+  done
+  [ -z "$unplaced" ] || fail "schema keys in no path the schema path extractor finds:$unplaced"
 }
 
 # bats test_tags=treescan
@@ -569,20 +696,37 @@ YAML
 # ============================================================================
 
 @test "every schema key appears in the configuration reference" {
-  local documented k missing=""
-  documented="$(documented_keys)"
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/config
+  . "$DEVBIN_LIB_DIR/config"
+  local paths page missing copy plant
+  paths="$(schema_page_paths)"
+  page="$(page_paths)"
 
-  # Guard the extractor before comparing with it, for the reason stated at the
-  # top of this file: an empty set here would compare nothing and pass.
-  [ -n "$documented" ] || fail "documented_keys read nothing out of docs/configuration.md"
+  # Guard the extractors before comparing with them, for the reason stated at
+  # the top of this file: an empty set here would compare nothing and pass.
+  [ -n "$paths" ] || fail "schema_paths read nothing out of lib/config"
+  [ -n "$page" ] || fail "documented_paths read nothing out of docs/configuration.md"
 
-  for k in $(schema_keys); do
-    grep -qx "$k" <<<"$documented" || missing="$missing $k"
-  done
-  [ -z "$missing" ] || {
-    echo "undocumented in docs/configuration.md:$missing" >&2
-    return 1
-  }
+  # PATHS, WITH THEIR PLACEHOLDERS (ST7c3a851/cce6cbe9). A grep for each key's
+  # name stayed green when `options.<name>.flag` was renamed out of the page,
+  # because the word was still in the prose, and a compare of segments stayed
+  # green when a row was taken out while its segments were in other rows.
+  missing="$(LC_ALL=C comm -23 <(printf '%s\n' "$paths") <(printf '%s\n' "$page"))"
+  [ -z "$missing" ] || fail "undocumented in docs/configuration.md:\n$missing"
+
+  # THE PLANTED CONTROL, in a copy: the page without the row of
+  # commands.<cmd>.options.<opt>.summary, each of whose segments is in other
+  # rows. The check must name that path and nothing else. The plant is counted
+  # first, so one that missed its row cannot pass.
+  plant='| `commands.<cmd>.options.<opt>.summary`'
+  [ "$(grep -cF "$plant" "$DEVBIN_HOME/docs/configuration.md")" -eq 1 ] ||
+    fail "the plant's row is not in docs/configuration.md once: $plant"
+  copy="$DEVBIN_TEST_TMPDIR/configuration.md"
+  grep -vF "$plant" "$DEVBIN_HOME/docs/configuration.md" >"$copy"
+  missing="$(LC_ALL=C comm -23 <(printf '%s\n' "$paths") <(page_paths "$copy"))"
+  [ "$missing" = 'commands.<>.options.<>.summary' ] || fail "with the row taken out, the check named:\n$missing"
 }
 
 @test "the configuration reference names no key the schema rejects" {

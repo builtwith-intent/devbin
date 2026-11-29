@@ -6,7 +6,7 @@ This page is the **index**: what exists, what it means, what happens if you leav
 
 Only **`project.name`** is required. Everything else has a default or is simply absent.
 
-A test holds this page to the schema: every key name the validator accepts appears in a row or a heading here, and every dotted path in a row here is one the validator accepts.
+A test holds this page to the schema. Each path the validator accepts has a row in a key table here, with a list key written without its index. Each row of a key table is a path the validator accepts. If the schema or this page changes and the other does not, the suite goes red.
 
 ## The grammar
 
