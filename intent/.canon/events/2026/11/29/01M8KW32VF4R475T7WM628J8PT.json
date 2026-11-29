@@ -1,0 +1,15 @@
+{
+  "id": "01M8KW32VF4R475T7WM628J8PT",
+  "ts": "2026-11-29T14:42:05.299Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I222cdcb4d5d46e3b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The config validator prints a bash error for a scalar formula: key, before its own refusal"
+  }
+}

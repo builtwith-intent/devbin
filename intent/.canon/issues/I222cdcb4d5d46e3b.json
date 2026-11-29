@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I222cdcb4d5d46e3b",
+  "origin": "01M8KW32VF4R475T7WM628J8PT",
+  "realised": true,
+  "slug": "the-config-validator-prints-a-bash-error-for-a-s",
+  "title": "The config validator prints a bash error for a scalar formula: key, before its own refusal",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\n`_cfg_path_known` (lib/config) reads `p[1]` in its `formula` branch before it checks the path's length. A config that declares `formula:` as a scalar gives the one-segment path `formula`, so that read finds no `p[1]`. Under `set -u`, which bin/devbin sets, bash prints its own error, `lib/config: line <N>: p[1]: unbound variable`, from the subshell of the read. Then the validator gives its own refusal, `config: <file>: unknown key: formula`, and the right exit.\n\n## Where it was seen\n\nA probe of the schema path extractor of ST7c3a851/cce6cbe9-2, which asks the validator of the path `formula` under `set -u`, on 2026-11-29. A validate of a config that holds `formula: x` beside `project.name`, run under `set -euo pipefail`, gives the same two lines.\n\n## What it costs\n\nA person sees a bash error, with a line number in lib/config, beside devbin's own refusal. It reads as a defect in devbin and not as a fault in the config. The verdict is not changed.\n\n## What fixes it\n\nThe `formula` branch refuses a path of one segment before it reads `p[1]`, as the `release` and `macos` branches do. The fix's arm is red at the base, where the validate prints `unbound variable`, and green at the fix, where it prints the refusal alone.\n"
+}
