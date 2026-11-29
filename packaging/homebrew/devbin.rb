@@ -68,9 +68,9 @@ class Devbin < Formula
       DEVBIN_INSTALL_PREFIX or the link ~/.local/bin/devbin names another tree.
       bin/devbin doctor, run in a project, says which install it reads and why.
 
-      A maintainer with a dev checkout or an opt install of devbin chooses
-      between them and this install with devbin use (devbin use brew returns
-      to this one).
+      A maintainer with a dev checkout or an opt install of devbin switches
+      to it with bin/devbin use dev or bin/devbin use opt, run in the devbin
+      checkout, and back to this install with devbin use brew.
 
       devbin's own install and upgrade refuse to write into this install.
       Update it with:

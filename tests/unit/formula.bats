@@ -246,7 +246,9 @@ RUBY
 # serves an asset, beside share/notes.txt; `meta`, the same archive with a
 # LICENSE and a README.md at its root, files Homebrew moves as metafiles (issue
 # 0349); `bin`, an archive holding only bin/, which Homebrew enters, so the
-# stage is bin's own files; `checkout`, a tag's checkout, holding bin/devbin.
+# stage is bin's own files; `binlink`, the same with a link tool-alias to tool
+# beside it, as a utility links to its dispatcher; `checkout`, a tag's
+# checkout, holding bin/devbin.
 # NOT a brew install: the Formula DSL brew supplies is stood in for by the
 # smallest Ruby that runs the install, Pathname#sha256, which brew adds, by
 # Ruby's own Digest, system by a line appended to <keg>.calls, and FileUtils,
@@ -266,11 +268,12 @@ ruby_keg() {
         printf 'readme\n' >"$stage/README.md"
       fi
       ;;
-    bin)
+    bin | binlink)
       stage="$stage/bin"
       mkdir -p "$stage"
       printf 'tool binary\n' >"$stage/tool"
       chmod 0644 "$stage/tool"
+      [ "$layout" = bin ] || ln -s tool "$stage/tool-alias"
       ;;
     checkout)
       mkdir -p "$stage/bin"
@@ -1393,6 +1396,39 @@ YAML
   [ "$(cat "$keg.calls")" = "bin/devbin install --prefix $keg/libexec --managed-by brew" ] ||
     fail "a stage holding bin/devbin did not run the core's publish: $(cat "$keg.calls" 2>&1)"
   assert_file_not_exists "$keg/libexec/.tool-install"
+}
+
+@test "918eff02-3: an archive Homebrew entered at its bin/ is copied into libexec/bin, never moved, and a link in it stays a link" {
+  # T8: the stage copied into libexec, never moved. The bin/ branch moved it,
+  # and a copy that follows a link would make a utility's link to its
+  # dispatcher a second copy of it.
+  local out="$DEVBIN_TEST_TMPDIR/tool.rb" keg="$DEVBIN_TEST_TMPDIR/keg-binlink" stage="$DEVBIN_TEST_TMPDIR/stage-binlink/bin"
+  command -v ruby >/dev/null 2>&1 || skip "ruby is not on this runner: the generated install body is NOT run"
+  assets_checkout
+  run formula render v1.2.4 "$out" "$DEVBIN_TEST_TMPDIR/tool-app.rb" --sums "$SUMS"
+  assert_success
+  run ruby_keg "$out" binlink "$keg"
+  assert_success
+  if [ ! -L "$keg/libexec/bin/tool-alias" ] || [ "$(readlink "$keg/libexec/bin/tool-alias")" != tool ]; then
+    fail "the link in the stage is no link to tool in libexec/bin: $(ls -l "$keg/libexec/bin" 2>&1)"
+  fi
+  if [ ! -f "$stage/tool" ] || [ ! -L "$stage/tool-alias" ]; then
+    fail "the stage lost its files, so it was moved: $(ls -l "$stage" 2>&1)"
+  fi
+  [ "$(mode_of "$keg/libexec/bin/tool")" = -rwxr-xr-x ] || fail "libexec/bin/tool is not executable: $(mode_of "$keg/libexec/bin/tool")"
+}
+
+@test "918eff02-3: devbin's formula's caveats name bin/devbin use dev and opt, run in the devbin checkout, and devbin use brew to come back" {
+  # T8: the caveats name bin/devbin use, run in the tool's checkout. `use dev`
+  # and `use opt` refuse outside devbin's checkout, so a caveat naming a bare
+  # `devbin use` named a command that refuses where the keg's user reads it.
+  local caveats
+  caveats="$(awk '/def caveats/ { f = 1 } f { print } f && /^  end$/ { exit }' "$DEVBIN_HOME/packaging/homebrew/devbin.rb" | tr -s ' \n' '  ')"
+  [ -n "$caveats" ] || fail "no caveats read out of packaging/homebrew/devbin.rb"
+  [[ "$caveats" == *"bin/devbin use dev or bin/devbin use opt, run in the devbin checkout"* ]] ||
+    fail "the caveats do not name bin/devbin use dev or opt, run in the checkout: $caveats"
+  [[ "$caveats" == *"back to this install with devbin use brew"* ]] ||
+    fail "the caveats do not name devbin use brew to come back: $caveats"
 }
 
 @test "0349: the assets install body copies an archive packed at the install root into libexec, so its metafiles stay where the manifest names them, and the stage keeps them for Homebrew's own move to the keg's root" {
