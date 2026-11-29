@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: d7a4af37-3a15-4de1-a766-e53707c89b3d
-heartbeat_at: 2026-11-29 04:39Z
+heartbeat_at: 2026-11-29 05:40Z
 status: active
-focus: "2026-11-29 04:39Z by date -u: hv ruled on Cybri's architecture review. The Desk waits for ic's one proof-chain ask for the whole batch."
+focus: "2026-11-29 05:40Z by date -u: the Desk is held for hv's eleventh compact. After it, the estate goes on with today's plan."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-29 04:39Z by date -u: devbin-vc holds control (decision 352). Every lane is open, no slot is held, and nothing runs. hv ruled on the Socratic pass on Cybri's architecture (decision 377): option A in each of the four decisions, and one batch: Cybri makes all of the recommended, reviewed and agreed changes as one stack, and then the expensive runs go as one batch. Next at the Desk: ic's one ask for the proof chain of the whole batch, then one ask for the batch of measure runs, whose run list and cost cybri-vc gives hv before it runs. Go or stop on Cybri's spike comes with that batch. Then, each hv's: the two-workers plan, the host bank with its one install on kovacs, and the act on kovacs for the three environment pairs. Any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
+- THE DESK, 2026-11-29 05:40Z by date -u: devbin-vc holds control (decision 352). The desk is HELD from 05:39:41Z by date -u (hold 01M8JX1XACMWNT4KDWZS5ZZ851) for hv's eleventh compact: no new grant until hv has compacted each window that hv can see and devbin-vc is back. No slot is held, and nothing runs. At the bounce, release it with intent estate control unhold 01M8JX1XACMWNT4KDWZS5ZZ851 --node vc, and tell the Cybri seats and the sysadms. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md), which hv approved (decision 380); the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-11.md. Cybri's one chain over the stack of ST1d6c2e2/9a3c ended green at 05:38:48Z, and cybri-vc lands the stack before Cybri folds. After the bounce, in the plan's order: the harder job's three preparations, then cybri-vc's run list and cost of the measure batch for hv's go, then the batch, then hv's go or stop on the spike. The reader of test output that is not TAP comes back to hv as one decision (decisions 378 and 379), with devbin-vc's size of option E. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy. (edited)
 
 ## TODO
 

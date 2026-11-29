@@ -1,0 +1,16 @@
+{
+  "id": "01M8JX3NEZRZ01T3G01H0EHPNX",
+  "ts": "2026-11-29T05:40:38.495Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 05:40Z by date -u: devbin-vc holds control (decision 352). The desk is HELD from 05:39:41Z by date -u (hold 01M8JX1XACMWNT4KDWZS5ZZ851) for hv's eleventh compact: no new grant until hv has compacted each window that hv can see and devbin-vc is back. No slot is held, and nothing runs. At the bounce, release it with intent estate control unhold 01M8JX1XACMWNT4KDWZS5ZZ851 --node vc, and tell the Cybri seats and the sysadms. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md), which hv approved (decision 380); the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-11.md. Cybri's one chain over the stack of ST1d6c2e2/9a3c ended green at 05:38:48Z, and cybri-vc lands the stack before Cybri folds. After the bounce, in the plan's order: the harder job's three preparations, then cybri-vc's run list and cost of the measure batch for hv's go, then the batch, then hv's go or stop on the spike. The reader of test output that is not TAP comes back to hv as one decision (decisions 378 and 379), with devbin-vc's size of option E. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
