@@ -827,10 +827,16 @@ _tool_use_point() {
 # _tool_use_brew <links> -- remove the tool's whole link set, once each link
 # there is one into the tool's own trees and Homebrew's copy would answer for
 # each once it is gone (tool_brew_answer_state); otherwise refuse, removing
-# nothing, naming the link and why, with that cause's remedy.
+# nothing (T5). A file where a link belongs, or a link into no tree of the
+# tool, stops it at once. A link that no Homebrew copy would answer for stops
+# it once every link is read: the refusal names the first such link, each
+# cause once, each link it would have removed and the tree that link serves
+# (_tool_state_words), and each cause's remedy, as devbin's own refusal names
+# its one link (_use_no_brew).
 _tool_use_brew() {
-  local name from p state brew why formula
-  local -a gone=()
+  local name from p state brew why fix formula first="" served="" whyl fixl
+  local -a gone=() whys=() fixes=()
+  local -A seen=()
   formula="$(cfg_formula_name)" || return 1
   while IFS=$'\t' read -r name from; do
     [ -n "$name" ] || continue
@@ -845,21 +851,32 @@ _tool_use_brew() {
       *) die "${state#bad }
        it is not a link into a tree of $formula, so use brew leaves it: remove it by hand" ;;
     esac
+    gone+=("$p")
+    served+=$'\n'"       the link $p stays, serving $(_tool_state_words "$state")"
     brew="$(tool_brew_answer_state "$formula" "$name")"
     case "$brew" in
-      "brew "*) ;;
+      "brew "*) continue ;;
       absent)
-        die "use brew removes nothing: no Homebrew $name would answer once the link is gone
-       $(tool_brew_none_why "$formula")
-       $(tool_brew_unplaced_fix "$formula"), then run bin/devbin use brew again, or stay on dev or opt" ;;
+        why="$(tool_brew_none_why "$formula")"
+        fix="$(tool_brew_unplaced_fix "$formula")"
+        ;;
       *)
         why="$(tool_brew_path_why "$formula" "$name" "$brew" "$p")" ||
           die "cannot tell what would answer $name on PATH once the link $p is gone: $brew"
-        die "use brew removes nothing: no Homebrew $name would answer once the link is gone
-       ${why%%$'\n'*}
-       ${why#*$'\n'}, then run bin/devbin use brew again, or stay on dev or opt" ;;
+        fix="${why#*$'\n'}"
+        why="${why%%$'\n'*}"
+        ;;
     esac
-    gone+=("$p")
+    [ -n "$first" ] || first="$name"
+    [ -n "${seen[why:$why]:-}" ] || { whys+=("$why"); seen[why:$why]=1; }
+    [ -n "${seen[fix:$fix]:-}" ] || { fixes+=("$fix"); seen[fix:$fix]=1; }
   done <<<"$1"
+  if [ -n "$first" ]; then
+    printf -v whyl '%s\n       ' "${whys[@]}"
+    printf -v fixl '%s; ' "${fixes[@]}"
+    die "use brew removes nothing: no Homebrew $first would answer once the link is gone
+       ${whyl%$'\n       '}$served
+       ${fixl%; }, then run bin/devbin use brew again, or stay on dev or opt"
+  fi
   [ "${#gone[@]}" -eq 0 ] || rm -f -- "${gone[@]}" || die "cannot remove the links: ${gone[*]}"
 }

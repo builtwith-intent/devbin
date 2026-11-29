@@ -694,6 +694,30 @@ $marked" ] || fail "the builds carried, in turn: $(cat "$proj/target/runs")"
   assert_output_contains "the link set is split: demo-sh serves brew, where the set's first link serves dev"
 }
 
+@test "918eff02-5: a tool's use brew refusal names each link it would have removed and the tree each serves, and removes none" {
+  # T5: use brew refuses, removing nothing, naming each link and the tree that
+  # link serves. It stopped at the first link, and named no tree.
+  local proj cfg l
+  proj="$(stamp_project)" || fail "the fixture's project could not be made"
+  cfg="$proj/bin/.devbin/config.yaml"
+  printf '#!/bin/sh\necho demo\n' >"$proj/bin/demo-sh"
+  chmod 755 "$proj/bin/demo-sh"
+  printf 'project:\n  name: demo\ninstall:\n  prefix: %s/opt-demo\n  links:\n    demo-cli: target/release/demo-cli\n    demo-sh: bin/demo-sh\ncommands:\n  build:\n    run: sh tools/build.sh\n' "$DEVBIN_TEST_TMPDIR" >"$cfg"
+  git -C "$proj" add -A && git -C "$proj" -c user.email=t@t -c user.name=t commit -qm "two links" || fail "the two links could not be committed"
+  run devbin_run "$proj" build
+  assert_success
+  run devbin_run "$proj" use dev
+  assert_success
+  run devbin_run "$proj" use brew
+  assert_failure
+  assert_output_contains "use brew removes nothing: no Homebrew demo-cli would answer once the link is gone"
+  for l in demo-cli demo-sh; do
+    assert_output_contains "the link $HOME/.local/bin/$l stays, serving dev"
+    [ -L "$HOME/.local/bin/$l" ] || fail "the refused use brew removed the link $l"
+  done
+  assert_output_contains ", then run bin/devbin use brew again, or stay on dev or opt"
+}
+
 @test "0326-6: doctor passes a tool's dev copy that prints the line a build here carries, and gives a project with no tool no tool rows" {
   local proj sha
   proj="$(stamp_project)" || fail "the fixture's project could not be made"
