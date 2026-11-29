@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id584cc69874dfa35",
+  "origin": "01M8MDK1TQ1NNPTA33QJ2RGM4Y",
+  "realised": true,
+  "slug": "release-one-repository-copies-require-git-local",
+  "title": "release_one_repository copies require_git_local_env_cleared's case and refusals, and its words have drifted",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/release:658 (`release_one_repository`) runs `git_local_env_clear_named \"$1\" \"$PROJECT_ROOT\"` and dies on status 2 or any other with its own two refusals. lib/helpers:3292 (`require_git_local_env_cleared`) is that same case with the same two refusals, and an optional suffix. The words have drifted: \"so the run would change repositories in silence\" in release, and \"so this would change repositories in silence\" in the helper. lib/cmd/worktrees:192 says the cut clears through the helper (issue 0305).\n\n## One home\n\n`require_git_local_env_cleared \"$1\" \"$PROJECT_ROOT\"`. release_one_repository calls it, or goes.\n\n## Size\n\nXS. Found by devbin-cc in hv's Highlander review of 2026-11-29, and filed by devbin-dc, since the copy is in dc's files.\n"
+}
