@@ -199,6 +199,33 @@ under_pty() {
   [ "$took" -lt "$interval" ] || fail "the caller got the gate's output after ${took}s, the beat's interval of ${interval}s, though the gate took a fraction of a second: $out"
 }
 
+# Stopping the beat ended its subshell, and the sleep that the subshell was in
+# ran on to the end of its interval, with init as its parent and the tree as
+# its working directory, which a check for a run's leftover processes reads as
+# the run's (issue I18714e5). The gated command here ends only once the beat's
+# sleep is running, so a sleep is there to be left behind. Its interval is new
+# for each run, so the sleep is found by its whole command line, and no sleep
+# that an earlier run left can be read as this run's.
+@test "I18714e5: when a gate ends, its heartbeat leaves no sleep running" {
+  local interval waiter="$DEVBIN_TEST_TMPDIR/wait-for-beat" row
+  interval="$(printf '4.%05d%05d' "$RANDOM" "$RANDOM")"
+  # shellcheck disable=SC2016 # the waiter's own expansions, made when it runs
+  printf '%s\n' '#!/usr/bin/env bash' \
+    'i=0' \
+    'while [ "$i" -lt 100 ]; do' \
+    '  while IFS= read -r row; do [ "$row" != "sleep $1" ] || exit 0; done < <(ps -A -o command=)' \
+    '  sleep 0.05' \
+    '  i=$((i + 1))' \
+    'done' \
+    'exit 1' >"$waiter"
+  chmod +x "$waiter"
+  DEVBIN_HEARTBEAT_SECS="$interval" run run_gate --suffix demo --out-dir logs -- "$waiter" "$interval"
+  assert_success
+  while IFS= read -r row; do
+    [ "$row" != "sleep $interval" ] || fail "the gate has ended, and its beat's sleep of ${interval}s still runs"
+  done < <(ps -A -o command=)
+}
+
 @test "with no terminal, a command that writes progress gets beats carrying its line, none of it enters the log, and the file goes with the run, beside the run's own log and never in TMPDIR (0346)" {
   local tmp="$BATS_TEST_TMPDIR/tmp" where="$BATS_TEST_TMPDIR/where" log
   mkdir -p "$tmp"

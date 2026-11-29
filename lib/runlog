@@ -2484,9 +2484,11 @@ option_seal_from() {
 #      What the command itself wrote to DEVBIN_GATE_PROGRESS is added after
 #      it, the command's own words, never the heartbeat's guess.
 #
-# It carries no trap: a trap here would displace the caller's, which is the same
-# rule that makes run_gate save and restore errexit rather than forcing it. The
-# loop watches its parent instead and exits when the parent goes away.
+# It sets no trap in its caller's shell: a trap there would displace the
+# caller's, which is the same rule that makes run_gate save and restore errexit
+# rather than forcing it. The loop watches its parent instead and exits when the
+# parent goes away. Its one trap is the beat's own, inside its subshell, which
+# no caller shares (below).
 gate_heartbeat_start() {
   local log="$1" label="$2" progress="${3:-}" tty=0 interval="${DEVBIN_HEARTBEAT_SECS:-30}" parent=$$
   _GATE_HEARTBEAT_PID=""
@@ -2520,6 +2522,17 @@ gate_heartbeat_start() {
     hb_since="$hb_start"
     hb_last=0
     [ -r "$log" ] && hb_last="$(wc -c <"$log" 2>/dev/null || printf 0)"
+    # THE SLEEP ENDS WITH THE BEAT (issue I18714e5). Stopping the beat sends
+    # this subshell TERM, and a sleep it ran in the foreground held that TERM
+    # until it ended, then ran on to the end of its interval with init as its
+    # parent and the tree as its working directory, which a check for a run's
+    # leftover processes reads as the run's. So the sleep runs in the
+    # background and the beat waits for it: a trapped signal ends the wait at
+    # once, and the trap ends the sleep and waits for it before the beat ends.
+    # TERM alone, the stop's signal: a signal to the whole group, eg a HUP,
+    # reaches the sleep itself, as it did before.
+    hb_sleep=""
+    trap 'kill "$hb_sleep" 2>/dev/null; wait "$hb_sleep" 2>/dev/null; exit 0' TERM
     while :; do
       # A sleep that refuses the interval ends the beat, silently, as the match
       # above does for a malformed one. The match reads how a value is written,
@@ -2527,13 +2540,18 @@ gate_heartbeat_start() {
       # Unchecked, a refusal let the loop spin, its complaint and a beat on
       # every pass.
       #
-      # THE SLEEP HOLDS NONE OF THE GATE'S OUTPUT (issue 0346). Stopping the
-      # beat ends this subshell, not the sleep it is in, which runs on to the
-      # end of its interval. Holding the gate's stdout and stderr, it kept a
-      # caller that captures the gate's output waiting out that interval after
-      # the gate had ended: a cut's bounded steps were held for 30s. So the
-      # sleep writes to neither.
-      sleep "$interval" >/dev/null 2>&1 || exit 0
+      # THE SLEEP HOLDS NONE OF THE GATE'S OUTPUT (issue 0346). A sleep that
+      # outlived the beat ran on to the end of its interval, and holding the
+      # gate's stdout and stderr, it kept a caller that captures the gate's
+      # output waiting out that interval after the gate had ended: a cut's
+      # bounded steps were held for 30s. So the sleep writes to neither.
+      #
+      # Its pid is cleared once the wait has reaped it, so the trap never sends
+      # TERM to a pid that another process may have taken since.
+      sleep "$interval" >/dev/null 2>&1 &
+      hb_sleep=$!
+      wait "$hb_sleep" || exit 0
+      hb_sleep=""
       kill -0 "$parent" 2>/dev/null || exit 0
       hb_now="${EPOCHREALTIME//[!0-9]/}"
       hb_size=0
