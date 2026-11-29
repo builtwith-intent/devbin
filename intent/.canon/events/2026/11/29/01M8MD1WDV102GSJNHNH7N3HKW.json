@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1WDV102GSJNHNH7N3HKW",
+  "ts": "2026-11-29T19:38:31.743Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ief0fb1f604731605"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The releases layout's paths are literals in the renderers and in release.yml, beside their constants"
+  }
+}

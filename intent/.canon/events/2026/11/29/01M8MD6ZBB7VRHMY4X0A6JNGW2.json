@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD6ZBB7VRHMY4X0A6JNGW2",
+  "ts": "2026-11-29T19:41:18.575Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie130e962ad0774aa"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The Ubuntu leg's apt packages are listed again in the WSL leg"
+  }
+}

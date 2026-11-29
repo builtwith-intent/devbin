@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4SPK2DXFNMYG4ESX47X0",
+  "ts": "2026-11-29T19:40:07.255Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I8a36ebcaa1de5d90"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A cut's background leg (start, run, reap, wait, read, stop) is written twice, for the local gates and for the macOS stage"
+  }
+}

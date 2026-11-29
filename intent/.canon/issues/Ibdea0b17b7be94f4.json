@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ibdea0b17b7be94f4",
+  "origin": "01M8MD4TB378PCADYPQ31WNHF9",
+  "realised": true,
+  "slug": "the-published-line-that-tells-a-cut-an-attach-ha",
+  "title": "The \"published: \" line that tells a cut an attach happened is printed by macos and matched by release, as two literals",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/macos:1603 and 1850 print `published: <asset> on release <tag>`. lib/cmd/release:4332, 4340 and 4365 match it with `grep -q '^published: '` and set the row's state and `CUT_OUTWARD` from it. tests/unit/releasecut.bats:3475 and 3572 have stubs that print it. If macos changes the line, the cut reports a finished attach as not done, and the stubs, which keep the old line, stay green.\n\n## One home\n\nOne word in lib/release.macos, which both handlers load. macos prints it, release matches it, and the stubs read it.\n\n## Size\n\nS. See also Icd8ca2e, the asset flow's two copies. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

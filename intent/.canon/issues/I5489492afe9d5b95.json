@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I5489492afe9d5b95",
+  "origin": "01M8MD6YA2QKH84T538Q8CATWY",
+  "realised": true,
+  "slug": "the-run-id-and-the-run-stamp-are-minted-in-bin-d",
+  "title": "The run id and the run stamp are minted in bin/devbin and again in lib/runlog",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nbin/devbin:509 (`DEVBIN_RUN_ID`) and lib/runlog:124 (`run_id_mint`) each `printf '%04x%04x'` from a pid and the clock. bin/devbin:521 (`DEVBIN_RUN_STAMP`) and lib/runlog:267 (`open_run_log`'s fallback) each run `date -u +%Y%m%d-%H%M`. bin/devbin:477-481 says the copy is there because it runs before lib/ is found, under bash 3.2. But bin/devbin loads lib/helpers at 91, after the floor check, and lib/runlog at 212. tests/unit/contract.bats:752 holds the id pair equal; nothing holds the stamp pair, which starts every kept log's name.\n\n## One home\n\nlib/runlog: `run_id_mint` and a new `run_stamp_mint`. bin/devbin calls both.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

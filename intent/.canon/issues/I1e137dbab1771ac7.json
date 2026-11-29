@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I1e137dbab1771ac7",
+  "origin": "01M8MD1W0GWFKWWTM7W3PKZRXP",
+  "realised": true,
+  "slug": "snapshot-build-copies-publish-url-named-s-test-o",
+  "title": "snapshot_build copies publish_url_named's test of whether a remote names release.publish.url",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/release:5713-5724 (`publish_url_named`) runs `( git_local_env_clear || exit 3; release_remote_naming \"$url\" )` and branches on 0, 1 and other. snapshot_build (5534-5550) runs the same subshell and the same three branches. publish_url_named's comment calls it the one test.\n\n## One home\n\n`publish_url_named`. snapshot_build calls it and keeps its own remedy text.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

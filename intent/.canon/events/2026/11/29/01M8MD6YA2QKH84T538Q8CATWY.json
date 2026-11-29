@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD6YA2QKH84T538Q8CATWY",
+  "ts": "2026-11-29T19:41:17.510Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I5489492afe9d5b95"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The run id and the run stamp are minted in bin/devbin and again in lib/runlog"
+  }
+}

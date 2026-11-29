@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1V4HQT76VFEZFRYAB8MB",
+  "ts": "2026-11-29T19:38:30.421Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id1224d8366f6c825"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "release status copies cut_remotes and its check that each entry names a remote"
+  }
+}

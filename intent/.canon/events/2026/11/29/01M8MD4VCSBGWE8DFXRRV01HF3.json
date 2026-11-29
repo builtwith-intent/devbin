@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4VCSBGWE8DFXRRV01HF3",
+  "ts": "2026-11-29T19:40:08.989Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3088b561832b583d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Developer ID signing and the hardened-runtime read-back are written again at each signer in lib/cmd/macos"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic191d243e3b743e3",
+  "origin": "01M8MD4T4HQPASAMCXP4MGZ750",
+  "realised": true,
+  "slug": "the-binaries-archive-name-and-root-are-made-and",
+  "title": "The binaries' archive name and root are made and checked at two call sites, macos bin-publish and the cut's pre-flight",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/macos:1762-1776 (`cmd_bin_publish`) and lib/cmd/release:3372-3388 (the cut's pre-flight) each chain `release_bin_archive` (project.name, the version and `macos.pack.name`), `release_bin_name_problem`, `release_bin_fill` (`macos.pack.root`) and `release_bin_root_problem`. Their refusals already differ: \"rustc -vV names no host triple\" in one, and \"project.name is not declared, or rustc -vV names no host triple\" in the other. tests/unit/releasecut.bats:3471 builds the default name by hand in a stub, and lib/cmd/macos's usage (129) restates the default.\n\n## One home\n\nOne function in lib/release.macos that takes the project, the version and the two templates, and gives the archive and the root, or why not. Both callers use it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

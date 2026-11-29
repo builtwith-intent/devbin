@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4TJ0W19JBK0XS0Z58W4H",
+  "ts": "2026-11-29T19:40:08.132Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3ed44da88207380b"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The leg host's layout under ~/work is written out again at each use in lib/release.legs"
+  }
+}

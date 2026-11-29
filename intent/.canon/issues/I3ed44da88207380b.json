@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I3ed44da88207380b",
+  "origin": "01M8MD4TJ0W19JBK0XS0Z58W4H",
+  "realised": true,
+  "slug": "the-leg-host-s-layout-under-work-is-written-out",
+  "title": "The leg host's layout under ~/work is written out again at each use in lib/release.legs",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/release.legs writes the host's paths for a project's leg (`work/<project>-leg.git`, `.lock`, `.cache`, `-leg-<sha12>`, `.log` and `.tmp`) at each use: 24 lines, eg `$HOME/work/$project-leg-${sha:0:12}` (531), `$HOME/work/$1-leg-${2:0:12}` (650, 763) and `$host:work/$project-leg-${sha:0:12}.log` (873); also 236, 285, 312, 347, 551, 694, 707-709, 734, 745, 1133, 1158, 1312 and 1467. tests/unit/releaselegs.bats writes them again. If one name or the 12 changes in one place, the probe, the clear or the copy-back misses the run.\n\n## One home\n\nOne path function in lib/release.legs, sent to the host in `RELEASE_LEG_REMOTE_SHARED` (178). The remote halves call it, and so do this machine's scp and send-pack.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

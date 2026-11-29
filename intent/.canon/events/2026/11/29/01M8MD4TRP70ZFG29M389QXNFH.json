@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4TRP70ZFG29M389QXNFH",
+  "ts": "2026-11-29T19:40:08.346Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I0a71175f7878def5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "formula reads the commit a release tag names, and whether the tag is annotated, with its own git calls"
+  }
+}

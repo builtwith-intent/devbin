@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4SXMNSM5S1P2YYKAMBC8",
+  "ts": "2026-11-29T19:40:07.481Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I819eb9665b7ad6c7"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The release's SHA256SUMS lines are parsed and checked twice, in formula and in release_sums_agree"
+  }
+}

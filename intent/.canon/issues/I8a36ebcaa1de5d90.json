@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I8a36ebcaa1de5d90",
+  "origin": "01M8MD4SPK2DXFNMYG4ESX47X0",
+  "realised": true,
+  "slug": "a-cut-s-background-leg-start-run-reap-wait-read",
+  "title": "A cut's background leg (start, run, reap, wait, read, stop) is written twice, for the local gates and for the macOS stage",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/release.macos:83-208 (`release_macos_start` to `release_macos_stop`) and lib/cmd/release:1389-1492 (`_leg_local_start` to `legs_local_stop`) each start a run in its own process group, track it in state globals, reap it, wait for it, read its verdict and stop it. The bodies and the texts are the same, eg \"ended (exit %s) at %s, and the newest record of it reads\" (lib/cmd/release:1438, lib/release.macos:175) and \"process group was never written to\" (1486, 204). lib/release.macos:31 says the stage is tracked as the local gates' run is. The copies already differ: a stop with no run returns 1 at lib/release.macos:202 and 0 at lib/cmd/release:1484.\n\n## One home\n\nOne leg tracker in lib/release.steps beside `release_group_start`, keyed by the leg's name and given the run and verdict functions. Both legs call it.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

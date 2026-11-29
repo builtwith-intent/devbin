@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I2043a15f24247831",
+  "origin": "01M8MD6Y3B36445S30GXGWTJVK",
+  "realised": true,
+  "slug": "the-swift-file-set-of-fmt-swift-and-check-format",
+  "title": "The Swift file set of fmt swift and check format, and the swift-format install hint, are written twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/fmt:61-63 and 48 (`builtin_fmt_swift`) and lib/cmd/check:348-350 and 332 (`_check_format_swift`) hold the same find expression, `-ignore_readdir_race \\( -type d \\( -name build -o -name .build -o -name Carthage \\) \\) -prune -o -name '*.swift' -print0`, and the same install hint. check's comment records one drift between them before (a newline split). tests/unit/buildfmt.bats:920 drives both on one fixture, which holds only today's three prune names.\n\n## One home\n\nOne Swift-corpus function (the find expression, its prunes and NUL output) and one hint, in a file both load.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

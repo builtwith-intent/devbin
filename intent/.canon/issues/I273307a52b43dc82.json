@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I273307a52b43dc82",
+  "origin": "01M8MD6XWFCK8XYGP4Z6SNF4GG",
+  "realised": true,
+  "slug": "ci-s-shell-script-analysis-job-copies-shell-gate",
+  "title": "CI's Shell Script Analysis job copies shell-gate's corpus rule and its lint, and the copy does not fail on an unreadable file",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\n.github/workflows/tests.yml:345-376 (the shellcheck job) and bin/.devbin/cmd/.lib/shell-gate:55 (`shell_files`) and 202 (`gate_lint`) each `find bin lib tests`, skip `*.bats`, take `*.bash`, test `head -n1 | grep -qE '^#!.*(bash|sh)\\b'` and run `shellcheck -x`. shell-gate:74 calls the CI loop its twin. They differ: shell-gate fails on a file it cannot read (issue 0139, 67-71), and the CI loop's `if head | grep` drops it and stays green. test-linux already runs `check lint` (tests.yml:180), so CI lints the tree twice. No test holds the two equal.\n\n## One home\n\nshell-gate. The job runs `bin/devbin check lint`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

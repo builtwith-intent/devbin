@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Id1224d8366f6c825",
+  "origin": "01M8MD1V4HQT76VFEZFRYAB8MB",
+  "realised": true,
+  "slug": "release-status-copies-cut-remotes-and-its-check",
+  "title": "release status copies cut_remotes and its check that each entry names a remote",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/release:2513-2519 (`cut_remotes`) reads `release.remotes`, or `git remote` where none are declared, and cut_run (2987-2990) refuses an entry that names no remote. status_report (5913-5917 and 5928-5931) has the same `if cfg_release_declared remotes ... else git remote` and the same \"is declared and does not exist\" refusal.\n\n## One home\n\n`cut_remotes`, and one check of each entry that both call.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

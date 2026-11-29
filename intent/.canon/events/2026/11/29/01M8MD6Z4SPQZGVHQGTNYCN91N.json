@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD6Z4SPQZGVHQGTNYCN91N",
+  "ts": "2026-11-29T19:41:18.364Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7c06538fbdc43b7d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "CI pins bats-core's version, and writes its install steps, twice"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7c06538fbdc43b7d",
+  "origin": "01M8MD6Z4SPQZGVHQGTNYCN91N",
+  "realised": true,
+  "slug": "ci-pins-bats-core-s-version-and-writes-its-insta",
+  "title": "CI pins bats-core's version, and writes its install steps, twice",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\n.github/workflows/tests.yml:93-96 (test-linux) and 486-489 (test-wsl) each `wget` bats-core v1.12.0's tarball, unpack it, `cd bats-core-1.12.0` and run `sudo ./install.sh`. .github/install-shellcheck.sh:28 states the model for a pin: the version lives there and nowhere else. No test holds the two equal.\n\n## One home\n\n.github/install-bats.sh beside install-shellcheck.sh, with one pin. Both jobs run it.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

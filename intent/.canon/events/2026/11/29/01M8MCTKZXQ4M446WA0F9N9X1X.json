@@ -1,0 +1,15 @@
+{
+  "id": "01M8MCTKZXQ4M446WA0F9N9X1X",
+  "ts": "2026-11-29T19:34:33.729Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I1a2cf1b0b80841a8"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "dc's docs agree with the code at v0.1.37, and say each thing once"
+  }
+}

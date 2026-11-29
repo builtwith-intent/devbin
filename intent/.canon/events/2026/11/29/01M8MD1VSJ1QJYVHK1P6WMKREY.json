@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1VSJ1QJYVHK1P6WMKREY",
+  "ts": "2026-11-29T19:38:31.094Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ibda348f2b3690bc4"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Two functions in release read release.snapshot.list at a commit, with the same two refusals"
+  }
+}

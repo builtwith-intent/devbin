@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie8fa52f29d2b8550",
+  "origin": "01M8MD6ZHYZMC5X83E3TTTVCM2",
+  "realised": true,
+  "slug": "ci-s-gate-list-and-its-keep-going-loop-are-writt",
+  "title": "CI's gate list and its keep-going loop are written twice, and copy what check all does",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\n.github/workflows/tests.yml:180 (ci-linux-gates) and 307 (ci-macos-gates) each run `for opt in syntax format toolchain lint; do ...; done; printf 'FAILED:%s'`, check's active options but critic, through all, as lib/resolve:1256 (`run_all`) does for `check all`. tests/unit/ci-workflow.bats:130 holds both lists to check's options, so the list cannot drift unseen; the loop can.\n\n## One home\n\nOne script both jobs run, or an exclusion that `check all` takes, so the list comes from the resolver.\n\n## Size\n\nS. Medium confidence, since a test holds the lists. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

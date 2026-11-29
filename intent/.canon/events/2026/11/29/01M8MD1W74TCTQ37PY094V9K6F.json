@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1W74TCTQ37PY094V9K6F",
+  "ts": "2026-11-29T19:38:31.528Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ice78f110d13745fd"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The duration format's words are written again beside release_seconds, and its pattern is in lib/config too"
+  }
+}

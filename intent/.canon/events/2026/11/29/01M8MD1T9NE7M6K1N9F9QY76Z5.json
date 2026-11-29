@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1T9NE7M6K1N9F9QY76Z5",
+  "ts": "2026-11-29T19:38:29.561Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ibc8b16d7879a59c0"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The release repository's refusal is turned into text in nine places, and they strip its prefix in four ways"
+  }
+}

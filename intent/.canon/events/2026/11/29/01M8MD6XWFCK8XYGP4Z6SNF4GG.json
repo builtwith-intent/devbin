@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD6XWFCK8XYGP4Z6SNF4GG",
+  "ts": "2026-11-29T19:41:17.076Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I273307a52b43dc82"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "CI's Shell Script Analysis job copies shell-gate's corpus rule and its lint, and the copy does not fail on an unreadable file"
+  }
+}

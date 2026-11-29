@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1VJEJ4YCX0CGSBCG0GCX",
+  "ts": "2026-11-29T19:38:30.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I59564bc52938f0e3"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The Markdown table renderer is in lib/release.notes and in devbin's fleet command, byte for byte"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4VKHJ3FKTWABR71BVBY8",
+  "ts": "2026-11-29T19:40:09.205Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ida1ed53f0f34f88d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The repository brew fetches from is typed into devbin's formula template, apart from the config that says where render reads the tag"
+  }
+}

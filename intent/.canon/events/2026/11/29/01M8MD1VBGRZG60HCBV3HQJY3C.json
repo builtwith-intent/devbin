@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD1VBGRZG60HCBV3HQJY3C",
+  "ts": "2026-11-29T19:38:30.645Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If9b70cd0e0e790b1"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "legs_rehearsal_problem reads a run record's commit line with its own pattern, beside lib/runlog's reader"
+  }
+}

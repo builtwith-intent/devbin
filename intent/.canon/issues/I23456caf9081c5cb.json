@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I23456caf9081c5cb",
+  "origin": "01M8MD1TXSN990R6X4JTGWDCPP",
+  "realised": true,
+  "slug": "the-notes-kind-values-and-the-notes-run-rule-are",
+  "title": "The notes.kind values and the notes.run rule are in the config validator and again in notes_select",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/config:1455-1457 and 1645-1652 validate `release.notes.kind` (`changelog`, `releases` or `command`) and refuse `notes.run` under any kind but `command`. lib/release.notes:87-130 (`notes_select`) holds the same three values and the same rule. The refusal's words are in both files: \"is read only under notes.kind: command, and kind is\" (lib/config:1650, lib/release.notes:90). The comment in `notes_select` says that it refuses them again.\n\n## One home\n\nOne pure rule in lib/helpers, which both files load. Both call it.\n\n## Size\n\nS. lib/config is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

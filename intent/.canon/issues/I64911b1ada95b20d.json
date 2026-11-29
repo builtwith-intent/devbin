@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I64911b1ada95b20d",
+  "origin": "01M8MD1WMM71H0VT2J7YDC4GKB",
+  "realised": true,
+  "slug": "legs-stop-builds-a-leg-s-seal-directory-by-hand",
+  "title": "legs_stop builds a leg's seal directory by hand, beside release_leg_dir",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nlib/cmd/release:1753 (`legs_stop`) prints `$(gate_out_dir release)/legs/<host>/` for where a leg's seal lands. lib/release.legs:183-185 (`release_leg_dir`) is the function that builds that path, and gates_leg_verb and legs_rehearsal_problem call it.\n\n## One home\n\n`release_leg_dir`. legs_stop calls it.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

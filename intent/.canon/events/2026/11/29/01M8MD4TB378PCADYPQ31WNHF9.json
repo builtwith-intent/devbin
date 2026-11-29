@@ -1,0 +1,15 @@
+{
+  "id": "01M8MD4TB378PCADYPQ31WNHF9",
+  "ts": "2026-11-29T19:40:07.911Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ibdea0b17b7be94f4"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The \"published: \" line that tells a cut an attach happened is printed by macos and matched by release, as two literals"
+  }
+}

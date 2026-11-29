@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ibc8b16d7879a59c0",
+  "origin": "01M8MD1T9NE7M6K1N9F9QY76Z5",
+  "realised": true,
+  "slug": "the-release-repository-s-refusal-is-turned-into",
+  "title": "The release repository's refusal is turned into text in nine places, and they strip its prefix in four ways",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\nNine call sites run `release_repo` over `release.repo` and the first declared remote, and each turns its refusal into text in its own way: lib/cmd/release:2742 (cut_gh_signed_in), :3186 (cut_run), :3973 (cut_object_left), :5069 (attach_verb), :5847 (status_object_content), :5862 (status_assets); lib/release.steps:1804 (release_read_object); lib/cmd/ci-state:941 (cistate_repo); lib/cmd/macos:1779.\n\n`release_repo` refuses through `warn`, which puts `$DEVBIN_NAME: ` before `release: ` (lib/helpers:269). So `${repo#release: }` (lib/cmd/release:5848, lib/release.steps:1805) strips nothing, `${repo#*release: }` (5070, 5863) strips both prefixes, ci-state strips both by name, and the cut's sites strip none.\n\nThree more sites read the same two inputs and call release_repo: lib/cmd/formula:958-962 and 1171-1173, and lib/cmd/release:3542-3543. release's `declared_remote` (lib/cmd/release:2698) wraps one of the two reads, for release alone.\n\n## One home\n\nOne function in lib/release.steps that names the repository or prints the bare reason. Every site calls it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}
