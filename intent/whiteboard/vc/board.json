@@ -4767,7 +4767,8 @@
       "kind": "decision",
       "seq": 154,
       "text": "Desk rulings 2026-11-10: 0326 stays open until pplr#0001, cldr#0001 and ccusage#0007 close; one layer of proof at the desk (no planted faults).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T07:12:16.876Z",
       "recorded_at": "2026-11-10T17:39:43.096Z",
       "edited_at": "2026-11-13T18:14:43.732Z"
     },
@@ -7253,6 +7254,14 @@
       "text": "Under the pen (vc decision 382), devbin-vc's ruling on dc's choice for the arms of Cybri's test on two workers, through cybri-vc, read by 2026-11-29 06:57Z by date -u. ic's package f40e, the live ssh link of FleetLayer insight 8 (vc decision 386), changes only client code (fatline/client.rs, fatline/end.rs and cybri/src/cli.rs), with no wire file. So after the stack of B1 and f40e lands, one more bin/devbin build at the stack's tip (about 21 s of cargo) gives arm two's client on rhadamanth the keepalive, which is why f40e exists. This amends ruling 5 of decision 385: that ruling stops a second build of the same tree, and this build is of a new tree. Both hosts keep B2's cybrid and cywkr, so the host side is the same on both, and gyges's copy stays B2's, because dc's G3 clones at B1's landed commit. Premise, not tested: the new client works against B2's cybrid through the bridge, because no wire file changes. dc's bring-up proof G6 runs with the new client and tests it. hv may reverse the ruling.",
       "state": "live",
       "recorded_at": "2026-11-29T06:57:48.348Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 388,
+      "text": "hv in devbin-vc's window, read by 2026-11-29 07:11Z by date -u, hv's words: '1: Gyges: Go; 2: A; 3: Yes'. They answer devbin-vc's three short questions in that window, which followed hv's 'Ok. Go on.' (read by 07:04:45Z by date -u). (1) 'Gyges: Go' is hv's own go for the acts on gyges of Cybri's test on two workers, as dc's list gives them (cybri-dc's scratch, 20261129/gyges/acts.md; vc decision 384): two read-only ssh logins, the work dir ~/work/cybri-dc, Cybri's binaries, policy and data in ~/.local and ~/.config/cybri, a launchd agent in hv's user domain, one restricted key line with kovacs's public key, a read-only probe, one proof job, and the remove at the spike's end. Each act still waits for gyges-sysadm's ACK of its notice and the Desk's grant, and an act outside the list comes back to hv. (2) 'A' is hv's choice of option A for one submit for several revisions (cc's meaning XS and ic's shape S, with no change of the wire, a host or kovacs): it is built now, before the arms of the test run, while dc sets up gyges (cybri-cc's scratch, 20261129/two-workers/several-revisions-for-hv.md, sha256 35c96e0be261476f). (3) 'Yes' is hv's yes to the reader of test output that is not TAP, as devbin-vc put it: a host recognises a project that uses devbin and takes the counts and the failure lines from devbin's seal, and other projects keep TAP; each host's policy names each accepted devbin by its manifest digest; and Cybri's dc writes devbin's part as a bank, which devbin-vc lands. A devbin release still needs hv's word, as the question said. Wording: vc's; the words in quotes are hv's.",
+      "state": "live",
+      "recorded_at": "2026-11-29T07:12:17.105Z"
     }
   ],
   "sent": [
