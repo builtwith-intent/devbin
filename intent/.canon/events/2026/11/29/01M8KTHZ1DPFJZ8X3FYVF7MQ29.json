@@ -1,0 +1,16 @@
+{
+  "id": "01M8KTHZ1DPFJZ8X3FYVF7MQ29",
+  "ts": "2026-11-29T14:15:15.757Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 14:15Z by date -u: devbin-vc holds control (decision 397). Fold 15 is closed: the hold was released at 14:10:15Z, and the bounce went to each session by 14:12Z. Running: devbin-dc's b4ff unit run (01M8KRJ8HA7DJJ7JQ5EJEPEBF0, run-b4ff.sh 2cd416a4cf59ba08, bats and heavy, started at 14:13:51Z) and cybri-cc's rerun stretch of package 4 (01M8KTF6YB52GJBAGQJ3N7GN5D, cargo and light, granted at 14:14:36Z). Held in the queue: cybri-dc's first dev stretch of the host bank (01M8KRND5XSMP43KFQ10AW2P1W), until cybri-dc fixes its critic-shell findings and sends the new sums. Next: devbin-dc's notice for its kovacs probe of test 944 (hv's go, decision 412) goes to kovacs-sysadm through devbin-vc, and the probe runs alone after the ACK. The seal line is on main at 5dda4aa3 (Ia5810c1). devbin's next release is one cycle for every open change (decision 408), and no devbin push goes before its cut (decision 411). The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-15.md."
+  }
+}
