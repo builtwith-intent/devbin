@@ -1,0 +1,15 @@
+{
+  "id": "01M8KCHXVGT74JTR81J7A3V93W",
+  "ts": "2026-11-29T10:10:34.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answer in devbin-vc's window, read by 2026-11-29 10:10Z by date -u, hv's words: 'a, revert it'. It answers rhadamanth-sysadm's question on item 4 of the plan's part 2, which devbin-vc put to hv as text by 10:07:58Z in rhadamanth-sysadm's words. The line `**/.claude/.cc-writes/` at the end of Molt-matts' config/git/gitignore_global has been uncommitted since 2026-11-28, no session claims it, and no .cc-writes directory was found. Option (a), rhadamanth-sysadm's recommendation: revert it, at no cost. vc relayed hv's words to rhadamanth-sysadm, quoted with the time. rhadamanth-sysadm reverts the line in Molt-matts' working tree, with no commit and no push."
+  }
+}

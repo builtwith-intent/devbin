@@ -1,0 +1,15 @@
+{
+  "id": "01M8KDEK3TA8BNJBP59YAGA0TY",
+  "ts": "2026-11-29T10:26:13.754Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answer in devbin-vc's window, read by 2026-11-29 10:26Z by date -u, hv's word: 'yep'. It answers devbin-vc's text question for rhadamanth-sysadm: the gyges README in Molt-matts (2929ac8) says that launchctl limit maxfiles shows 61440 61440, but gyges and rhadamanth both read the soft limit as set and the hard limit as unlimited. The recommended option, 'Fix it': rhadamanth-sysadm commits the fix to Molt-matts' main, local only, and the push waits for hv, who did not choose who pushes. vc relayed hv's word to rhadamanth-sysadm, quoted with the time, and named both README lines that state a hard limit of 61440. The facts of the change (vc decision 398): on gyges, launchctl reads 61440 soft and unlimited hard, and a new Herdr shell reads ulimit -n 61440 (rhadamanth-sysadm, 10:22:25Z); hold 75973 and serve 75964 run as session leaders with no tty, so they should outlive the ssh login that started them (gyges-sysadm's read, with no test of a disconnect); cybri.cybrid 18463 keeps its old limits."
+  }
+}

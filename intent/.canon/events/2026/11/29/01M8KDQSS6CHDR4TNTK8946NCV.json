@@ -1,0 +1,15 @@
+{
+  "id": "01M8KDQSS6CHDR4TNTK8946NCV",
+  "ts": "2026-11-29T10:31:15.494Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decisions 382 and 397), devbin-vc's ruling on the start of the arms of Cybri's test on two workers (ask 01M8KDG0KXT5M0AXYPJ9B0T8JK by cybri-ic), read by 2026-11-29 10:30Z by date -u. The Desk read the driver tw.zsh (sha256 2f6cd7b944d15381) against the ask, and it is sound: each named sum matches, the 56 files of batch.sha256 match, gyges's facts are read first by the bare name with no retry, a failure stops the chain before any Claude, the caps are USD 2 a run and USD 5 in all, and timeout bounds it at 14400 s. rhadamanth was idle at 10:30:29Z. gyges-sysadm, at 10:29:30Z: gyges is not idle, with spotlightknowledged.updater at 101% CPU, corespotlightd at 149% and mediaanalysisd at 35%; gyges's clock is UTC+0, so the window keeps away from 00:00 there. The ruling: a bounded wait. gyges-sysadm reads gyges at about 10:35Z, 10:40Z, 10:45Z and 10:50Z and ACKs at the first minute in which the three daemons each read at most 1% CPU. At 10:50Z it ACKs anyway, and the arms go with gyges's Spotlight load as a stated condition of the table. Nobody stops Spotlight. Why: by cc's model the gain at 8 revisions is small (about 1.29 times in the jobs' time), so a load on gyges can hide it, and the wait is bounded so that it cannot stall the test. hv may reverse the ruling."
+  }
+}
