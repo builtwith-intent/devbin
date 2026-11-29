@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-11-29T16:16:12.146Z",
+    "heartbeat_at": "2026-11-29T17:12:11.590Z",
     "status": "active",
-    "focus": "2026-11-29 16:16Z by date -u: fold 16 closed, the Desk open; devbin-cc's stack run restarts, then land and the 0.1.37 release path",
+    "focus": "2026-11-29 17:12Z by date -u: the 0.1.37 stack is landed; the pre-cut and the kovacs leg next, then the cut on hv's go",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6303,10 +6303,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-29 16:16Z by date -u: devbin-vc holds control (decision 397). Fold 16 is closed and the Desk is open. devbin-cc's stack landing run was stopped and restarts after a driver fix; then the landing, devbin-dc's doc unit and release note, the pre-cut, the kovacs leg, and the 0.1.37 cut on hv's go (decision 408; no devbin push before the cut, decision 411).",
+      "text": "THE DESK, 2026-11-29 17:12Z by date -u: devbin-vc holds control (decision 397). devbin-cc's stack with devbin-dc's doc unit and release note landed on main (18 commits), after a green run of test all and check all at that tree. Now: dc's pre-cut, then the kovacs leg, then the 0.1.37 cut on hv's go (no devbin push before it, decision 411). No issue is closed and nothing but board text lands until the cut ends.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-29T16:16:11.843Z"
+      "edited_at": "2026-11-29T17:12:11.164Z"
     },
     {
       "node": "vc",
@@ -7530,7 +7530,8 @@
       "kind": "decision",
       "seq": 417,
       "text": "hv in devbin-vc's window, read by 15:49Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: fold 16. This run is devbin-cc's stack landing run (01M8KZWF1QX1WWREH943T1PBGV), granted at 15:48:59Z. The Desk is held for new grants now, so that each run in flight ends with it. At its green END devbin-vc lands the stack, then sends each session its fold order. Each session localfolds and holds, with no board released, because this is a compact and not a close. When each is FOLDED and QUIESCED, devbin-vc tells hv, and hv compacts each window, devbin-vc last. Then devbin-vc releases the hold and sends the bounce. molt-vc, utilz-vc, intent-vc and gtools-vc are READY TO CLOSE (decision 416 (3)), so hv closes them.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T16:17:49.881Z",
       "recorded_at": "2026-11-29T15:49:38.089Z"
     }
   ],
@@ -11126,6 +11127,11 @@
       "id": "01M8KSFNK0Y9P901MJWRJ343X0",
       "sender": "cc",
       "handled_at": "2026-11-29T13:59:36.239Z"
+    },
+    {
+      "id": "01M8KVJSG2NT8T6EMR5ZGP3NSQ",
+      "sender": "cc",
+      "handled_at": "2026-11-29T17:12:06.342Z"
     }
   ]
 }

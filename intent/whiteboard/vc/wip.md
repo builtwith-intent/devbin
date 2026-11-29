@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-29 16:16Z
+heartbeat_at: 2026-11-29 17:12Z
 status: active
-focus: "2026-11-29 16:16Z by date -u: fold 16 closed, the Desk open; devbin-cc's stack run restarts, then land and the 0.1.37 release path"
+focus: "2026-11-29 17:12Z by date -u: the 0.1.37 stack is landed; the pre-cut and the kovacs leg next, then the cut on hv's go"
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-29 16:16Z by date -u: devbin-vc holds control (decision 397). Fold 16 is closed and the Desk is open. devbin-cc's stack landing run was stopped and restarts after a driver fix; then the landing, devbin-dc's doc unit and release note, the pre-cut, the kovacs leg, and the 0.1.37 cut on hv's go (decision 408; no devbin push before the cut, decision 411). (edited)
+- THE DESK, 2026-11-29 17:12Z by date -u: devbin-vc holds control (decision 397). devbin-cc's stack with devbin-dc's doc unit and release note landed on main (18 commits), after a green run of test all and check all at that tree. Now: dc's pre-cut, then the kovacs leg, then the 0.1.37 cut on hv's go (no devbin push before it, decision 411). No issue is closed and nothing but board text lands until the cut ends. (edited)
 
 ## TODO
 
@@ -68,7 +68,6 @@ _(none)_
 - hv's four answers by the question dialog in devbin-vc's window, read by 2026-11-29 13:03Z by date -u, on hv's words there: 'give me the q's here in the tui, please?'. Each is hv's choice of vc's recommended option, and the questions and the option labels are vc's wording. (1) 'Split by file (Recommended)': dc builds the leg-start lock (b4ff), Ccusage's gate option on it, Id4e6fa4, the doc sync, the release note and the pre-cut kits. cc builds the fix of the seal ledger, I18714e5, the exit for a refused verdict with the reading rule, cce6, 955b, 0c9e, the code side of 918e, and cda1. Both seats agreed before hv chose. (2) 'Builders propose (Recommended)': the new shapes are the builders' pages, with no devbin-ic. (3) 'rhadamanth-sysadm installs (Recommended)': rhadamanth's Homebrew style gems go to Homebrew's lock outside any test. devbin-vc then read that they are at the lock already: rubocop 1.92.3 and rubocop-ast 1.53.0 were installed at 12:27:23Z by date -u, during the test all of the first seal chain. That is issue Id4e6fa4's own fault, seen on rhadamanth. So no install runs unless dc's probe finds a style gem still behind the lock. (4) 'All A (Recommended)': bin/devbin devbin bash (955b); deps elixir, deps rust and deps all (0c9e); and --undeclared, --keep-going, --only and --at on release gates --leg, with one output line for each gate (I2d204af).
 - hv in devbin-vc's window, read by 2026-11-29 13:18Z by date -u, hv's word: 'agree'. It answers devbin-vc's line there: 'I recommend holding every devbin push until the cut, so there is one push and one CI cycle. Say "push devbin" if you want them pushed now.' vc's reading: devbin-vc pushes no devbin commit until the cut of devbin's next release, board-only commits included, because board commits now sit among code commits on main. The cut pushes them all at once. Decision 381 stands for the other projects' board commits.
 - hv's three answers by the question dialog in devbin-vc's window, read by 15:41Z by date -u, on hv's words there: 'Give me q's here in the TUI, please?'. Each is hv's choice of vc's recommended option, and the questions and option labels are vc's wording. (1) 'Drop when unparked (Recommended)': Utilz drops its own utilz version and utilz upgrade verbs when hv unparks it, and the contract keeps its rules (line 7, T6), as 415 (2) did for Molt; utilz-vc records it in its parked thread STe8b4aa915bfdd592. (2) 'Stay local (Recommended)': the record-only commits of today in Molt (cd3adc89), Intent (eea6eda9e) and Utilz (8a1337e0) stay local until each project's next real push, so no CI cycle runs for them now. (3) 'Close after records (Recommended)': molt-vc, utilz-vc, intent-vc and gtools-vc each record hv's answers, lean and release their boards, and tell devbin-vc that they are ready to close; devbin-vc gives hv the list of windows.
-- hv in devbin-vc's window, read by 15:49Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: fold 16. This run is devbin-cc's stack landing run (01M8KZWF1QX1WWREH943T1PBGV), granted at 15:48:59Z. The Desk is held for new grants now, so that each run in flight ends with it. At its green END devbin-vc lands the stack, then sends each session its fold order. Each session localfolds and holds, with no board released, because this is a compact and not a close. When each is FOLDED and QUIESCED, devbin-vc tells hv, and hv compacts each window, devbin-vc last. Then devbin-vc releases the hold and sends the bounce. molt-vc, utilz-vc, intent-vc and gtools-vc are READY TO CLOSE (decision 416 (3)), so hv closes them.
 
 ---
 

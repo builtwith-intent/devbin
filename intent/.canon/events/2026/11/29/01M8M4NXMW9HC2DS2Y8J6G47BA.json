@@ -1,0 +1,16 @@
+{
+  "id": "01M8M4NXMW9HC2DS2Y8J6G47BA",
+  "ts": "2026-11-29T17:12:11.164Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 17:12Z by date -u: devbin-vc holds control (decision 397). devbin-cc's stack with devbin-dc's doc unit and release note landed on main (18 commits), after a green run of test all and check all at that tree. Now: dc's pre-cut, then the kovacs leg, then the 0.1.37 cut on hv's go (no devbin push before it, decision 411). No issue is closed and nothing but board text lands until the cut ends."
+  }
+}
