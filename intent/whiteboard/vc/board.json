@@ -7460,6 +7460,14 @@
       "text": "hv's words in ccusage-vc's window, read by ccusage-vc at 2026-11-29 12:23Z by date -u, relayed to devbin-vc and read by 12:28Z by date -u (Ccusage's hv decision 32): 'Ok, kill it in that case. It just isn't worth the effort. Please close this out as asked and answered: not building. Then close anything that can be closed and then let devbin-vc know when it's done.' ccusage-vc's report: Ccusage's review of the FleetLayer research on Claude Code accounts is closed as asked and answered, not building. Its thread ST232a3efb8f4d7f00 is cancelled with that reason, and nothing is open in Ccusage. Its four seats hold, and none is released. Ccusage's main is ahead of local, and that push is hv's. vc's reading: Ccusage's one item in devbin's next release stays the gate option on release gates (decisions 407 and 408), and devbin-vc tells ccusage-vc when that release is out.",
       "state": "live",
       "recorded_at": "2026-11-29T12:28:36.329Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 410,
+      "text": "hv's four answers by the question dialog in devbin-vc's window, read by 2026-11-29 13:03Z by date -u, on hv's words there: 'give me the q's here in the tui, please?'. Each is hv's choice of vc's recommended option, and the questions and the option labels are vc's wording. (1) 'Split by file (Recommended)': dc builds the leg-start lock (b4ff), Ccusage's gate option on it, Id4e6fa4, the doc sync, the release note and the pre-cut kits. cc builds the fix of the seal ledger, I18714e5, the exit for a refused verdict with the reading rule, cce6, 955b, 0c9e, the code side of 918e, and cda1. Both seats agreed before hv chose. (2) 'Builders propose (Recommended)': the new shapes are the builders' pages, with no devbin-ic. (3) 'rhadamanth-sysadm installs (Recommended)': rhadamanth's Homebrew style gems go to Homebrew's lock outside any test. devbin-vc then read that they are at the lock already: rubocop 1.92.3 and rubocop-ast 1.53.0 were installed at 12:27:23Z by date -u, during the test all of the first seal chain. That is issue Id4e6fa4's own fault, seen on rhadamanth. So no install runs unless dc's probe finds a style gem still behind the lock. (4) 'All A (Recommended)': bin/devbin devbin bash (955b); deps elixir, deps rust and deps all (0c9e); and --undeclared, --keep-going, --only and --at on release gates --leg, with one output line for each gate (I2d204af).",
+      "state": "live",
+      "recorded_at": "2026-11-29T13:03:53.761Z"
     }
   ],
   "sent": [

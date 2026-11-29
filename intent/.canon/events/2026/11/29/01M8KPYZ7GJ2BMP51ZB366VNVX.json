@@ -1,0 +1,15 @@
+{
+  "id": "01M8KPYZ7GJ2BMP51ZB366VNVX",
+  "ts": "2026-11-29T13:12:27.636Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia5810c145dcbe993"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The seal line, devbin-seal/1: one machine-read line for each sealed gate, for a reader of test output"
+  }
+}

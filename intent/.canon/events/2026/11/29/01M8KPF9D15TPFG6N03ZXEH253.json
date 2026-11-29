@@ -1,0 +1,15 @@
+{
+  "id": "01M8KPF9D15TPFG6N03ZXEH253",
+  "ts": "2026-11-29T13:03:53.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's four answers by the question dialog in devbin-vc's window, read by 2026-11-29 13:03Z by date -u, on hv's words there: 'give me the q's here in the tui, please?'. Each is hv's choice of vc's recommended option, and the questions and the option labels are vc's wording. (1) 'Split by file (Recommended)': dc builds the leg-start lock (b4ff), Ccusage's gate option on it, Id4e6fa4, the doc sync, the release note and the pre-cut kits. cc builds the fix of the seal ledger, I18714e5, the exit for a refused verdict with the reading rule, cce6, 955b, 0c9e, the code side of 918e, and cda1. Both seats agreed before hv chose. (2) 'Builders propose (Recommended)': the new shapes are the builders' pages, with no devbin-ic. (3) 'rhadamanth-sysadm installs (Recommended)': rhadamanth's Homebrew style gems go to Homebrew's lock outside any test. devbin-vc then read that they are at the lock already: rubocop 1.92.3 and rubocop-ast 1.53.0 were installed at 12:27:23Z by date -u, during the test all of the first seal chain. That is issue Id4e6fa4's own fault, seen on rhadamanth. So no install runs unless dc's probe finds a style gem still behind the lock. (4) 'All A (Recommended)': bin/devbin devbin bash (955b); deps elixir, deps rust and deps all (0c9e); and --undeclared, --keep-going, --only and --at on release gates --leg, with one output line for each gate (I2d204af)."
+  }
+}
