@@ -1,0 +1,15 @@
+{
+  "id": "01M8JXEJJB1YJ08F8GD3HCZ4F3",
+  "ts": "2026-11-29T05:46:35.979Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 05:45Z by date -u, under devbin-vc's line '> devbin push': 'Sure do it. You have blanket approval to push intent/whiteboard commits on any project.' vc's reading: devbin-vc may push any commit that touches only a project's intent/whiteboard/ files and the canon events that the whiteboard verbs wrote with them. It pushes fast-forward, to the project's named remotes, after a clean scan of the commits' messages and diffs, with no further word of hv. A commit that touches any other path still needs hv's word. A project's own stricter rule stands until hv changes it, eg Gtools hv decision 73, which keeps each Gtools push to hv's word in gtools-vc's window. devbin-vc pushed devbin's 14 board commits to local and upstream at 05:46Z by date -u, after a clean scan: both remotes are at dfd027d43d4a."
+  }
+}

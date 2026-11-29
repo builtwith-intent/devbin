@@ -7191,6 +7191,14 @@
       "text": "hv in devbin-vc's window, read by 2026-11-29 05:25Z by date -u: 'Ok, apart from that new work on the TAP / devbin stuff, the plan is good. Go!' vc's reading: hv approves today's unified plan (~/Devel/scratch/estate-plan/PLAN.md), and each session works from it now. The new work on the reader of test output (the fifth option, from devbin's seal under vc decision 379) is outside that approval. It comes back to hv as one decision with cc's page. The plan's own gates stand: hv's go for Cybri's measure batch after cybri-vc's run list and cost (step 4), hv's go or stop on the spike (step 6), hv's go for each act on kovacs or gyges, and hv's word for each push. The plan's route stands, which hv confirmed with the plan: each matter for hv goes to devbin-vc, or to cybri-vc for a Cybri matter. If hv types in the window of any session, that session acts on hv's words and sends them, with their time, to its mediator. That route replaces vc decisions 356 and 370 while hv is at the Mac. vc told each of the seven sessions.",
       "state": "live",
       "recorded_at": "2026-11-29T05:25:20.879Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 381,
+      "text": "hv in devbin-vc's window, read by 2026-11-29 05:45Z by date -u, under devbin-vc's line '> devbin push': 'Sure do it. You have blanket approval to push intent/whiteboard commits on any project.' vc's reading: devbin-vc may push any commit that touches only a project's intent/whiteboard/ files and the canon events that the whiteboard verbs wrote with them. It pushes fast-forward, to the project's named remotes, after a clean scan of the commits' messages and diffs, with no further word of hv. A commit that touches any other path still needs hv's word. A project's own stricter rule stands until hv changes it, eg Gtools hv decision 73, which keeps each Gtools push to hv's word in gtools-vc's window. devbin-vc pushed devbin's 14 board commits to local and upstream at 05:46Z by date -u, after a clean scan: both remotes are at dfd027d43d4a.",
+      "state": "live",
+      "recorded_at": "2026-11-29T05:46:35.979Z"
     }
   ],
   "sent": [
