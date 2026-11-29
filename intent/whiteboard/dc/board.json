@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-11-29T17:27:26.783Z",
+    "heartbeat_at": "2026-11-29T18:01:25.834Z",
     "status": "active",
-    "focus": "pc0137 done: bsd green, the lint notes do not block; c0137 holds for hv's yes, relayed by devbin-vc; then after the cut dc's close-outs",
+    "focus": "c0137 green: kovacs leg and dry run of v0.1.37; the cut is devbin-vc's on hv's go; dc's after-cut work is todo 76",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2168,7 +2168,8 @@
       "kind": "hold",
       "seq": 54,
       "text": "Hold c0137 until devbin-vc relays hv's yes for the kovacs leg: then the Desk ask, the landed head to kovacs-sysadm (with its ACK read again after its compact) with START, and run-c0137.sh at that head.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T18:01:25.597Z",
       "recorded_at": "2026-11-29T17:27:22.252Z"
     },
     {

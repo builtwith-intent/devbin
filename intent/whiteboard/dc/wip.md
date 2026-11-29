@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 17:27Z
+heartbeat_at: 2026-11-29 18:01Z
 status: active
-focus: "pc0137 done: bsd green, the lint notes do not block; c0137 holds for hv's yes, relayed by devbin-vc; then after the cut dc's close-outs"
+focus: "c0137 green: kovacs leg and dry run of v0.1.37; the cut is devbin-vc's on hv's go; dc's after-cut work is todo 76"
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- Hold c0137 until devbin-vc relays hv's yes for the kovacs leg: then the Desk ask, the landed head to kovacs-sysadm (with its ACK read again after its compact) with START, and run-c0137.sh at that head.
+_(none)_
 
 ## Watch-outs
 
