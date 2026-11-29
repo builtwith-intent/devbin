@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "d7a4af37-3a15-4de1-a766-e53707c89b3d",
-    "heartbeat_at": "2026-11-28T21:36:44.348Z",
+    "heartbeat_at": "2026-11-29T03:48:52.793Z",
     "status": "active",
-    "focus": "2026-11-28 21:36Z by date -u: Cybri's live run on kovacs ended with no stop. Go or stop on the spike is hv's; the Desk holds no slot.",
+    "focus": "2026-11-29 03:48Z by date -u: the Desk is held for hv's tenth compact. After it, hv reviews the Socratic review of Cybri's architecture.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6299,10 +6299,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK, 2026-11-28 21:36Z by date -u: devbin-vc holds control (decision 352), every lane is open, and no slot is held. Cybri's order (vc decisions 374, 375 and 376; hv is away, and nothing public goes from the Desk) is done to its last run: the cceb bank landed at 19:56Z, the build ended green at 20:07Z, the second measure met hv's pass line at 20:47Z, and the live run on kovacs ended at 21:34:30Z with no stop and its check passed. Next, each hv's: go or stop on Cybri's spike, which cybri-vc puts to hv with its case after kovacs-sysadm's check of kovacs; then any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
+      "text": "THE DESK, 2026-11-29 03:48Z by date -u: devbin-vc holds control (decision 352). The desk is HELD from 03:47:33Z by date -u (hold 01M8JPMKAYD8PT61BHR4GB2HQT) for hv's tenth compact: no new grant until hv has compacted each window that hv can see and devbin-vc is back. No slot is held, and nothing runs. At the bounce, release it with intent estate control unhold 01M8JPMKAYD8PT61BHR4GB2HQT --node vc, and tell the Cybri seats and the sysadms. hv's first item after the compact, in hv's words read by 03:46Z: 'when we're back i want to review the result of the socrates reciew of rhe Cybri architecture'. cybri-vc gives devbin-vc the review's file and its four decisions. Then, each hv's: go or stop on Cybri's spike (two lines that do not agree), dc's XS fix of the 10 s before a job's first task, the two-workers plan, and the act on kovacs for the three environment pairs. Any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md), and the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-10.md. Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-28T21:36:44.041Z"
+      "edited_at": "2026-11-29T03:48:47.803Z"
     },
     {
       "node": "vc",
@@ -7042,7 +7042,8 @@
       "kind": "decision",
       "seq": 363,
       "text": "hv by AskUserQuestion in vc's window, read by 2026-11-28 12:53:47Z by date -u, hv's choice: 'Go ahead as ruled (Recommended)'. The question: Cybri's step 3 measure runs 14 fresh test Claudes, 2 trial runs and then 12 full runs, at about USD 15 to 35 on hv's API key, with each trial run capped at USD 10; nothing was spent, and the trial run was held. It follows hv's question, read by 12:51Z: 'why is this process using api tokens at all?' Both vcs answered that Cybri's own parts call no Claude, and that the key pays only for the measure's subject Claudes (Cybri hv decisions 35, 41 and 44). The Desk's hold on the dry run is released. The dry run goes after 6fe5 is on Cybri's main, on the Desk's grant, and hv sees its cost before the 12 runs. vc relayed hv's choice to cybri-vc by 12:53Z.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T03:48:23.354Z",
       "recorded_at": "2026-11-28T12:53:57.721Z"
     },
     {
@@ -7059,7 +7060,8 @@
       "kind": "decision",
       "seq": 365,
       "text": "hv by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 15:15:58Z by its clock and relayed to vc, read by 15:16Z by date -u (Cybri hv decision 48), each hv's choice of cybri-vc's recommended option. (1) Arm one of Cybri's step 3 measure: 'Sandbox, two calls out (Recommended)'. The sandbox and its read block stay. The two calls of the red job that hold the 4 tests that fail in the sandbox (18 and 20) come out of the red job in both arms, so both arms run the same 20 calls. The run gets a temp dir of its own, and it sees no estate, so a subject's slot ask cannot reach the Desk. (2) The cap: 'USD 2 a run (Recommended)', for each of the 12 runs and for the new dry run of arm one. vc's reading: the Desk grants ic's new dry run of arm one alone after dc's light proof. If its answer equals the expected one, the Desk grants the 12 runs alone, with no new word of hv. At each grant the Desk reads the harness's changes as a diff and checks the cap of USD 2.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T03:48:23.568Z",
       "recorded_at": "2026-11-28T15:16:49.864Z"
     },
     {
@@ -7067,7 +7069,8 @@
       "kind": "decision",
       "seq": 366,
       "text": "hv by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 15:38:42Z by its clock and relayed to vc, read by 15:39Z by date -u (Cybri hv decision 49), hv's choice of cybri-vc's recommended option, after the premise of decision 365's arm one proved false (the sandboxed shell's TMPDIR stayed in the shared temp dir, which stayed writable): 'Block the others' files (Recommended)'. The sandbox stays. At each run's start it also denies the shell reads and writes of each other session's dir and of each loose file in the shared temp dir, and the shell can still make new entries there. A probe checks the block in the real sandbox before each run. What stays open, as hv read it: a file that another session writes at the top of that dir during a run. vc's reading: after the bounce, with no new word of hv, the Desk grants ic's new dry run of arm one alone, after its change and a stub try. Then, if its answer equals the expected one, the Desk grants the 12 runs alone, at USD 2 a run (decision 365). At each grant the Desk reads the harness's changes as a diff.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T03:48:23.758Z",
       "recorded_at": "2026-11-28T15:39:13.474Z"
     },
     {
@@ -7143,7 +7146,8 @@
       "kind": "decision",
       "seq": 375,
       "text": "hv in vc's window, read by 2026-11-28 19:07Z by date -u, hv's words: 'ok, keep me posted. push on and do what you can without me now, i'm off to bed.' hv gave cybri-vc the same words, read by 19:07:51Z (Cybri hv decision 56). vc's reading: hv is away until hv's next word. 'push on' means carry on, not a git push: while hv is away, nothing public goes from the Desk, with no push, tag or release (vc decision 352). The Desk grants Cybri's asks in cybri-vc's order (vc decision 374) under the Desk's standing rules, each after its read: dc's light slot for 530a (granted at 19:08Z); the bank of the four changes, with its red run, green run and landing; one build; the second measure of arm two (heavy, alone, cap USD 2 a run); then, when the pass line holds in the second measure, the live run on kovacs on the changed tools (heavy, alone, cap USD 6), only if cybrid on kovacs needs no new install, and only after a new notice to kovacs-sysadm and its ACK (cybri-vc, read by 19:10Z by date -u). What waits for hv, by cybri-vc's lists: a pass line that fails in the second measure, and then the live run too; go or stop on the spike, which hv rules with the second measure and the live run both in hand; a new install on kovacs; the plan of the two workers and each act on gyges (GNU parallel's install with them); the act on kovacs for the environment pairs; each spend or act that no decision covers; and a step whose premise proves false. vc posts each milestone in its window for hv to read.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T03:48:23.947Z",
       "recorded_at": "2026-11-28T19:09:29.364Z",
       "edited_at": "2026-11-28T19:10:52.106Z"
     },
@@ -7152,7 +7156,8 @@
       "kind": "decision",
       "seq": 376,
       "text": "Desk reading, 2026-11-28 20:55Z by date -u, on the premise of vc decision 374 for Cybri's live run on kovacs (the live run runs on the fixed tools): it holds in substance. cybri-vc's facts, read by 20:54:45Z by date -u: three of the four changes are in the client alone (the schema of a work in cybri_submit, the wait cap of 240 s, and the lens's sentence with its enum), and the older host takes a wait of 240 s. The fourth, the counts of each task in a status, has a host half that the cybrid installed on kovacs does not have, so the kovacs job's status gives its task with no counts. That job's answer form needs no count from a status: its verdict and totals come from cybri_result, as before the bank. Jobs A and B run on rhadamanth on a cybrid of the bank's build, so the session runs each change in full. A new cybrid on kovacs was in neither plan, and it needs hv's go. So the Desk grants the live run on ic's heavy ask, after its read, alone, with a cap of USD 6, and the session starts only after kovacs-sysadm's ACK of cybri-vc's START line. cybri-vc tells hv in its window, and devbin-vc in its own, so that hv can stop the run with one word before the session starts. cybri-vc corrected its own record: hv had not been told that kovacs keeps its cybrid; at 19:10Z hv saw only 'A new install on kovacs, if the changed client cannot read the cybrid that is there now.'",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T03:48:24.130Z",
       "recorded_at": "2026-11-28T20:55:41.237Z"
     }
   ],
