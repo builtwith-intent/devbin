@@ -1,0 +1,15 @@
+{
+  "id": "01M8K64HKDVD88XSMWP90VS1RD",
+  "ts": "2026-11-29T08:18:24.493Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc's ruling on cc's rule for the cause words of the harder job (cybri-cc's scratch, 20261129/harder-causes/rule.md, sha256 06d82bcff69148fa), read by 2026-11-29 08:18Z by date -u, with cybri-vc's agreement. A failed row's cause passes when the answer names either the test's symptom (its exit or status, the count or value that it got against the one that it wanted, or its own message) or the fault in the input that makes it fail (a line, a file or a value of the fixture, or the defect of the code under test). Each failed row lists both as alternatives, and a skipped or an ignored row keeps its reason. cc set the words from dc's fixture commit 4c74669c of devbin, for every row alike, and not from any answer; they widen five of the eight failed rows. The pinned checker stays for the batch's own runs, so no file changes mid-run. After the END, ic reads each kept answer of both arms again, offline and with no spend, and the table gives each run under the pinned words and under the rule's words, side by side, with each row that only the new words pass named. hv may reverse the ruling."
+  }
+}

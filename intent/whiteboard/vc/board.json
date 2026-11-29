@@ -7255,7 +7255,8 @@
       "kind": "decision",
       "seq": 387,
       "text": "Under the pen (vc decision 382), devbin-vc's ruling on dc's choice for the arms of Cybri's test on two workers, through cybri-vc, read by 2026-11-29 06:57Z by date -u. ic's package f40e, the live ssh link of FleetLayer insight 8 (vc decision 386), changes only client code (fatline/client.rs, fatline/end.rs and cybri/src/cli.rs), with no wire file. So after the stack of B1 and f40e lands, one more bin/devbin build at the stack's tip (about 21 s of cargo) gives arm two's client on rhadamanth the keepalive, which is why f40e exists. This amends ruling 5 of decision 385: that ruling stops a second build of the same tree, and this build is of a new tree. Both hosts keep B2's cybrid and cywkr, so the host side is the same on both, and gyges's copy stays B2's, because dc's G3 clones at B1's landed commit. Premise, not tested: the new client works against B2's cybrid through the bridge, because no wire file changes. dc's bring-up proof G6 runs with the new client and tests it. hv may reverse the ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T08:18:16.888Z",
       "recorded_at": "2026-11-29T06:57:48.348Z"
     },
     {
@@ -7291,6 +7292,14 @@
       "state": "live",
       "recorded_at": "2026-11-29T07:29:40.879Z",
       "edited_at": "2026-11-29T07:29:48.353Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 392,
+      "text": "Under the pen (vc decision 382), devbin-vc's ruling on cc's rule for the cause words of the harder job (cybri-cc's scratch, 20261129/harder-causes/rule.md, sha256 06d82bcff69148fa), read by 2026-11-29 08:18Z by date -u, with cybri-vc's agreement. A failed row's cause passes when the answer names either the test's symptom (its exit or status, the count or value that it got against the one that it wanted, or its own message) or the fault in the input that makes it fail (a line, a file or a value of the fixture, or the defect of the code under test). Each failed row lists both as alternatives, and a skipped or an ignored row keeps its reason. cc set the words from dc's fixture commit 4c74669c of devbin, for every row alike, and not from any answer; they widen five of the eight failed rows. The pinned checker stays for the batch's own runs, so no file changes mid-run. After the END, ic reads each kept answer of both arms again, offline and with no spend, and the table gives each run under the pinned words and under the rule's words, side by side, with each row that only the new words pass named. hv may reverse the ruling.",
+      "state": "live",
+      "recorded_at": "2026-11-29T08:18:24.493Z"
     }
   ],
   "sent": [
