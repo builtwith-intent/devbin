@@ -1,0 +1,15 @@
+{
+  "id": "01M8JXYSE1JX6BKMXPWR2YEE5B",
+  "ts": "2026-11-29T05:55:27.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 05:53Z by date -u, hv's words: 'Ok, when you're back, crack on. I am about to go AFK for a while. I'll have Herdr on my phone later, but you have The Pen and The Desk for now, please push onwards. It'd be good to see some _positive_ results for both time and paralellism for Cybri by the time I next check in. And if cybri-vc's sub-agent deep-dive on Fleetlayer comes back with some useful insights, then go ahead to plan, build, and test them.' vc's reading: vc released the hold of the eleventh compact at 05:53:29Z by date -u and sent the bounce. While hv is away, devbin-vc keeps the Desk and wears the pen (the hat of the terms document) for the work of today's plan, Cybri's part included. hv's words are hv's own go for three things: Cybri's measure batch (steps 4 and 5, with no wait for hv's read of the run list), the spike going on to the test on two workers (workload W1, Cybri hv decision 58), and the seats' plan, build and test of the useful insights of cybri-vc's FleetLayer note. Under the pen, devbin-vc rules where hv has not: the cap of the batch, and the arms, the cap and the part on gyges of the test on two workers. Each such ruling is devbin-vc's, never hv's, and hv may reverse it. The pen does not reach scope, release policy, ratification or what hv keeps: the reader of test output (decisions 379 and 380) and each act on kovacs, which needs hv's own go, wait for hv. Each result is reported as measured, with a gain or with none."
+  }
+}

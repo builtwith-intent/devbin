@@ -1,0 +1,16 @@
+{
+  "id": "01M8JY62ER87E2FSY4GR8RFX8X",
+  "ts": "2026-11-29T05:59:25.912Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 05:59Z by date -u: devbin-vc holds control (decision 352) and wears the pen while hv is AFK (decision 382). The hold of the eleventh compact was released at 05:53:29Z by date -u, and each of the eight sessions is back. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md, decision 380). Next, in the plan's order: the harder job's preparations (ic with cybri-vc); cybri-vc's run list and cost of Cybri's measure batch, whose cap devbin-vc sets under the pen; one ask for the batch; then the test on two workers (W1, 8 revisions), whose arms, cap and split devbin-vc rules on under the pen. Each write on gyges needs gyges-sysadm's ACK of the notice and hv's own go, which devbin-vc puts to hv in its window. The seats plan, build and test the useful insights of cybri-vc's FleetLayer note on hv's word. The reader of test output that is not TAP comes back to hv as one decision (decisions 379 and 380). Standing rules: at most two heavy runs, and a third waits; no timing run beside a build; a kovacs run is heavy and alone; each kovacs act needs kovacs-sysadm's read and hv's own go. Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
