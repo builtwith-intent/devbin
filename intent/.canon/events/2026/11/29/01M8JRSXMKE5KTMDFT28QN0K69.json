@@ -1,0 +1,16 @@
+{
+  "id": "01M8JRSXMKE5KTMDFT28QN0K69",
+  "ts": "2026-11-29T04:25:24.883Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 04:25Z by date -u: devbin-vc holds control (decision 352). The hold for hv's tenth compact (01M8JPMKAYD8PT61BHR4GB2HQT) is released at 04:22:56Z by date -u, after devbin-vc compacted last. Every lane is open, no slot is held, and nothing runs. The Cybri seats and the sysadms have the bounce. hv's first item, in hv's words read by 03:46Z: 'when we're back i want to review the result of the socrates reciew of rhe Cybri architecture'. devbin-vc gives hv the summary of cybri-vc's file in its window, and hv answers the four decisions in cybri-vc's window by the question dialog (Cybri hv decision 59). cybri-vc relays each answer in hv's words with its time, and devbin-vc records it. Then, each hv's: go or stop on Cybri's spike (two lines that do not agree), dc's XS fix of the 10 s before a job's first task, the two-workers plan, and the act on kovacs for the three environment pairs. Any Cybri run waits for its own ask. Cybri's state is in the estate plan's top block (~/Devel/scratch/estate-plan/PLAN.md). Standing rules: at most two heavy runs, and a third waits; a kovacs run is heavy and alone, with nothing else on rhadamanth; each kovacs act needs kovacs-sysadm's read and hv's go, relayed (decision 370). Before each grant, read the driver and its sha256 against the ask, and the harness's diff against the kept copy."
+  }
+}
