@@ -1,0 +1,15 @@
+{
+  "id": "01M8M01VG4ZC3D08SN3RBKY3MK",
+  "ts": "2026-11-29T15:51:19.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Hold until devbin-cc's stack has landed on main: the doc unit (the doc sync drafted in dc scratch ds0137, with README line 89 as devbin-cc agreed) with RELEASES/0.1.37.md and its one Desk run, then the pre-cut pc0137, then the kovacs leg c0137 (both kits prepared, and kovacs-sysadm has ACKed c0137's notice)."
+  }
+}

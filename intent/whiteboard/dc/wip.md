@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 15:22Z
+heartbeat_at: 2026-11-29 15:51Z
 status: active
-focus: "all three of dc's units have landed (the leg-start lock, test 944 and the gate option); next the doc sync for them, drafted in a scratch clone, then RELEASES/0.1.37.md and the pre-cut and kovacs leg kits once cc's units have landed; no run in flight"
+focus: "fold 16, holding: after devbin-cc's stack lands, the doc unit with RELEASES/0.1.37.md and its run, then pc0137, then c0137, all prepared in dc scratch (ds0137, pc0137, c0137); no slot, no run in flight"
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- The doc sync (README line 89 does not name devbin bash, by devbin-cc note), RELEASES/0.1.37.md, the pre-cut kit and the kovacs leg kit, once every unit has landed. (edited)
+_(none)_
 
 ## Holds
 
-_(none)_
+- Hold until devbin-cc's stack has landed on main: the doc unit (the doc sync drafted in dc scratch ds0137, with README line 89 as devbin-cc agreed) with RELEASES/0.1.37.md and its one Desk run, then the pre-cut pc0137, then the kovacs leg c0137 (both kits prepared, and kovacs-sysadm has ACKed c0137's notice).
 
 ## Watch-outs
 
