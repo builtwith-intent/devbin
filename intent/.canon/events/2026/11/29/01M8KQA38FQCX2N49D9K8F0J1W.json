@@ -1,0 +1,15 @@
+{
+  "id": "01M8KQA38FQCX2N49D9K8F0J1W",
+  "ts": "2026-11-29T13:18:32.207Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 13:18Z by date -u, hv's word: 'agree'. It answers devbin-vc's line there: 'I recommend holding every devbin push until the cut, so there is one push and one CI cycle. Say \"push devbin\" if you want them pushed now.' vc's reading: devbin-vc pushes no devbin commit until the cut of devbin's next release, board-only commits included, because board commits now sit among code commits on main. The cut pushes them all at once. Decision 381 stands for the other projects' board commits."
+  }
+}
