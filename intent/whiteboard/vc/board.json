@@ -6696,7 +6696,8 @@
       "kind": "decision",
       "seq": 332,
       "text": "hv in vc's window, read by 2026-11-27 06:05Z by date -u, hv's words: 'You have my appeoval (and pre approval) to do whatever you need to cut and release the remaining pieces.' vc's reading: the remaining pieces are the releases in flight today: devbin 0.1.35 with its sweep, Utilz 2.15.0, and devvm 0.5.6, with the rollout batches that follow them. For devbin, vc runs the cut, the push of main and the tag, the GitHub release, the tap and the sweep, then asks each vc to push its tree's sweep commit (fast-forward only, local and upstream). For Utilz and devvm, vc passes hv's words, quoted, to their vcs. Each seat may still ask hv first-hand, and vc routes no step around a seat's refusal. Utilz's cut notarises, so it needs rhadamanth unlocked. vc asks each sysadm to add devbin 0.1.35 and intent 3.5.6 to its machine's batch after Utilz 2.15.0. NOT covered by this reading: any push or promotion to a client's remote, the second workstream's release (its package 1.1 is not proved yet), Gtools 0.11.0 and its upstream push (not prepared, and hv's call), history rewrites, and app installs by hand.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T08:31:28.833Z",
       "recorded_at": "2026-11-27T06:05:39.692Z"
     },
     {
@@ -7300,6 +7301,14 @@
       "text": "Under the pen (vc decision 382), devbin-vc's ruling on cc's rule for the cause words of the harder job (cybri-cc's scratch, 20261129/harder-causes/rule.md, sha256 06d82bcff69148fa), read by 2026-11-29 08:18Z by date -u, with cybri-vc's agreement. A failed row's cause passes when the answer names either the test's symptom (its exit or status, the count or value that it got against the one that it wanted, or its own message) or the fault in the input that makes it fail (a line, a file or a value of the fixture, or the defect of the code under test). Each failed row lists both as alternatives, and a skipped or an ignored row keeps its reason. cc set the words from dc's fixture commit 4c74669c of devbin, for every row alike, and not from any answer; they widen five of the eight failed rows. The pinned checker stays for the batch's own runs, so no file changes mid-run. After the END, ic reads each kept answer of both arms again, offline and with no spend, and the table gives each run under the pinned words and under the rule's words, side by side, with each row that only the new words pass named. hv may reverse the ruling.",
       "state": "live",
       "recorded_at": "2026-11-29T08:18:24.493Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 393,
+      "text": "hv's answer by the question dialog in devbin-vc's window, read by 2026-11-29 08:31Z by date -u: 'A: reset (Recommended)', on cybri-vc's question. Cybri's push was blocked, because the push scan refuses anything key-shaped, and a fake ssh key line (test text, with no private half and in no authorized_keys) sat in dc's macOS test file in unpushed commits of Cybri's main. Nothing went out. The option's text on hv's screen: bundle first, then reset main back 3 commits, keeping the files (only never-pushed history changes); recommit with dc's fixed file, which makes the key at test time; cybri-vc scans and pushes; size S; the gyges setup can then start. This is the word that Cybri hv decisions 39 and 43 require for such a reset, in cybri-vc's smaller form: a mixed reset of main to d75e72d, which takes off B1's pick, f40e and vc's records, and keeps cc's and dc's board commits. The stack then lands from chain 2's green tip 840931cd (B1', f40e, 6afe's two parts, d81b and the lock test's fix). Wording: vc's; the option text is devbin-vc's.",
+      "state": "live",
+      "recorded_at": "2026-11-29T08:31:35.144Z"
     }
   ],
   "sent": [
