@@ -86,7 +86,7 @@ mkdir -p ~/some/new/project && cd ~/some/new/project && dvb install
 
 A `dvb` emitted by a consumer project's own `bin/devbin` has no machine install written into it, so, outside the maintainer's own setup (below), it falls back only when `DEVBIN_INSTALL_PREFIX` names one.
 
-The fallback runs whatever you typed against that devbin and lets its cwd guard rule on it, so `install`, `shell-init`, `use` and the version forms work, and from the machine install its help too; everything else is refused by name rather than acting on the wrong tree. `bin/devbin shell-init --help` is the full statement; this is a pointer to it.
+The fallback runs whatever you typed against that devbin and lets its cwd guard rule on it, so `install`, `shell-init`, `use`, the version forms and `devbin bash` work, and from the machine install its help too; everything else is refused by name rather than acting on the wrong tree. `bin/devbin shell-init --help` is the full statement; this is a pointer to it.
 
 **It is a command, not a snippet to paste, because a snippet has no install step, no version, and no way to reach anyone who already pasted it.** `shell-init` has one source, a test, and a route to every project on the next re-vendor.
 

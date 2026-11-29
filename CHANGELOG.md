@@ -6,6 +6,54 @@ All notable changes to devbin are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and devbin aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.37] - 2026-11-29
+
+### Added
+
+#### reaches every project
+
+- **Each sealed gate prints a seal line for a program to read, `devbin-seal/1` (issue `Ia5810c1`).** The line is `devbin| seal: devbin-seal/1 {...}`, the last line of the gate's report, and the gate's `.out` log holds it too. It gives the verdict, the tool's exit, the counts, what credo or critic examined, the commit at the open and at the close, and the log paths.
+  - A run is green only when devbin exits 0 and each seal line that it printed says green. `bin/devbin help test` gives the whole rule.
+  - A gate that runs inside another gate's command writes its line only into its own `.out`. A program that reads the lines starts devbin without `DEVBIN_GATE_PARENT`.
+- **`bin/devbin deps <option>|all` fetches the dependencies that a project's lock files name, as a sealed gate (`ST7c3a851/0c9eb20d`).** `deps elixir` runs `mix deps.get --check-locked`, and `deps rust` runs `cargo fetch --locked`. Each fails where a fetch would change a lock file, so it changes none. A project overrides an option's command as it does for any option.
+- **`bin/devbin devbin bash` prints the bash that devbin's handlers run on (`ST7c3a851/955b5c45`).** It answers under any bash, macOS's `/bin/bash` 3.2 included. With no bash at devbin's floor, it prints the floor's refusal and exits 1. A tool that needs such a bash needs no copy of the floor or of the search for one.
+- **`release gates --keep-going` runs each gate past a red, and `--only <gate>` runs a part of `release.gates` (issue `I2d204af`).** `--keep-going` fails at the end, naming each red gate. `--only`, given once for each whole line, runs those lines in `release.gates`' order. It refuses a line that `release.gates` does not hold, or one named twice, before anything runs. A part is sealed under `GATESPART`, which no cut, pre-flight or `release status` reads. Every run's record now has one line for each gate it ran, `release: gates: gate "<gate>": exit <n>`.
+- **`release gates --leg` gives `--keep-going` and `--only` to the host's run, and takes `--undeclared` and `--at <sha>`.** After the read, one line for each gate of `release.gates` gives its exit, or why it did not run. `--undeclared` runs on a host that the commit's `release.legs` does not name, for one run that no cut reads. `--at <sha>` runs at that commit, a full sha, whatever the tree holds. `release.legs` and `release.gates` are read at the run's commit. A driver that copied devbin's leg start to get these, as another estate's did, can now run devbin's own.
+
+### Changed
+
+#### a script or a config may get a different result
+
+- **A gate whose verdict devbin refuses exits 1 outside `all` (issue `I23f3790`).** Before, a single gate and `release gates` exited 0 after `REFUSING A VERDICT`, so a reader of the exit alone took the run as green.
+- **The config reader refuses an anchor, an alias or a flow collection as a list item (`ST7c3a851/cce6cbe9`).** It already refused each as a key's value, and it read such a list item as text. A quoted item is still text.
+- **devbin's publish refuses a prefix that is a file, or a directory that holds files and no manifest of devbin's (`ST7c3a851/918eff02`).** A tool's publish already refused both. devbin also refuses to write into a Homebrew keg that has no manifest.
+- **devbin's publish counts only what the install ships as dirty (`ST7c3a851/918eff02`).** A changed project record no longer refuses `bin/devbin install`.
+- **A formula that installs release assets copies a stage that holds only `bin/` into its keg, and keeps each link a link (`ST7c3a851/918eff02`).** Before, the install body moved the files. A tool's tap gets the new install body at its next publish.
+- **Each project's manifest changes at its next upgrade (`ST7c3a851/cda1bb85` and `ST7c3a851/918eff02`).** Its header names `howto/` as the project's, with `config.yaml`, `cmd/` and `help/`. Its body is in `LC_ALL=C` order, so its `bin/devbin` line moves to the end. A new install's manifest also records `line`, the version line that its tree prints.
+
+#### devbin's own tree
+
+- **`docs/dev-opt-brew.md` says what devbin's code and the tools' code do (`ST7c3a851/918eff02`).** The maintainers of devbin and of the tools that follow the contract agreed the amendments.
+- **`doctor` in devbin's checkout checks the opt or brew tree that devbin's switch names (`ST7c3a851/918eff02`).** It reads that tree against its own manifest, and names each edited, missing or unreadable file with the tree's remedy.
+- **devbin's formula caveats name `bin/devbin use`, run in the devbin checkout (`ST7c3a851/918eff02`).**
+- **devbin holds its own manifest path once, in its code (issue `Ic1a6d32`).** Its config declares no `install.manifest`.
+- **The code follows devbin's error rules where it did not, and `shell-init`'s usage text names what passes the cwd guard (`ST7c3a851/cce6cbe9`).**
+- **The configuration reference is held to the schema path by path (`ST7c3a851/cce6cbe9`).** A row taken out of the page now turns the suite red.
+- **The brew style test skips where its renders' path holds a directory whose name starts with a dot, or where brew runs no RuboCop, and its `brew style` installs no gem (issue `Id4e6fa4`).** Homebrew's RuboCop config sets Formula and Casks files outside a tap apart only by a pattern that does not cross such a directory, so the test failed falsely under a `TMPDIR` inside one. It runs `brew style` with `HOMEBREW_TESTS=1`, so it no longer installs Homebrew's style gems into Homebrew's own tree.
+- **The release guide, the configuration reference and the README say what `release gates`' new options and the leg lock do, and that `devbin bash` passes the cwd guard.**
+
+### Fixed
+
+#### reaches every project
+
+- **A second start of a project's leg on one host refuses, naming the run that holds the host (`ST7c3a851/b4ffc553`).** A start tidies the host for its project before its own run. Before, nothing kept a second start from doing that under a first run, and 0.1.35's note asked users not to start two. Each start now takes the project's lock on the host, `work/<project>-leg.lock`, and its run holds the lock until it is read and cleared. A stale holder is broken, with one warning. A holder on another machine is never broken from here, and its refusal names the command that removes the lock by hand. A start at a held run's commit in another mode refuses, naming that mode.
+- **An `all` run removes its seal ledger on every exit, a signal's included (issue `I218a062`).** Before, a stopped run left the ledger in `TMPDIR`.
+- **A gate's heartbeat leaves no `sleep` running after the gate ends (issue `I18714e5`).** Before, one could run for up to 30 s more, and a check for a run's leftover processes read it as the run's.
+- **A scalar `formula:` key is refused with devbin's words alone (issue `I222cdcb`).** Before, bash also printed an `unbound variable` error.
+- **A tool's `use brew` refusal names each link it would have removed and the tree each serves (`ST7c3a851/918eff02`).** Before, it stopped at the first link that no Homebrew copy would answer for.
+
+Full note: [RELEASES/0.1.37.md](RELEASES/0.1.37.md)
+
 ## [0.1.36] - 2026-11-27
 
 ### Added
