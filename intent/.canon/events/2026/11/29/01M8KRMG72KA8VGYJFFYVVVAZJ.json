@@ -1,0 +1,15 @@
+{
+  "id": "01M8KRMG72KA8VGYJFFYVVVAZJ",
+  "ts": "2026-11-29T13:41:41.734Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I23f3790388a0931c"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A gate whose verdict devbin refuses exits 0 outside all, so a reader of the exit alone takes it as green"
+  }
+}
