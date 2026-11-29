@@ -1044,11 +1044,34 @@ $(cat "$keg/libexec/.tool-install")"
   assert_success
   assert_file_contains "${files[3]}" '  depends_on "bash" => :build'
   # Under Formula/ and Casks/, where a tap holds them, so brew style applies its
-  # cops for each kind. Never updating and reading no API data, so it needs no
-  # network and reads the brew it finds; and HOMEBREW_DEVELOPER, so brew style,
-  # a developer command, turns no developer mode on in the machine's Homebrew.
-  HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_DEVELOPER=1 HOMEBREW_NO_ANALYTICS=1 \
-    HOMEBREW_NO_ENV_HINTS=1 run brew style "${files[@]}"
+  # cops for each kind. A tap's own files sit under Homebrew's Library/Taps, and
+  # its config sets Formula and Casks files apart by a pattern relative to
+  # Library. The renders are outside Library, so only the config's absolute
+  # pattern, "/**/{Formula,Casks}/**/*.rb", matches them, and RuboCop's match of
+  # "**" does not cross a directory whose name starts with a dot. Where the
+  # renders' path holds one, as under a TMPDIR inside such a directory, brew
+  # style cannot read them as a tap's own run reads its files, so the arm skips,
+  # naming that path (issue Id4e6fa4). Each directory is read physically, as
+  # RuboCop reads it, so a link can neither hide such a directory nor make one.
+  local f d
+  for f in "${files[@]}"; do
+    d="$(cd -P "${f%/*}" && pwd -P)" || fail "the directory of $f cannot be read"
+    case "$d/" in
+      */.*) skip "the renders are under $d, which holds a directory whose name starts with a dot, and brew style sets Formula and Casks files outside a tap apart only by a pattern that does not cross one: run with a TMPDIR outside such a directory" ;;
+    esac
+  done
+  # HOMEBREW_TESTS, Homebrew's own switch for its test suite, so brew style
+  # installs, cleans and fetches no gem and reaches no network: with its gems
+  # behind their lock, it runs the ones installed. Never updating and reading
+  # no API data, it reads the brew it finds; and HOMEBREW_DEVELOPER, so brew
+  # style, a developer command, turns no developer mode on in the machine's
+  # Homebrew.
+  HOMEBREW_TESTS=1 HOMEBREW_NO_AUTO_UPDATE=1 HOMEBREW_NO_INSTALL_FROM_API=1 HOMEBREW_DEVELOPER=1 \
+    HOMEBREW_NO_ANALYTICS=1 HOMEBREW_NO_ENV_HINTS=1 run brew style "${files[@]}"
+  # A brew that ran no RuboCop, as one whose style gems were never installed,
+  # judged no render, so the arm skips, naming what it said.
+  [[ "$output" == *" inspected, "* ]] ||
+    skip "brew style ran no RuboCop, so it judged no render (${output%%$'\n'*}): one brew style outside the suite installs Homebrew's style gems"
   assert_success
   assert_output_contains "${#files[@]} files inspected, no offenses detected"
 }
