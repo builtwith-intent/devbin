@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-29 17:12Z
+heartbeat_at: 2026-11-29 18:28Z
 status: active
-focus: "2026-11-29 17:12Z by date -u: the 0.1.37 stack is landed; the pre-cut and the kovacs leg next, then the cut on hv's go"
+focus: "2026-11-29 18:28Z by date -u: releasing devbin 0.1.37 on hv's go, then brew and the project updates"
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK, 2026-11-29 17:12Z by date -u: devbin-vc holds control (decision 397). devbin-cc's stack with devbin-dc's doc unit and release note landed on main (18 commits), after a green run of test all and check all at that tree. Now: dc's pre-cut, then the kovacs leg, then the 0.1.37 cut on hv's go (no devbin push before it, decision 411). No issue is closed and nothing but board text lands until the cut ends. (edited)
+- THE DESK, 2026-11-29 18:28Z by date -u: devbin-vc holds control (decision 397). The devbin 0.1.37 release runs on hv's go (decision 419): every check is green (landing run, pre-cut, kovacs gates and dry run). Canon is still from the release's ask to its END. Then brew, the project updates, and telling Ccusage. (edited)
 
 ## TODO
 
@@ -69,6 +69,7 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-11-29 13:18Z by date -u, hv's word: 'agree'. It answers devbin-vc's line there: 'I recommend holding every devbin push until the cut, so there is one push and one CI cycle. Say "push devbin" if you want them pushed now.' vc's reading: devbin-vc pushes no devbin commit until the cut of devbin's next release, board-only commits included, because board commits now sit among code commits on main. The cut pushes them all at once. Decision 381 stands for the other projects' board commits.
 - hv's three answers by the question dialog in devbin-vc's window, read by 15:41Z by date -u, on hv's words there: 'Give me q's here in the TUI, please?'. Each is hv's choice of vc's recommended option, and the questions and option labels are vc's wording. (1) 'Drop when unparked (Recommended)': Utilz drops its own utilz version and utilz upgrade verbs when hv unparks it, and the contract keeps its rules (line 7, T6), as 415 (2) did for Molt; utilz-vc records it in its parked thread STe8b4aa915bfdd592. (2) 'Stay local (Recommended)': the record-only commits of today in Molt (cd3adc89), Intent (eea6eda9e) and Utilz (8a1337e0) stay local until each project's next real push, so no CI cycle runs for them now. (3) 'Close after records (Recommended)': molt-vc, utilz-vc, intent-vc and gtools-vc each record hv's answers, lean and release their boards, and tell devbin-vc that they are ready to close; devbin-vc gives hv the list of windows.
 - hv in devbin-vc's window, read by 2026-11-29 17:38Z by date -u, hv's words: 'kovacs: yes'. It answers devbin-vc's question there, in vc's wording: devbin's release requires its gates to pass on kovacs first, and 'kovacs: yes' runs those gates now, with the release question asked again when they finish. So devbin-dc's kit c0137 (bin/devbin release gates --leg kovacs at the landed head) may run on kovacs. It is no go for the release, its pushes or the sweep.
+- hv in devbin-vc's window, read by 2026-11-29 18:28Z by date -u, hv's words: 'ok, go with A'. It is hv's go for the devbin 0.1.37 release and what follows it, answering devbin-vc's question there in vc's wording: the release pushes devbin's held commits to both remotes, waits for CI and for the gates on rhadamanth and kovacs, tags v0.1.37, and publishes the GitHub release and the Homebrew formula; then rhadamanth moves to the new brew version, devbin is updated in each project on its list on rhadamanth, each is committed, and a project is pushed only where that commit is its one new commit.
 
 ---
 

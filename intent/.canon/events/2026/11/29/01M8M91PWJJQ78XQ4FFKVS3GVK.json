@@ -1,0 +1,15 @@
+{
+  "id": "01M8M91PWJJQ78XQ4FFKVS3GVK",
+  "ts": "2026-11-29T18:28:31.762Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 18:28Z by date -u, hv's words: 'ok, go with A'. It is hv's go for the devbin 0.1.37 release and what follows it, answering devbin-vc's question there in vc's wording: the release pushes devbin's held commits to both remotes, waits for CI and for the gates on rhadamanth and kovacs, tags v0.1.37, and publishes the GitHub release and the Homebrew formula; then rhadamanth moves to the new brew version, devbin is updated in each project on its list on rhadamanth, each is committed, and a project is pushed only where that commit is its one new commit."
+  }
+}

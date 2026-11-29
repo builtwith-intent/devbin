@@ -1,0 +1,16 @@
+{
+  "id": "01M8M91WAA11P1H5DPK5RDHS2M",
+  "ts": "2026-11-29T18:28:37.322Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 18:28Z by date -u: devbin-vc holds control (decision 397). The devbin 0.1.37 release runs on hv's go (decision 419): every check is green (landing run, pre-cut, kovacs gates and dry run). Canon is still from the release's ask to its END. Then brew, the project updates, and telling Ccusage."
+  }
+}
