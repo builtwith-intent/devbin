@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "a3089959-d820-414a-800d-779942f35cb8",
-    "heartbeat_at": "2026-11-29T14:33:36.938Z",
+    "heartbeat_at": "2026-11-29T17:12:21.843Z",
     "status": "active",
-    "focus": "Building 918e's code side as units 918eff02-1 to -5 on the stack, after cce6cbe9-2; 918e's contract items are with devbin-vc.",
+    "focus": "My 17 units landed for devbin's next release; holding for the cut. Worktree removal is on my todo for my next fold.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1859,6 +1859,14 @@
       "state": "archived",
       "archived_at": "2026-11-27T14:42:24.331Z",
       "recorded_at": "2026-11-27T12:50:41.609Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 79,
+      "text": "At my next fold (devbin-vc, after the stack landed): remove my landed units' worktrees by the fold checks, and retire the I218a062 trees with an attic ref. The list and steps are in scratch devbin-cc 20261129/progress.md.",
+      "state": "live",
+      "recorded_at": "2026-11-29T17:12:21.636Z"
     }
   ],
   "sent": [
@@ -3165,6 +3173,11 @@
       "id": "01M8DPAF17SMQVHEKWSAN23RSE",
       "sender": "vc",
       "handled_at": "2026-11-27T05:14:00.640Z"
+    },
+    {
+      "id": "01M8KYHR3XDSMFCHH26CT9B4W5",
+      "sender": "dc",
+      "handled_at": "2026-11-29T17:12:21.424Z"
     }
   ]
 }

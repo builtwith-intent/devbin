@@ -1,0 +1,15 @@
+{
+  "id": "01M8M4P7W4HVRHER7CZVDZ81NK",
+  "ts": "2026-11-29T17:12:21.636Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "At my next fold (devbin-vc, after the stack landed): remove my landed units' worktrees by the fold checks, and retire the I218a062 trees with an attic ref. The list and steps are in scratch devbin-cc 20261129/progress.md."
+  }
+}

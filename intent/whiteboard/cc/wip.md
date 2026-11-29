@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 14:33Z
+heartbeat_at: 2026-11-29 17:12Z
 status: active
-focus: "Building 918e's code side as units 918eff02-1 to -5 on the stack, after cce6cbe9-2; 918e's contract items are with devbin-vc."
+focus: "My 17 units landed for devbin's next release; holding for the cut. Worktree removal is on my todo for my next fold."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At my next fold (devbin-vc, after the stack landed): remove my landed units' worktrees by the fold checks, and retire the I218a062 trees with an attic ref. The list and steps are in scratch devbin-cc 20261129/progress.md.
 
 ## Holds
 
