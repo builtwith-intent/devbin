@@ -12,16 +12,16 @@ A test holds this page to the schema: every key name the validator accepts appea
 
 Config is YAML, but a **restricted subset**, and the restriction is enforced rather than assumed. A file outside the subset is refused with the file and the line, not half-read.
 
-| Supported                           | Refused                                         |
-| ----------------------------------- | ----------------------------------------------- |
-| two-space indent                    | tabs, odd indent, jumped indent                 |
-| nested maps, `key: value`           | duplicate keys                                  |
-| scalar sequences (`- item`)         | sequences of maps                               |
-| `#` comments, whole-line and inline | anchors and aliases (`&`, `*`) as a key's value |
-| quoted scalars, blank lines, `---`  | block scalars                                   |
-|                                     | flow collections (`{`, `[`) as a key's value    |
+| Supported                           | Refused                         |
+| ----------------------------------- | ------------------------------- |
+| two-space indent                    | tabs, odd indent, jumped indent |
+| nested maps, `key: value`           | duplicate keys                  |
+| scalar sequences (`- item`)         | sequences of maps               |
+| `#` comments, whole-line and inline | anchors and aliases (`&`, `*`)  |
+| quoted scalars, blank lines, `---`  | block scalars                   |
+|                                     | flow collections (`{`, `[`)     |
 
-A list item is not checked for anchors or flow collections: `- [a, b]` is read as the text `[a, b]`.
+A list item takes the same checks as a key's value, so `- [a, b]` and `- *x` are refused.
 
 **A list item quoted whole is a scalar, whatever it holds**: `- "Signed-off-by: A B <a@b>"` is one line of text, where `- key: value` and `- "key": "value"` are maps, and refused.
 

@@ -157,6 +157,12 @@ BEGIN { maxlevel = -1 }
     # bare `k: v` or a quoted key with its value, `"k": "v"`, is still a map.
     if (!quoted_scalar(val) && (val ~ /:[ ]/ || val ~ /:$/)) err("sequences of maps are not supported")
     if (val ~ /^[|>]/) err("block scalars are not supported")
+    # A LIST ITEM TAKES THE CHECKS A KEY'S VALUE TAKES.
+    # `- [a, b]` and `- &x y` were read as text, where `key: [a, b]` and
+    # `key: &x y` are refused, so one config could mean two things to two
+    # readers. A quoted item starts with its quote, so it stays text.
+    if (val ~ /^[\[{]/) err("flow collections are not supported; use block form")
+    if (val ~ /^&/ || val ~ /^\*/) err("anchors and aliases are not supported")
     path = joinpath(level - 1)
     if (path == "") err("a sequence must be under a key")
     # A key that already carried a SCALAR cannot also take sequence items.
@@ -346,6 +352,7 @@ cfg_list() {
   done <<EOF
 $_DEVBIN_CFG
 EOF
+  return 0
 }
 
 # cfg_dump -- the flattened form, for doctor and for debugging a config that is

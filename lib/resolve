@@ -471,6 +471,7 @@ exec_handler() {
     shift
   done
   exec "$handler" "$@"
+  die "could not run $handler"
 }
 
 # _options_switched_off <command> -- the command's options that config switches

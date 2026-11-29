@@ -233,6 +233,44 @@ YAML
   assert_output_contains "flow collections"
 }
 
+@test "cce6cbe9: rejects a flow collection as a list item, as it does as a key's value" {
+  run parse <<'YAML'
+build:
+  inputs:
+    - [lib, bin]
+YAML
+  assert_failure
+  assert_output_contains "flow collections"
+}
+
+@test "cce6cbe9: rejects an anchor and an alias as a list item, as it does as a key's value" {
+  run parse <<'YAML'
+build:
+  inputs:
+    - &paths lib
+YAML
+  assert_failure
+  assert_output_contains "anchors and aliases"
+  run parse <<'YAML'
+build:
+  inputs:
+    - *paths
+YAML
+  assert_failure
+  assert_output_contains "anchors and aliases"
+}
+
+@test "cce6cbe9: a quoted list item is text, whatever it starts with" {
+  # A glob that starts with `*` is quoted to be one, as a key's value is.
+  run parse <<'YAML'
+build:
+  inputs:
+    - "*.md"
+    - "[ab].txt"
+YAML
+  assert_success
+}
+
 @test "rejects sequences of maps" {
   run parse <<'YAML'
 commands:

@@ -3194,6 +3194,7 @@ git_readonly() {
 # and git_readonly_index.
 _git_readonly_exec() {
   exec git --no-optional-locks -c core.fsmonitor=false -c core.untrackedCache=false "$@"
+  die "could not run git"
 }
 
 # git_readonly_index <index> <args...> -- git_readonly, asking against the
@@ -4504,6 +4505,7 @@ rlwrap_exec() {
   fi
   warn "rlwrap not found -- no history or tab completion (try: brew install rlwrap, or apt-get install rlwrap)"
   exec "$@"
+  die "could not run $1"
 }
 
 # ============================================================================
