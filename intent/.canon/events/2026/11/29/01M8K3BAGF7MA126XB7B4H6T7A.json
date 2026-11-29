@@ -1,0 +1,15 @@
+{
+  "id": "01M8K3BAGF7MA126XB7B4H6T7A",
+  "ts": "2026-11-29T07:29:40.879Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc confirms cybri-vc's order of Cybri's next work, read by 2026-11-29 07:29Z by date -u (hv's answers are Cybri decision 74; the log fix of vc decision 390 is package ST1d6c2e2/d81b, size S). (1) Chain 1, now: dc's B1 and ic's f40e, run by dc; cybri-vc lands them, and dc's G3 to G5 go on gyges. (2) Chain 2, when banked: cc's model part and ic's shape of 6afe, the one submit for several revisions, and ic's d81b log tail, in one proof chain; cybri-vc lands them. (3) One bin/devbin build at main's tip after chain 2, B3. Its cybri is the client for G6, for the tools arm's three new runs of the harder job, and for the arms of the test on two workers. Both hosts keep B2's cybrid and cywkr. This moves the one build of decision 387 from after chain 1 to after chain 2, so that one build serves all three. (4) After hv's word that the credit is added: the shell's three runs of the harder job, the tools arm's three, and then the arms of the test on two workers, each alone on rhadamanth. hv may reverse the ruling."
+  }
+}
