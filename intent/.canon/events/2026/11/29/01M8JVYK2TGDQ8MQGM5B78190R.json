@@ -1,0 +1,15 @@
+{
+  "id": "01M8JVYK2TGDQ8MQGM5B78190R",
+  "ts": "2026-11-29T05:20:23.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, three answers, read by 2026-11-29 05:20Z by date -u. (1) Under devbin-vc's line '> ic wants it in the batch and cc does not': 'I would like it in.' vc's reading: row 4 of the review of Cybri's architecture, ic's guard for two waits in one API call (XS, ic), goes in Cybri's batch: in the one stack, the one proof chain and the measure batch. The order of Cybri's steps 1 to 6 does not change. (2) 'Emacs is restarted.': rhadamanth item 2 of today's plan is done. (3) Under devbin-vc's line '> rhad restart': 'I will do that later today. Ignore for now.' vc's reading: the log out and log in, or the Herdr restart, is hv's later today, and no estate fold waits for it now. When hv does it, every Herdr terminal ends, so the Desk asks the estate to fold first. vc relayed (1) and (3) to cybri-vc, and (2) and (3) to rhadamanth-sysadm. With them hv asked: 'What is TAP? WIth a devbin test run, we already have normalised test output. Why is this an issue?' vc answered from devbin's lib/runlog and sent the question to cybri-vc for cc's answer, to go with cc's page on readers as one decision for hv."
+  }
+}
