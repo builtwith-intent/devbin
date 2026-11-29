@@ -21,7 +21,7 @@ set -euo pipefail
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
 usage() {
-  printf 'usage: %s devbin [templates|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
+  printf 'usage: %s devbin [templates|bash|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
 }
 
 # The vendored runtime's own version: stamped into the manifest at install.
@@ -233,6 +233,9 @@ case "${1:-}" in
     exit 0
     ;;
   templates) show_templates ;;
+  # `bash` is in the usage line, and bin/devbin answers it before the floor's
+  # check, so no case here: the form with any other word after it is a usage
+  # error, below, as an unknown form is.
   --version | -v | version) show_version ;;
   *)
     usage >&2

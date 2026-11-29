@@ -142,6 +142,27 @@ EOF
   return 1
 }
 
+# bash_for_devbin -- the bash that devbin's handlers run on, printed, for a
+# caller that needs a bash at the floor and keeps no copy of the floor or the
+# search (`devbin bash`). The bash PATH finds, when it
+# meets the floor, since every `#!/usr/bin/env bash` handler runs on it; else
+# the first bash at the floor that bash_floor_find finds, the one the floor's
+# refusal tells a caller to put first on PATH. When no bash meets the floor,
+# the floor's refusal for the bash PATH finds, exit 1. It parses and runs under
+# any bash, 3.2 included, because its caller can be below the floor.
+bash_for_devbin() {
+  local b="" v=""
+  if b="$(type -P bash)"; then
+    v="$(bash_floor_major "$b")" || v=""
+    if bash_meets_floor "$v"; then
+      printf '%s\n' "$b"
+      return 0
+    fi
+  fi
+  bash_floor_find && return 0
+  bash_floor_refuse "${v:-unknown}" "${b:-no bash on PATH}"
+}
+
 # THE FLOOR ALONE, FOR A CALLER UNDER ANY BASH (issue I5a905ad). The lanes
 # runner is started under the bash its suite runs under, which an older-shell
 # gate puts first on PATH, so it sources this file with _DEVBIN_FLOOR_ONLY set,

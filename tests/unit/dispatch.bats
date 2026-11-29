@@ -3578,6 +3578,75 @@ YAML
   assert_output_contains "test.bats"
 }
 
+# THE BASH DEVBIN RUNS UNDER (ST7c3a851/955b5c45). `devbin bash` prints it for
+# a caller that needs a bash at the floor, and it answers under any bash. The
+# old bash and Homebrew's are stand-ins that answer the version question, as
+# in the floor's arms: Linux runners carry no real 3.2.
+
+@test "955b5c45: devbin bash prints the bash PATH finds when it meets the floor, and nothing more" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local want
+  want="$(type -P bash)"
+  run --separate-stderr devbin_run "$proj" devbin bash
+  assert_success
+  assert_output "$want"
+  [ -z "$stderr" ] || fail "devbin bash wrote to stderr: $stderr"
+}
+
+@test "955b5c45: devbin bash answers under /bin/bash 3.2, which the floor's check refuses" {
+  [ -x /bin/bash ] || skip "no /bin/bash on this platform"
+  local v want
+  v="$(/bin/bash -c 'printf "%s" "${BASH_VERSINFO[0]}"')"
+  [ "$v" -lt 5 ] || skip "/bin/bash is major $v; no old bash to prove the answer under"
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  want="$(type -P bash)"
+  run --separate-stderr devbin_run_under "$proj" /bin/bash devbin bash
+  assert_success
+  assert_output "$want"
+}
+
+@test "955b5c45: devbin bash prints the first bash at the floor that the search finds, when the bash PATH finds is below it" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local stub="$DEVBIN_TEST_TMPDIR/oldbash"
+  mkdir -p "$stub" "$HOMEBREW_PREFIX/bin"
+  printf '#!/bin/sh\nprintf 3\n' >"$stub/bash"
+  printf '#!/bin/sh\nprintf 5\n' >"$HOMEBREW_PREFIX/bin/bash"
+  chmod +x "$stub/bash" "$HOMEBREW_PREFIX/bin/bash"
+  run --separate-stderr bash -c "cd '$proj' && PATH='$stub':\"\$PATH\" '$BASH' ./bin/devbin devbin bash </dev/null"
+  assert_success
+  assert_output "$HOMEBREW_PREFIX/bin/bash"
+}
+
+@test "955b5c45: devbin bash prints no path and exits 1 with the floor's refusal on stderr when no bash meets the floor" {
+  # The suite's own HOMEBREW_PREFIX holds no bash here, so the search finds none.
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local stub="$DEVBIN_TEST_TMPDIR/oldbash"
+  mkdir -p "$stub"
+  printf '#!/bin/sh\nprintf 3\n' >"$stub/bash"
+  chmod +x "$stub/bash"
+  run --separate-stderr bash -c "cd '$proj' && PATH='$stub':\"\$PATH\" '$BASH' ./bin/devbin devbin bash </dev/null"
+  assert_failure
+  [ -z "$output" ] || fail "devbin bash printed a path where no bash meets the floor: $output"
+  [[ "$stderr" == *"bash >= 5 is required"* ]] || fail "no floor refusal on stderr: $stderr"
+  [[ "$stderr" == *"brew install bash"* ]] || fail "the refusal names no install step: $stderr"
+}
+
 @test "devbin refuses an unknown sub-topic with its usage" {
   proj="$(mkproj demo <<'YAML'
 project:
