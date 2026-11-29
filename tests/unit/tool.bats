@@ -305,10 +305,24 @@ install:
   fi
 }
 
-@test "0326-2: devbin's own checkout declares the manifest path its bootstrap reads" {
+@test "0326-2: devbin's own checkout declares no manifest path, and reads the one its bootstrap holds (Ic1a6d32)" {
+  # ONE PLACE: devbin's code holds the path for its bootstrap, since its opt and
+  # brew trees carry no config. A second statement in its config, held equal
+  # by a test, was still two. The declaration read decides, not PROJECT_ROOT:
+  # devbin test exports devbin's checkout to every arm, and a tool's
+  # declaration read there took devbin's path.
+  local m
   cfg_load "$DEVBIN_HOME/bin/.devbin/config.yaml" || fail "devbin's own config did not load"
-  [ "$(cfg_tool_manifest)" = "$DEVBIN_MANIFEST_REL" ] ||
-    fail "devbin declares $(cfg_tool_manifest), and its bootstrap reads $DEVBIN_MANIFEST_REL"
+  [ -z "$(cfg_get install.manifest "")" ] ||
+    fail "devbin's own config declares install.manifest: $(cfg_get install.manifest ""), a second statement of DEVBIN_MANIFEST_REL"
+  m="$(PROJECT_ROOT="$DEVBIN_HOME" cfg_tool_manifest)" || fail "cfg_tool_manifest failed in devbin's own checkout"
+  [ "$m" = "$DEVBIN_MANIFEST_REL" ] || fail "devbin's own checkout reads $m, and its bootstrap reads $DEVBIN_MANIFEST_REL"
+  tool_config 'project:
+  name: demo
+install:
+  prefix: ~/opt/demo' || fail "the fixture's config did not load"
+  m="$(PROJECT_ROOT="$DEVBIN_HOME" cfg_tool_manifest)" || fail "cfg_tool_manifest failed on a tool's declaration"
+  [ "$m" = .demo-install ] || fail "a tool's declaration, read with PROJECT_ROOT at devbin's checkout, reads $m"
 }
 
 # stamp_facts <proj> -- write the fixture project <proj>'s .devbin-tool from

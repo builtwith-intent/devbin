@@ -98,17 +98,17 @@ Note that `^` on a `0.x` version admits `0.5.0` for a declared `^0.4.0`, which i
 
 ## `install`
 
-| Key                              | Type                   | Default                          | What it is                                                         |
-| -------------------------------- | ---------------------- | -------------------------------- | ------------------------------------------------------------------ |
-| `install.prefix`                 | string                 | none -- required to publish      | the opt prefix of the project's tool (T1)                          |
-| `install.manifest`               | path                   | `.<name>-install`, the formula's | the tool's manifest, from its tree's root (T3)                     |
-| `install.switch`                 | string                 | none -- `bin/devbin use`         | the tool's own switch (T5), named, never run: `use` refuses        |
-| `install.publish`                | string                 | none -- `bin/devbin install`     | the tool's own publish (T2), named, never run: `install` refuses   |
-| `install.links.<name>`           | path                   | `<name>: bin/<name>`, one link   | a link of the tool's link set (T5): its file in the dev tree       |
-| `install.files.<name>.path`      | path                   | none -- required for each file   | the rest of the runtime set (T1): the file's place in opt and brew |
-| `install.files.<name>.from`      | path                   | its `path`                       | that file in the dev tree, or a directory git tracks files below   |
-| `install.files.<name>.excludes`  | list of globs          | none                             | globs below a directory `from` whose tracked files do not ship     |
-| `install.files.<name>.platforms` | list of platform words | every platform                   | the platforms the file ships on                                    |
+| Key                              | Type                   | Default                                                                    | What it is                                                         |
+| -------------------------------- | ---------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| `install.prefix`                 | string                 | none -- required to publish                                                | the opt prefix of the project's tool (T1)                          |
+| `install.manifest`               | path                   | `.<name>-install`, the formula's; `bin/.devbin/manifest.sha256` for devbin | the tool's manifest, from its tree's root (T3)                     |
+| `install.switch`                 | string                 | none -- `bin/devbin use`                                                   | the tool's own switch (T5), named, never run: `use` refuses        |
+| `install.publish`                | string                 | none -- `bin/devbin install`                                               | the tool's own publish (T2), named, never run: `install` refuses   |
+| `install.links.<name>`           | path                   | `<name>: bin/<name>`, one link                                             | a link of the tool's link set (T5): its file in the dev tree       |
+| `install.files.<name>.path`      | path                   | none -- required for each file                                             | the rest of the runtime set (T1): the file's place in opt and brew |
+| `install.files.<name>.from`      | path                   | its `path`                                                                 | that file in the dev tree, or a directory git tracks files below   |
+| `install.files.<name>.excludes`  | list of globs          | none                                                                       | globs below a directory `from` whose tracked files do not ship     |
+| `install.files.<name>.platforms` | list of platform words | every platform                                                             | the platforms the file ships on                                    |
 
 **An `install:` block declares the project's own tool** (issue 0326), the one `bin/devbin install` publishes and `bin/devbin use` switches, both run in the project's checkout (`docs/dev-opt-brew.md`). Its name is the formula's, `formula.name` or `project.name`. A link's name is one a key can carry: a letter or a digit, then letters, digits, `_` or `-`. A path under `links` or `from` is below the project root, and one under `path` or `manifest` below the tool's tree root. No two of the tree's places, each link's `bin/<name>`, the manifest and each file's `path`, may be one.
 

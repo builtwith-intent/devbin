@@ -1286,12 +1286,22 @@ cfg_tool_links() {
 # install.manifest, or .<formula name>-install where it is not declared. THE
 # ONE DERIVATION of that default: install, use, doctor and the formula's render
 # ask it, so none restates the fallback.
+#
+# devbin's own declaration, whose formula name is DEVBIN_SELF, declares none:
+# its path is DEVBIN_MANIFEST_REL, which devbin's code holds once for its
+# bootstrap, since its opt and brew trees carry no config (issue Ic1a6d32).
+# The declaration read decides, never PROJECT_ROOT, which can name another
+# project than that one. Needs lib/helpers.
 cfg_tool_manifest() {
-  local m
+  local m name
   m="$(cfg_get install.manifest "")"
   if [ -z "$m" ]; then
-    m="$(cfg_formula_name)" || return 1
-    m=".$m-install"
+    name="$(cfg_formula_name)" || return 1
+    if [ "$name" = "$DEVBIN_SELF" ]; then
+      m="$DEVBIN_MANIFEST_REL"
+    else
+      m=".$name-install"
+    fi
   fi
   printf '%s\n' "$m"
 }
