@@ -1,0 +1,16 @@
+{
+  "id": "01M8M32GFGCH7TDM9E2NVR24A2",
+  "ts": "2026-11-29T16:44:06.512Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 53,
+    "text": "Hold until devbin-cc's stack, with dc's doc unit and RELEASES/0.1.37.md on it (bank refs/bank/dc/b4ff-2), has landed on main: then the pre-cut pc0137, then the kovacs leg c0137 (kits prepared in dc scratch; kovacs-sysadm has ACKed c0137's notice)."
+  }
+}

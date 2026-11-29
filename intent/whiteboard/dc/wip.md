@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 15:51Z
+heartbeat_at: 2026-11-29 16:44Z
 status: active
-focus: "fold 16, holding: after devbin-cc's stack lands, the doc unit with RELEASES/0.1.37.md and its run, then pc0137, then c0137, all prepared in dc scratch (ds0137, pc0137, c0137); no slot, no run in flight"
+focus: "doc unit and 0.1.37 note sent to devbin-cc for its stack; holding for the landing, then pc0137 and c0137; no slot, no run"
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- After devbin-cc's run ends: dc's tools/scan-added.sh applies neutral.bats's commit-citation rule too, which it never read.
 
 ## Holds
 
-- Hold until devbin-cc's stack has landed on main: the doc unit (the doc sync drafted in dc scratch ds0137, with README line 89 as devbin-cc agreed) with RELEASES/0.1.37.md and its one Desk run, then the pre-cut pc0137, then the kovacs leg c0137 (both kits prepared, and kovacs-sysadm has ACKed c0137's notice).
+- Hold until devbin-cc's stack, with dc's doc unit and RELEASES/0.1.37.md on it (bank refs/bank/dc/b4ff-2), has landed on main: then the pre-cut pc0137, then the kovacs leg c0137 (kits prepared in dc scratch; kovacs-sysadm has ACKed c0137's notice). (edited)
 
 ## Watch-outs
 
