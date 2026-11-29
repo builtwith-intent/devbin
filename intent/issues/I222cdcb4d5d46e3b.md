@@ -1,9 +1,10 @@
 ---
 issue: I222cdcb
 title: The config validator prints a bash error for a scalar formula: key, before its own refusal
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-29
 reporter: Matthew Sinclair
 ---
 
@@ -22,6 +23,8 @@ A person sees a bash error, with a line number in lib/config, beside devbin's ow
 ## What fixes it
 
 The `formula` branch refuses a path of one segment before it reads `p[1]`, as the `release` and `macos` branches do. The fix's arm is red at the base, where the validate prints `unbound variable`, and green at the fix, where it prints the refusal alone.
+
+Resolution: Fixed in devbin 0.1.37 by unit I222cdcb (main 29294262): the validator refuses a scalar formula: key with its own words, and prints no bash error.
 
 ---
 
