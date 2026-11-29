@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 13:59Z
+heartbeat_at: 2026-11-29 14:31Z
 status: active
-focus: "fold 15, holding: at the bounce, the lock unit run (asked, vc grants it then), the kovacs probe of test 944 on hv go, then the gate option last arms and page (dc scratch I2d204af/STATE.md); no slot, no run in flight"
+focus: "the lock unit landed; the kovacs probe of test 944 waits for kovacs-sysadm's ACK through devbin-vc, then the Desk ask; meanwhile the gate option's last arms and page in its worktree; no slot, no run in flight"
 claims: []
 ---
 
@@ -13,9 +13,8 @@ claims: []
 
 ## DOING
 
-- ST7c3a851/b4ffc553, the leg-start lock: banked at refs/bank/dc/b4ff, its unit run asked (01M8KRJ8HA7DJJ7JQ5EJEPEBF0) and held in the queue for fold 15. devbin-vc grants it at the bounce; run-b4ff.sh stays as vc read it. (edited)
-- Id4e6fa4, test 944: rhadamanth gives no offense under rubocop 1.92.3 (probe 01M8KQ42). hv gave the go for the probe on kovacs (vc decision 412): after the bounce, write the kit, send kovacs-sysadm its text and sha256 through devbin-vc, and ask the Desk after its ACK. (edited)
-- I2d204af, the gate option: in its worktree on the lock, uncommitted. The libraries and 5 cut arms are green; left are 2 legs arms, 1 core arm and the page, then the bank and the ask (state in I2d204af/STATE.md in dc scratch).
+- Id4e6fa4, test 944: the kovacs probe kit is with devbin-vc for kovacs-sysadm (hv's go, vc decision 412); the Desk ask follows its ACK. The cause read from code: a directory whose name starts with a dot in a render's path loses Homebrew's Formula and Casks exclusions, which gives the 8 offenses. (edited)
+- I2d204af, the gate option: in its worktree on the lock's tip, uncommitted. The libraries and 5 cut arms are green; left are 2 legs arms, 1 core arm and the page, then the bank and the ask (state in I2d204af/STATE.md in dc scratch). (edited)
 
 ## TODO
 

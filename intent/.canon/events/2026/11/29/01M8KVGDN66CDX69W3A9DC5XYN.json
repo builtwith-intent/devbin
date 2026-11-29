@@ -1,0 +1,16 @@
+{
+  "id": "01M8KVGDN66CDX69W3A9DC5XYN",
+  "ts": "2026-11-29T14:31:53.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 94,
+    "text": "I2d204af, the gate option: in its worktree on the lock's tip, uncommitted. The libraries and 5 cut arms are green; left are 2 legs arms, 1 core arm and the page, then the bank and the ask (state in I2d204af/STATE.md in dc scratch)."
+  }
+}

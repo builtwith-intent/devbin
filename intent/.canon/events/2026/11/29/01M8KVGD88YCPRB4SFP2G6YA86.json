@@ -1,0 +1,16 @@
+{
+  "id": "01M8KVGD88YCPRB4SFP2G6YA86",
+  "ts": "2026-11-29T14:31:53.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 93,
+    "text": "Id4e6fa4, test 944: the kovacs probe kit is with devbin-vc for kovacs-sysadm (hv's go, vc decision 412); the Desk ask follows its ACK. The cause read from code: a directory whose name starts with a dot in a render's path loses Homebrew's Formula and Casks exclusions, which gives the 8 offenses."
+  }
+}
