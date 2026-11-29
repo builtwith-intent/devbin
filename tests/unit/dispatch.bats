@@ -420,6 +420,44 @@ case "$1" in bad|alsobad) exit 1 ;; esac'
   assert_output_contains "FAILED: bad alsobad"
 }
 
+@test "I218a062: an all run that a TERM to its process group stops leaves no seal ledger in TMPDIR" {
+  local tmp="$DEVBIN_TEST_TMPDIR/ledger-tmp" mark="$DEVBIN_TEST_TMPDIR/first-ran" st f
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+commands:
+  gate:
+    summary: gates
+    options:
+      first:
+        summary: stops the run
+      second:
+        summary: never runs
+YAML
+  )"
+  # The first option stops the run as a terminal's interrupt or a timeout's
+  # bound does: a signal to the run's whole process group. It marks that it
+  # ran, so a run that stopped before its ledger was made fails here.
+  # shellcheck disable=SC2016 # the handler's own expansions, made when it runs
+  create_test_command "$proj" gate '#!/usr/bin/env bash
+case "$1" in first) : >"$LEDGER_ARM_MARK"; kill -TERM 0; sleep 5 ;; esac'
+  mkdir -p "$tmp"
+  # In a process group of its own (set -m), so the TERM reaches the run and
+  # not this arm.
+  # shellcheck disable=SC2016 # the driver's own expansions, made when it runs
+  st="$(LEDGER_ARM_MARK="$mark" bash -c 'set -m
+    cd "$1" || exit 1
+    TMPDIR="$2" ./bin/devbin gate all </dev/null >/dev/null 2>&1 &
+    st=0
+    wait "$!" || st=$?
+    printf "%s\n" "$st"' _ "$proj" "$tmp")"
+  [ -e "$mark" ] || fail "the first option never ran, so the run stopped before its ledger was made (exit $st)"
+  [ "$st" = 143 ] || fail "the run ended $st, not 143, the exit of a TERM"
+  for f in "$tmp"/devbin-seals.*; do
+    [ ! -e "$f" ] || fail "the stopped run left its seal ledger in TMPDIR: $f"
+  done
+}
+
 @test "all reports in_all false options as skipped rather than dropping them" {
   proj="$(mkproj demo <<'YAML'
 project:
