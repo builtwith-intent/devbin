@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 14:31Z
+heartbeat_at: 2026-11-29 15:07Z
 status: active
-focus: "the lock unit landed; the kovacs probe of test 944 waits for kovacs-sysadm's ACK through devbin-vc, then the Desk ask; meanwhile the gate option's last arms and page in its worktree; no slot, no run in flight"
+focus: "test 944 has landed; the gate option's unit run is going, then its handover; then the doc sync, the release note and the pre-cut and kovacs leg kits once every unit has landed; one run in flight, the gate option's"
 claims: []
 ---
 
@@ -13,8 +13,7 @@ claims: []
 
 ## DOING
 
-- Id4e6fa4, test 944: the kovacs probe kit is with devbin-vc for kovacs-sysadm (hv's go, vc decision 412); the Desk ask follows its ACK. The cause read from code: a directory whose name starts with a dot in a render's path loses Homebrew's Formula and Casks exclusions, which gives the 8 offenses. (edited)
-- I2d204af, the gate option: in its worktree on the lock's tip, uncommitted. The libraries and 5 cut arms are green; left are 2 legs arms, 1 core arm and the page, then the bank and the ask (state in I2d204af/STATE.md in dc scratch). (edited)
+- I2d204af, the gate option: committed and banked on the leg-start lock's bank; its unit run is going, and its handover follows a green END, to land with LAND_BASE_OFF_MAIN=1 (state in I2d204af/STATE.md in dc scratch). (edited)
 
 ## TODO
 
