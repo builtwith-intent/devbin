@@ -7569,6 +7569,14 @@
       "text": "hv in devbin-vc's window, read by 2026-11-29 19:20Z by date -u, hv's words: 'weve done a ron of work today. i want to coordinate three things estate wide (for cybri-* and devbin-* for now): 1: ensure all as-written docs are in sync with as-built code: 2: review as-written code for obvious and subtle Highlander Violations; 3: lean out all project docs including inboxes and whitebaords. once done, and assuming there's nothing more to so, then wrap for the day. omce that's all done, i want a report on how effective Cybri is in time and tokens relative to the null hypothesis. Go.' vc's reading: each devbin and Cybri seat syncs the docs of its remit with the code as built, reviews its code for Highlander violations and files each finding as an issue with no code change today (the fixes go into the next release cycle, vc decision 408), and leans its board, inbox and docs. Doc fixes that need a run go as one Desk run for each project. Then the day wraps. Then devbin-vc gives hv the report on Cybri, from data that cybri-vc sends before Cybri wraps.",
       "state": "live",
       "recorded_at": "2026-11-29T19:21:07.429Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 422,
+      "text": "hv in devbin-vc's window, read by 2026-11-29 19:27Z by date -u, hv's words: 'can you also ask the non-pushed repos to also check in and conmit snd push at their next push'. vc's reading: in each project where the devbin 0.1.37 sweep committed and devbin-vc did not push (Cybri, Gtools, Intent, Molt, Utilz, Pipeliner and Arca/arca_catalog/ex), its vc commits its open work and, at its next push, pushes main with the sweep commit, by the project's own push rules, and tells devbin-vc. cybri-vc is told live. The vcs that do not run read it in part 4 of the estate plan at their next start. Cards has no remote, so hv decides whether it gets one.",
+      "state": "live",
+      "recorded_at": "2026-11-29T19:28:07.987Z"
     }
   ],
   "sent": [
