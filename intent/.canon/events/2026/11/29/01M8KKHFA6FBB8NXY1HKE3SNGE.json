@@ -1,0 +1,15 @@
+{
+  "id": "01M8KKHFA6FBB8NXY1HKE3SNGE",
+  "ts": "2026-11-29T12:12:39.622Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answers to devbin-vc's estate-wide plan (the part 'Next' of ~/Devel/scratch/estate-plan/PLAN.md), in devbin-vc's window, read by 2026-11-29 12:09Z by date -u, hv's words: '> Later: ignore that stuff for now. Why would Conflab be deprecated? Who asked for that!? I have no idea why this is even a questions; gyges: ok, give me a second and I'll reboot it; A: I'll read that next; B: 1; C: ok, sync with B?'. vc's reading: (1) The plan's later items wait, and no seat works on them. (2) No one asked to deprecate Conflab. gyges-sysadm had reported a brew deprecation warning from the Conflab cask (conflab.rb:10, the string form of depends_on macos:), and later plans shortened it to 'Conflab's deprecation'. The item leaves hv's list, and the cask's fix belongs to Conflab. (3) hv reboots gyges, where nothing of the Desk runs. (4) A: hv reads Cybri's host bank papers next, in cybri-vc's window. (5) B, option 1: devbin's next release carries the seal line, issues Id4e6fa4 and I18714e5, the XS fix of the seal ledger, and Ccusage's gate option. hv starts devbin-dc again for all of it but the seal line, and for the doc sync. devbin-vc cuts on hv's go. The six packages of ST7c3a851 wait for a later release. (6) C: option (a), and the gate option goes in the release of B. ccusage-vc sends dc's case to devbin-vc, and devbin-vc sizes it."
+  }
+}

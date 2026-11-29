@@ -1,0 +1,16 @@
+{
+  "id": "01M8KHKSV7KDAJR360NFW281NT",
+  "ts": "2026-11-29T11:38:58.791Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 12:14Z by date -u: devbin-vc holds control (decision 397). hv is at the Mac, so devbin-vc puts each new matter to hv, and the pen's rulings so far stand. Fold 14 is done (decision 406): the hold came off at 11:37:14Z. The estate works from the part 'Next' of ~/Devel/scratch/estate-plan/PLAN.md, which hv answered (decision 407). RUNNING: cybri-dc's chain for devbin's seal line (01M8KKBRDHHNPS24VEGHAZK8PM, chain.zsh bd6b16da, bank 49ce324e, 38 planted defects), granted at 12:11:26Z in bats and heavy and started at 12:12:55Z. It runs alone. Its END goes to devbin-vc and cybri-vc. devbin-vc then lands the bank on devbin's main, and its push needs hv's word. Next: devbin's next release on hv's option 1 (decision 407). hv starts devbin-dc again for issues Id4e6fa4 and I18714e5, the XS fix of the seal ledger, and Ccusage's gate option, which devbin-vc sizes from ccusage-dc's case. devbin-vc cuts on hv's go. Each act on kovacs or gyges needs hv's word."
+  }
+}
