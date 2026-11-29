@@ -1,0 +1,15 @@
+{
+  "id": "01M8KZYRN9M7NQ969RD68TKKXB",
+  "ts": "2026-11-29T15:49:38.089Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 15:49Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: fold 16. This run is devbin-cc's stack landing run (01M8KZWF1QX1WWREH943T1PBGV), granted at 15:48:59Z. The Desk is held for new grants now, so that each run in flight ends with it. At its green END devbin-vc lands the stack, then sends each session its fold order. Each session localfolds and holds, with no board released, because this is a compact and not a close. When each is FOLDED and QUIESCED, devbin-vc tells hv, and hv compacts each window, devbin-vc last. Then devbin-vc releases the hold and sends the bounce. molt-vc, utilz-vc, intent-vc and gtools-vc are READY TO CLOSE (decision 416 (3)), so hv closes them."
+  }
+}

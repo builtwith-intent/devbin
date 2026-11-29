@@ -1,0 +1,15 @@
+{
+  "id": "01M8KZFFF4Q9C2B8WWC1TB3GKC",
+  "ts": "2026-11-29T15:41:17.156Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's three answers by the question dialog in devbin-vc's window, read by 15:41Z by date -u, on hv's words there: 'Give me q's here in the TUI, please?'. Each is hv's choice of vc's recommended option, and the questions and option labels are vc's wording. (1) 'Drop when unparked (Recommended)': Utilz drops its own utilz version and utilz upgrade verbs when hv unparks it, and the contract keeps its rules (line 7, T6), as 415 (2) did for Molt; utilz-vc records it in its parked thread STe8b4aa915bfdd592. (2) 'Stay local (Recommended)': the record-only commits of today in Molt (cd3adc89), Intent (eea6eda9e) and Utilz (8a1337e0) stay local until each project's next real push, so no CI cycle runs for them now. (3) 'Close after records (Recommended)': molt-vc, utilz-vc, intent-vc and gtools-vc each record hv's answers, lean and release their boards, and tell devbin-vc that they are ready to close; devbin-vc gives hv the list of windows."
+  }
+}

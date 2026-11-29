@@ -1,0 +1,16 @@
+{
+  "id": "01M8M1FD23YGV9WTBT7JXRJWQT",
+  "ts": "2026-11-29T16:16:11.843Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 16:16Z by date -u: devbin-vc holds control (decision 397). Fold 16 is closed and the Desk is open. devbin-cc's stack landing run was stopped and restarts after a driver fix; then the landing, devbin-dc's doc unit and release note, the pre-cut, the kovacs leg, and the 0.1.37 cut on hv's go (decision 408; no devbin push before the cut, decision 411)."
+  }
+}
