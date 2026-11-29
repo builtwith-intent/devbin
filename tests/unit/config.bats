@@ -513,6 +513,23 @@ YAML
   assert_output_contains "unknown key: project.nmae"
 }
 
+@test "I222cdcb: a scalar formula: key is refused as an unknown key, with no bash error, under the shell options bin/devbin sets" {
+  # The formula branch read p[1] before the path's length, so the one-segment
+  # path of a scalar `formula:` was bash's own error under set -u, beside the
+  # refusal. Through bin/devbin, which sets the options, not a sourced copy.
+  local proj
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+formula: x
+YAML
+  )"
+  run devbin_run "$proj" doctor
+  assert_failure
+  assert_output_contains "unknown key: formula"
+  refute_output_contains "unbound variable"
+}
+
 @test "validation rejects a misspelled command key" {
   parse <<'YAML'
 project:

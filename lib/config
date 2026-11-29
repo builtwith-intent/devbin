@@ -514,7 +514,10 @@ _cfg_path_known() {
     formula)
       # Issue 0227's formula: block, the built-in formula's settings, ONE
       # table, _DEVBIN_FORMULA_SCHEMA below: a scalar at formula.<key>, a list
-      # item at formula.<key>.<N>.
+      # item at formula.<key>.<N>. A path of one segment, a scalar `formula:`,
+      # names no key, and is refused before p[1] is read: under set -u, that
+      # read was bash's own error beside the refusal (issue I222cdcb).
+      [ "$n" -ge 2 ] || return 1
       frow="$(_cfg_formula_row "${p[1]}")" || return 1
       [ "$n" -eq 2 ] && [ "${frow%%$'\t'*}" = scalar ] && return 0
       [ "$n" -eq 3 ] && [ "${frow%%$'\t'*}" = list ] && _cfg_is_index "${p[2]}" && return 0
