@@ -1,9 +1,10 @@
 ---
 issue: Id4e6fa4
 title: Test 944 fails brew style where its TMPDIR holds a directory whose name starts with a dot, and its brew style reached the network
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-28
+closed: 2026-11-29
 reporter: Matthew Sinclair
 ---
 
@@ -47,6 +48,8 @@ Unit Id4e6fa4 changes test 944 alone, in `tests/unit/formula.bats`. The render, 
 - Where brew runs no RuboCop at all, as where its style gems were never installed, the arm skips, naming what brew said and the step that installs them.
 
 Its unit run on rhadamanth (Desk slot 01M8KWXS3280B0ZJ021PNY4DJ4, exit 0 at 15:04:02Z by date -u, `HOMEBREW_TESTS=1` throughout) proved each case. At the base, the test failed under such a TMPDIR, naming both cops, and under a stub brew that runs no RuboCop. At the tip, the test passed with a plain TMPDIR and with a dot-named link to a plain directory. It skipped, naming why, under such a TMPDIR, through a plain-named link into one, and under the stub brew. `formula.bats` whole passed, 60 of 60, with no skip, and Homebrew's tree did not change. The kovacs green comes in the release's kovacs leg.
+
+Resolution: dc, 2026-11-29 19:27Z by date -u: shipped in devbin 0.1.37 as 7b92b230. Test 944 runs brew style with HOMEBREW_TESTS=1, and skips where its renders' path holds a directory whose name starts with a dot or brew runs no RuboCop. The 0.1.37 cut, its kovacs leg included, ended with exit 0.
 
 ---
 

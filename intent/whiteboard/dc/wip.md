@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 19:06Z
+heartbeat_at: 2026-11-29 19:21Z
 status: active
-focus: "0.1.37 is released; dc holds for the bounce, then does todo 76"
+focus: "bounce: hv's three end-of-day tasks (doc sync, Highlander review, lean); agreeing the border with devbin-cc first"
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the 0.1.37 cut: close Id4e6fa4 and I2d204af and mark ST7c3a851/b4ffc553 done as released; file one XS issue for the five shellcheck findings that pc0137 read in tests/unit/runlog.bats (from Ia5810c1).
+_(none)_
 
 ## Holds
 
