@@ -5,7 +5,7 @@
 # forward again WITHOUT ever destroying something a person wrote. It rests on:
 #
 #   the seam       everything under bin/.devbin/lib/ is devbin's; config.yaml,
-#                  cmd/ and help/ are the project's and are never written
+#                  cmd/, help/ and howto/ are the project's and are never written
 #   the manifest   a vendored file edited in place is DETECTED, refused, and
 #                  stays flagged -- including across the manifest rewrite that
 #                  the refusing upgrade itself performs
@@ -154,6 +154,16 @@ _in_lib() {
   grep -qE "^$(sha256_of "$d/a")[[:space:]]+a\$" <<<"$output" || fail "the row it did read, a's, is not printed:\n$output"
   ! grep -qE '^[0-9a-f]{64}[[:space:]]+b$' <<<"$output" || fail "a row for the unreadable b:\n$output"
   refute_output_contains "cannot read $d/c"
+}
+
+@test "cda1bb85: an install's manifest names howto/ with config.yaml, cmd/ and help/ as the project's files" {
+  local m line
+  target="$(mkempty)"
+  devbin_install --into "$target" --name demo
+  assert_success
+  m="$target/bin/.devbin/manifest.sha256"
+  line="$(grep -F 'belong to the project' "$m")" || fail "no line of the manifest's header names the project's files: $(cat "$m")"
+  [[ "$line" == *" howto/ "* ]] || fail "the manifest's header does not name howto/ as the project's: $line"
 }
 
 @test "manifest_write REFUSES over a shipped file it cannot read, and leaves the manifest as it was (0144)" {

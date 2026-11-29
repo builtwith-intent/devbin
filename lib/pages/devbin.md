@@ -23,8 +23,8 @@ It answers under any bash, macOS's `/bin/bash` 3.2 included, before devbin refus
 
 In a project, devbin is vendored:
 
-    bin/devbin, devbin's runtime   devbin's -- replaced wholesale by upgrade
-    config.yaml, cmd/, help/       yours -- never overwritten by install or upgrade
+    bin/devbin, devbin's runtime     devbin's -- replaced wholesale by upgrade
+    config.yaml, cmd/, help/, howto/ yours -- never overwritten by install or upgrade
 
 `install` writes a starter `config.yaml` only where there is none. The overview prints where the runtime is, derived from where it is actually running.
 

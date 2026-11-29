@@ -482,7 +482,7 @@ main() {
   # never a cwd" therefore needs no check of its own and has no flag that turns
   # it off, which is the only kind of rule this project trusts.
   if [ "$mode" = publish ]; then
-    printf '  omitted    the project half (no config.yaml, cmd/ or help/)\n'
+    printf '  omitted    the project half (no config.yaml, cmd/, help/ or howto/)\n'
     printf '             -- which is what makes this an install and not a project\n'
   else
     # Created, never populated: an empty cmd/ is the invitation, and anything

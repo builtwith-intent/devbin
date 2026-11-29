@@ -12,11 +12,11 @@
 #
 # THE SEAM, which is the whole vendoring design in one sentence: everything under
 # `bin/.devbin/lib/` plus `bin/devbin` is DEVBIN's and is replaced wholesale;
-# everything else under `bin/.devbin/` -- `config.yaml`, `cmd/`, `help/` -- is
-# the PROJECT's and is never written by any function in this file. The one
-# write outside bin/.devbin/ is devbin's marked line-ending block in the
-# project's root .gitattributes (lf_block_write), and only between its markers,
-# so no line the project authored is written there either. Devbin's
+# everything else under `bin/.devbin/` -- `config.yaml`, `cmd/`, `help/`,
+# `howto/` -- is the PROJECT's and is never written by any function in this
+# file. The one write outside bin/.devbin/ is devbin's marked line-ending block
+# in the project's root .gitattributes (lf_block_write), and only between its
+# markers, so no line the project authored is written there either. Devbin's
 # own help pages for its built-ins are on devbin's side: they ship under lib/
 # (lib/pages/) and are replaced with the rest of it (issue 0113). One rule,
 # stated once, and `vendored_paths` is the only thing that enumerates the first
@@ -1207,7 +1207,7 @@ manifest_write() {
   {
     printf '# devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.\n'
     printf '# Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.\n'
-    printf '# Files not listed here -- config.yaml, cmd/, help/ -- belong to the project.\n'
+    printf '# Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.\n'
     printf '# devbin_version: %s\n' "$version"
     # `kind` is written ONLY for an install tree, and its absence is what marks a
     # project. An install is otherwise distinguished from a project by which
