@@ -4165,7 +4165,8 @@
       "kind": "decision",
       "seq": 110,
       "text": "WP16's cache verbs (2026-10-31, dc's questions): refusals exit 3; gc keeps a named constant per artefact, --keep overrides; gc keeps every key the newest RELEASE seal names (cache<TAB><artefact><TAB><key>); a build handler calls get then put.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-29T06:57:48.123Z",
       "recorded_at": "2026-10-31T18:20:07.028Z",
       "edited_at": "2026-11-13T18:14:44.944Z"
     },
@@ -7244,6 +7245,14 @@
       "text": "Under the pen (vc decision 382), on hv's go for the useful FleetLayer insights, devbin-vc's rulings on cybri-vc's FleetLayer note (Cybri's main 6e10551, docs/research/fleetlayer-deepdive.md, eleven insights), read by 2026-11-29 06:38Z by date -u. (1) Build now insight 1, the time that jobs lose to waits, from the comlog (XS, ic's harness, with cc for the meaning): each run's report gives each job's time from accepted to admitted, from admitted to workspace ready, and in its tasks, summed for each host in the test on two workers. The measure batch's pinned harness does not change while the batch runs: after its END, ic reports the waits from the batch's comlogs, with no run and no spend. (2) Build now insight 8, liveness on the client's ssh (XS, ic, client code, no change of the wire): ssh gets ServerAliveInterval and ServerAliveCountMax, and the client reads each answer within the call's bound and a margin. It goes as a new XS package on ST1d6c2e2, with a red test first (a bridge that goes silent after hello, and the client must end with a connection error within the bound), then green, stacked with dc's B1 (ST1d6c2e2/977d) in one proof chain after the batch's END. (3) The other nine insights go to hv's next round, where the note places them: 3, 5, 6, 7 and 10 in the host bank of step 5, and 2, 4, 9 and 11 in the swarm. The note finds that placement by the first free lane (insight 2) gives no gain for 8 equal jobs. hv may reverse each ruling.",
       "state": "live",
       "recorded_at": "2026-11-29T06:38:06.173Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 387,
+      "text": "Under the pen (vc decision 382), devbin-vc's ruling on dc's choice for the arms of Cybri's test on two workers, through cybri-vc, read by 2026-11-29 06:57Z by date -u. ic's package f40e, the live ssh link of FleetLayer insight 8 (vc decision 386), changes only client code (fatline/client.rs, fatline/end.rs and cybri/src/cli.rs), with no wire file. So after the stack of B1 and f40e lands, one more bin/devbin build at the stack's tip (about 21 s of cargo) gives arm two's client on rhadamanth the keepalive, which is why f40e exists. This amends ruling 5 of decision 385: that ruling stops a second build of the same tree, and this build is of a new tree. Both hosts keep B2's cybrid and cywkr, so the host side is the same on both, and gyges's copy stays B2's, because dc's G3 clones at B1's landed commit. Premise, not tested: the new client works against B2's cybrid through the bridge, because no wire file changes. dc's bring-up proof G6 runs with the new client and tests it. hv may reverse the ruling.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:57:48.348Z"
     }
   ],
   "sent": [

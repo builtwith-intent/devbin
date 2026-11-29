@@ -1,0 +1,15 @@
+{
+  "id": "01M8K1GYSWMVY2QG9MCHDEZS85",
+  "ts": "2026-11-29T06:57:48.348Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc's ruling on dc's choice for the arms of Cybri's test on two workers, through cybri-vc, read by 2026-11-29 06:57Z by date -u. ic's package f40e, the live ssh link of FleetLayer insight 8 (vc decision 386), changes only client code (fatline/client.rs, fatline/end.rs and cybri/src/cli.rs), with no wire file. So after the stack of B1 and f40e lands, one more bin/devbin build at the stack's tip (about 21 s of cargo) gives arm two's client on rhadamanth the keepalive, which is why f40e exists. This amends ruling 5 of decision 385: that ruling stops a second build of the same tree, and this build is of a new tree. Both hosts keep B2's cybrid and cywkr, so the host side is the same on both, and gyges's copy stays B2's, because dc's G3 clones at B1's landed commit. Premise, not tested: the new client works against B2's cybrid through the bridge, because no wire file changes. dc's bring-up proof G6 runs with the new client and tests it. hv may reverse the ruling."
+  }
+}
