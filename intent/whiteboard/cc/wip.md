@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 17:12Z
+heartbeat_at: 2026-11-29 19:07Z
 status: active
-focus: "My 17 units landed for devbin's next release; holding for the cut. Worktree removal is on my todo for my next fold."
+focus: "Fold 17 done: my landed units' worktrees are removed, and devbin 0.1.37 is out. Holding for devbin-vc's bounce; my issue and WP closes come after it."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- At my next fold (devbin-vc, after the stack landed): remove my landed units' worktrees by the fold checks, and retire the I218a062 trees with an attic ref. The list and steps are in scratch devbin-cc 20261129/progress.md.
+_(none)_
 
 ## Holds
 
