@@ -7503,6 +7503,14 @@
       "text": "hv in devbin-vc's window, read by 14:41Z by date -u, hv's words: 'ok, go with your (updated) recs.' It answers devbin-vc's two questions there, in their updated form, and the questions and options are vc's wording. (1) The kovacs probe of test 944 (issue Id4e6fa4) runs devbin-dc's no-network kit, t944-kovacs-nonet.sh (sha256 559d6a7e), with all five phases. It clones v0.1.36 from Homebrew's own download of devbin on kovacs and reaches no network, and phases Ah and P1h are the controls that show the cause. It needs kovacs-sysadm's new ACK and a new Desk ask, and it runs alone. (2) 918e, the dev, opt and brew contract against devbin's code: hv starts molt-vc, utilz-vc, intent-vc and gtools-vc for one read of the amendments, when devbin-vc says that the page is ready. Place 5 goes by code (S), so devbin's own publish counts only what it ships. Place 19 goes by amendment, with no install.restart key.",
       "state": "live",
       "recorded_at": "2026-11-29T14:41:32.893Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 415,
+      "text": "hv in devbin-vc's window, read by 15:16Z by date -u, hv's words: '1. a; 2. a; 3. a'. They answer devbin-vc's three questions there, and the questions and options are vc's wording. (1) Line 45's rule stands: a tool's scripts read the manifest's name from .devbin-tool and hold no copy. Molt and Utilz, which do not follow it or line 20's set lines now, fix their code at their next release: Molt alongside ST0cce65f (S), on a Molt issue that molt-vc files; Utilz when hv unparks it. No release of Molt, Utilz or Gtools goes for this now. (2) Molt drops its own molt version verb in that same release; the contract keeps its rule that a tool carries no version verb. (3) kovacs-sysadm removes the kovacs probe's two scratch folders, ~/work/dc-t944 and ~/work/dc-t944-kit.",
+      "state": "live",
+      "recorded_at": "2026-11-29T15:16:43.129Z"
     }
   ],
   "sent": [
