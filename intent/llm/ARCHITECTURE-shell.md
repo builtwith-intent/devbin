@@ -133,7 +133,7 @@ A built-in is offered when the catalogue's language column says so:
 - `open_run_log` seeds `.errors` with the in-flight marker before the tool starts, so it is non-empty for the whole run; `seal_is_inflight` tells the two apart.
 - `run_gate` promotes a counted run that executed nothing to FAILED unless `--allow-empty` is given. `grammar: generic` declares no counter, so a generic gate's scope lives only in its `.out`.
 - Devbin's own annotations in a run log carry `_DEVBIN_INVOKE_TAG`, and `write_errors_file` strips them before extraction.
-- A gate that examines nothing fails: `check format` fails when its tool is missing, while `fmt swift` and `fmt md` skip. The one exception is `check critic` over its default `--staged` corpus: it passes, and says no tests ran.
+- Each gate prints one seal line, `devbin| seal: devbin-seal/1 {...}`, for a program to read: the last line of its report, and a copy in its `.out`. `lib/pages/test.md` has its fields and how to read it.
 
 ## The bash floor
 
@@ -170,11 +170,9 @@ v="x {{N}} y";  echo "${v//\{\{N\}\}/a & b}"
 ## Testing
 
 - BATS, one `.bats` file per concern under `tests/unit/`; shared fixtures and assertions under `tests/lib/`; every test runs in a temporary directory.
-- The config cache is a shell variable, so `cfg_load` never runs in a subshell (`run cfg_load`, piping into `cfg_load_string`); both read as an absent config.
-- The agent's shell tool is zsh, where `PIPESTATUS` reads empty; smoke-test these libraries with `bash <<'SH'`.
+- The rules a test here keeps are in `usage-rules.md`'s Tests section.
 
 ## Build / CI
 
 - Devbin uses devbin: CI runs `bin/devbin test all`, so a defect in the dispatcher or the sealed-gate subsystem breaks Devbin's own build first.
 - Ubuntu and macOS jobs each run `test all` in shards. The first shard of each job then runs the `check` options by name rather than `check all`: every active option except `critic`, `lint` among them. `critic` runs Intent, which CI's Ubuntu and macOS runners do not install. `tests/unit/ci-workflow.bats` holds each job's list equal to `check`'s active options minus `critic`. The critic runs in the commit gate instead.
-- A comment line beginning with the word `shellcheck` is parsed as a directive; SC1072/SC1073 then fire on the prose.

@@ -100,7 +100,7 @@ The terse DO / NEVER contract for working in this repository. `AGENTS.md` is the
 - **DO** build a test's condition from the catalogue, never from whichever built-in is unimplemented today.
 - **DO** check a `.bats` filename is free before creating one.
 - **DO** install fixtures through the real installer.
-- **DO** smoke-test these libraries with `bash <<'SH'`, never bare zsh.
+- **DO** smoke-test these libraries with `bash <<'SH'`, never bare zsh, where `PIPESTATUS` reads empty.
 - **NEVER** take the agent shell's `grep` (an embedded ugrep that honours `.gitignore` and refuses some patterns) as a census or a negative; use `/usr/bin/grep` or `git grep` and print the status beside every zero.
 
 ## Documentation
@@ -111,7 +111,7 @@ The terse DO / NEVER contract for working in this repository. `AGENTS.md` is the
 - **NEVER** point `fmt md` at `docs/` or `intent/`; prettier strips table alignment.
 - **DO** land a ratified decision in the document it changes.
 - **DO** read a work package's deliverables against what has landed since before starting it.
-- **NEVER** manually wrap `.md` files. Column-align every table. ASCII only: `--` and `->`, never em dashes or `e.g.`.
+- **NEVER** manually wrap `.md` files. Column-align every table. ASCII only: no em dash, and no `--` in its place (use a full stop, a comma or a colon); `eg`, never `e.g.`.
 
 ## Git
 

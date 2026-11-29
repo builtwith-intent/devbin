@@ -39,19 +39,7 @@ and it is a convenience rather than the record.
 
 ## check vs fmt
 
-`check` asserts; `fmt` mutates. They are deliberately asymmetric when a tool is
-missing:
-
-  check format    FAILS -- a gate that examines nothing and exits 0 is a false
-                  green, and reporting a pass it never established is the one
-                  thing a gate must not do
-  fmt swift       SKIP, loudly, when swift-format or Node is missing, and the
-  fmt md          run passes -- a formatter that is not installed has not
-                  found a problem. fmt elixir and fmt rust are their tools'
-                  own command lines, and fail when mix or cargo is missing
-
-That is why `fmt --check` does not exist. There is one formatting gate and it is
-`check format`.
+`check format` is the one formatting gate, and `fmt --check` does not exist. `lib/pages/check.md`'s "check vs fmt" says why `check format` fails where `fmt` skips.
 
 ## Shellcheck
 

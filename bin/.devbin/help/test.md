@@ -1,6 +1,7 @@
 devbin test bats [paths...] [bats flags...]
 devbin test scans
 devbin test --failed
+devbin test --weights <system>=<log>...
 devbin test all
 
 Run the Devbin suite: BATS unit files under `tests/unit/`, one file per concern.
@@ -57,19 +58,13 @@ margins. Tag it on the line before it, and say why:
 
 `test --failed` reruns only the tests the last bats run failed, as `mix test --failed` does. It reads the newest seal under `tmp/test/`, takes each failed test's name and file from it, and runs bats on those files with a `--filter` matching those names exactly. That run seals like any other, so the next `--failed` reruns what is still failing, and once it is green it says so and runs nothing. Then run the whole suite once more: `test all`.
 
+## The shards' weights
+
+`test --weights` rewrites `tests/unit/.lanes-weights`, which CI's shards deal the suite's files out by, from one run's shard logs. It runs no test. `docs/releasing.md` ("What CI covers, and when") says when to run it and which logs to give it.
+
 ## The verdict is a file
 
-`test bats` is a SEALED gate: it writes `tmp/test/<stamp>.bats.out` and a
-`.errors` companion beside it, and the companion is empty exactly when a
-COMPLETED run was green. A gate that examines nothing and exits 0 is a false
-green, which is the failure the seal exists to prevent -- so the `.errors`
-companion starts as an in-flight marker and a run that never finished leaves
-it there, never empty, and a completed run that executed no test is promoted
-to failed.
-
-Read the seal, not the scroll-back. Across a multi-option `all` the per-gate
-verdict lines have scrolled away by the time the summary prints, which is why
-`all` ends by naming the seal of every gate that failed.
+`test bats` is a sealed gate: it writes `tmp/test/<stamp>.bats.out` and its `.errors` companion, and prints its seal line. `lib/pages/test.md` says what the pair and the line hold, and how a run that examined nothing fails.
 
 ## Writing tests
 
@@ -78,18 +73,7 @@ refuses to remove anything that is not one. Load the shared helper first:
 
     load "../lib/test_helper"
 
-Three habits this suite learned the hard way, each from a test that passed for
-the wrong reason:
-
-- **Ask what ELSE would make this green.** One test asserted a refusal while the
-  real tool was running and failing underneath it; the non-zero exit read as
-  "devbin declined" when it meant "the thing devbin should not have run broke".
-- **Do not borrow the shipping schedule.** A test that points at whichever
-  built-in happens to be unimplemented needs rewriting every time one ships, and
-  once the library is complete it gets deleted for the worst possible reason.
-  Construct the condition instead -- remove the handler from the fixture.
-- **The config cache is a shell variable.** `cfg_load` in a subshell reads as an
-  absent config, silently. No `run cfg_load`, no piping into `cfg_load_string`.
+The rules a test here keeps are in `usage-rules.md`'s Tests section.
 
 ## See also
 

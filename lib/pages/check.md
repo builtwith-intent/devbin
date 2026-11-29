@@ -24,9 +24,7 @@ Gates that examine the project. Each option devbin ships exits non-zero on a bre
 
 A sealed gate writes `tmp/check/<stamp>.<SUFFIX>.out` under the project root, with an `.errors` companion beside it. `<SUFFIX>` names the gate, eg `COMPILE`, and `<stamp>` is the UTC date and minute, with seconds and then a counter added on a collision.
 
-The `.errors` file starts as an in-flight marker and is sealed when the run ends, so it is EMPTY exactly when a completed run was green: a killed run keeps the marker, and a failed run always leaves its failures or its log tail. Each gate prints `verdict: <path>` naming its own seal, and `LATEST_<SUFFIX>.out` and `.errors` follow the newest run. `--purge` after the option deletes that gate's older runs, keeping the newest five, or `RUNLOG_KEEP_RUNS` of them.
-
-Each gate also prints a seal line last, `devbin| seal: devbin-seal/1 {...}`, for a program to read: its verdict, its counts, and its pair. `bin/devbin help test` gives its fields.
+Its `.errors` companion, its `verdict:` line, its `LATEST_<SUFFIX>` files, `--purge` and its seal line, `devbin| seal: devbin-seal/1 {...}`, work as for every sealed gate: `bin/devbin help test` says how.
 
 ## all
 
