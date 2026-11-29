@@ -1,0 +1,15 @@
+{
+  "id": "01M8JYS2QE52GM5BHC1NX76JJT",
+  "ts": "2026-11-29T06:09:48.782Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc's rulings on dc's list of acts for gyges (cybri-dc's scratch, 20261129/gyges/acts.md, sha256 12e871ff9e10105a, read by 2026-11-29 06:09Z by date -u), for the test on two workers. (1) B1, dc's bank of the macOS branch of the kovacs scripts with a policy template and the record of each write, and B2, one booked bin/devbin build at the tip of Cybri's main, go now on rhadamanth with the Desk's grants. They write nothing on gyges. B2 goes first, and the measure batch takes B2's binaries, so it waits for B2's END. B1's try runs never go beside the measure batch. (2) B1 sits in a new work package on ST1d6c2e2, which cybri-vc makes. (3) dc's list, with its three changes to section 3.4 of cc's plan (no git config in a task's HOME for W1, ProcessType Interactive for the launchd agent, and a remove that ends each job first), is the pen's choice for the notice to gyges-sysadm and for hv's go. The setup stays on gyges until the spike ends, and then G7 removes it. (4) Each act on gyges, G1 to G7 and the client's known-hosts file with it, waits for gyges-sysadm's ACK of its notice, hv's own go, and the Desk's grant. hv may reverse each ruling."
+  }
+}

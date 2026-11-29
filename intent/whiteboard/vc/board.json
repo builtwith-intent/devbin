@@ -7217,6 +7217,15 @@
       "text": "Under the pen (vc decision 382), devbin-vc's three rulings on Cybri's measure batch, on cybri-vc's run list and cost (Cybri todo 44), read by 2026-11-29 06:02Z by date -u. The runs, on rhadamanth's measure host, one at a time, with nothing on kovacs: run 0, a premise check with no Claude and no spend (one cybrid job of the harder job's 21 steps, 4 at once, about 4 min in the bats lane); runs 1 and 2, the MCP arm's check runs on the green and the red job with the policy as kept; then the harder job (devbin at dc's fixture 4c74669c) in the shell arm and in the MCP arm. cybri-vc's estimate, from the measured cost of each run: about USD 1.0 to 1.6 in all, and about 1 hour of host time. (a) The cap: USD 2 a run, as hv's decision 48 set, and the batch stops at USD 5 in all. (b) The harder job runs 3 times in each arm, for a median, as the measure has. (c) Option A: the harder job's MCP arm runs with tasks_at_once 4, kovacs's value, after run 0 shows the same counts as dc's timing run. Runs 1 and 2 stay at 1, to compare with the second measure. If run 0's counts differ, or cc's view names a fault that run 0 cannot show, that arm runs at 1. Both arms get the same statement, which names no tool and no order, and the table says what each arm did. Each result is reported as measured, with a gain or with none. hv may reverse each ruling.",
       "state": "live",
       "recorded_at": "2026-11-29T06:03:16.850Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 384,
+      "text": "Under the pen (vc decision 382), devbin-vc's rulings on dc's list of acts for gyges (cybri-dc's scratch, 20261129/gyges/acts.md, sha256 12e871ff9e10105a, read by 2026-11-29 06:09Z by date -u), for the test on two workers. (1) B1, dc's bank of the macOS branch of the kovacs scripts with a policy template and the record of each write, and B2, one booked bin/devbin build at the tip of Cybri's main, go now on rhadamanth with the Desk's grants. They write nothing on gyges. B2 goes first, and the measure batch takes B2's binaries, so it waits for B2's END. B1's try runs never go beside the measure batch. (2) B1 sits in a new work package on ST1d6c2e2, which cybri-vc makes. (3) dc's list, with its three changes to section 3.4 of cc's plan (no git config in a task's HOME for W1, ProcessType Interactive for the launchd agent, and a remove that ends each job first), is the pen's choice for the notice to gyges-sysadm and for hv's go. The setup stays on gyges until the spike ends, and then G7 removes it. (4) Each act on gyges, G1 to G7 and the client's known-hosts file with it, waits for gyges-sysadm's ACK of its notice, hv's own go, and the Desk's grant. hv may reverse each ruling.",
+      "state": "live",
+      "recorded_at": "2026-11-29T06:09:48.782Z",
+      "edited_at": "2026-11-29T06:09:59.015Z"
     }
   ],
   "sent": [
