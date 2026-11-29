@@ -1,0 +1,15 @@
+{
+  "id": "01M8K37CE9ZRXPHMZ4E0761F6W",
+  "ts": "2026-11-29T07:27:31.785Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's two answers by the question dialog in devbin-vc's window, read by 2026-11-29 07:27Z by date -u, each hv's choice of the recommended option. (1) The API key that Cybri's measure runs use ran out of credit at 07:20Z (claude's words in run 4 and run 5's probe). hv chose 'I'll add credit now': hv tops up the key's account and says so in devbin-vc's window, and then devbin-vc restarts the runs with a Claude session (the shell's baseline on the harder job, a new run of the tools arm, and the arms of the test on two workers), within the caps already set. The work with no Claude goes on meanwhile. (2) The fix for run 3's miss of the Rust failures. hv chose 'A: fix it now': the log tool reads from the end of a log by default and keeps the last lines in a 16 KB budget, client side only, with no change of the wire or a host (S for ic, XS for cc). It goes in the same stack as today's other changes, and the tools arm then runs the harder job 3 times again, about USD 1, once there is credit. This moves the window of cybri_logs ahead of the host bank, where Cybri hv decision 60 put it. Wording: vc's; the option labels are devbin-vc's."
+  }
+}
