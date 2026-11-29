@@ -1,0 +1,15 @@
+{
+  "id": "01M8KA1VRRW06N3T3SG8ZHK6BK",
+  "ts": "2026-11-29T09:26:50.904Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 09:26Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce.' vc's reading: the twelfth fold. The run is dc's G6 on gyges, the bring-up's proof (01M8K9VEN94B1NGY3M06YNQSVS). Until its END, no other run goes, and each seat finishes and banks the work in its hands and starts no long work. cc may read G6's status for its split, which takes no slot. At G6's END, the Desk holds its grants and sends the order of the fold to the seven sessions. Each one banks, folds with no release, holds, and replies FOLDED. hv then compacts each window, and devbin-vc last. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-12.md. The word rules on nothing else: the two-worker arms, the removal of G6's new temp names on gyges, and the host bank go on after the bounce, in their order."
+  }
+}
