@@ -1,0 +1,15 @@
+{
+  "id": "01M8KXDDTKSRKKY5262RPM3XHC",
+  "ts": "2026-11-29T15:05:12.789Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "Id4e6fa4cb470df71"
+  },
+  "payload": {
+    "bytes": 4846,
+    "title": "Test 944 fails brew style where its TMPDIR holds a directory whose name starts with a dot, and its brew style reached the network"
+  }
+}
