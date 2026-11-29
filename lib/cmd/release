@@ -967,6 +967,9 @@ gates_leg_verb() {
   fi
   line="$(release_leg_reach "$host")"
   [ "${line%%$'\t'*}" = reached ] || die "release gates --leg: $host cannot be reached: ${line#*$'\t'}"
+  # The token this process holds the host's lock under, made here, before the
+  # start's subshell (release_leg_token_make).
+  release_leg_token_make
   t0=$SECONDS
   line="$(release_leg_start "$PROJECT_ROOT" "$host" "$project" "$sha" "$base" "$kib")"
   while :; do
@@ -2062,6 +2065,9 @@ legs_step() {
   fi
   LEG_ROOT="$PROJECT_ROOT" LEG_SHA="$commit" LEG_VERSION="$v" LEG_TAG="$tag"
   LEG_PROJECT="$(legs_project_name)"
+  # The token every remote leg's start in this cut holds its host's lock
+  # under, made once, beside the context each start reads (release_leg_token_make).
+  release_leg_token_make
   # The previous release's tag, read only for a cut with a remote leg, the one
   # leg it is sent to.
   if [ "${#LEGS_REMOTE[@]}" -gt 0 ]; then

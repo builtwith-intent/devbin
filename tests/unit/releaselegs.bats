@@ -29,6 +29,9 @@ setup() {
   # shellcheck source=lib/release.legs
   . "$DEVBIN_LIB_DIR/release.legs"
   init_colors off
+  # The token this test's starts hold a host's lock under, as the cut's process
+  # makes it before its first start.
+  release_leg_token_make
   HOSTS="$DEVBIN_TEST_TMPDIR/hosts"
   mkdir -p "$HOSTS" "$DEVBIN_TEST_TMPDIR/stubs"
   fake_ssh
@@ -391,7 +394,7 @@ every_call_batch() {
   run release_leg_start "$proj" down demo "$sha"
   assert_success
   [ "$(leg_word)" = unknown ] || fail "a start on a host ssh cannot reach: $output"
-  assert_output_contains "making the bare repo work/demo-leg.git, on down failed: ssh: connect to host down port 22"
+  assert_output_contains "making the bare repo work/demo-leg.git and taking its lock, on down failed: ssh: connect to host down port 22"
   run release_leg_read "$proj" down demo "$sha"
   [ "$(leg_word)" = unknown ] || fail "a read on a host ssh cannot reach: $output"
   assert_output_contains "reading the run at ${sha:0:12}, on down failed"
@@ -935,4 +938,256 @@ leg_kept_log() { printf '%s/%s.log\n' "$(release_leg_dir "$proj" kov)" "${1:0:12
   release_gates "$wtg"
   release_gates "$wt"
   every_call_batch
+}
+
+# THE LEG-START LOCK (ST7c3a851 WP-b4ff). A second cut or rehearsal on this
+# machine is another process, with a token of its own: other_start runs one.
+
+# other_start <proj> <host> <sha> [<hold>] -- release_leg_start in another
+# process with a token of its own, its answer in other.out, its warnings in
+# other.err, and other.done made once it has answered. With <hold>, the process
+# lives on until <hold> exists, or to LEG_WAIT_SECONDS, so the lock it took
+# names a starter that is alive; without it, the process ends once it has
+# answered, so its starter is gone. It closes bats's own descriptor 3, as every
+# process an arm leaves running must, so neither it nor a runner it launched
+# holds the suite open.
+other_start() {
+  rm -f "$DEVBIN_TEST_TMPDIR/other.out" "$DEVBIN_TEST_TMPDIR/other.err" "$DEVBIN_TEST_TMPDIR/other.done"
+  bash -c '
+    . "$1/helpers" && . "$1/runlog" && . "$1/release.legs" || exit 2
+    init_colors off
+    release_leg_token_make
+    release_leg_start "$2" "$3" demo "$4" >"$6/other.out" 2>"$6/other.err"
+    : >"$6/other.done"
+    waited=0
+    while [ -n "$5" ] && [ ! -e "$5" ] && [ "$waited" -lt "$(($7 * 10))" ]; do
+      sleep 0.1
+      waited=$((waited + 1))
+    done
+  ' other-start "$DEVBIN_LIB_DIR" "$1" "$2" "$3" "${4:-}" "$DEVBIN_TEST_TMPDIR" "$LEG_WAIT_SECONDS" 3>&-
+}
+
+# other_answer -- what other_start answered, as `run` would set it.
+other_answer() {
+  await_file "$DEVBIN_TEST_TMPDIR/other.done"
+  output="$(cat "$DEVBIN_TEST_TMPDIR/other.out")"
+}
+
+# leg_lock <host> -- the project's lock on a fake host.
+leg_lock() { printf '%s/%s/work/demo-leg.lock\n' "$HOSTS" "$1"; }
+
+@test "b4ff: a second start of the project on a host whose lock a live start holds, its gates running, refuses at once, failed, naming the holder and what ends it, and changes nothing a run there reads; once the first run's read has cleared it, the lock is free (ST7c3a851 WP-b4ff)" {
+  local proj first second wt1 repo
+  proj="$(leg_project)"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  repo="$HOSTS/kov/work/demo-leg.git"
+  wt1="$(leg_wt kov "$first")"
+  run release_leg_start "$proj" kov demo "$first"
+  [ "$(leg_word)" = pending ] || fail "the first start: $output"
+  [ -d "$(leg_lock kov)" ] || fail "the first start took no lock on the host"
+  : >"$proj/second"
+  leg_commit "$proj" "a second commit"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  : >"$DEVBIN_TEST_TMPDIR/ssh.calls"
+  other_start "$proj" kov "$second"
+  other_answer
+  [ "$(leg_word)" = failed ] || fail "a second start while the first run's gates run: $output"
+  assert_output_contains "kov holds a run of demo at ${first:0:12}, started at "
+  assert_output_contains ", pid $$, so this start ran no gate and changed nothing there; its gates are running there: wait for that run to end"
+  refute_output_contains "rm -rf"
+  # Nothing of the second commit reached the host: no sweep, send-pack or start.
+  ! grep -qF -e "$second" -e git-receive-pack "$DEVBIN_TEST_TMPDIR/ssh.calls" ||
+    fail "the refused start went on past the lock: $(cat "$DEVBIN_TEST_TMPDIR/ssh.calls")"
+  [ ! -e "$(leg_wt kov "$second")" ] || fail "the refused start made a worktree"
+  git -C "$repo" rev-parse -q --verify "refs/devbin/legs/$first" >/dev/null || fail "the refused start deleted the first run's ref"
+  [ -d "$wt1" ] || fail "the refused start cleared the first run"
+  release_gates "$wt1"
+  run release_leg_read "$proj" kov demo "$first"
+  [ "$(leg_word)" = green ] || fail "the first run's read: $output"
+  [ ! -e "$(leg_lock kov)" ] || fail "the read that cleared its run left the lock"
+  other_start "$proj" kov "$second"
+  other_answer
+  [ "$(leg_word)" = pending ] || fail "a start once the lock is free: $output"
+  release_gates "$(leg_wt kov "$second")"
+  every_call_batch
+}
+
+@test "b4ff: a lock whose run has ended unread is held while its starter is alive on this machine, and broken once that starter is gone: the start warns, naming the holder, and its sweep clears the ended run, its log copied back first (ST7c3a851 WP-b4ff)" {
+  local proj first second wt1 hold
+  proj="$(leg_project)"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  wt1="$(leg_wt kov "$first")"
+  hold="$DEVBIN_TEST_TMPDIR/let-go"
+  other_start "$proj" kov "$first" "$hold" &
+  other_answer
+  [ "$(leg_word)" = pending ] || fail "the first start, in another process: $output"
+  release_gates "$wt1"
+  : >"$proj/second"
+  leg_commit "$proj" "a second commit"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  run release_leg_start "$proj" kov demo "$second"
+  [ "$(leg_word)" = failed ] || fail "a start while the ended run's starter is alive: $output"
+  assert_output_contains "kov holds a run of demo at ${first:0:12}"
+  assert_output_contains "the start that holds it is alive on this machine: stop that process, or wait for it to end"
+  [ -d "$wt1" ] || fail "the refused start cleared the ended run its own cut has not read"
+  : >"$hold"
+  wait
+  run release_leg_start "$proj" kov demo "$second"
+  assert_success
+  assert_output_matches $'(^|\n)pending\t'
+  assert_output_contains "kov held a lock of demo at ${first:0:12}, started at "
+  assert_output_contains "whose start is gone, so this start broke it and goes on"
+  [ ! -d "$wt1" ] || fail "the start that broke the lock left the ended run on the host"
+  [ -f "$(release_leg_dir "$proj" kov)/${first:0:12}.log" ] || fail "the ended run was cleared with its log not copied back"
+  grep -qxF "token=$RELEASE_LEG_TOKEN" "$(leg_lock kov)/holder" || fail "the lock is not this start's after the break: $(cat "$(leg_lock kov)/holder")"
+  release_gates "$(leg_wt kov "$second")"
+  every_call_batch
+}
+
+@test "b4ff: a lock whose holder names another machine is never broken, since only that machine can test it: the start refuses, failed, leaves the lock as it stands, and only that refusal names the step that removes it by hand (ST7c3a851 WP-b4ff)" {
+  local proj first second lock
+  proj="$(leg_project)"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  : >"$proj/second"
+  leg_commit "$proj" "a second commit"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  lock="$(leg_lock kov)"
+  mkdir -p "$lock"
+  printf 'project=demo\ncommit=%s\nmachine=elsewhere.invalid\ntree=/elsewhere/proj\npid=1\npid_start=Thu Jan 1 00:00:00 1970\ntoken=t1-0-elsewhere\ntaken=2026-01-01T00:00:00Z\n' "$first" >"$lock/holder"
+  cp -p "$lock/holder" "$DEVBIN_TEST_TMPDIR/holder.before"
+  run release_leg_start "$proj" kov demo "$second"
+  [ "$(leg_word)" = failed ] || fail "a start under a lock another machine holds: $output"
+  assert_output_contains "kov holds a run of demo at ${first:0:12}, started at 2026-01-01T00:00:00Z from elsewhere.invalid:/elsewhere/proj, pid 1"
+  assert_output_contains "it cannot be tested from this machine, so once no start of it runs, remove the lock by hand: ssh -n kov 'rm -rf -- \"\$HOME/work/demo-leg.lock\"'"
+  cmp -s "$lock/holder" "$DEVBIN_TEST_TMPDIR/holder.before" || fail "the refused start changed the lock: $(cat "$lock/holder")"
+  [ ! -e "$(leg_wt kov "$second")" ] || fail "the refused start made a worktree"
+  every_call_batch
+}
+
+@test "b4ff: a start at the commit of a run whose starter is alive refuses, and once that starter is gone it joins the run, holding its lock in the starter's place, and the read that clears the run frees the lock (ST7c3a851 WP-b4ff)" {
+  local proj sha wt hold
+  proj="$(leg_project)"
+  sha="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  wt="$(leg_wt kov "$sha")"
+  hold="$DEVBIN_TEST_TMPDIR/let-go"
+  other_start "$proj" kov "$sha" "$hold" &
+  other_answer
+  [ "$(leg_word)" = pending ] || fail "the first start, in another process: $output"
+  run release_leg_start "$proj" kov demo "$sha"
+  [ "$(leg_word)" = failed ] || fail "a start at the commit of a run whose starter is alive: $output"
+  assert_output_contains "kov holds a run of demo at ${sha:0:12}"
+  assert_output_contains "so this start ran no gate and changed nothing there"
+  : >"$hold"
+  wait
+  run release_leg_start "$proj" kov demo "$sha"
+  assert_success
+  assert_output_matches $'(^|\n)pending\t'
+  assert_output_contains "a run at ${sha:0:12} was started there before, and its seal is the record"
+  grep -qxF "token=$RELEASE_LEG_TOKEN" "$(leg_lock kov)/holder" || fail "the start that joined does not hold the lock: $(cat "$(leg_lock kov)/holder")"
+  release_gates "$wt"
+  run release_leg_read "$proj" kov demo "$sha"
+  [ "$(leg_word)" = green ] || fail "the read of the run joined: $output"
+  [ ! -d "$wt" ] || fail "the read left the run on the host"
+  [ ! -e "$(leg_lock kov)" ] || fail "the read that cleared the run joined left the lock"
+  every_call_batch
+}
+
+@test "b4ff: a lock whose run has no exit status and no runner is stale even while its starter is alive: another start breaks it, saying why, and its sweep finishes that run (ST7c3a851 WP-b4ff)" {
+  local proj first second wt1
+  proj="$(leg_project)"
+  : >"$proj/gates-pids"
+  leg_commit "$proj" "gates that write their pids"
+  first="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  wt1="$(leg_wt kov "$first")"
+  run release_leg_start "$proj" kov demo "$first"
+  [ "$(leg_word)" = pending ] || fail "the first start: $output"
+  kill_run "$wt1"
+  : >"$proj/second"
+  leg_commit "$proj" "a second commit"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  other_start "$proj" kov "$second"
+  other_answer
+  [ "$(leg_word)" = pending ] || fail "a start under a lock whose run is gone: $output"
+  grep -qF "kov held a lock of demo at ${first:0:12}" "$DEVBIN_TEST_TMPDIR/other.err" &&
+    grep -qF "whose run has no exit status and no runner, so this start broke it and goes on" "$DEVBIN_TEST_TMPDIR/other.err" ||
+    fail "the break of a lock whose run is gone was not said: $(cat "$DEVBIN_TEST_TMPDIR/other.err")"
+  [ ! -d "$wt1" ] || fail "the sweep left the gone run whose lock it broke"
+  release_gates "$(leg_wt kov "$second")"
+  every_call_batch
+}
+
+@test "b4ff: a start that makes no run frees the lock it took before it answers: a send-pack the host refuses, and a start the host refuses; one that starts its run keeps it (ST7c3a851 WP-b4ff)" {
+  local proj sha
+  proj="$(leg_project)"
+  sha="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov" "$HOSTS/nopack" "$HOSTS/nostart"
+  : >"$HOSTS/nopack/.fail-receive-pack"
+  : >"$HOSTS/nostart/.fail-start"
+  # The control: a start that makes its run holds the lock under this token.
+  run release_leg_start "$proj" kov demo "$sha"
+  [ "$(leg_word)" = pending ] || fail "the start that makes its run: $output"
+  grep -qxF "token=$RELEASE_LEG_TOKEN" "$(leg_lock kov)/holder" || fail "a start that made its run holds no lock"
+  release_gates "$(leg_wt kov "$sha")"
+  run release_leg_start "$proj" nopack demo "$sha"
+  [ "$(leg_word)" = unknown ] || fail "a send-pack that fails: $output"
+  [ ! -e "$(leg_lock nopack)" ] || fail "a start whose send-pack failed left its lock"
+  run release_leg_start "$proj" nostart demo "$sha"
+  [ "$(leg_word)" = unknown ] || fail "a start the host refuses: $output"
+  [ ! -e "$(leg_lock nostart)" ] || fail "a start the host refused left its lock"
+  every_call_batch
+}
+
+@test "b4ff: each half that changes the host refuses under a token that is not the lock's, locked, and changes nothing there: the sweep's list of runs, its ref sweep, the start and the clear; the unlock keeps the lock (ST7c3a851 WP-b4ff)" {
+  local proj sha second wt other=t0-0-another-start
+  proj="$(leg_project)"
+  sha="$(git -C "$proj" rev-parse HEAD)"
+  mkdir -p "$HOSTS/kov"
+  wt="$(leg_wt kov "$sha")"
+  run release_leg_start "$proj" kov demo "$sha"
+  [ "$(leg_word)" = pending ] || fail "the start: $output"
+  release_gates "$wt"
+  : >"$proj/second"
+  leg_commit "$proj" "a second commit"
+  second="$(git -C "$proj" rev-parse HEAD)"
+  run release_leg_remote kov _release_leg_remote_ended demo "$second" "$other"
+  assert_output_matches $'^locked\t'
+  run release_leg_remote kov _release_leg_remote_refs demo "$second" "$other"
+  assert_output_matches $'^locked\t'
+  run release_leg_remote kov _release_leg_remote_start demo "$second" "$other"
+  assert_output_matches $'^locked\t'
+  [ ! -e "$(leg_wt kov "$second")" ] || fail "a start under another's token made a worktree"
+  run release_leg_remote kov _release_leg_remote_clear demo "$sha" "$other"
+  assert_output_matches $'^locked\t'
+  [ -d "$wt" ] || fail "a clear under another's token removed the run"
+  run release_leg_remote kov _release_leg_remote_unlock demo "$other"
+  assert_output "kept"
+  grep -qxF "token=$RELEASE_LEG_TOKEN" "$(leg_lock kov)/holder" || fail "an unlock under another's token took the lock"
+  every_call_batch
+}
+
+@test "b4ff: one rule decides a held lock: a going run is live and a gone one stale whoever started it, an ended or unlaunched run is live while its starter is, at the start's own commit the starter alone decides, and a starter that cannot be tested refuses (ST7c3a851 WP-b4ff)" {
+  local state same starter want got
+  while read -r state same starter want; do
+    got="$(_release_leg_lock_verdict "$state" "$same" "$starter")"
+    [ "$got" = "$want" ] || fail "a run $state, same commit $same, starter $starter: $got, not $want"
+  done <<'TABLE'
+going no alive refuse
+going no gone refuse
+going no untested refuse
+gone no alive break
+gone no untested break
+ended no alive refuse
+ended no gone break
+ended no untested untested
+none no alive refuse
+none no gone break
+none no untested untested
+going yes alive refuse
+going yes gone break
+ended yes untested untested
+TABLE
 }
