@@ -1,0 +1,15 @@
+{
+  "id": "01M8KMR4D9XDNHZXFQV15PRVAM",
+  "ts": "2026-11-29T12:33:46.416Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I2d204af79c38c7f2"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "release gates --leg for a project's own leg run, so a driver keeps no copy of devbin's leg start"
+  }
+}
