@@ -1,0 +1,15 @@
+{
+  "id": "01M8KC9PN7S2QWQTCAEAMXBN0Y",
+  "ts": "2026-11-29T10:06:04.967Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's three answers by the question dialog in devbin-vc's window, read by 2026-11-29 10:04Z by date -u. Each is hv's choice of vc's recommended option; the questions and the option text are vc's wording. (1) 'Desk and pen (Recommended)': after the restart of herdr-core, devbin-vc takes the Desk back, releases the restart's hold, and keeps the pen while hv is away, as in decision 382. devbin-vc took control at 10:04:47Z by date -u (intent estate control take --hv) and released hold 01M8KAYJYYAH5QY5XB177PKJ6P at 10:04:53Z. Each act on kovacs or gyges, and each push, still needs hv's word. (2) 'gyges now, kovacs later (Recommended)': hv starts gyges-sysadm now, so that the arms of Cybri's test on two workers can go when ic's driver is ready. kovacs-sysadm waits until a kovacs act is near, because nothing on kovacs is planned before hv's go on the host bank. (3) 'Push, and widen 381 (Recommended)': devbin-vc pushes the globalfold commit 50e80ea9 (intent/wip.md only) to local and upstream, fast-forward, after a clean scan. From now on, decision 381 also covers a fold's commit that changes only intent/wip.md, so a globalfold push needs no question. A commit that touches any other path still needs hv's word."
+  }
+}

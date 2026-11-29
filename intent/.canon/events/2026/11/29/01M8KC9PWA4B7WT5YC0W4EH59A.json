@@ -1,0 +1,15 @@
+{
+  "id": "01M8KC9PWA4B7WT5YC0W4EH59A",
+  "ts": "2026-11-29T10:06:05.194Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word in rhadamanth-sysadm's window, relayed by rhadamanth-sysadm and read by 2026-11-29 10:04:45Z by its date -u, hv's words: 'go on gyges, 61440 soft and hard, do it all'. rhadamanth-sysadm's report of 09:59:26Z: after the restart of herdr-core, a new Herdr shell on rhadamanth has ulimit -n 67840 soft and unlimited hard (the new hold is PID 99571, from 09:55:46Z), so item 1 of the plan's part 2 is closed on rhadamanth. herdr-core server restart restarts only 'serve', so on gyges and kovacs the old hold still runs, and their new Herdr shells have 256 and 1024 soft. On hv's word, rhadamanth-sysadm committed Molt-matts 2929ac8 locally: instances/gyges/launchd/limit.maxfiles.plist at 61440 soft and hard (gyges's kern.maxfilesperproc), with its README. The permission classifier blocked its push, so hv pushes. hv does the gyges steps: a pull, the sudo install, then herdr-core server stop and start, which ends gyges's two Herdr terminals. kovacs stays as it is (hv). vc's reading: the arms of Cybri's test on two workers get their grant only after these gyges steps end, rhadamanth-sysadm's read-only check of the new hold, and gyges-sysadm's ACK of the start notice. Cybri's agent on gyges is a launchd agent, not a child of Herdr's hold."
+  }
+}

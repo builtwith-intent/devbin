@@ -1,0 +1,16 @@
+{
+  "id": "01M8KCA0P8B84E6H453DNVZPQN",
+  "ts": "2026-11-29T10:06:15.240Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 10:06Z by date -u: devbin-vc holds control again (taken at 10:04:47Z on hv's word, decision 397) and wears the pen while hv is away (decisions 382 and 397). The restart's hold is released (10:04:53Z). Nothing runs. Next, in fold 13's order: dc sends hosts/w1.json and the lanes to cc and ic; cc reads them, then plans the host bank with no build; ic merges its stage into cc55, builds the arms on B3's client, and makes one ask. Its grant waits for vc's read of the driver, the end of hv's gyges steps (maxfiles 61440 and the restart of gyges's Herdr hold, decision 398) with rhadamanth-sysadm's read-only check, and gyges-sysadm's return and its ACK of the start notice. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md)."
+  }
+}
