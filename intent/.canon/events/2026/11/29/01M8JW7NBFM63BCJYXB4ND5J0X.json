@@ -1,0 +1,15 @@
+{
+  "id": "01M8JW7NBFM63BCJYXB4ND5J0X",
+  "ts": "2026-11-29T05:25:20.879Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 05:25Z by date -u: 'Ok, apart from that new work on the TAP / devbin stuff, the plan is good. Go!' vc's reading: hv approves today's unified plan (~/Devel/scratch/estate-plan/PLAN.md), and each session works from it now. The new work on the reader of test output (the fifth option, from devbin's seal under vc decision 379) is outside that approval. It comes back to hv as one decision with cc's page. The plan's own gates stand: hv's go for Cybri's measure batch after cybri-vc's run list and cost (step 4), hv's go or stop on the spike (step 6), hv's go for each act on kovacs or gyges, and hv's word for each push. The plan's route stands, which hv confirmed with the plan: each matter for hv goes to devbin-vc, or to cybri-vc for a Cybri matter. If hv types in the window of any session, that session acts on hv's words and sends them, with their time, to its mediator. That route replaces vc decisions 356 and 370 while hv is at the Mac. vc told each of the seven sessions."
+  }
+}
