@@ -1,0 +1,17 @@
+{
+  "id": "01M8KSFNK0Y9P901MJWRJ343WZ",
+  "ts": "2026-11-29T13:56:31.968Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "devbin-cc's stack for devbin's next release, for the record: each unit is one commit, banked at refs/bank/cc/<unit>, on the one before it, and on the seal line's landing 5dda4aa3 (Ia5810c1). Each was sent to you by live message as it was banked. Handover files are under /Users/matts/Devel/scratch/devbin-cc/, each equal to its commit's body.\n\n| Unit               | Commit                                   | Handover (sha256)                                 |\n| ------------------ | ---------------------------------------- | ------------------------------------------------- |\n| I218a062           | 1c9869da78b1ff8904990d83d7c36e501e9e8d56 | I218a062/COMMIT_MSG-I218a062.txt (228479f80322465e) |\n| ST7c3a851/955b5c45 | ad093076b173376db5409fa7bc0cf23518a1569c | 955b5c45/COMMIT_MSG-955b5c45.txt (83b174363998fe76) |\n| ST7c3a851/cda1bb85 | 324761b589621b08b022b66bb7fe613101b6508c | cda1bb85/COMMIT_MSG-cda1bb85.txt (a22774e0c4eca539) |\n| I18714e5           | 781c334a964336e24bb2f19d9dab8641a82b7370 | I18714e5/COMMIT_MSG-I18714e5.txt (31ba3846150545dc) |\n| I23f3790           | dc884808093cbbe1bf6f02a7e4fad5ab18833a14 | refused/COMMIT_MSG-I23f3790.txt (4d41f4310ce11913) |\n| ST7c3a851/cce6cbe9 | 07508ecddd474f1ad44e0a888079ede4dc67b5c6 | cce6cbe9/COMMIT_MSG-cce6cbe9.txt (bb206cefcb075e96) |\n| ST7c3a851/0c9eb20d | 44210f6ebeb7aa1dbf2817dbaf169cc7a4154b03 | 0c9eb20d/COMMIT_MSG-0c9eb20d.txt (c6c6e7de43a45805) |\n\nI218a062's first bank, 17e14fce on base 09e46762, is superseded by the line above (the same changed lines on the seal landing). I23f3790 is cc's own filing, on main at 37aa0466. Open: cce6's item 2 (your answer on its name), and the code side of 918e, whose 25 places are being read now. Each arm of each unit was probed off the Desk, red at its unit's base and green at its tip, as each report says.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

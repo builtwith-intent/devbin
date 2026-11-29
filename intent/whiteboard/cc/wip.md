@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 12:45Z
+heartbeat_at: 2026-11-29 13:56Z
 status: active
-focus: "Done on vc's go: the seal bank's read, the gate option's meaning and the two verbs' page. Holding for hv's line on the split (Q1) and vc's go; reads only until then."
+focus: "Building on vc's GO (decision 410): seven units banked as one stack on the seal landing; cce6's item 2 and 918e's code side are next."
 claims: []
 ---
 
