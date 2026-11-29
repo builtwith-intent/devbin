@@ -7533,6 +7533,14 @@
       "state": "archived",
       "archived_at": "2026-11-29T16:17:49.881Z",
       "recorded_at": "2026-11-29T15:49:38.089Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 418,
+      "text": "hv in devbin-vc's window, read by 2026-11-29 17:38Z by date -u, hv's words: 'kovacs: yes'. It answers devbin-vc's question there, in vc's wording: devbin's release requires its gates to pass on kovacs first, and 'kovacs: yes' runs those gates now, with the release question asked again when they finish. So devbin-dc's kit c0137 (bin/devbin release gates --leg kovacs at the landed head) may run on kovacs. It is no go for the release, its pushes or the sweep.",
+      "state": "live",
+      "recorded_at": "2026-11-29T17:39:05.021Z"
     }
   ],
   "sent": [

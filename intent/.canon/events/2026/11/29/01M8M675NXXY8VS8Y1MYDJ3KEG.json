@@ -1,0 +1,15 @@
+{
+  "id": "01M8M675NXXY8VS8Y1MYDJ3KEG",
+  "ts": "2026-11-29T17:39:05.021Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 17:38Z by date -u, hv's words: 'kovacs: yes'. It answers devbin-vc's question there, in vc's wording: devbin's release requires its gates to pass on kovacs first, and 'kovacs: yes' runs those gates now, with the release question asked again when they finish. So devbin-dc's kit c0137 (bin/devbin release gates --leg kovacs at the landed head) may run on kovacs. It is no go for the release, its pushes or the sweep."
+  }
+}
