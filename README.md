@@ -163,12 +163,13 @@ Always offered:
 
 `ci-state` reads CI's verdict on one commit through `gh`, in the release core's own words, so it is the query a release names as `release.ci.query`: `bin/devbin ci-state <sha>` prints `<verdict><TAB><detail>`, and `release.ci.workflow` and `release.ci.summary` say which workflow's runs count and whose verdict a run's is ([configuration](docs/configuration.md#release), `bin/devbin help ci-state`).
 
-Offered when the project declares the language. `test` and `clean` have an option for each language they serve, so each appears once the project declares any one of those:
+Offered when the project declares the language. `test`, `clean` and `deps` have an option for each language they serve, so each appears once the project declares any one of those:
 
 | Command     | Language                        | What it does                                                     |
 | ----------- | ------------------------------- | ---------------------------------------------------------------- |
 | `test`      | elixir, rust, swift, lua, shell | Run this project's test gates                                    |
 | `clean`     | elixir, rust, swift             | Remove build artefacts this project can regenerate               |
+| `deps`      | elixir, rust                    | Fetch the dependencies that the project's lock files name        |
 | `server`    | elixir                          | Development server                                               |
 | `iex`       | elixir                          | Interactive Elixir shell with the project loaded                 |
 | `cli`       | elixir                          | Run this project's own command-line interface                    |
