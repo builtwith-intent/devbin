@@ -1,0 +1,15 @@
+{
+  "id": "01M8KMENK9GWABWNHX5VF6R8EN",
+  "ts": "2026-11-29T12:28:36.329Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's words in ccusage-vc's window, read by ccusage-vc at 2026-11-29 12:23Z by date -u, relayed to devbin-vc and read by 12:28Z by date -u (Ccusage's hv decision 32): 'Ok, kill it in that case. It just isn't worth the effort. Please close this out as asked and answered: not building. Then close anything that can be closed and then let devbin-vc know when it's done.' ccusage-vc's report: Ccusage's review of the FleetLayer research on Claude Code accounts is closed as asked and answered, not building. Its thread ST232a3efb8f4d7f00 is cancelled with that reason, and nothing is open in Ccusage. Its four seats hold, and none is released. Ccusage's main is ahead of local, and that push is hv's. vc's reading: Ccusage's one item in devbin's next release stays the gate option on release gates (decisions 407 and 408), and devbin-vc tells ccusage-vc when that release is out."
+  }
+}

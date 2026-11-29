@@ -1,0 +1,16 @@
+{
+  "id": "01M8KN3Y9FDZC217ZJES8V1W7N",
+  "ts": "2026-11-29T12:40:13.359Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 12:40Z by date -u: devbin-vc holds control (decision 397). hv is at the Mac, so devbin-vc puts each new matter to hv, and the pen's rulings so far stand. The estate works from the part 'Next' of ~/Devel/scratch/estate-plan/PLAN.md (decisions 407 to 409). devbin's next release is the one release cycle for every devbin code change open now (decision 408). Nothing runs at the Desk. cybri-dc's chain for devbin's seal line (01M8KKBRDHHNPS24VEGHAZK8PM) ended NOT GREEN at 12:37:43Z: 38 of 38 planted defects went red and check all passed, but test all failed two tree scans (tests 0066 and 0079: the bank spells the - sentinel and a second sha check outside lib/helpers). The bank does not land. cybri-dc fixes it and makes a new ask, whose driver devbin-vc reads before the grant. devbin-cc and devbin-dc are up and read only until hv draws the line between them (decision 16). devbin-vc put three questions to hv after 12:30:43Z: the split (both seats agree with devbin-vc's merge by file), the shape of the new interfaces, and Homebrew's style gems on rhadamanth. Each act on kovacs or gyges, and each push but a board-only one, needs hv's word."
+  }
+}

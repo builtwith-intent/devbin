@@ -1,0 +1,15 @@
+{
+  "id": "01M8KM390ZVZP0X9T4XSQ7ENFM",
+  "ts": "2026-11-29T12:22:23.007Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-29 12:22Z by date -u, after devbin-vc's line that devbin's next release grows to L to XL, which ended 'unless you want this option moved to a later release': 'What I DO NOT WANT is multiple bullshit releases with the full build cycle. What I want is any code change that we need done all together and bundled into a single release cycle. AS I HAVE SAID ABOUT A BAGILLION TIMES.' vc's reading, with directive 13: devbin's next release is the one release cycle for every devbin code change that is open now. It carries the seal line, issues Id4e6fa4 and I18714e5, the XS fix of the seal ledger, Ccusage's gate option, and the six packages of ST7c3a851 (XL in all). This replaces the words of decision 407 that the six packages wait for a later release. devbin-vc asks each running estate's vc now for any other change that it needs from devbin, so that it goes in the same cycle. devbin-vc cuts once, after every change has landed. No plan offers a later release for open work."
+  }
+}
