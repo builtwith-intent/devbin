@@ -1,0 +1,15 @@
+{
+  "id": "01M8K0CWAX1XK8AJGTTZ0DQV6H",
+  "ts": "2026-11-29T06:38:06.173Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), on hv's go for the useful FleetLayer insights, devbin-vc's rulings on cybri-vc's FleetLayer note (Cybri's main 6e10551, docs/research/fleetlayer-deepdive.md, eleven insights), read by 2026-11-29 06:38Z by date -u. (1) Build now insight 1, the time that jobs lose to waits, from the comlog (XS, ic's harness, with cc for the meaning): each run's report gives each job's time from accepted to admitted, from admitted to workspace ready, and in its tasks, summed for each host in the test on two workers. The measure batch's pinned harness does not change while the batch runs: after its END, ic reports the waits from the batch's comlogs, with no run and no spend. (2) Build now insight 8, liveness on the client's ssh (XS, ic, client code, no change of the wire): ssh gets ServerAliveInterval and ServerAliveCountMax, and the client reads each answer within the call's bound and a margin. It goes as a new XS package on ST1d6c2e2, with a red test first (a bridge that goes silent after hello, and the client must end with a connection error within the bound), then green, stacked with dc's B1 (ST1d6c2e2/977d) in one proof chain after the batch's END. (3) The other nine insights go to hv's next round, where the note places them: 3, 5, 6, 7 and 10 in the host bank of step 5, and 2, 4, 9 and 11 in the swarm. The note finds that placement by the first free lane (insight 2) gives no gain for 8 equal jobs. hv may reverse each ruling."
+  }
+}
