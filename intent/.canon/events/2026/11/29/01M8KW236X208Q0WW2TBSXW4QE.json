@@ -1,0 +1,15 @@
+{
+  "id": "01M8KW236X208Q0WW2TBSXW4QE",
+  "ts": "2026-11-29T14:41:32.893Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 14:41Z by date -u, hv's words: 'ok, go with your (updated) recs.' It answers devbin-vc's two questions there, in their updated form, and the questions and options are vc's wording. (1) The kovacs probe of test 944 (issue Id4e6fa4) runs devbin-dc's no-network kit, t944-kovacs-nonet.sh (sha256 559d6a7e), with all five phases. It clones v0.1.36 from Homebrew's own download of devbin on kovacs and reaches no network, and phases Ah and P1h are the controls that show the cause. It needs kovacs-sysadm's new ACK and a new Desk ask, and it runs alone. (2) 918e, the dev, opt and brew contract against devbin's code: hv starts molt-vc, utilz-vc, intent-vc and gtools-vc for one read of the amendments, when devbin-vc says that the page is ready. Place 5 goes by code (S), so devbin's own publish counts only what it ships. Place 19 goes by amendment, with no install.restart key."
+  }
+}
