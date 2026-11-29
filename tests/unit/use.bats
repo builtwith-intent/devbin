@@ -729,6 +729,43 @@ aged() {
   assert_failure
 }
 
+@test "918eff02-4: doctor in devbin's checkout checks the opt install its switch names against that install's manifest, and names each edited file with the republish" {
+  # T3: doctor checks the body and names every file that drifted. devbin's opt
+  # and brew trees refuse doctor, so the row runs in devbin's checkout, and in
+  # no project, whose doctor checks its own vendored copy.
+  local proj
+  src="$(mkdevsrc)"
+  published "$src"
+  mkdir -p "${LINK%/*}"
+  ln -s "$PREFIX/bin/devbin" "$LINK"
+  PATH="$HOME/.local/bin:$PATH" run devbin_run "$src" doctor
+  assert_output_contains "devbin tree: the opt install at $PREFIX, "
+  refute_output_contains "devbin tree: the opt install at $PREFIX does not match its manifest"
+  printf '# edited in the install\n' >>"$PREFIX/bin/.devbin/lib/helpers"
+  PATH="$HOME/.local/bin:$PATH" run devbin_run "$src" doctor
+  assert_failure
+  assert_output_contains "FAIL  devbin tree: the opt install at $PREFIX does not match its manifest"
+  assert_output_contains "edited:  bin/.devbin/lib/helpers"
+  assert_output_contains "republish it: bin/devbin install --force in the devbin checkout"
+  proj="$(create_test_project demo)"
+  install_devbin "$proj"
+  PATH="$HOME/.local/bin:$PATH" run devbin_run "$proj" doctor
+  refute_output_contains "devbin tree:"
+}
+
+@test "918eff02-4: doctor in devbin's checkout checks the keg its switch rests at against the keg's manifest, and names a missing file with the reinstall" {
+  src="$(mkdevsrc)"
+  brew_keg --from "$src" --linked 0.1.0
+  PATH="$HOMEBREW_PREFIX/bin:$PATH" run devbin_run "$src" doctor
+  assert_output_contains "devbin tree: the brew install at $KEG, "
+  rm "$KEG/bin/.devbin/lib/builtins"
+  PATH="$HOMEBREW_PREFIX/bin:$PATH" run devbin_run "$src" doctor
+  assert_failure
+  assert_output_contains "FAIL  devbin tree: the brew install at $KEG does not match its manifest"
+  assert_output_contains "missing: bin/.devbin/lib/builtins"
+  assert_output_contains "reinstall it: brew reinstall devbin"
+}
+
 @test "a link that cannot be written fails use by name, and a link that names a directory is replaced, never written through" {
   src="$(mkdevsrc)"
   published "$src"
