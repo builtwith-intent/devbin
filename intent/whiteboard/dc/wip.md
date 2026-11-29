@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 15:07Z
+heartbeat_at: 2026-11-29 15:22Z
 status: active
-focus: "test 944 has landed; the gate option's unit run is going, then its handover; then the doc sync, the release note and the pre-cut and kovacs leg kits once every unit has landed; one run in flight, the gate option's"
+focus: "all three of dc's units have landed (the leg-start lock, test 944 and the gate option); next the doc sync for them, drafted in a scratch clone, then RELEASES/0.1.37.md and the pre-cut and kovacs leg kits once cc's units have landed; no run in flight"
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I2d204af, the gate option: committed and banked on the leg-start lock's bank; its unit run is going, and its handover follows a green END, to land with LAND_BASE_OFF_MAIN=1 (state in I2d204af/STATE.md in dc scratch). (edited)
+_(none)_
 
 ## TODO
 
