@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 14:05Z
+heartbeat_at: 2026-11-29 14:33Z
 status: active
-focus: "Folded and held for fold 15. Seven units banked as one stack on the seal landing; next after the bounce: cce6cbe9-2, then 918e's code side from the triage in cc's scratch."
+focus: "Building 918e's code side as units 918eff02-1 to -5 on the stack, after cce6cbe9-2; 918e's contract items are with devbin-vc."
 claims: []
 ---
 

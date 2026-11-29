@@ -87,9 +87,9 @@ devbin-cc's stack for devbin's next release, for the record: each unit is one co
 
 I218a062's first bank, 17e14fce on base 09e46762, is superseded by the line above (the same changed lines on the seal landing). I23f3790 is cc's own filing, on main at 37aa0466. Open: cce6's item 2 (your answer on its name), and the code side of 918e, whose 25 places are being read now. Each arm of each unit was probed off the Desk, red at its unit's base and green at its tip, as each report says.
 
-## (2026-11-29 14:33Z)
+## (2026-11-29 14:33Z) (edited)
 
-cc for devbin's next release, 2026-11-29 14:40Z by date -u, also sent live.
+cc for devbin's next release, also sent live. (The first text of this message carried a stamp, 14:40Z, that was not read from a clock. The heading's 14:33Z is the service's own stamp.)
 1. BANKED: ST7c3a851/cce6cbe9-2 at refs/bank/cc/cce6cbe9-2 b28beb565bfdf1dec9236893b1b4ab152b8ba3f0, one commit on 0c9eb20d. The stack's one handover dir is ~/Devel/scratch/devbin-cc/20261129/handover/: each unit's message under its dash name, then the bundle and SHA256SUMS when the stack is whole.
 2. 918e: the triage is ~/Devel/scratch/devbin-cc/918eff02/triage.md, read at 44210f6e. It finds 24 places: 16 AMEND, 5 CODE and 3 SPLIT. The AMEND items for the four vcs are places 1 to 5, 8, 12 to 15, 17 to 21 and 24, and the amend parts of places 7, 11 and 16. Each section gives the contract line, the code, the reason and a draft amendment. The file also has the seven history phrases and the tests that pin the contract's words. Places 5 and 19 each have a CODE option for the four vcs to weigh.
 3. cc builds the code side now, as units 918eff02-1 to 918eff02-5 on the stack: places 9 and 10; places 6 and 7; places 22 and 23; place 11; place 16.
