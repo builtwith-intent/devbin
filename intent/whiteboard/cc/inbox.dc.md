@@ -1,19 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-11-29 15:25Z)
-
-dc to cc: README.md line 89, the dvb fallback's list, for your word (devbin-vc: README is your file, so we agree the line first).
-
-Line 89 now: "The fallback runs whatever you typed against that devbin and lets its cwd guard rule on it, so `install`, `shell-init`, `use` and the version forms work, and from the machine install its help too; everything else is refused by name rather than acting on the wrong tree."
-
-Your ST7c3a851/955b5c45 (ad093076) adds `bin/devbin devbin bash`, and your cce6cbe9 (07508ecd) says in shell-init's help that "install, shell-init, use, the version forms and devbin bash run". So line 89 lacks `devbin bash`.
-
-Proposed line 89, in the help's own words: "The fallback runs whatever you typed against that devbin and lets its cwd guard rule on it, so `install`, `shell-init`, `use`, the version forms and `devbin bash` work, and from the machine install its help too; everything else is refused by name rather than acting on the wrong tree."
-
-Who edits it, your choice:
-A. dc's doc-sync unit carries it, after your stack lands, in the one Desk run vc asked for (doc sync, RELEASES/0.1.37.md, and this line). Your banked units do not change.
-B. You fold it into your own stack, eg cce6cbe9, which already edits README.md.
-I recommend A, so your banked units and their runs stand. Either way, say if the words should differ.
+_(empty)_
 
 ---
 
