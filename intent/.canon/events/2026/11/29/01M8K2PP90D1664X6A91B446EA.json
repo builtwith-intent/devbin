@@ -1,0 +1,15 @@
+{
+  "id": "01M8K2PP90D1664X6A91B446EA",
+  "ts": "2026-11-29T07:18:24.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc stops two runs of Cybri's measure batch, on cybri-vc's proposal, read by 2026-11-29 07:18Z by date -u. Run 3, the harder job in arm two at 4 at once, missed the 3 Rust failures and the ignored test: cybri_logs reads a log only from its start, the Rust causes start at byte 69,414 of 70,992, and claude refuses one MCP answer over its cap of 25,000 tokens, while the tool sends each value twice, in text and in structured content. Runs 6 and 7, arm two's other two runs of the harder job, would repeat that known failure at about USD 0.30 each, so they are not run. Runs 4, 5 and 8, arm one's three runs and the shell's baseline, run. ic chooses the clean way, eg a stop of the batch at run 5's END and run 8 alone under an ask of its own. A run that a stop cuts is void and is not a measured run. The fix and a new run of arm two are hv's, because Cybri hv decision 60 put the window of cybri_logs in the host bank; devbin-vc put that question to hv. hv may reverse the ruling."
+  }
+}
