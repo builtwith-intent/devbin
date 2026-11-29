@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I1d435f605d38ed5e",
+  "origin": "01M8MDFMZ5V1N3M748SD1BQFTD",
+  "realised": true,
+  "slug": "cache-bats-maps-the-os-name-to-the-platform-word",
+  "title": "cache.bats maps the OS name to the platform word itself, beside platform_word_of",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/unit/cache.bats:334-337 builds its expected key with `case \"$(uname -s)\" in Darwin) word=macos ;; Linux) word=linux ;;`. lib/helpers:3732 (`platform_word_of`) and 3744 (`platform_word`) hold that map, and lib/helpers calls it the one map from the OS name to the words.\n\n## One home\n\n`platform_word`. The arm builds its expected key from it.\n\n## Size\n\nXS. lib/helpers is devbin-cc's file; the arm is in tests/. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

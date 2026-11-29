@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFND0E0W593KMX9DXCSFH",
+  "ts": "2026-11-29T19:46:03.300Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie54e77fd8a267166"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Two test helpers resolve a gate's LATEST_<SUFFIX> pointer, and releasecut.bats does it inline 15 times"
+  }
+}

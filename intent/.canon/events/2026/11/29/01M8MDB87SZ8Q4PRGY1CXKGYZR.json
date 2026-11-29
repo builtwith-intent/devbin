@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB87SZ8Q4PRGY1CXKGYZR",
+  "ts": "2026-11-29T19:43:38.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I3d992c2493d748eb"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "A release dry-run arm checks a step named gates, which is no step, so a third of its loop checks nothing"
+  }
+}

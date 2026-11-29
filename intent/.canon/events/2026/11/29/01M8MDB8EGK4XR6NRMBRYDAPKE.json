@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB8EGK4XR6NRMBRYDAPKE",
+  "ts": "2026-11-29T19:43:38.964Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic8e1a7973590d1db"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The off-macOS arm names 6 of the 11 macos subcommands that the handler lists"
+  }
+}

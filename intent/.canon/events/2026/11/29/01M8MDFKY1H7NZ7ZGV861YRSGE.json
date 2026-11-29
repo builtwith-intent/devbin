@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFKY1H7NZ7ZGV861YRSGE",
+  "ts": "2026-11-29T19:46:01.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iad38f9d763bf74d7"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Four arms test whether /bin/bash is below devbin's floor with the literal 5, beside _DEVBIN_BASH_FLOOR"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB819XM7XYK8XN6W8D9WJ",
+  "ts": "2026-11-29T19:43:38.541Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I8e2d2a8b5dd4de5c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The planted-control scan arm is written three times, and two copies pass with an empty control"
+  }
+}

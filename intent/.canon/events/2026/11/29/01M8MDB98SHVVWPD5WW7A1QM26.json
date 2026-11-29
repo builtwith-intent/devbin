@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB98SHVVWPD5WW7A1QM26",
+  "ts": "2026-11-29T19:43:39.805Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Idd4877b92bc8c11d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The opt-in arm names 4 of the 7 opt-in commands in the catalog"
+  }
+}

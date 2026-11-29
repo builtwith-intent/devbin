@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFMB75GF08ZA25AB72M6B",
+  "ts": "2026-11-29T19:46:02.219Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "If9e77b56c618d6e5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The infra usage arm checks a hand list of verbs that omits init"
+  }
+}

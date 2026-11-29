@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFMRHD0FASVEYHPCYPRZZ",
+  "ts": "2026-11-29T19:46:02.645Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ic289a299f5df531d"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The fake tool that prints ran:<tool> args=<argv> from the front of PATH is defined in four test files"
+  }
+}

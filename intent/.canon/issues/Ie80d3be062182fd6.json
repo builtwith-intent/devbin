@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie80d3be062182fd6",
+  "origin": "01M8MDB8VPZ5F24VCNH959GQNB",
+  "realised": true,
+  "slug": "the-formula-publish-test-setup-is-written-in-two",
+  "title": "The formula-publish test setup is written in two files, and its brew stubs differ",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/unit/releasecut.bats:3221 (`publish_project`), 3248 (`publish_cut`) and 3341 (`brew_stub`), and tests/unit/releaseattach.bats:948-963, each copy the template as demo.rb, write the tap's insteadOf gitconfig, stub brew and set `GIT_SSH_COMMAND=false`. The `tap.gitconfig` printf is byte for byte the same (releasecut.bats:3242, releaseattach.bats:958). The brew stubs differ: on a refusal releasecut's prints `stub brew: $*` and releaseattach's exits with nothing.\n\n## One home\n\ntests/lib/release_fixtures.bash, beside `formula_tap`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

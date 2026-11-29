@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB9FDEW041X2V3P4QMMX7",
+  "ts": "2026-11-29T19:43:40.017Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I73678d97b30b97a7"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Two log_awk stand-ins in runlog.bats copy lib/helpers' log_awk body as their fall-through"
+  }
+}

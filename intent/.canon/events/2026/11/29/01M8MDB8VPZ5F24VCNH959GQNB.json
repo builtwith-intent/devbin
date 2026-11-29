@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDB8VPZ5F24VCNH959GQNB",
+  "ts": "2026-11-29T19:43:39.386Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie80d3be062182fd6"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The formula-publish test setup is written in two files, and its brew stubs differ"
+  }
+}

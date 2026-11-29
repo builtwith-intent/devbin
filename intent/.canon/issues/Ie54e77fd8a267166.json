@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ie54e77fd8a267166",
+  "origin": "01M8MDFND0E0W593KMX9DXCSFH",
+  "realised": true,
+  "slug": "two-test-helpers-resolve-a-gate-s-latest-suffix",
+  "title": "Two test helpers resolve a gate's LATEST_<SUFFIX> pointer, and releasecut.bats does it inline 15 times",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/lib/test_helper.bash:1129 (`seal_of`) resolves a gate's `LATEST_<SUFFIX>` pointer and says it is the one home, because more than one file needs it. tests/lib/release_fixtures.bash:592 (`release_seal`) is `readlink -f \"$1/tmp/release/LATEST_RELEASE.errors\"` and a `-f` check, which is `seal_of \"$1/tmp/release\" release`. tests/unit/releasecut.bats runs `readlink -f .../LATEST_*` inline 15 times. lib/runlog:323 holds the name.\n\n## One home\n\n`seal_of`, given the extension and a failure for a pointer that resolves to nothing. `release_seal` and the inline sites call it.\n\n## Size\n\nS. Medium confidence. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

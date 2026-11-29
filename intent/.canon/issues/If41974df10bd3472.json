@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "If41974df10bd3472",
+  "origin": "01M8MDB7TA3FGW9ZRC70E5FHV3",
+  "realised": true,
+  "slug": "the-edit-that-adds-a-built-in-under-commands-to",
+  "title": "The edit that adds a built-in under commands: to a release fixture's config is written eight times, each anchored on cut_project's text",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/lib/release_fixtures.bash:46 (`cut_project`) writes the release fixture's config. Eight sites then add a built-in under `commands:` with their own edit anchored on that heredoc's text: tests/unit/releasecut.bats:2701 (`legs_project`), 3230 (`publish_project`), 3453 (`cut_bins_project`), 3554 (`cut_app_project`), 4076 (`with_formula`) and 4317, tests/unit/releaseattach.bats:948 and tests/unit/releasestatus.bats:440. The `perl -0pi -e 's/\\ncommands:\\n  release:\\n    enabled: true\\n/...'` edit is byte for byte the same at four sites. A perl edit that matches nothing exits 0, so each site keeps its own grep guard, and `with_formula` has none.\n\n## One home\n\ntests/lib/release_fixtures.bash: `cut_project` takes the commands to enable, or one helper makes the edit and checks it once.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFMZ5V1N3M748SD1BQFTD",
+  "ts": "2026-11-29T19:46:02.857Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I1d435f605d38ed5e"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "cache.bats maps the OS name to the platform word itself, beside platform_word_of"
+  }
+}

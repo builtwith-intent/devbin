@@ -1,0 +1,14 @@
+{
+  "id": "01M8MDG5165BQ8M43VXP1VNHQ3",
+  "ts": "2026-11-29T19:46:19.304Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.edit",
+  "subject": {
+    "type": "issue",
+    "id": "Ic8fe2c290e677391"
+  },
+  "payload": {
+    "title": "Tests set a path to mode 000 by hand at 22 sites and in a second helper, lock, without make_unreadable's rule that CI fails rather than skips"
+  }
+}

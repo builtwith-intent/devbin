@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFN66QPSNAN1YYBWGH5HS",
+  "ts": "2026-11-29T19:46:03.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ibc1def1794dbe497"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The witness that nothing was written under a tree has three forms, and only one sees a new directory or link"
+  }
+}

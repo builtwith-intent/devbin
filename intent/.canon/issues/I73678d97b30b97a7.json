@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I73678d97b30b97a7",
+  "origin": "01M8MDB9FDEW041X2V3P4QMMX7",
+  "realised": true,
+  "slug": "two-log-awk-stand-ins-in-runlog-bats-copy-lib-he",
+  "title": "Two log_awk stand-ins in runlog.bats copy lib/helpers' log_awk body as their fall-through",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/unit/runlog.bats:886 and 1160 each define a `log_awk` stand-in that ends with `LC_ALL=C awk \"$@\" # log_awk's own body, lib/helpers` (891, 1166), a copy of lib/helpers:360 (`log_awk`). If lib/helpers changes its byte rule (issue 0231), the change does not reach the other counters these arms run.\n\n## One home\n\nlib/helpers. Each stand-in saves the real function, eg `eval \"$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')\"`, and calls it.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

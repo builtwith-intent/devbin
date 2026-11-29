@@ -1,0 +1,15 @@
+{
+  "id": "01M8MDFMHW4XXACJJSFSWFG1N7",
+  "ts": "2026-11-29T19:46:02.432Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I060f617febb5ce9c"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Running a command on a fresh pty through script(1) is written twice, with two tests for its BSD or util-linux form"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I6c9c2911b2a5c405",
+  "origin": "01M8MDB9299NZ91GC48MHM7GKB",
+  "realised": true,
+  "slug": "an-arm-builds-a-path-with-no-gh-from-a-hand-list",
+  "title": "An arm builds a PATH with no gh from a hand list of 34 tools, beside path_without",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/unit/releasestatus.bats:681 (\"without gh the release object is UNREADABLE\") links 34 named tools into a directory and runs with it as PATH. tests/lib/test_helper.bash:1517 (`path_without`) makes such a PATH, and tests/unit/ci-state.bats:388 calls `path_without gh`. The hand list restates which tools the code runs and leaves out tools the release libraries call (eg sleep, comm, paste), so the run can fail for another reason and still print \"gh\".\n\n## One home\n\n`path_without gh`.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}

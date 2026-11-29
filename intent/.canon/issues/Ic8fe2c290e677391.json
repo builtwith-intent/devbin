@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ic8fe2c290e677391",
+  "origin": "01M8MDB7K5Y6PNVB4CHNGFJJ39",
+  "realised": true,
+  "slug": "tests-set-a-path-to-mode-000-by-hand-at-22-sites",
+  "title": "Tests set a path to mode 000 by hand at 22 sites and in a second helper, lock, without make_unreadable's rule that CI fails rather than skips",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-29",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is in two places\n\ntests/lib/test_helper.bash:527 (`make_unreadable`) sets a file to mode 000 and, where it stays readable, fails under CI rather than skip (`[[ -z \"${CI:-}\" ]] || fail \"this CI runner reads a mode-000 file ...\"`). Ten sites do the same by hand, with `if [ -r \"$m\" ]; then chmod 644 \"$m\"; skip ...` and no CI check: tests/unit/machinepointer.bats:510, tests/unit/releasecore.bats:997 and 1372, tests/unit/targetdir.bats:303, 375 (`hole_arm`), 706, 884 and 1067, tests/unit/scaffold.bats:146, tests/unit/shell-gate-critic.bats:236 and tests/unit/version.bats:1621. Four of them are files, the helper's own case. Across tests/, 75 `chmod 000` lines are in 26 files, and 7 files call `make_unreadable`.\n\nA second helper, `lock` (tests/lib/test_helper.bash:908), sets a path to mode 000 and only skips, with no CI rule. It replaced fullcycle.bats's inline copies (issue 0131), and fullcycle.bats:544-547 is still one. More inline copies: tests/unit/buildfmt.bats:694, 889 and 943, helpers.bats:1659, infra.bats:408, infra-profile.bats:567, autotests.bats:84, clean.bats:1488 and harness.bats:67, and, by uid, doctor.bats:344 and install.bats:107. tests/unit/targetdir.bats:373 (`hole_arm`) is `lock`'s body.\n\n## One home\n\n`make_unreadable`, made to restore u+rwx on a directory too. `lock` and each site call it.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+}
