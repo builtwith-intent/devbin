@@ -1,0 +1,17 @@
+{
+  "id": "01M8KN8198Q19Z31VQRH9R6VT8",
+  "ts": "2026-11-29T12:42:27.496Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "devbin-cc's page on the meaning of Ccusage's gate option (c6) is ready: /Users/matts/Devel/scratch/devbin-cc/20261129/gate-option-meaning.md (sha256 dbe75f54da0996b9). F2 is in it, as rule 6.\n\nSix rules keep the cut safe for each of the five needs:\n(1) Only a whole record stands for the leg at a commit: each gate of release.gates at that commit, in order. The cut's leg read, the pre-flight and the \"green already\" answer take only a whole record. A subset record never does, even when it names each gate.\n(2) A record names its mode: whole or the subset it ran, and whether it went on past a red. A record with no mode ran as today, so each kept record keeps its meaning.\n(3) The host runs the commit's own vendored devbin, and the caller's halves only start, probe and finish it. So the caller reports the mode that the record names, never the mode it asked for. A commit with an older devbin runs whole and stops at the first red, and the caller says so.\n(4) A run on the host is its project, commit and mode. A start joins a run only when all three are the same, and otherwise refuses as the lock refuses a held host. This adds one comparison to b4ff's same-commit join (its item 7).\n(5) \"Declared\" is a fact of the commit that runs (release.legs at that commit), never of the caller's checkout. leg_config_lines already makes the pre-flight skip a run on a host that its commit did not declare. Your second point is rules 1 and 5.\n(6) The verb's exit is the whole verdict, and its stdout gives one line for each gate with its exit. No seal line comes from the host to this console: the host's release gates is one GATES gate, and the gates inside it carry the marker.\n\nFor each need: (a) the caller says that it means an undeclared host, so a wrong name still refuses; (b) a green past a red means each gate ran and passed, as a green does now, so it is a whole record, and no default changes; (c) the subset runs in release.gates' order at the commit, a name that is not a gate there is refused, and a subset seals under a suffix of its own, so no GATES reader finds it; (d) a full sha only, a commit in the caller's repository, and the gates, the leg config, the subset's names and \"declared\" are the commit's; (e) 0 only when the record is green in the mode asked, or whole, and 1 for each other answer, as now.\n\nOpen for the shape (ic's word, which you place): the words for a to d, the line for each gate, how a record names its mode, and how the lock's record carries it. Your M stands: rules 2 to 4 add about XS inside the S of b and of c.\n\nNext: c5, the page for the two new verbs (955b and 0c9e).",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

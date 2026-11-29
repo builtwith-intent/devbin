@@ -1,0 +1,17 @@
+{
+  "id": "01M8KMT00RB8Y3YGWCNZ71BWGX",
+  "ts": "2026-11-29T12:34:47.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "devbin-cc's read of the seal bank (49ce324e0b98): no defect blocks the landing, and no code change is needed before it lands. One reading rule is missing from the help (F1). Full page: /Users/matts/Devel/scratch/devbin-cc/20261129/seal-meaning-read.md\n\nF1, the reading rule (doc, XS; it does not block the landing). lib/pages/test.md says how to find the lines, not how a run's verdict follows from them. A line is one gate's verdict, and devbin's exit is the verb's. Each one alone can miss a red:\n- Exit 1, and each line says green: `<cmd> all` with a failed option that has no `log:` (it runs bare, with no seal and no line), or `all`'s refusal of its own count (the partition gap).\n- Exit 0, and a line says refused: a single gate whose seal does not back its return code. print_run_verdict \"changes no exit status\", so `bin/devbin test <opt>` exits 0 there.\nFix: one paragraph in \"The seal line\". A run is green only when devbin exits 0 and each seal line it printed says green. A reader takes a verdict that it does not know as not green. A line that it cannot parse, or of a version that it does not know, is not green. With no line (no sealed gate ran, or an older devbin), the exit is the whole verdict. It can go in the release's doc sync, or as an XS doc commit on the bank. Cybri's host bank takes the same rule.\n\nF2 (no change): `release gates`, `release`, `fullcycle` and `dormancy` are each one gate over other gates (generic grammar). Each prints one line with counts null, and the inner gates' lines are only in their own .out files. So the seal line does not give \"each gate to its own verdict\" for Ccusage's need. The gate option's meaning page takes it.\n\nF3 (minor doc, with F1): exit null marks a run that a signal ended, and its counts are of what ran before the signal.\n\nF4 (for cybri-cc's threat model, no devbin change): the line is the project's own report. The gate's tool writes to the same stdout, so a line with the prefix can come from the tool, eg a test that prints one, or a devbin under env -i. A host takes a green line as the project's word and as nothing more.\n\nSound, each checked in the bank: the counts and the promotion read one awk program, and the old integer output does not change, so no verdict moves; a gate's label falls back to its suffix, so DEVBIN_GATE_PARENT is never empty; the commit pattern takes each form git_head_identity prints; the tag is plain `devbin| ` on stdout; the bound's 473 bytes agrees with my count; cargo ignored, measured and filtered out are in no field, and a bats skip is skipped (vc decision 404); the chain runs test all and check all at the tip, so it covers each arm that reads a gate's whole output.\n\nRecommendation: land the bank as it is after the chain's END. Put F1 and F3 in this release as an XS doc change. Send F1 and F4 to cybri-vc for cybri-cc's host bank.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

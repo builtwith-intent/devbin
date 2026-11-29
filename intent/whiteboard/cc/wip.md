@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: aac57139-5f67-4527-800f-d0af7dd2390d
-heartbeat_at: 2026-11-27 14:43Z
-status: paused
-focus: "Released for the shut-down after devbin 0.1.36. No claim, slot or worktree; nothing of cc's is pushed."
+session_id: a3089959-d820-414a-800d-779942f35cb8
+heartbeat_at: 2026-11-29 12:45Z
+status: active
+focus: "Done on vc's go: the seal bank's read, the gate option's meaning and the two verbs' page. Holding for hv's line on the split (Q1) and vc's go; reads only until then."
 claims: []
 ---
 
