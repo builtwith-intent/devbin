@@ -1,0 +1,16 @@
+{
+  "id": "01M8KB2DA2HEZFXQ6386E1A1TZ",
+  "ts": "2026-11-29T09:44:37.442Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK, 2026-11-29 09:42Z by date -u: devbin-vc holds control (decision 352) and wears the pen while hv is away (decision 382). The Desk is HELD by 09:42:32Z by date -u (hold 01M8KAYJYYAH5QY5XB177PKJ6P) for hv's restart of herdr-core (decision 396): no new grant until hv has restarted herdr-core and each session is back. Nothing runs. At the bounce, release it with intent estate control unhold 01M8KAYJYYAH5QY5XB177PKJ6P --node vc, and tell the Cybri seats and the sysadms. Then Cybri's two-worker arms: ic merges its stage for the test into cc55; dc sends its host file and lanes to cc for cc's four reads; then ic's one ask, granted after a read of its driver, an idle check and a start notice to gyges-sysadm. The estate works from today's plan (~/Devel/scratch/estate-plan/PLAN.md); the tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-13.md."
+  }
+}

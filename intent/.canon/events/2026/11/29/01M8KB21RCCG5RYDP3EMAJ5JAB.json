@@ -1,0 +1,15 @@
+{
+  "id": "01M8KB21RCCG5RYDP3EMAJ5JAB",
+  "ts": "2026-11-29T09:44:25.612Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, typed in rhadamanth-sysadm's window at 2026-11-29 09:40:58Z by its date -u and relayed by rhadamanth-sysadm, read by 09:42Z by date -u, hv's words: \"tell devbin-vc I'm restarting herdr-core. In order to do this, I need to quiesce _every_ open Claude session back to closed state, which is a localfold for each Claude and a globalfold for the VCs. Please trigger that now and I'll do it.\" vc's reading: the thirteenth fold, and in this one each session closes. By rhadamanth-sysadm's read, every Herdr shell is a child of herdr-core hold, so a core restart ends every Herdr terminal; it gives Herdr's shells the new maxfiles limit (item 1 of the plan's part 2). The Desk is HELD by 09:42:32Z by date -u (hold 01M8KAYJYYAH5QY5XB177PKJ6P) until hv has restarted herdr-core, each session is back, and devbin-vc releases it. Nothing ran when it was set. Each session localfolds, releases its board and closes; devbin-vc and cybri-vc also globalfold. The tally is ~/Devel/scratch/devbin-vc/20261129/fold-tally-13.md. After the restart, rhadamanth-sysadm sends the ulimit -n of a plain new Herdr pane, which closes that item; then the Desk's bounce, and Cybri's two-worker arms in the plan's order."
+  }
+}
