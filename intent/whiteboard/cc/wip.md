@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 20:08Z
-status: active
-focus: "Day-end review: 77 issues filed; my doc unit is rebased onto dc's landed unit and asked of the Desk, and starts on vc's go."
+heartbeat_at: 2026-11-29 20:32Z
+status: paused
+focus: "Wrapped for the day: the day-end review is done and my doc unit landed. Next session starts with a pickup."
 claims: []
 ---
 
