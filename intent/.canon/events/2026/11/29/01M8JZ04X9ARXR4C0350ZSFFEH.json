@@ -1,0 +1,15 @@
+{
+  "id": "01M8JZ04X9ARXR4C0350ZSFFEH",
+  "ts": "2026-11-29T06:13:40.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Under the pen (vc decision 382), devbin-vc's rulings on cc's open choices for Cybri's test on two workers (cybri-cc's scratch, 20261129/two-workers/choices.md, sha256 574aba523518247c), read by 2026-11-29 06:13Z by date -u. hv's workload stands: W1 at 8 revisions (Cybri hv decision 58). (1) Two arms, three runs of each: a shell on rhadamanth, and cybri's tools on rhadamanth and gyges. (2) The statements name the split by revision id: 6 on rhadamanth and 2 on gyges, or 7 and 1 if the bring-up's proof job on gyges takes more than 1.5 times a rhadamanth job of the answer run, as cc gives it from the two measured times before the arms run. (3) USD 2 a run, and the test stops at USD 5 in all; a run that its cap cuts is void. (4) The policy values are cc's: 8 x 3 on rhadamanth and 4 x 4 on gyges. (5) No second build: W1's answer run, the measure batch, gyges's copy and arm two take B2's binaries, by their sha256s from B2's END. (6) On rhadamanth, the measure batch and W1's answer run never run at the same time; if both asks are ready, the measure batch goes first. (7) One submit for several revisions, the one lever for the session's wall time by cc's model, stays for hv: hv's ruling three of Cybri hv decision 60 put the short form of a work later. Each result is reported as measured, with a gain or with none. hv may reverse each ruling."
+  }
+}
