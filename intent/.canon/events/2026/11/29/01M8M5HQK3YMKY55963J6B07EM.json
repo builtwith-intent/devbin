@@ -1,0 +1,15 @@
+{
+  "id": "01M8M5HQK3YMKY55963J6B07EM",
+  "ts": "2026-11-29T17:27:22.467Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the 0.1.37 cut: close Id4e6fa4 and I2d204af and mark ST7c3a851/b4ffc553 done as released; file one XS issue for the five shellcheck findings that pc0137 read in tests/unit/runlog.bats (from Ia5810c1)."
+  }
+}

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 16:44Z
+heartbeat_at: 2026-11-29 17:27Z
 status: active
-focus: "doc unit and 0.1.37 note sent to devbin-cc for its stack; holding for the landing, then pc0137 and c0137; no slot, no run"
+focus: "pc0137 done: bsd green, the lint notes do not block; c0137 holds for hv's yes, relayed by devbin-vc; then after the cut dc's close-outs"
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- After devbin-cc's run ends: dc's tools/scan-added.sh applies neutral.bats's commit-citation rule too, which it never read.
+- After the 0.1.37 cut: close Id4e6fa4 and I2d204af and mark ST7c3a851/b4ffc553 done as released; file one XS issue for the five shellcheck findings that pc0137 read in tests/unit/runlog.bats (from Ia5810c1).
 
 ## Holds
 
-- Hold until devbin-cc's stack, with dc's doc unit and RELEASES/0.1.37.md on it (bank refs/bank/dc/b4ff-2), has landed on main: then the pre-cut pc0137, then the kovacs leg c0137 (kits prepared in dc scratch; kovacs-sysadm has ACKed c0137's notice). (edited)
+- Hold c0137 until devbin-vc relays hv's yes for the kovacs leg: then the Desk ask, the landed head to kovacs-sysadm (with its ACK read again after its compact) with START, and run-c0137.sh at that head.
 
 ## Watch-outs
 
