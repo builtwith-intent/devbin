@@ -1,0 +1,15 @@
+{
+  "id": "01M8KPQS1C3JXHH278HZBACHC6",
+  "ts": "2026-11-29T13:08:31.916Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST7c3a851/b4ffc553, the leg-start lock: building in its own worktree off main, on devbin-vc GO of 13:04Z by date -u (vc decision 410)."
+  }
+}

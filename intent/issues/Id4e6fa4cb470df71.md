@@ -20,6 +20,10 @@ Before it checks the files, `brew style` runs bundler, and bundler installs Home
 
 Another estate's step 2 proof ran devbin's `release gates` on kovacs at 2a8c48c6 on 2026-11-28, from 11:31Z to 11:50Z by date -u. The job ended with 3,315 planned, 3,214 ok, 1 not ok (test 944) and 100 skipped. That estate keeps the 71 lines of the failure. Devbin's own kovacs leg passed this test at 2a8c48c6 on 2026-11-27, before kovacs's Homebrew moved. No devbin commit after 2a8c48c6 changes the render or the test, so devbin's own leg on kovacs is expected to fail test 944 now.
 
+On kovacs, each `Lint/DuplicateMethods` offense names the installed tap's own file, `/home/linuxbrew/.linuxbrew/Homebrew/Library/Taps/matthewsinclair/homebrew-devbin/Formula/devbin.rb`, beside the rendered one. Bundler installed rubocop 1.92.3 and rubocop-ast 1.53.0 in the same test, in place of 1.92.2 and 1.51.0.
+
+On rhadamanth, the test all of a seal-line chain on 2026-11-29 did the same install: `/opt/homebrew/Library/Homebrew/vendor/bundle` holds rubocop 1.92.3 and rubocop-ast 1.53.0 from 12:27:23Z by date -u, and 1.92.2 and 1.51.0 are gone. So a test reached the network and wrote in Homebrew's install on rhadamanth too. Test 944 passed in that run (`ok 944`), so the offenses on kovacs are not rubocop 1.92.3's alone. What differs between the two hosts is not yet known.
+
 ## What it costs
 
 A release's kovacs leg fails on this test until it is fixed. A run on a host whose Homebrew gems are behind its lock reaches the network and changes Homebrew's vendor bundle.

@@ -1,0 +1,15 @@
+{
+  "id": "01M8KPQS7Z9H2Z3NTAF5N427EC",
+  "ts": "2026-11-29T13:08:32.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Id4e6fa4, test 944: probes P1 and P2 on rhadamanth, each in a light slot, then the fix; the cause of the kovacs red is not yet known, since rhadamanth passed 944 under rubocop 1.92.3."
+  }
+}

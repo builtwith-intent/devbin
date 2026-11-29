@@ -1,0 +1,15 @@
+{
+  "id": "01M8KPQSEFASB7SK4Q6F7H9MAH",
+  "ts": "2026-11-29T13:08:32.335Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I2d204af, the gate option: build on the lock, by dc shape page as hv took it (vc decision 410)."
+  }
+}

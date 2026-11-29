@@ -1,0 +1,15 @@
+{
+  "id": "01M8KN26VWJXSA731DSXDWSGHW",
+  "ts": "2026-11-29T12:39:16.604Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Hold: dc builds nothing (the leg-start lock, the gate option I2d204af, Id4e6fa4) until hv draws the line between cc and dc, which devbin-vc put to hv at 12:30Z by date -u. Released when devbin-vc relays hv answer."
+  }
+}

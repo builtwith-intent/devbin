@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-29 12:20Z
+heartbeat_at: 2026-11-29 12:39Z
 status: active
-focus: "on vc's word: 0.1.36's pre-cut pc0136 and kovacs leg c0136 both ended green, with the dry run clean; canon is vc's for the cut; dc holds no slot or run"
+focus: "holds every build until hv draws the line between cc and dc; I218a062 and I2d204af filed; Id4e6fa4 designed, not built; no slot, no run"
 claims: []
 ---
 
@@ -13,11 +13,13 @@ claims: []
 
 ## DOING
 
-_(none)_
+- ST7c3a851/b4ffc553, the leg-start lock: building in its own worktree off main, on devbin-vc GO of 13:04Z by date -u (vc decision 410).
+- Id4e6fa4, test 944: probes P1 and P2 on rhadamanth, each in a light slot, then the fix; the cause of the kovacs red is not yet known, since rhadamanth passed 944 under rubocop 1.92.3.
 
 ## TODO
 
-_(none)_
+- I2d204af, the gate option: build on the lock, by dc shape page as hv took it (vc decision 410).
+- The doc sync, RELEASES/0.1.37.md, the pre-cut kit and the kovacs leg kit, once every unit has landed.
 
 ## Holds
 
