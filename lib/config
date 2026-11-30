@@ -1457,15 +1457,15 @@ _cfg_release_value_problem() {
       printf 'must be true or false'
       ;;
     ci.wait | object_wait | assets.wait)
-      [[ "$v" =~ ^[0-9]+[smh]$ ]] && return 1
-      printf 'must be a whole number of s, m or h, eg 20m'
+      release_seconds "$v" >/dev/null 2>&1 && return 1
+      printf 'must be %s, eg 20m' "$_DEVBIN_DURATION_FORM"
       ;;
     gate_cache.max)
       # The size the gates' cache is held to before each run (issue 0361), on
       # this machine and on each leg's host: a size of none would empty it at
       # every run, so it is refused.
-      [[ "$v" =~ ^[1-9][0-9]*[MG]$ ]] && return 1
-      printf 'must be a whole number of M or G above 0, eg 12G'
+      release_kib "$v" >/dev/null 2>&1 && return 1
+      printf 'must be %s, eg 12G' "$_DEVBIN_SIZE_FORM"
       ;;
     preflight.*)
       # A PRE-FLIGHT COMMAND NEVER RUNS release (issue 0327): a cut runs each one
@@ -2063,7 +2063,8 @@ cfg_validate() {
   local k v why _cv_f _cv_list rc=0
   local -a _cv_needs=(is_true_word is_false_word is_platform_word is_cache_tool has_words
     cargo_root_problem cache_path_problem relative_path_problem cache_paths_overlap
-    is_artefact_name is_host_alias is_core_verb notes_kind_why notes_run_why) _cv_missing=()
+    is_artefact_name is_host_alias is_core_verb notes_kind_why notes_run_why
+    release_seconds release_kib) _cv_missing=()
   for _cv_f in "${_cv_needs[@]}"; do
     declare -F "$_cv_f" >/dev/null || _cv_missing+=("$_cv_f")
   done

@@ -69,7 +69,6 @@
 #   release_sums_agree <assets> <sums>           SHA256SUMS against the object's other assets and their digests
 #   release_read_assets <repo> <tag>             the object row's assets half: what the attach's last write says
 #   release_workflow_writers <file>              every release-writing step one workflow carries
-#   release_seconds <duration>                   a declared wait (ci.wait, object_wait, assets.wait), in seconds
 #   release_group_start <out> <err> <group> <cmd>...
 #                                                a run started in a process group of its own
 #   release_group_kill <group> [<signal>]        that run's whole group signalled
@@ -2215,39 +2214,6 @@ release_workflow_writers() {
     }
     END { if (cont) check(buf, start) }
   ' "$1"
-}
-
-# release_seconds <duration> -- a declared wait (`ci.wait`, `object_wait`,
-# `assets.wait`) in seconds. The config validator admits a whole number of s, m or h and nothing
-# else, so anything else here is a caller's mistake, refused naming it.
-release_seconds() {
-  local n
-  if [[ ! "$1" =~ ^([0-9]+)([smh])$ ]]; then
-    printf 'release: "%s" is not a duration (a whole number of s, m or h)\n' "$1" >&2
-    return 1
-  fi
-  n=$((10#${BASH_REMATCH[1]}))
-  case "${BASH_REMATCH[2]}" in
-    s) printf '%s\n' "$n" ;;
-    m) printf '%s\n' "$((n * 60))" ;;
-    h) printf '%s\n' "$((n * 3600))" ;;
-  esac
-}
-
-# release_kib <size> -- a declared size (`gate_cache.max`) in KiB. The config
-# validator admits a whole number of M or G above 0 and nothing else, so
-# anything else here is a caller's mistake, refused naming it.
-release_kib() {
-  local n
-  if [[ ! "$1" =~ ^([1-9][0-9]*)([MG])$ ]]; then
-    printf 'release: "%s" is not a size (a whole number of M or G above 0)\n' "$1" >&2
-    return 1
-  fi
-  n="${BASH_REMATCH[1]}"
-  case "${BASH_REMATCH[2]}" in
-    M) printf '%s\n' "$((n * 1024))" ;;
-    G) printf '%s\n' "$((n * 1024 * 1024))" ;;
-  esac
 }
 
 # release_group_start <out> <err> <group> <cmd>... -- <cmd> started in the

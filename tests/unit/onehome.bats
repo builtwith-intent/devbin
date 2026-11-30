@@ -287,3 +287,18 @@ $out"
   assert_one_home lib/helpers:notes_kind_why 'changelog \| releases \| command\)|changelog, releases or command'
   assert_one_home lib/helpers:notes_run_why 'under notes\.kind: command'
 }
+
+# bats test_tags=treescan
+@test "Ice78f11: the forms of a declared wait and a declared size are tested in release_seconds and release_kib, and worded in lib/helpers, alone" {
+  assert_one_home lib/helpers:release_seconds '\[smh\]'
+  assert_one_home lib/helpers:release_kib '\[MG\]'
+  local out rc=0
+  out="$(outside_home lib/helpers 'whole number of (s, m or h|M or G)')" || rc=$?
+  [ "$rc" -eq 0 ] || fail "the scan did not read the whole tree, or lib/helpers holds no match (status $rc):
+$out"
+  # The reference configuration tells its reader each key's form, in prose,
+  # so a line of lib/config.reference.yaml is no copy.
+  out="$(LC_ALL=C awk 'NF && !/^lib\/config\.reference\.yaml:/' <<<"$out")"
+  [ -z "$out" ] || fail "worded outside lib/helpers:
+$out"
+}

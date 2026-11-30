@@ -729,7 +729,7 @@ gates_cache_bound_kib() {
     return 1
   fi
   if ! release_kib "$v" 2>/dev/null; then
-    printf 'release.gate_cache.max is not a size (a whole number of M or G above 0): %s\n' "$v"
+    printf 'release.gate_cache.max is not a size (%s): %s\n' "$_DEVBIN_SIZE_FORM" "$v"
     return 1
   fi
 }
@@ -1078,7 +1078,7 @@ gates_leg_verb() {
   base="$(release_previous_tag "$tpl" "")" ||
     die "release gates --leg: the tags cannot be read, so the newest release's tag cannot be sent to $host"
   secs="$(release_seconds "$(cfg_release_get ci.wait)")" ||
-    die "release gates --leg: release.ci.wait is not a duration (a whole number of s, m or h), so the run has no deadline to wait to"
+    die "release gates --leg: release.ci.wait is not a duration ($_DEVBIN_DURATION_FORM), so the run has no deadline to wait to"
   kib="$(gates_cache_bound_kib)" || die "release gates --leg: $kib"
   dir="$(release_leg_dir "$PROJECT_ROOT" "$host")"
   # A green record of every gate stands for any part of them, and for a run
@@ -2244,7 +2244,7 @@ legs_step() {
   # ci.wait bounds every leg but the local gates, which run to their end.
   if [ "${LEGS[*]}" != local ]; then
     ci_secs="$(release_seconds "$(cfg_release_get ci.wait)")" ||
-      cut_fail legs "release.ci.wait is not a duration (a whole number of s, m or h), so the loop has no deadline to wait to"
+      cut_fail legs "release.ci.wait is not a duration ($_DEVBIN_DURATION_FORM), so the loop has no deadline to wait to"
   fi
   if [ "$dry_run" = 1 ]; then
     # Read as a cut reads them at their start (_leg_at_start), each answer
