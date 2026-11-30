@@ -73,6 +73,13 @@ ${out:-nothing}" ;;
 }
 
 # bats test_tags=treescan
+@test "I8a36ebc: a cut's background leg is tracked, read once ended, and stopped by the leg tracker in lib/release.steps alone" {
+  assert_one_home lib/release.steps:release_track_running 'release_job_running "'
+  assert_one_home lib/release.steps:release_track_stop 'release_run_stop [_[:alnum:]]'
+  assert_one_home lib/release.steps:release_track_ended 'ended \(exit %s\) at %s, and the newest record of it reads'
+}
+
+# bats test_tags=treescan
 @test "I3886dc4: a path below a root is checked in relative_path_problem alone, so notes.run and ci-state --fires write no rule of their own" {
   # The empty-segment arm of the rule, as a case pattern beside its others.
   assert_one_home lib/helpers:relative_path_problem '[|] \*//\*'

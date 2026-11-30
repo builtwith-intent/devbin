@@ -78,6 +78,15 @@
 #   release_run_stop <running> <pid> <group> <seconds> <unwritten>
 #                                                that run stopped, its whole group, for its caller to reap
 #   release_stopped_status <status>              whether a reaped status is a stop's TERM or KILL
+#   release_track_start <leg> <what> <scratch> <cmd>...
+#                                                a cut's background leg started, tracked by its name
+#   release_track_running <leg>                    whether that leg's run is a running job of this shell
+#   release_track_reap <leg>                       that leg's run reaped once it has ended
+#   release_track_ended <leg> <name> <sha> <verdict> [<tail>]
+#                                                that leg's line once its run has ended
+#   release_track_out <leg>                        the file that leg's run writes its output to
+#   release_track_last_line <leg>                  the last line of that leg's output
+#   release_track_stop <leg> <seconds>             that leg's run stopped, its whole group, and reaped
 #   release_run_bounded <seconds> <out> <err> <cmd>...
 #                                                a call killed at a deadline, 124 when it was
 #   release_bound <name> <value>                 a bound's override; the default unless a whole number
@@ -2470,6 +2479,121 @@ release_run_stop() {
 # that ended on its own between a read and the stop keeps its own.
 release_stopped_status() {
   [ "$1" -eq $((128 + $(kill -l TERM))) ] || [ "$1" -eq $((128 + $(kill -l KILL))) ]
+}
+
+# THE LEG TRACKER (issue I8a36ebc): the one copy of a cut's background leg,
+# for the local gates and the macOS stage alike, keyed by the leg's name. A
+# start runs the leg's command in a process group of its own
+# (release_group_start), a job of the cut's shell, its output, its group's id
+# and the job table's file in the cut's scratch, so start, reap and stop run in
+# that shell, never in a command substitution. While the job runs the leg is
+# pending, whatever its record says; once it has ended and been reaped, its own
+# status decides and the record gives the detail (release_track_ended). Whether
+# it runs is asked of the job table (release_job_running), never of its pid or
+# group, which another process can hold once the job has ended, so a stop after
+# its end signals nothing.
+#
+# Per leg: its words in messages, its job's pid (let go once reaped), its
+# output, its group's id file, its job table, its state (running, then ended),
+# and its reaped status. Empty until a start starts a run.
+declare -gA RELEASE_TRACK_WHAT=() RELEASE_TRACK_PID=() RELEASE_TRACK_OUT=() RELEASE_TRACK_GROUP=()
+declare -gA RELEASE_TRACK_TABLE=() RELEASE_TRACK_STATE=() RELEASE_TRACK_RC=()
+
+# release_track_start <leg> <what> <scratch> <cmd>... -- <cmd> started as <leg>'s
+# run, <what> its words in messages, its files in <scratch>. Run in the cut's
+# own shell.
+release_track_start() {
+  local leg="$1"
+  RELEASE_TRACK_WHAT[$leg]="$2" RELEASE_TRACK_OUT[$leg]="$3/leg.$leg.out"
+  RELEASE_TRACK_GROUP[$leg]="$3/leg.$leg.group" RELEASE_TRACK_TABLE[$leg]="$3/leg.$leg.jobs"
+  shift 3
+  release_group_start "${RELEASE_TRACK_OUT[$leg]}" "" "${RELEASE_TRACK_GROUP[$leg]}" "$@"
+  RELEASE_TRACK_PID[$leg]=$! RELEASE_TRACK_STATE[$leg]=running
+}
+
+# release_track_running <leg> -- 0 while <leg>'s run is a running job of this
+# shell, 1 when it is not or none was started, 3 when the job table could not
+# be written to be read, said once (release_job_running).
+release_track_running() {
+  release_job_running "${RELEASE_TRACK_PID[$1]:-}" "${RELEASE_TRACK_TABLE[$1]:-}" "${RELEASE_TRACK_WHAT[$1]:-}"
+}
+
+# release_track_reap <leg> -- <leg>'s run, once it no longer runs, reaped in this
+# shell (_release_track_wait). Nothing while it runs, or when none was started.
+# The cut's loop reaps it before it reads the leg, since the read runs in a
+# command substitution, which cannot wait for a job of the cut's.
+release_track_reap() {
+  if [ "${RELEASE_TRACK_STATE[$1]:-}" = running ] && ! release_track_running "$1"; then
+    _release_track_wait "$1"
+  fi
+}
+
+# _release_track_wait <leg> -- wait for <leg>'s run and keep its status, its
+# state ended, and its pid let go, so nothing later asks after or signals a
+# number another process may hold by then.
+_release_track_wait() {
+  local rc=0
+  wait "${RELEASE_TRACK_PID[$1]}" || rc=$?
+  RELEASE_TRACK_RC[$1]="$rc" RELEASE_TRACK_PID[$1]="" RELEASE_TRACK_STATE[$1]=ended
+}
+
+# release_track_ended <leg> <name> <sha> <verdict> [<tail>] -- <leg>'s line once
+# its run has ended and been reaped, <verdict> the newest record's
+# `<word><TAB><detail>` for <sha>, <name> the leg as its line names it: a run
+# that failed is failed, named with its exit and the newest record's word and
+# detail, <tail> after; one that passed is the record's green, or failed
+# naming the record's own word and detail when the record a cut reads does not
+# read green, a seal that stands for no commit among them. A run that failed
+# before its record's commit: line leaves an earlier run's record the newest,
+# so it is only "the newest record", whichever run wrote it.
+release_track_ended() {
+  local rc="${RELEASE_TRACK_RC[$1]:-}" v="$4"
+  if [ "$rc" != 0 ]; then
+    printf 'failed\t%s ended (exit %s) at %s, and the newest record of it reads %s: %s%s\n' \
+      "$2" "$rc" "${3:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}" "${5:-}"
+  elif [ "${v%%$'\t'*}" = green ]; then
+    printf '%s\n' "$v"
+  else
+    printf 'failed\t%s passed, and the record a cut reads for %s does not read green: %s, %s\n' \
+      "$2" "${3:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}"
+  fi
+}
+
+# release_track_out <leg> -- the file <leg>'s run writes its output to, empty
+# when none was started.
+release_track_out() {
+  printf '%s\n' "${RELEASE_TRACK_OUT[$1]:-}"
+}
+
+# release_track_last_line <leg> -- the last line of <leg>'s output that holds
+# anything, or what stands in for it.
+release_track_last_line() {
+  local l out="${RELEASE_TRACK_OUT[$1]:-}"
+  l="$(awk 'NF { l = $0 } END { print l }' "$out" 2>/dev/null)" || l=""
+  printf '%s\n' "${l:-its output, $out, holds no line}"
+}
+
+# release_track_stop <leg> <seconds> -- <leg>'s run stopped, if it still runs
+# (release_run_stop: its whole group sent TERM, given <seconds> to end, then
+# sent KILL), then reaped. Status 0 when this stop ended it: its group
+# signalled, and its reaped status the TERM's or the KILL's. 1 when no run was
+# started, it had ended on its own, its status kept and read as the loop reads
+# it, or its group was never written, which release_run_stop names. It prints
+# nothing else, so the cut says it in its own way (release_say).
+release_track_stop() {
+  local _release_track_stopping="$1" rc=0
+  [ "${RELEASE_TRACK_STATE[$1]:-}" = running ] || return 1
+  release_run_stop _release_track_stopping_running "${RELEASE_TRACK_PID[$1]}" "${RELEASE_TRACK_GROUP[$1]}" "$2" \
+    "release: legs: the process group of ${RELEASE_TRACK_WHAT[$1]} was never written to ${RELEASE_TRACK_GROUP[$1]}, so the stop signals the wrapper's own process alone, and a process the run started may run on" ||
+    rc=$?
+  _release_track_wait "$1"
+  [ "$rc" = 0 ] && release_stopped_status "${RELEASE_TRACK_RC[$1]}"
+}
+
+# _release_track_stopping_running -- release_track_running for the leg
+# release_track_stop stops, the <running> release_run_stop asks with no words.
+_release_track_stopping_running() {
+  release_track_running "$_release_track_stopping"
 }
 
 # release_run_bounded <seconds> <out> <err> <cmd>... -- run <cmd> with its

@@ -645,7 +645,7 @@ run_exit() {
   trap '' PIPE
   legs_local_stop
   # The macOS stage's run too, before the scratch holding its group's id goes.
-  if release_macos_stop "$RELEASE_POLL_SECONDS"; then macos=yes; fi
+  if release_track_stop macos "$RELEASE_POLL_SECONDS"; then macos=yes; fi
   rm -rf "$1"
   [ "$stopped" = yes ] || [ "$LEG_LOCAL_STOPPED" = no ] ||
     release_say 'release: legs: the local gates were stopped as the run ended, their whole process group'
@@ -1404,7 +1404,7 @@ _leg_at_start() {
 # (release_group_start): stopped, the run still reads as running, and the cut
 # waits until it is interrupted. Such a gate runs under `release gates`, which
 # runs the gates in its own process, in the terminal's foreground.
-LEG_LOCAL_PID="" LEG_LOCAL_OUT="" LEG_LOCAL_GROUP="" LEG_LOCAL_STATE="" LEG_LOCAL_RC="" LEG_LOCAL_STOPPED=no
+LEG_LOCAL_STOPPED=no
 _leg_local_start() {
   local v
   v="$(_leg_at_start local)"
@@ -1412,9 +1412,7 @@ _leg_local_start() {
     printf '%s\n' "$v"
     return 0
   fi
-  LEG_LOCAL_OUT="$SCRATCH/leg.local.out" LEG_LOCAL_GROUP="$SCRATCH/leg.local.group"
-  release_group_start "$LEG_LOCAL_OUT" "" "$LEG_LOCAL_GROUP" _leg_local_run
-  LEG_LOCAL_PID=$! LEG_LOCAL_STATE=running
+  release_track_start local "the local gates" "$SCRATCH" _leg_local_run
   printf 'pending\trelease.gates (%s) run in place at %s, their output shown once they end\n' \
     "$(printf '%s, ' "${gl[@]}" | sed 's/, $//')" "${LEG_SHA:0:12}"
 }
@@ -1429,13 +1427,14 @@ _leg_local_run() {
 }
 
 # The leg's read, in a command substitution, from what the cut's shell knows
-# of the run: pending while it runs; once it has ended (legs_local_reap), its
-# status, with the record's detail and the gates' own refusal. With no run of
-# this cut's, a start that started none, the leg is a stop, named, never a
-# wait that nothing would end.
+# of the run (the leg tracker, lib/release.steps): pending while it runs; once
+# it has ended (release_track_reap), its status (release_track_ended), with the
+# record's detail and the gates' own refusal. With no run of this cut's, a
+# start that started none, the leg is a stop, named, never a wait that nothing
+# would end.
 _leg_local_read() {
-  local v why=""
-  case "$LEG_LOCAL_STATE" in
+  local why=""
+  case "${RELEASE_TRACK_STATE[local]:-}" in
     running)
       printf 'pending\trelease.gates are running at %s\n' "${LEG_SHA:0:12}"
       return 0
@@ -1446,68 +1445,26 @@ _leg_local_read() {
       return 0
       ;;
   esac
-  v="$(release_gates_verdict "$LEG_SHA")"
   # The gates' own refusal (a gate that changed the tree or committed, a pass
   # that does not read back), as gates_sealed and release_gates_run write it.
   [ ! -s "$SCRATCH/gates.why" ] || why=" -- $(one_line "$(cat "$SCRATCH/gates.why")")"
-  # A run that failed before its record's commit: line leaves the record an
-  # earlier run wrote the newest, so its exit is named and the record is only
-  # "the newest record", whichever run wrote it.
-  if [ "$LEG_LOCAL_RC" != 0 ]; then
-    printf 'failed\trelease.gates ended (exit %s) at %s, and the newest record of it reads %s: %s%s\n' \
-      "$LEG_LOCAL_RC" "${LEG_SHA:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}" "$why"
-  elif [ "${v%%$'\t'*}" = green ]; then
-    printf '%s\n' "$v"
-  else
-    printf 'failed\trelease.gates passed, and the record a cut reads for %s does not read green: %s, %s\n' "${LEG_SHA:0:12}" "${v%%$'\t'*}" "${v#*$'\t'}"
-  fi
-}
-
-# legs_local_running -- 0 while the local run is a running job of this shell,
-# 1 when it is not, 3 when the job table could not be written to be read,
-# said once (release_job_running, the one read of it).
-legs_local_running() {
-  release_job_running "$LEG_LOCAL_PID" "$SCRATCH/leg.jobs" "the local gates"
-}
-
-# legs_local_reap -- the local run, once it no longer runs, reaped in this
-# shell (_legs_local_wait). Nothing while it runs, or when there is none. The
-# loop reaps it before it reads the leg, since leg_read runs in a command
-# substitution, which cannot wait for a job of the cut's.
-legs_local_reap() {
-  if [ "$LEG_LOCAL_STATE" = running ] && ! legs_local_running; then
-    _legs_local_wait
-  fi
-}
-
-# _legs_local_wait -- wait for the local run and keep its status:
-# LEG_LOCAL_RC, LEG_LOCAL_STATE ended, and its pid let go, so nothing later
-# asks after a number another process may hold by then.
-_legs_local_wait() {
-  LEG_LOCAL_RC=0
-  wait "$LEG_LOCAL_PID" || LEG_LOCAL_RC=$?
-  LEG_LOCAL_PID="" LEG_LOCAL_STATE=ended
+  release_track_ended local release.gates "$LEG_SHA" "$(release_gates_verdict "$LEG_SHA")" "$why"
 }
 
 # legs_local_stop -- the local run stopped, if it still runs, then reaped. A
 # kill of its own process reached none of its children, so the gate and its
 # tee ran on in the tree once the cut had gone, holding every descriptor they
-# inherited: release_run_stop sends its whole group TERM, gives it one poll,
+# inherited: release_track_stop sends its whole group TERM, gives it one poll,
 # RELEASE_POLL_SECONDS, to end, and sends KILL if it still runs.
 # LEG_LOCAL_STOPPED reads yes only where that stop signalled the run's group
 # and the run's reaped status is the TERM's or the KILL's: a run that ended on
 # its own between the read and the kill keeps its own status, read as the loop
 # reads it (legs_stop). Nothing to do when no run runs.
 legs_local_stop() {
-  local rc=0
-  [ "$LEG_LOCAL_STATE" = running ] || return 0
-  release_run_stop legs_local_running "$LEG_LOCAL_PID" "$LEG_LOCAL_GROUP" "$RELEASE_POLL_SECONDS" \
-    "release: legs: the local gates' process group was never written to $LEG_LOCAL_GROUP, so the stop signals their wrapper's own process alone, and a process their run started may run on" ||
-    rc=$?
-  _legs_local_wait
-  if [ "$rc" = 0 ] && release_stopped_status "$LEG_LOCAL_RC"; then
+  if release_track_stop local "$RELEASE_POLL_SECONDS"; then
     LEG_LOCAL_STOPPED=yes
   fi
+  return 0
 }
 
 # legs_show_local -- the local gates' own output, printed into the cut's once
@@ -1516,10 +1473,12 @@ legs_local_stop() {
 # it ran.
 LEG_LOCAL_SHOWN=no
 legs_show_local() {
-  [ -n "$LEG_LOCAL_OUT" ] && [ -f "$LEG_LOCAL_OUT" ] && [ "$LEG_LOCAL_SHOWN" = no ] || return 0
+  local out
+  out="$(release_track_out local)"
+  [ -n "$out" ] && [ -f "$out" ] && [ "$LEG_LOCAL_SHOWN" = no ] || return 0
   LEG_LOCAL_SHOWN=yes
   printf '\nrelease: legs: the local gates said:\n'
-  cat "$LEG_LOCAL_OUT"
+  cat "$out"
 }
 
 # THE CANDIDATE LEG: the matrix on LEG_REF, read by ci.query for LEG_CAND_SHA
@@ -1747,7 +1706,7 @@ legs_stop() {
   # the same way, and its line says what became of a run the loop last read as
   # running: stopped by this stop, or ended on its own, its status deciding.
   local macos_stopped=no
-  if release_macos_stop "$RELEASE_POLL_SECONDS"; then
+  if release_track_stop macos "$RELEASE_POLL_SECONDS"; then
     macos_stopped=yes
     printf 'release: legs: the macOS stage was stopped, its whole process group; its log, if its run opened one, is the newest MACOS pair under %s\n' "$(gate_out_dir release)"
   fi
@@ -2102,7 +2061,7 @@ legs_pause() {
     fi
   done
   while [ "$SECONDS" -lt "$until" ]; do
-    if [ "$LEG_LOCAL_STATE" = running ] && ! legs_local_running; then
+    if [ "${RELEASE_TRACK_STATE[local]:-}" = running ] && ! release_track_running local; then
       return 0
     fi
     sleep 1
@@ -2307,8 +2266,8 @@ legs_step() {
   while :; do
     for leg in "${LEGS[@]}"; do
       case "${LEG_LAST[$leg]%%$'\t'*}" in green | held) continue ;; esac
-      [ "$leg" != local ] || legs_local_reap
-      [ "$leg" != macos ] || release_macos_reap
+      # The legs the tracker runs in this shell (lib/release.steps).
+      case "$leg" in local | macos) release_track_reap "$leg" ;; esac
       line="$(leg_read "$leg")" || legs_stop "reading the $leg leg failed (exit $?)"
       if [ "${line%%$'\t'*}" != "${LEG_LAST[$leg]%%$'\t'*}" ]; then
         legs_say "$leg" "$line"

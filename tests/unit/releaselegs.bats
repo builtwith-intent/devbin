@@ -1269,3 +1269,41 @@ TABLE
   [ -f "$dir/20260101-0000.GATES.out" ] || fail "the read kept no GATES pair in $dir"
   every_call_batch
 }
+
+# ============================================================================
+# ONE LEG TRACKER (issue I8a36ebc)
+# ============================================================================
+#
+# The local gates and the macOS stage each started, tracked, reaped, read and
+# stopped their run with a copy of their own, and the copies differed: a stop
+# with no run answered 1 for the stage and 0 for the gates. One tracker in
+# lib/release.steps, keyed by the leg's name, runs both.
+
+@test "I8a36ebc: the leg tracker reads a failed run's exit, answers 1 to a stop with no run, and stops a running one by its group" {
+  local sha
+  sha="$(printf '%040d' 0 | tr 0 a)"
+  # shellcheck disable=SC2016 # the script is the child shell's to expand
+  # release.legs too, loaded after release.steps as a cut loads them, so a
+  # name of its own cannot stand in for a tracker's function.
+  run bash -c 'set -euo pipefail; . "$1/helpers"; . "$1/runlog"; . "$1/release.notes"; . "$1/release.steps"; . "$1/release.legs"
+    # Asked first, so a tree without the tracker fails here, and never exits
+    # 127, which the bats floor of this suite reads as a broken test.
+    declare -F release_track_start >/dev/null || { echo "lib/release.steps has no leg tracker"; exit 1; }
+    scratch="$2" sha="$3"
+    release_track_start red "the red leg" "$scratch" bash -c "exit 3"
+    while release_track_running red; do sleep 0.1; done
+    release_track_reap red
+    printf "state %s\n" "${RELEASE_TRACK_STATE[red]}"
+    release_track_ended red "the red leg" "$sha" "green	its record"
+    rc=0; release_track_stop none 1 || rc=$?
+    printf "stop none %s\n" "$rc"
+    release_track_start slow "the slow leg" "$scratch" sleep 300
+    rc=0; release_track_stop slow 5 || rc=$?
+    printf "stop slow %s, state %s\n" "$rc" "${RELEASE_TRACK_STATE[slow]}"
+    rc=0; release_track_running slow || rc=$?
+    printf "running slow %s\n" "$rc"' _ "$DEVBIN_LIB_DIR" "$DEVBIN_TEST_TMPDIR" "$sha" 3>&-
+  assert_success
+  assert_output "$(printf '%s\n' "state ended" \
+    "failed	the red leg ended (exit 3) at ${sha:0:12}, and the newest record of it reads green: its record" \
+    "stop none 1" "stop slow 0, state ended" "running slow 1")"
+}
