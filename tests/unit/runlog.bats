@@ -886,6 +886,7 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   # The real log_awk, kept under another name, runs every other counter, so a
   # change to lib/helpers' byte rule reaches them (issue I73678d9).
   eval "$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')"
+  # shellcheck disable=SC2329 # lib/runlog calls it, out of shellcheck's sight
   log_awk() {
     if [ "$1" = "$stand_in" ]; then
       printf 'awk: a stand-in failure\n' >&2
@@ -919,6 +920,7 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   assert_output_contains "pass --allow-empty"
 }
 
+# shellcheck disable=SC2030 # run sets lines in this test's own subshell, as it does in each test
 @test "a gate that FAILED is left alone -- the promotion is only for zero exits" {
   # rc is already red and write_errors_file tails the log. Promoting here would
   # overwrite a compile failure's evidence with a misleading "no tests ran".
@@ -946,6 +948,7 @@ SEAL_FIXTURES="$BATS_TEST_DIRNAME/../fixtures"
 seal_prefix() { printf '%s%s%s ' "$_DEVBIN_INVOKE_TAG" "$_DEVBIN_SEAL_LABEL" "$_DEVBIN_SEAL_VERSION"; }
 
 # last_output_line -- the last line of $output, as bats split it.
+# shellcheck disable=SC2031 # each test's run sets lines in that test's own subshell
 last_output_line() { printf '%s' "${lines[${#lines[@]} - 1]}"; }
 
 # seal_tap <file> <passed> <failed> <skipped> -- a TAP log with its plan and
@@ -1190,6 +1193,7 @@ seal_build() {
 
 @test "devbin-seal/1: the bytes of a seal line: no escape and no carriage return with colour on, the tag at byte 0, and one LF" {
   local last rc=0
+  # shellcheck disable=SC2034 # lib/runlog reads dim and reset, out of shellcheck's sight
   init_colors() { green=$'\033[32m' red=$'\033[31m' dim=$'\033[2m' reset=$'\033[0m'; }
   run_gate --suffix demo --grammar shell --out-dir logs -- \
     bash -c 'printf "1..1\nnot ok 1 a\n"; exit 1' >console.txt 2>/dev/null || rc=$?
@@ -1209,6 +1213,7 @@ seal_build() {
   # seal is its log's tail, the one path by which a seal carries a tagged
   # line: the outer gate's own line there shows that it would carry an inner
   # gate's line too.
+  # shellcheck disable=SC2016 # the inner shell expands it
   run run_gate --suffix outer --grammar generic --out-dir logs -- bash -c '
     . "$DEVBIN_LIB_DIR/helpers"; . "$DEVBIN_LIB_DIR/runlog"; init_colors off
     run_gate --suffix inner --grammar shell --out-dir logs -- bash -c "printf \"1..1\nok 1 x\n\"" || exit 2
@@ -1299,6 +1304,7 @@ YAML
     skip "running with permissions that write a read-only file: the refused line was NOT checked"
   fi
   chmod u+w probe
+  # shellcheck disable=SC2016 # the inner shell expands it
   run run_gate --suffix demo --grammar shell --out-dir logs -- \
     bash -c 'chmod a-w "${DEVBIN_GATE_LOG%.out}.errors"; printf "1..1\nok 1 a\n"'
   chmod u+w logs/*.errors
@@ -1313,6 +1319,7 @@ YAML
   # cannot make the directory again, and the seal is absent, which every
   # reader downstream takes for a gate that never ran. The grammar has no
   # counter, so nothing reads the vanished log again, and the run stays at 0.
+  # shellcheck disable=SC2016 # the inner shell expands it
   run run_gate --suffix demo --grammar generic --out-dir logs -- \
     bash -c 'd="$(dirname "$DEVBIN_GATE_LOG")"; rm -rf "${d:?}"; printf "x\n" >"$d"'
   [ -f logs ] || fail "the command did not put a file where the out dir was"
