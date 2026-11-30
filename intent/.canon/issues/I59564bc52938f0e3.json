@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I59564bc52938f0e3",
   "origin": "01M8MD1VJEJ4YCX0CGSBCG0GCX",
-  "realised": true,
   "slug": "the-markdown-table-renderer-is-in-lib-release-no",
   "title": "The Markdown table renderer is in lib/release.notes and in devbin's fleet command, byte for byte",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/release.notes:668-685 (`_notes_md_table`) and bin/.devbin/cmd/fleet:1412-1429 (`md_table`) render tab-separated text as an aligned Markdown table. Their bodies are the same, byte for byte, but for the name. The fleet copy's comment calls it the one renderer.\n\n## One home\n\n`md_table` in lib/helpers, which both files load. Both call it.\n\n## Size\n\nXS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/release.notes:668-685 (`_notes_md_table`) and bin/.devbin/cmd/fleet:1412-1429 (`md_table`) render tab-separated text as an aligned Markdown table. Their bodies are the same, byte for byte, but for the name. The fleet copy's comment calls it the one renderer.\n\n## One home\n\n`md_table` in lib/helpers, which both files load. Both call it.\n\n## Size\n\nXS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed, landed on main as 8fb20bc5 from bank 2f8c5f93, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }

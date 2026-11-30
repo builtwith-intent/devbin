@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I7ebd0a69763c08fa",
   "origin": "01M8MD6YGN4690ECZ4HN5TFD8V",
-  "realised": true,
   "slug": "fleet-writes-the-install-layout-s-two-paths-as-l",
   "title": "fleet writes the install layout's two paths as literals, beside the constant it also reads",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/helpers:4762 (`DEVBIN_MANIFEST_REL`) holds the manifest's path, and fleet reads it at 725, 757 and 1224. fleet's census walk writes the paths as literals: bin/.devbin/cmd/fleet:213-214 (`INSTALL_LIB_MARK`, `INSTALL_MANIFEST_MARK`, `'*/bin/.devbin/manifest.sha256'`), 250-252 (`install_roots`'s awk) and 168-169 (`seam_digest`). bin/.devbin/config.yaml:28 says the code holds the path once. A move of either path leaves the census on the old one.\n\n## One home\n\nlib/helpers: `DEVBIN_MANIFEST_REL` and a new `DEVBIN_LIB_REL`. fleet builds its `-path` clauses and awk suffixes from them.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/helpers:4762 (`DEVBIN_MANIFEST_REL`) holds the manifest's path, and fleet reads it at 725, 757 and 1224. fleet's census walk writes the paths as literals: bin/.devbin/cmd/fleet:213-214 (`INSTALL_LIB_MARK`, `INSTALL_MANIFEST_MARK`, `'*/bin/.devbin/manifest.sha256'`), 250-252 (`install_roots`'s awk) and 168-169 (`seam_digest`). bin/.devbin/config.yaml:28 says the code holds the path once. A move of either path leaves the census on the old one.\n\n## One home\n\nlib/helpers: `DEVBIN_MANIFEST_REL` and a new `DEVBIN_LIB_REL`. fleet builds its `-path` clauses and awk suffixes from them.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed, landed on main as cad6ec94 from bank 9f5cc06c, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }

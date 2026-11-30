@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I62ff8a765088b579",
   "origin": "01M8P6QY1C62SSJC6FKCTJ5E7A",
-  "realised": true,
   "slug": "run-gate-seals-a-run-green-when-its-executed-tes",
   "title": "run_gate seals a run green when its executed-test count is not a number",
-  "status": "open",
+  "status": "closed",
   "severity": "high",
   "created": "2026-11-30",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "run_gate seals a run green when the executed-test count is not a number (lib/runlog, near 2931). The test `[ \"$executed\" -eq 0 ] 2>/dev/null` fails without a message for a count that is not an integer, or one too large to compare. The branch is skipped, rc stays 0, and the run seals green with no promotion. This is true with or without --allow-empty.\n\nFix: refuse a count that is not a non-negative integer, and promote the run as unverified, as the awk-failure branch above it does.\n\nReported by a peer estate that fixes its own copy. Found 2026-11-30; read at HEAD by devbin-vc.\n"
+  "body": "run_gate seals a run green when the executed-test count is not a number (lib/runlog, near 2931). The test `[ \"$executed\" -eq 0 ] 2>/dev/null` fails without a message for a count that is not an integer, or one too large to compare. The branch is skipped, rc stays 0, and the run seals green with no promotion. This is true with or without --allow-empty.\n\nFix: refuse a count that is not a non-negative integer, and promote the run as unverified, as the awk-failure branch above it does.\n\nReported by a peer estate that fixes its own copy. Found 2026-11-30; read at HEAD by devbin-vc.\n\nResolution: Fixed, landed on main as 2560ebdd from bank 32de1fd1, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }

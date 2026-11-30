@@ -1,9 +1,10 @@
 ---
 issue: I17e6aeb
 title: The tool's facts file names devbin's guide as docs/dev-opt-brew.md, under the checkout it is written into
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-30
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ tool_facts_text (lib/tool:294-309) writes the header of `.devbin-tool`, and the 
 The header names the guide without a path, eg "devbin's guide dev-opt-brew.md, T1 and T3", since the file is read on other machines and its text must not depend on where devbin is installed. tool_facts_state compares the whole text, so a new header makes each checkout's `.devbin-tool` read as not current once, and the next build or upgrade writes it again; the fix says so. Size XS.
 
 Lines are as at main d319296c. Found while fixing issue Idef09ce.
+
+Resolution: Fixed, landed on main as 4cd308be from bank b3bb0acb, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green.
 
 ---
 

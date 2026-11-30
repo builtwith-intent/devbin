@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I5fcd4a28a654f98e",
   "origin": "01M8NTYXB5JTXV621WRJARA3V5",
-  "realised": true,
   "slug": "the-repl-s-history-file-is-placed-under-home-wit",
   "title": "The REPL's history file is placed under HOME with no rule, so an empty or relative HOME puts it at / or under the project",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-30",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/repl:35 places the REPL's history at `$HOME/.<name>_repl_history` when `<NAME>_REPL_HISTORY` is not set. It reads HOME with no rule. An empty HOME gives `/.<name>_repl_history`, at the filesystem root, and a relative HOME gives a path below the project root, where the handler runs. Unit I6b0a693 adds home_dir to lib/helpers, the one rule for when HOME can start a path: only when it is absolute. Every other reader of HOME in lib/helpers asks it.\n\n## What fixes it\n\nThe handler asks home_dir. With no home directory, it refuses and names `<NAME>_REPL_HISTORY` as the way to place the file, or it runs with no history file, and lib/pages/repl.md says which. Size XS.\n\nLines are as at main aaeb7b07. Found while fixing issue I6b0a693.\n"
+  "body": "## What is broken\n\nlib/cmd/repl:35 places the REPL's history at `$HOME/.<name>_repl_history` when `<NAME>_REPL_HISTORY` is not set. It reads HOME with no rule. An empty HOME gives `/.<name>_repl_history`, at the filesystem root, and a relative HOME gives a path below the project root, where the handler runs. Unit I6b0a693 adds home_dir to lib/helpers, the one rule for when HOME can start a path: only when it is absolute. Every other reader of HOME in lib/helpers asks it.\n\n## What fixes it\n\nThe handler asks home_dir. With no home directory, it refuses and names `<NAME>_REPL_HISTORY` as the way to place the file, or it runs with no history file, and lib/pages/repl.md says which. Size XS.\n\nLines are as at main aaeb7b07. Found while fixing issue I6b0a693.\n\nResolution: Fixed, landed on main as ffbac936 from bank f5033758, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }

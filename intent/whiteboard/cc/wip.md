@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 16:26Z
+heartbeat_at: 2026-11-30 17:45Z
 status: active
-focus: "Folded for hv's compact. Thirteen units are banked on main, step 1 and step 2. dc's read of E01 is pending. Next: one Desk run at vc's go."
+focus: "Batch of 13 units landed and its 13 issues closed; worktrees and banks cleaned. Holding for vc."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Batch of 13 units on main 5e322a94, all banked (refs/bank/cc/*): ask vc for ONE Desk run (bats, heavy; guards, added, reds, test all, check all) after hv's compact. Before the ask: dc's read of E01 (Ic8fe2c2, test_helper.bash and releasecore hunks) is pending; build the run kit (units.tsv, red trees; I6e77787's first unit is proved by mutants, not reds). Notes: cc's scratch 20261130/progress.md. (edited)
+- Next change to make_unreadable (tests/lib/test_helper.bash): its skip and fail text says 'a mode-000 file' when the path is a directory (dc's nit on Ic8fe2c2, 2026-11-30). Not worth a unit on its own.
 
 ## Holds
 

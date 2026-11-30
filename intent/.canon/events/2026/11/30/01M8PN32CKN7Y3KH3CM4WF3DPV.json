@@ -1,0 +1,16 @@
+{
+  "id": "01M8PN32CKN7Y3KH3CM4WF3DPV",
+  "ts": "2026-11-30T16:37:28.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 81,
+    "text": "Batch of 13 units on main 5e322a94, banked (refs/bank/cc/*), tip Ic8fe2c2 bcd78e8a. Run 1 (01M8PN2J) was red on two scans: a find-status marker moved in Icd9f502, and 'ruled' in two onehome test names. Fixed, the rest replayed, banks moved by CAS. Re-run asked as 01M8PQP2MDYSDYVF217Y4X182E with the same driver (run6/run.sh). Start only at vc's GO. At landing: close all 14 issues, Id576a62 included. Later: make_unreadable's skip text says file for a directory (dc's nit)."
+  }
+}

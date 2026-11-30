@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I6e77787b9db6d697",
   "origin": "01M8MED0YQCJXFFN261TBB16ZC",
-  "realised": true,
   "slug": "lists-in-the-code-that-the-two-config-docs-resta",
   "title": "Lists in the code that the two config docs restate, with no test to hold them",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nEach list below is in the code and again in docs/configuration.md or lib/config.reference.yaml, and no test ties them:\n\n- Platform words (lib/helpers:3724): reference :547, configuration.md:230 and :253.\n- Toolchain words (lib/helpers:3996): reference :780, configuration.md:581.\n- Grammar names (lib/runlog:1013-1027, 1294-1302, 1315-1316): reference :491, configuration.md:239 and :241. `grammar_names` leaves out bats, rust and swift, which `grammar_for` accepts, and no runtime code calls it.\n- Options that take no arguments (lib/builtins:192): configuration.md:251.\n- Options outside `all` (lib/builtins:182): configuration.md:228.\n- Options that need intent/ (lib/builtins:207-208): reference :150-151, configuration.md:64.\n- Opt-in commands and languages (the catalogue's column 2): reference :590-591, configuration.md:217 and :66.\n- Boolean words (lib/helpers:404-405): the reference :20-21 (configuration.md:30 is tied by documentation.bats:627).\n\n## What fixes it\n\nThe code keeps each list, and documentation.bats gets one arm per list, as :627 does for the boolean words. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nEach list below is in the code and again in docs/configuration.md or lib/config.reference.yaml, and no test ties them:\n\n- Platform words (lib/helpers:3724): reference :547, configuration.md:230 and :253.\n- Toolchain words (lib/helpers:3996): reference :780, configuration.md:581.\n- Grammar names (lib/runlog:1013-1027, 1294-1302, 1315-1316): reference :491, configuration.md:239 and :241. `grammar_names` leaves out bats, rust and swift, which `grammar_for` accepts, and no runtime code calls it.\n- Options that take no arguments (lib/builtins:192): configuration.md:251.\n- Options outside `all` (lib/builtins:182): configuration.md:228.\n- Options that need intent/ (lib/builtins:207-208): reference :150-151, configuration.md:64.\n- Opt-in commands and languages (the catalogue's column 2): reference :590-591, configuration.md:217 and :66.\n- Boolean words (lib/helpers:404-405): the reference :20-21 (configuration.md:30 is tied by documentation.bats:627).\n\n## What fixes it\n\nThe code keeps each list, and documentation.bats gets one arm per list, as :627 does for the boolean words. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed in 2 units, landed on main as 94e6c96b from bank 68202f38 and 4501a7a0 from bank 9a9dff9c, after their Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }

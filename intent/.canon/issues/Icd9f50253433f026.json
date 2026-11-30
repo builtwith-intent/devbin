@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Icd9f50253433f026",
   "origin": "01M8MD6YY95CEEF49HYDJA0HSQ",
-  "realised": true,
   "slug": "check-autotests-keeps-its-crate-walk-s-prune-lis",
   "title": "check autotests keeps its crate walk's prune list twice, and it differs from the shared cargo walk's",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/check:594 holds `pruned=\"target .git .worktrees deps node_modules\"`, printed at 635 and 708, and 616 writes the same names again as find's `-name` clauses. Edit one and the verdict names a frame it did not use. lib/helpers:2216 (`cargo_walk`), \"the prunes every cargo walk shares\", prunes `.direnv`, `_build` and `.venv` and not `.worktrees`, so autotests counts crates that the targetdir and fullcycle walks do not, and the other way round.\n\n## One home\n\nOne prune list, cargo_walk's set, widened if every crate walk needs `target` and `.worktrees`. check builds its find clauses and its printed frame from it, as fleet:296 does.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/check:594 holds `pruned=\"target .git .worktrees deps node_modules\"`, printed at 635 and 708, and 616 writes the same names again as find's `-name` clauses. Edit one and the verdict names a frame it did not use. lib/helpers:2216 (`cargo_walk`), \"the prunes every cargo walk shares\", prunes `.direnv`, `_build` and `.venv` and not `.worktrees`, so autotests counts crates that the targetdir and fullcycle walks do not, and the other way round.\n\n## One home\n\nOne prune list, cargo_walk's set, widened if every crate walk needs `target` and `.worktrees`. check builds its find clauses and its printed frame from it, as fleet:296 does.\n\n## Size\n\nS. lib/helpers is devbin-cc's file. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed, landed on main as 3c4cbf26 from bank 922fff44, after its Desk run, 01M8PQP2MDYSDYVF217Y4X182E, was green."
 }
