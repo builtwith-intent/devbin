@@ -65,6 +65,7 @@ _WORKROOM_EXEMPT=(':(exclude)tests/unit/workroom.bats')
 # less the exempt ones and any further pathspecs given, as absolute paths one a
 # line. A list that cannot be read, or that git cannot answer, fails the
 # listing rather than shortening it.
+# shellcheck disable=SC2120 # scan_arm calls it, as the lister, with the pathspecs
 _workroom_files() {
   local list="$DEVBIN_HOME/tests/shipped.paths" out rc=0
   local -a specs=()
@@ -157,36 +158,12 @@ _workroom_hits() {
   return 0
 }
 
-# _workroom_plant <name> <line>... -- a file of exactly these lines, its path
-# printed.
-_workroom_plant() {
-  local f="$DEVBIN_TEST_TMPDIR/$1"
-  shift
-  printf '%s\n' "$@" >"$f"
-  printf '%s\n' "$f"
-}
-
 # _workroom_arm <arm> <remedy> <positive-file> <negative-file> [pathspec...] --
-# each planted line flagged, no innocent line flagged, and no shipped line
-# flagged, every hit named by path and line.
+# scan_arm over the shipped tree, with this file's scans.
 _workroom_arm() {
-  local arm="$1" remedy="$2" pos="$3" neg="$4" out="$DEVBIN_TEST_TMPDIR/$1.out"
-  local rc=0 n want files
-  local -a sf
+  local arm="$1" remedy="$2" pos="$3" neg="$4"
   shift 4
-  _workroom_hits "$arm" "$out" "$pos" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)"
-  n="$(awk 'END { print NR }' "$out")"
-  want="$(awk 'END { print NR }' "$pos")"
-  [ "$n" -eq "$want" ] || fail "the $arm scan flagged $n of the $want planted lines:\n$(cat "$out")"
-  _workroom_hits "$arm" "$out" "$neg" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)"
-  [ ! -s "$out" ] || fail "the $arm scan flags an innocent line:\n$(cat "$out")"
-  files="$(_workroom_files "$@")" || fail "the shipped paths could not be listed"
-  mapfile -t sf <<<"$files"
-  _workroom_hits "$arm" "$out" "${sf[@]}" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read the shipped tree (status $rc)"
-  [ ! -s "$out" ] || fail "a shipped file $remedy:\n$(sed "s|^$DEVBIN_HOME/||" "$out")"
+  scan_arm _workroom_hits "$arm" "a shipped file $remedy" "$pos" "$neg" _workroom_files "$@"
 }
 
 # bats test_tags=treescan
@@ -287,10 +264,10 @@ include|:::q|'
 # bats test_tags=treescan
 @test "no shipped line names a collaborator by handle, in any case, or as a fixture's committer (0216)" {
   local pos neg
-  pos="$(_workroom_plant handles.pos '# (hv, 2026-09-16)' "# as dc's review found" '# measured by vc' \
+  pos="$(scan_plant handles.pos '# (hv, 2026-09-16)' "# as dc's review found" '# measured by vc' \
     '# Found by cc while' '# raised by intent/dc' '# devbin-cc measured it' '# webapp-dc reported' \
     '  git -c user.email=dc@test commit' '# per HV' '# CC said so' '  mkdir -p "$proj/target/cc"')"
-  neg="$(_workroom_plant handles.neg '# the hvac unit' '# a cc1plus process' '# vcs and dcs' \
+  neg="$(scan_plant handles.neg '# the hvac unit' '# a cc1plus process' '# vcs and dcs' \
     '# abc, xyz' '  printf "%s" "$hv_x"' '# 0xdc0c is a mode' '# docs/ and src/')"
   _workroom_arm handles "names a collaborator by handle -- keep the lesson and drop who" "$pos" "$neg"
 }
@@ -298,9 +275,9 @@ include|:::q|'
 # bats test_tags=treescan
 @test "no shipped line credits an automated review: a critic by name, or a critic's pass (0216)" {
   local pos neg
-  pos="$(_workroom_plant credits.pos '# (critic-shell on 0139 v2e)' "# the critic's fourth pass" \
+  pos="$(scan_plant credits.pos '# (critic-shell on 0139 v2e)' "# the critic's fourth pass" \
     '# critic-prose flagged it' "# THE CRITIC'S REVIEW")"
-  neg="$(_workroom_plant credits.neg '# the critic gate' '  intent critic "$lang"' '# check critic' \
+  neg="$(scan_plant credits.neg '# the critic gate' '  intent critic "$lang"' '# check critic' \
     '  run_critic_gate' '# shell-gate-critic.bats' '# critics run per language')"
   _workroom_arm credits "credits an automated review -- keep the reason and drop which pass found it" "$pos" "$neg"
 }
@@ -308,9 +285,9 @@ include|:::q|'
 # bats test_tags=treescan
 @test "no shipped line says how a thing was ruled: ruled, a ruling, rulings (0216)" {
   local pos neg
-  pos="$(_workroom_plant rulings.pos '# hv ruled on 2026-09-17' '# THE RULING' '# two rulings' \
+  pos="$(scan_plant rulings.pos '# hv ruled on 2026-09-17' '# THE RULING' '# two rulings' \
     '# was ruled out' "# the ruling's words")"
-  neg="$(_workroom_plant rulings.neg '# the rule is one function' '# the rules below' '# a ruler' \
+  neg="$(scan_plant rulings.neg '# the rule is one function' '# the rules below' '# a ruler' \
     '# it was overruled' '# unruly input')"
   _workroom_arm rulings "says how a thing was ruled -- state the rule, not who settled it" "$pos" "$neg"
 }
@@ -318,10 +295,10 @@ include|:::q|'
 # bats test_tags=treescan
 @test "no shipped line points into intent/: a thread, the registry, a design decision (0216)" {
   local pos neg
-  pos="$(_workroom_plant pointers.pos '# see intent/st/ST0005/design.md' '# intent/llm/MODULES.md' \
+  pos="$(scan_plant pointers.pos '# see intent/st/ST0005/design.md' '# intent/llm/MODULES.md' \
     '# MODULES.md registers it' '# LESSONS.md' '# per D38' '# (ST0008 WP-08, D55)' '# the D11 rule' \
     '# a design decision' '# put it in intent/wip.md')"
-  neg="$(_workroom_plant pointers.neg '# issue 0127, ST0007 WP-02, AC-6.1' '# ND12 and D12x' \
+  neg="$(scan_plant pointers.neg '# issue 0127, ST0007 WP-02, AC-6.1' '# ND12 and D12x' \
     '  local D1x=1' '# intent/.config/config.json' '# see intent/docs at the Intent install' \
     '# a decision about it' '# lintent/stx')"
   _workroom_arm pointers "points into intent/, which a vendored copy and brew's install do not carry -- say the reason in place" \
@@ -331,10 +308,10 @@ include|:::q|'
 # bats test_tags=treescan
 @test "no shipped line cites a directive or a contract amendment by number, which a reader of the shipped files cannot look up (0292)" {
   local pos neg
-  pos="$(_workroom_plant citations.pos '# (directive 15; issue 0250)' '# DIRECTIVE 3 says' '# directives 14 and 15' \
+  pos="$(scan_plant citations.pos '# (directive 15; issue 0250)' '# DIRECTIVE 3 says' '# directives 14 and 15' \
     '# (T4, amendment A5; issue 0246)' '# AMENDMENT A4' '# (T5, A4)' '# A3 of T4' \
     '# (T5 A4)' '# A3 T4')"
-  neg="$(_workroom_plant citations.neg '# (T4; issue 0246)' '# the directive' '# an amendment to the rule' \
+  neg="$(scan_plant citations.neg '# (T4; issue 0246)' '# the directive' '# an amendment to the rule' \
     '# T5 (0235)' '# cell A4 of the sheet' '  printf "%s" "$a4"' '# 0xA4 and T4x')"
   # The release notes ship as the record of what each release did, so a past
   # release's notes keep the wording they shipped with.

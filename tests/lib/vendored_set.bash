@@ -96,3 +96,60 @@ vendored_shown() {
   fi
   return 0
 }
+
+# scan_plant <name> <line>... -- a file of exactly these lines at
+# $DEVBIN_TEST_TMPDIR/<name>, its path printed. A <name> with a directory in it
+# plants into that directory, which scan_arm reads as one control.
+scan_plant() {
+  local f="$DEVBIN_TEST_TMPDIR/$1"
+  shift
+  mkdir -p "${f%/*}" || return 1
+  printf '%s\n' "$@" >"$f" || return 1
+  printf '%s\n' "$f"
+}
+
+# scan_arm <hits> <arm> <remedy> <positive> <negative> <lister> [<arg>...] --
+# the three readings every planted-control scan owes: each planted line
+# flagged, no innocent line flagged, and no line of the tree flagged, every
+# hit named by path and line. <hits> is called as `<hits> <arm> <out>
+# <file>...` and writes the lines it flags to <out>, status 0 when it read
+# every file. <positive> and <negative> are each a file, or a directory whose
+# files are the control. <lister> [<arg>...] prints the tree's files, one a
+# line. <remedy> opens the failure that names the tree's hits.
+#
+# THE ONE PLANTED-CONTROL ARM (issue I8e2d2a8). neutral.bats, workroom.bats and
+# installhints.bats each wrote it, and two copies passed with 0 of 0 lines
+# flagged: a control with nothing planted compares nothing, so it fails here.
+# Each check returns after its fail, so the arm stops under bats' run too,
+# where errexit is off.
+scan_arm() {
+  local hits="$1" arm="$2" remedy="$3" pos="$4" neg="$5" lister="$6"
+  local out="$DEVBIN_TEST_TMPDIR/$2.out" rc=0 n want files
+  local -a pf nf tf
+  shift 6
+  if [ -d "$pos" ]; then pf=("$pos"/*); else pf=("$pos"); fi
+  if [ -d "$neg" ]; then nf=("$neg"/*); else nf=("$neg"); fi
+  # POSITIVE CONTROL: every planted line, not merely some, and at least one.
+  want="$(awk 'END { print NR }' "${pf[@]}")" || fail "the $arm scan's control could not be read" || return 1
+  [ "$want" -gt 0 ] || fail "nothing is planted for the $arm scan, so its control would compare nothing" || return 1
+  "$hits" "$arm" "$out" "${pf[@]}" || rc=$?
+  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)" || return 1
+  n="$(awk 'END { print NR }' "$out")"
+  [ "$n" -eq "$want" ] || fail "the $arm scan flagged $n of the $want planted lines:
+$(cat "$out")" || return 1
+  # NEGATIVE CONTROL: nothing innocent, and something innocent to read.
+  [ "$(awk 'END { print NR }' "${nf[@]}")" -gt 0 ] ||
+    fail "nothing innocent is planted for the $arm scan, so its negative control reads nothing" || return 1
+  "$hits" "$arm" "$out" "${nf[@]}" || rc=$?
+  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)" || return 1
+  [ ! -s "$out" ] || fail "the $arm scan flags an innocent line:
+$(cat "$out")" || return 1
+  # THE TREE.
+  files="$("$lister" "$@")" || fail "the $arm scan's files could not be listed" || return 1
+  [ -n "$files" ] || fail "the $arm scan's file list is empty, so the scan would read nothing" || return 1
+  mapfile -t tf <<<"$files"
+  "$hits" "$arm" "$out" "${tf[@]}" || rc=$?
+  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its files (status $rc)" || return 1
+  [ ! -s "$out" ] || fail "$remedy:
+$(sed "s|^$DEVBIN_HOME/||" "$out")" || return 1
+}

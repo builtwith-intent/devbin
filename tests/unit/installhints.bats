@@ -49,7 +49,7 @@ _HINT_BREW='(^|[^A-Za-z0-9_])brew install [A-Za-z0-9]'
 _HINT_APT='brew install ([A-Za-z0-9][A-Za-z0-9.+-]*).*apt-get install \1([^A-Za-z0-9.+-]|$)'
 _HINT_SWIFT='brew install swift-format.*swift\.org/install'
 
-# _hint_hits <out> <file>... -- write to <out>, as path:line:text, every line
+# _hint_hits <arm> <out> <file>... -- write to <out>, as path:line:text, every line
 # a user is shown (vendored_shown's rule) that names `brew install` and no
 # accepted Linux route. Status 2 when anything could not read, so a scan that
 # saw nothing is never read as clean. Each filter goes through a file, never a
@@ -57,8 +57,8 @@ _HINT_SWIFT='brew install swift-format.*swift\.org/install'
 # earlier one's 2. Each is vendored_drop, which reads a hit as the scan that
 # found it does (issue 0205), and appends, so each file starts empty.
 _hint_hits() {
-  local out="$1" cand="$1.cand" kept="$1.kept"
-  shift
+  local out="$2" cand="$2.cand" kept="$2.kept"
+  shift 2
   : >"$cand" || return 2
   : >"$kept" || return 2
   : >"$out" || return 2
@@ -71,40 +71,36 @@ _hint_hits() {
 # AT-2.2
 # bats test_tags=treescan
 @test "every install hint in the vendored set that names Homebrew also names a Linux route that puts the tool on PATH" {
-  local pos="$DEVBIN_TEST_TMPDIR/hints.pos" page="$DEVBIN_TEST_TMPDIR/hints.pos.md"
-  local neg="$DEVBIN_TEST_TMPDIR/hints.neg" out="$DEVBIN_TEST_TMPDIR/hints.out"
-  local files n want
-  local -a vf
+  local pos neg
   # POSITIVE CONTROL, every planted line: Homebrew alone, a third spelling,
   # apt naming another tool, the swift.org route on a hint that is not
   # swift-format's, and a page's line that opens with `#`, which a page shows.
-  printf '%s\n' \
+  pos="$(scan_plant hints.pos/lines \
     'require_tool jq "brew install jq"' \
     'die "jq not found (brew install jq, or apt install jq)"' \
     'die "jq not found (brew install jq, or apt-get install bash)"' \
-    'die "jq not found (brew install jq; on Linux see swift.org/install)"' >"$pos"
-  printf '%s\n' '# brew install jq' >"$page"
-  _hint_hits "$out" "$pos" "$page" || fail "the scan could not read its control"
-  n="$(awk 'END { print NR }' "$out")"
-  want="$(awk 'END { print NR }' "$pos" "$page")"
-  [ "$want" -gt 0 ] || fail "nothing planted -- the control would compare nothing"
-  [ "$n" -eq "$want" ] || fail "the scan flagged $n of the $want planted lines:
-$(cat "$out")"
+    'die "jq not found (brew install jq; on Linux see swift.org/install)"')" || fail "the control could not be planted"
+  scan_plant hints.pos/page.md '# brew install jq' >/dev/null || fail "the control could not be planted"
   # NEGATIVE CONTROL: the accepted spellings, prose naming Homebrew, and a
   # comment, which no user is shown.
-  printf '%s\n' \
+  neg="$(scan_plant hints.neg \
     'require_tool jq "brew install jq, or apt-get install jq"' \
     'die "swift-format not found (brew install swift-format; on Linux it ships with the Swift toolchain, swift.org/install)"' \
     'warn "no devbin install (or a Homebrew install under HOMEBREW_PREFIX)"' \
-    '  # brew install bash' >"$neg"
-  _hint_hits "$out" "$neg" || fail "the scan could not read its control"
-  [ ! -s "$out" ] || fail "the scan flags an innocent line:
-$(cat "$out")"
-  # THE TREE.
-  files="$(vendored_set_files)" || fail "the vendored set could not be listed"
-  mapfile -t vf <<<"$files"
-  [ -n "$files" ] || fail "the vendored set is empty -- the scan would read nothing"
-  _hint_hits "$out" "${vf[@]}" || fail "the scan could not read the vendored set"
-  [ ! -s "$out" ] || fail "a hint in the vendored runtime names Homebrew and no Linux route that puts the tool on PATH:
-$(sed "s|^$DEVBIN_HOME/||" "$out")"
+    '  # brew install bash')" || fail "the control could not be planted"
+  scan_arm _hint_hits hints "a hint in the vendored runtime names Homebrew and no Linux route that puts the tool on PATH" \
+    "${pos%/*}" "$neg" vendored_set_files
+}
+
+@test "scan_arm fails a control with nothing planted, and one with nothing innocent, so no scan passes with 0 of 0 lines flagged (I8e2d2a8)" {
+  local empty="$DEVBIN_TEST_TMPDIR/empty" pos neg
+  : >"$empty"
+  pos="$(scan_plant some.pos 'require_tool jq "brew install jq"')" || fail "the control could not be planted"
+  neg="$(scan_plant some.neg 'require_tool jq "brew install jq, or apt-get install jq"')" || fail "the control could not be planted"
+  run scan_arm _hint_hits nopos "a remedy" "$empty" "$neg" vendored_set_files
+  assert_failure
+  assert_output_contains "nothing is planted for the nopos scan"
+  run scan_arm _hint_hits noneg "a remedy" "$pos" "$empty" vendored_set_files
+  assert_failure
+  assert_output_contains "nothing innocent is planted for the noneg scan"
 }

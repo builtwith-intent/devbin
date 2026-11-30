@@ -198,3 +198,8 @@ $hits"
 @test "If41974d: the tests add a built-in under a fixture config's commands: in enable_builtin alone" {
   assert_one_home tests/lib/release_fixtures.bash:enable_builtin 'commands:\\n  release:\\n    enabled: true\\n/|/\^commands:\$/ \{ print|r && /\^    enabled: true\$/' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I8e2d2a8: the tests read a planted-control scan's three controls in scan_arm alone" {
+  assert_one_home tests/lib/vendored_set.bash:scan_arm 'flagged \$n of the \$want planted lines' tests/lib tests/unit
+}

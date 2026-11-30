@@ -236,39 +236,10 @@ _neutral_hits() {
   return 0
 }
 
-# _neutral_plant <name> <line>... -- a file of exactly these lines, its path
-# printed.
-_neutral_plant() {
-  local f="$DEVBIN_TEST_TMPDIR/$1"
-  shift
-  printf '%s\n' "$@" >"$f"
-  printf '%s\n' "$f"
-}
-
-# _neutral_arm <arm> <remedy> <positive-file> <negative-file> -- the three
-# readings every arm owes: each planted line flagged, no innocent line
-# flagged, and no vendored line flagged.
+# _neutral_arm <arm> <remedy> <positive-file> <negative-file> -- scan_arm over
+# the vendored set, with this file's scans.
 _neutral_arm() {
-  local arm="$1" remedy="$2" pos="$3" neg="$4" out="$DEVBIN_TEST_TMPDIR/$1.out"
-  local rc=0 n want files
-  local -a vf
-  # POSITIVE CONTROL: every planted line, not merely some.
-  _neutral_hits "$arm" "$out" "$pos" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)"
-  n="$(awk 'END { print NR }' "$out")"
-  want="$(awk 'END { print NR }' "$pos")"
-  [ "$n" -eq "$want" ] || fail "the $arm scan flagged $n of the $want planted lines:\n$(cat "$out")"
-  # NEGATIVE CONTROL: nothing innocent.
-  _neutral_hits "$arm" "$out" "$neg" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read its control (status $rc)"
-  [ ! -s "$out" ] || fail "the $arm scan flags an innocent line:\n$(cat "$out")"
-  # THE TREE.
-  files="$(vendored_set_files)" || fail "the vendored set could not be listed"
-  mapfile -t vf <<<"$files"
-  [ -n "$files" ] || fail "the vendored set is empty -- the scan would read nothing"
-  _neutral_hits "$arm" "$out" "${vf[@]}" || rc=$?
-  [ "$rc" -eq 0 ] || fail "the $arm scan could not read the vendored set (status $rc)"
-  [ ! -s "$out" ] || fail "the vendored runtime $remedy:\n$(sed "s|^$DEVBIN_HOME/||" "$out")"
+  scan_arm _neutral_hits "$1" "the vendored runtime $2" "$3" "$4" vendored_set_files
 }
 
 # bats test_tags=treescan
@@ -288,11 +259,11 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "no vendored file cites a commit, another repository's issue, or a CI run (0152)" {
   local pos neg bin out="$DEVBIN_TEST_TMPDIR/refs.bin.out"
-  pos="$(_neutral_plant refs.pos '# project#0032' '# ported from it, 25c431a00' '# installed from 49e8bb2' \
+  pos="$(scan_plant refs.pos '# project#0032' '# ported from it, 25c431a00' '# installed from 49e8bb2' \
     '# 0123456789abcdef0123456789abcdef01234567' '# other#0518 says so' '# run 36258740223 went red' \
     '# see https://github.com/o/r/actions/runs/1' '# https://github.com/o/r/issues/12' \
     '# o/r/actions/runs/7 went red' '# INTENT#0518' '# other#29' '# other#12345')"
-  neg="$(_neutral_plant refs.neg '# issue 0127, D''42, ST0007 WP-02, AC-6.1' \
+  neg="$(scan_plant refs.neg '# issue 0127, D''42, ST0007 WP-02, AC-6.1' \
     '# sha256, deadbeef, 12345678 and 0x1F' '# a digest of [0-9a-f]{12}' '# 4294967296 is 2^32' \
     '# gh api repos/$path/actions/runs/$id/artifacts')"
   # A FILE GREP CALLS BINARY IS STILL READ: a NUL beside a commit must not
@@ -307,11 +278,11 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "no vendored file carries a path on one machine (0152)" {
   local pos neg
-  pos="$(_neutral_plant paths.pos '# collected in ~/Devel/prj/x/dmarc' '# /Users/someone/x' \
+  pos="$(scan_plant paths.pos '# collected in ~/Devel/prj/x/dmarc' '# /Users/someone/x' \
     '# /home/someone/x' "# \$HOME/Devel/opt/devbin" "# \${HOME}/Devel/x" '# ~/Dropbox/x' \
     '# ~/Library/CloudStorage/x' '# /private/var/folders/ab/T/x' '# /var/folders/ab/T/x' \
     "# \"\$HOME\"/Devel/x" '# /Volumes/Work/x' '# ~someone/Devel' '# /users/someone' '# /private/var/x')"
-  neg="$(_neutral_plant paths.neg '# ~/.local/bin/demo' "# \$HOME/.cache" '# /usr/local/bin' \
+  neg="$(scan_plant paths.neg '# ~/.local/bin/demo' "# \$HOME/.cache" '# /usr/local/bin' \
     "# \${XDG_DATA_HOME:-\$HOME/.local/share}/devbin" '# /var and /private/var name one directory')"
   _neutral_arm paths "carries a path on one machine -- say what the path is, not where it was" "$pos" "$neg"
 }
@@ -319,13 +290,13 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "no vendored file carries a URI with a password in it, an env indirection included (0187)" {
   local pos neg
-  pos="$(_neutral_plant credentials.pos "  warn \"use (postgresql://user:\\\$\$v@host) instead\"" \
+  pos="$(scan_plant credentials.pos "  warn \"use (postgresql://user:\\\$\$v@host) instead\"" \
     '# postgresql://u:$PGPASSWORD@host/db' '# mysql://root:s3cr3t@db:3306/x' '# redis://:hunter2@cache:6379' \
     '# https://user:token@example.com/o/r.git' '# mongodb+srv://u:p@cluster.example.net/db' \
     '# postgres://app:${DB_PASSWORD}@db/app' '# amqp://guest:guest@localhost:5672/')"
   # The negatives hold each edge of the shape: no password, no `://`, a `/`, a
   # blank, a `?` and a `#` before the `@`.
-  neg="$(_neutral_plant credentials.neg '# ssh://git@host/x' '# https://example.com/path?q=1' \
+  neg="$(scan_plant credentials.neg '# ssh://git@host/x' '# https://example.com/path?q=1' \
     '# mail someone@example.com' '# git@example.com:owner/repo.git' '# https://example.com:8443/x' \
     '# postgresql://localhost/db' '# a ratio of 3:4 @ noon' \
     '# docker://registry.example.com:5000/app@sha256:0123456789abcdef' \
@@ -337,11 +308,11 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "no vendored file attributes a decision, a review or a finding to anyone (0152)" {
   local pos neg
-  pos="$(_neutral_plant attribution.pos '# (xy, 2026-09-16)' '# (proj/xy, 2026-09-01)' \
+  pos="$(scan_plant attribution.pos '# (xy, 2026-09-16)' '# (proj/xy, 2026-09-01)' \
     '# (xy probe, 2026-08-09)' "# xy's ru""ling" "# as xy's review found" "# xy's finding" \
     '# (H''V, 2026-09-16)' '# (xy 2026-09-16)' '# (abc, 2026-09-16)' "# C""c's review found it" \
     "# per H""V's ru""ling")"
-  neg="$(_neutral_plant attribution.neg "# the built-in's option set" '# issue 0127 (2026-09-16)' \
+  neg="$(scan_plant attribution.neg "# the built-in's option set" '# issue 0127 (2026-09-16)' \
     '# (critic''-shell on 0135 v2c)' "# the ru""ling's own words" '# (D''42, the rule)')"
   _neutral_arm attribution "attributes a decision, a review or a finding to someone -- keep the lesson and drop who said it" "$pos" "$neg"
 }
@@ -364,16 +335,16 @@ _neutral_arm() {
   [ "$(head -n 1 "$DEVBIN_HOME/LICENSE")" = "MIT License" ] || fail "LICENSE is not the MIT licence"
   grep -qxF '  license "MIT"' "$DEVBIN_HOME/packaging/homebrew/devbin.rb" ||
     fail "the formula template does not declare license \"MIT\""
-  pos="$(_neutral_plant owner.pos '# measured on the geodica estate' '# geodica.com in a table' \
+  pos="$(scan_plant owner.pos '# measured on the geodica estate' '# geodica.com in a table' \
     "# $_NEUTRAL_COPYRIGHT and more")"
-  neg="$(_neutral_plant owner.neg "# $_NEUTRAL_COPYRIGHT" "$_NEUTRAL_COPYRIGHT")"
+  neg="$(scan_plant owner.neg "# $_NEUTRAL_COPYRIGHT" "$_NEUTRAL_COPYRIGHT")"
   _neutral_arm owner "names its owner off the copyright line" "$pos" "$neg"
 }
 
 # bats test_tags=treescan
 @test "no vendored file describes the operator's own fleet or counts its estates (0172)" {
   local pos neg
-  pos="$(_neutral_plant estate.pos '# measured across the fleet' '# the Fleet sweep' \
+  pos="$(scan_plant estate.pos '# measured across the fleet' '# the Fleet sweep' \
     '# fleet_preview_hint prints it' '# 12 of 16 estates' '# in all four projects' \
     '# two of four projects' '# fourteen estates vendor this' '# Twelve other estates took it' \
     "# two consumers' tools" '# across 16 estates' '# in a tool four other estates vendor' \
@@ -381,7 +352,7 @@ _neutral_arm() {
     '# two of the four source projects' '# a fleet-wide sweep' '# 12 of the estates' '# 16 of our estates' \
     '# four other consumer projects' '# 16 Rust/Elixir projects' '# across six repos' '# eight installations' \
     '# thirty estates')"
-  neg="$(_neutral_plant estate.neg '# measured on one estate' '# what most projects use' \
+  neg="$(scan_plant estate.neg '# measured on one estate' '# what most projects use' \
     '# each estate carries its own copy' '# fleeting' '# the reflection of it' '# 4 files' \
     '# one install of it' '# on 2026-09-06, estates were running it' \
     '# identical on two machines with different checkouts')"
@@ -391,7 +362,7 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "nothing a user reads cites devbin's tracker: printed lines, pages, the reference yamls, the templates (0172)" {
   local pos neg md yaml tmpl bin stub rc out="$DEVBIN_TEST_TMPDIR/tracker.md.out" rels n_whole n_code
-  pos="$(_neutral_plant tracker.pos "  printf 'floor (issue 0022)\n'" '  die "reserved (D''8)"' \
+  pos="$(scan_plant tracker.pos "  printf 'floor (issue 0022)\n'" '  die "reserved (D''8)"' \
     'TWO MODES (ST0005, D''26):' '  warn "runs lib/ in place (D''12)"' "  _note 'overrides (D""2/D""5)'" \
     '  echo "at WP-11 close"' '  echo "AC-11.11 holds"' \
     '  printf "a design'' decision"' '  echo "see ST0006"' '  echo "until 2026-09-07"' \
@@ -402,7 +373,7 @@ _neutral_arm() {
     '  echo "seal 20261006"' '  echo "the steel thread"')"
   # The comment a maintainer keeps, and the near misses of each shape: a D with
   # a letter before it or after its digits, a bare D, a mode in parentheses.
-  neg="$(_neutral_plant tracker.neg '# issue 0022 is why the floor is five' '  # design D''12, for maintainers' \
+  neg="$(scan_plant tracker.neg '# issue 0022 is why the floor is five' '  # design D''12, for maintainers' \
     '  printf "%s\n" "$D"' '  printf "the floor is bash 5\n"' '  echo "ND12 and D12x"' '  local D1x=1' \
     '  chmod 0644 "$f"' '  echo "issues 22"' '  echo "at mode 0111, as 0644: it"' '  echo "the issue is open"' \
     '  echo "SWAP-12 and TACK-1 and MAC11"' '  echo "version 2026.10"')"
@@ -411,10 +382,10 @@ _neutral_arm() {
   # own list, beside one plain line, so the count the scan must flag is theirs.
   local -a md_cite=('# Settled in ST0006' 'It is opt-in (devbin design D''22).')
   local -a yaml_cite=('# the default is none (issue 0143)') tmpl_cite=('# read by help (design D''23)')
-  md="$(_neutral_plant tracker.plant.md "${md_cite[@]}" 'Plain prose.')"
-  yaml="$(_neutral_plant tracker.plant.yaml "${yaml_cite[@]}" 'key: value')"
+  md="$(scan_plant tracker.plant.md "${md_cite[@]}" 'Plain prose.')"
+  yaml="$(scan_plant tracker.plant.yaml "${yaml_cite[@]}" 'key: value')"
   mkdir -p "$DEVBIN_TEST_TMPDIR/tmpl"
-  tmpl="$(_neutral_plant tmpl/handler "${tmpl_cite[@]}" 'set -eu')"
+  tmpl="$(scan_plant tmpl/handler "${tmpl_cite[@]}" 'set -eu')"
   _neutral_hits tracker "$out" "$md" "$yaml" "$tmpl" || fail "the tracker scan could not read a planted page, yaml or template"
   local want=$((${#md_cite[@]} + ${#yaml_cite[@]} + ${#tmpl_cite[@]}))
   [ "$want" -gt 0 ] && [ "${#md_cite[@]}" -gt 0 ] || fail "nothing planted -- the controls would compare nothing"
@@ -451,10 +422,10 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "no vendored line, comment or code, says how devbin was decided (0202)" {
   local pos neg
-  pos="$(_neutral_plant decisions.pos '# launchd and cron were ru''led out' '# THE EXIT STATUS IS A RU''LING' \
+  pos="$(scan_plant decisions.pos '# launchd and cron were ru''led out' '# THE EXIT STATUS IS A RU''LING' \
     '# its parent'"'"'s id: two ru''lings' '  echo "as ru''led"' '  echo "RU''LED so"' '  echo "RU''LINGS"' \
     '# (issue 0060, Ru''led option A)' '# the_ru''ling_was B')"
-  neg="$(_neutral_plant decisions.neg '# the rule is one function' '# the rules below' '# a ruler' \
+  neg="$(scan_plant decisions.neg '# the rule is one function' '# the rules below' '# a ruler' \
     '# it was overruled' '# unruly input' '  echo "rule: --iex"')"
   _neutral_arm decisions "says how devbin was decided -- say what the code does, not who or what settled it" "$pos" "$neg"
 }
@@ -462,17 +433,17 @@ _neutral_arm() {
 # bats test_tags=treescan
 @test "a reference yaml's worked example names only reserved example domains, never a real one (0202)" {
   local pos neg out="$DEVBIN_TEST_TMPDIR/examples.code.out" code rels rc
-  pos="$(_neutral_plant examples.pos.yaml '    spf_include: _spf.vendor.com' \
+  pos="$(scan_plant examples.pos.yaml '    spf_include: _spf.vendor.com' \
     '        value: s1._domainkey.vendor.net' '    rua: dmarc@corp.io' '      - shop.co.uk' \
     '    name: www.acme.org.' '    mx: ASPMX.L.GOOGLE.COM' '    name: notexample.com' \
     '# a sender such as mail.provider.email')"
-  neg="$(_neutral_plant examples.neg.yaml '    name: example.com' '    rua: dmarc@example.org' \
+  neg="$(scan_plant examples.neg.yaml '    name: example.com' '    rua: dmarc@example.org' \
     '      - mail.example.net' '    spf_include: _spf.newsletter.example' '    name: host.test' \
     '    name: bad.invalid' '  file: config.yaml' '  run: commands.test' '# see example.com.' \
     '    value: tx1._domainkey.transactional.example')"
   # ONLY THE YAMLS ARE READ: code naming the host it really talks to is not a
   # worked example, and a scan given no yaml at all fails rather than passing.
-  code="$(_neutral_plant examples.code 'host=github.com')"
+  code="$(scan_plant examples.code 'host=github.com')"
   _neutral_hits examples "$out" "$code" "$neg" || fail "the examples scan could not read a yaml beside code"
   [ ! -s "$out" ] || fail "the examples scan read a file that is not a yaml:\n$(cat "$out")"
   rc=0
