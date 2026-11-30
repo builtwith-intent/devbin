@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 17:45Z
+heartbeat_at: 2026-11-30 18:08Z
 status: active
-focus: "Batch of 13 units landed and its 13 issues closed; worktrees and banks cleaned. Holding for vc."
+focus: "Folded for hv's compact. Phase A of the 55-unit stack: I09aeb97 banked, Iaa13da5 next. Holding for vc's bounce."
 claims: []
 ---
 
@@ -18,6 +18,7 @@ _(none)_
 ## TODO
 
 - Next change to make_unreadable (tests/lib/test_helper.bash): its skip and fail text says 'a mode-000 file' when the path is a directory (dc's nit on Ic8fe2c2, 2026-11-30). Not worth a unit on its own.
+- The 55 open issues in cc's remit, this release cycle (directive 13). One stack in cc's scratch 20261130/wt7 on main 34600957, one commit per issue, banked at refs/bank/cc/<id>. Phase A: 34 units with no file in dc's part 1. Phase B: 21 units, after part 1 lands. Banked: I09aeb97 (1 of 34). Next: Iaa13da5, then the rest of the resolve, help and scaffold part. Order and rules: 20261130/progress.md, fold 22. Probe contract, workroom and onehome at every tip. (edited)
 
 ## Holds
 
