@@ -1742,7 +1742,7 @@ legs_stop() {
         leg_word="${LEG_LAST[$leg]:-none}"
         case "${leg_word%%$'\t'*}" in
           pending)
-            printf 'release: legs: %s is left to finish on its host; its seal lands in %s when read\n' "$leg" "$(gate_out_dir release)/legs/${leg#legs.}/"
+            printf 'release: legs: %s is left to finish on its host; its seal lands in %s when read\n' "$leg" "$(release_leg_dir "$LEG_ROOT" "${leg#legs.}")/"
             ;;
           held)
             printf 'release: legs: %s was not started, since %s did not read green, so nothing was sent to %s\n' "$leg" "${LEG_AFTER[$leg]}" "${leg#legs.}"

@@ -370,3 +370,10 @@ $out"
 @test "I4dae3c1: which tag is the newest release is read in lib/release.steps alone" {
   assert_one_home lib/release.steps 'release_versions "'
 }
+
+# bats test_tags=treescan
+@test "I64911b1: where a leg's pairs come back to is built in release_leg_dir alone" {
+  # A legs directory under the run logs, as /legs/ with a format or a variable
+  # after it. refs/devbin/legs/ is a ref on the host, which the [^n] leaves out.
+  assert_one_home lib/release.legs:release_leg_dir '[^n]/legs/(%s|[$])'
+}
