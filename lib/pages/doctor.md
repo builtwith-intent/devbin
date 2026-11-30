@@ -116,10 +116,14 @@ In this order:
                     the manifest records. A keg with no manifest, or one
                     with no line, is a note naming brew upgrade
     bash            which bash is running, against the >= 5 floor
-    cache           with a build: block: the cache's root, declared or by
-                    default, and whether this user can write it. A root
-                    that cannot be used is a note, since every build then
-                    runs uncached. A declared input path that HEAD does not
+    cache           with a build: block, or where release is enabled: the
+                    cache's root, declared or by default, and whether this
+                    user can write it. A root that cannot be used fails
+                    where release is enabled, since the gates keep their
+                    cache below it and a cut refuses, unless
+                    DEVBIN_GATE_CACHE names that cache; with a build: block
+                    alone it is a note, since every build then runs
+                    uncached. A declared input path that HEAD does not
                     hold fails
     macos           where the built-in macos is enabled: whether the stage
                     pulls and puts its app through the cache, by a

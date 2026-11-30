@@ -690,6 +690,27 @@ EOF
   assert_output_matches 'object +none +declared'
 }
 
+@test "I3f63962: where release is enabled doctor fails a cache root a cut cannot use, with no build: block; release off, it reads no root, and DEVBIN_GATE_CACHE takes the gates off it" {
+  local want="cache: the root rel/cache (declared) is not an absolute path, so release gates, and every cut, refuse: the gates keep their cache below it -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
+  proj="$(mkinstalled)"
+  # No build: block and release off: nothing reads the root, so no row.
+  DEVBIN_CACHE_HOME=rel/cache run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "cache: the root"
+  printf '\ncommands:\n  release:\n    enabled: true\nrelease:\n  object: none\n' >>"$proj/bin/.devbin/config.yaml"
+  DEVBIN_CACHE_HOME=rel/cache run devbin_run "$proj" doctor
+  assert_failure
+  assert_output_contains "$want"
+  # The gates handed a cache of their own read no root.
+  DEVBIN_CACHE_HOME=rel/cache DEVBIN_GATE_CACHE="$DEVBIN_TEST_TMPDIR/gates" run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "cache: the root"
+  # THE CONTROL: a root release can use is a pass row, so the row was read.
+  DEVBIN_CACHE_HOME="$DEVBIN_TEST_TMPDIR/cache" run devbin_run "$proj" doctor
+  assert_success
+  assert_output_contains "cache: root $DEVBIN_TEST_TMPDIR/cache (declared), made at the first put"
+}
+
 @test "doctor PASSES on bin/devbin, which is the launcher now" {
   proj="$(mkinstalled)"
   run devbin_run "$proj" doctor

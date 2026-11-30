@@ -1508,30 +1508,42 @@ check_bash() {
   return 0
 }
 
-# check_cache -- for a project that declares a build: block, the artefact
-# registry's root the cache command resolves (cache_root_resolved), the default
-# marked, and whether it can be written (ST0011 WP-16), so a wrong value is read
-# before a cut rather than in one. A NOTE, NEVER A FAILURE, when it cannot: an
-# unusable registry costs a build and nothing else. Then the block's input
-# paths (check_cache_inputs). No row without a build: block, since nothing
-# reads the root then.
+# check_cache -- the artefact registry's root the cache command resolves
+# (cache_root_resolved), the default marked, and whether it can be written
+# (ST0011 WP-16), so a wrong value is read before a cut rather than in one.
+# TWO READERS NEED THE ROOT (issue I3f63962). A build: block's builds: where
+# the root cannot be used, every build runs and none is recorded, which costs
+# a build and nothing else, so a NOTE. And release gates, a cut's included,
+# since issue 0335: it keeps the gates' cache below the root (gates_cache_dir,
+# lib/cmd/release) with or without a build: block, and refuses the gates where
+# it cannot, so where release is enabled and DEVBIN_GATE_CACHE does not name
+# that cache itself, an unusable root is a FAILURE. No row where neither
+# reads the root. Then a build: block's input paths (check_cache_inputs).
 check_cache() {
-  local line root how why
-  [ -n "$(cfg_list build)" ] || return 0
+  local line root how why="" fix="" build=no gates=no
+  [ -z "$(cfg_list build)" ] || build=yes
+  if command_active release && [ -z "${DEVBIN_GATE_CACHE:-}" ]; then gates=yes; fi
+  [ "$build" = yes ] || [ "$gates" = yes ] || return 0
   if ! line="$(cache_root_resolved)"; then
-    _note "cache: no root -- $line, so every build runs and none is recorded"
+    why="no root -- $line"
   else
     root="${line%%$'\t'*}"
     how="${line#*$'\t'}"
     if why="$(cache_root_problem "$root")"; then
-      _note "cache: the root $root ($how) $why, so every build runs and none is recorded -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
+      why="the root $root ($how) $why"
+      fix=" -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
     elif [ -d "$root" ]; then
       _pass "cache: root $root ($how), writable"
     else
       _pass "cache: root $root ($how), made at the first put"
     fi
   fi
-  check_cache_inputs
+  if [ -n "$why" ] && [ "$gates" = yes ]; then
+    _fail "cache: $why, so release gates, and every cut, refuse: the gates keep their cache below it$fix"
+  elif [ -n "$why" ]; then
+    _note "cache: $why, so every build runs and none is recorded$fix"
+  fi
+  [ "$build" = no ] || check_cache_inputs
   return 0
 }
 
