@@ -43,7 +43,7 @@ teardown() { devbin_teardown; }
 # A pty is the whole point: the beat is gated on `[ -t 2 ]`, so a test without
 # one proves only that it stays quiet.
 under_pty() {
-  local snippet="$1" f="$BATS_TEST_TMPDIR/drive.sh" ver
+  local snippet="$1" f="$BATS_TEST_TMPDIR/drive.sh"
   {
     echo "export PROJECT_ROOT='$PROJECT_ROOT'"
     echo ". '$DEVBIN_LIB_DIR/helpers'"
@@ -51,32 +51,11 @@ under_pty() {
     echo "init_colors off"
     echo "$snippet"
   } >"$f"
-  # `< /dev/null` ON SCRIPT, AND IT IS NOT THE REDIRECT THAT HIDES HANGS.
-  # Redirecting the TOOL's stdin is forbidden, because that hides terminal-only
-  # hangs. Here it is `script`'s OWN stdin being redirected: script refuses to
-  # start when it inherits a socket ("tcgetattr/ioctl: Operation not supported
-  # on socket"), and without the redirect no pty could be had at all. The child
-  # still receives the allocated pty -- `[ -t 2 ]` is true inside -- so nothing
-  # is hidden from the code under test.
-  #
-  # TWO SPELLINGS, BECAUSE `script` IS ONE OF THE COMMANDS THAT DIFFERS MOST.
-  # BSD takes the command as trailing operands after the file; util-linux takes
-  # ONE file operand and wants the command in `-c`. The BSD form handed to GNU
-  # is three operands where it accepts one, so it refuses and these tests
-  # failed at THIS LINE in CI -- not in the code under test, which was never
-  # reached on Linux at all. Recorded in devbin issue 0052.
-  #
-  # THEY FAILED RATHER THAN PASSING VACUOUSLY, WHICH IS THE ONLY REASON THIS WAS
-  # RECOVERABLE. Had the helper degraded to running the snippet WITHOUT a pty,
-  # every assertion here would have gone green while proving nothing -- the
-  # header of this file says a test without a pty proves only that the beat
-  # stays quiet. Keep it that way: no fallback to a non-pty run, ever. If no
-  # spelling works, the test must break loudly.
-  if ver="$(script --version 2>&1)" && grep -qi util-linux <<<"$ver"; then
-    script -q -e -c "bash '$f'" /dev/null </dev/null 2>&1
-  else
-    script -q /dev/null bash "$f" </dev/null 2>&1
-  fi
+  # run_tty_eof redirects script's OWN stdin, never the snippet's, so a
+  # terminal-only hang is not hidden: the child still gets the pty. It has no
+  # fallback to a run without a pty, and must never get one, or every arm here
+  # would pass while proving nothing (issue 0052).
+  run_tty_eof bash "$f" 2>&1
 }
 
 # ============================================================================

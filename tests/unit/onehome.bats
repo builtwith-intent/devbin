@@ -168,3 +168,8 @@ $hits"
 @test "I8222ed5: the tests read the states a release row can be in from the core, in row_states_read alone" {
   assert_one_home tests/lib/release_fixtures.bash:row_states_read 'done\|already\|skipped|_RELEASE_ROW_STATES\[@\]' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I060f617: the tests run a command on a fresh pty through script(1) in run_tty_eof alone" {
+  assert_one_home tests/lib/test_helper.bash:run_tty_eof 'script -q' tests/lib tests/unit
+}

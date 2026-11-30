@@ -1377,6 +1377,22 @@ run_tty_answer() {
   " 2>&1
 }
 
+# run_tty_eof <cmd> [<arg>...] -- run <cmd> on a fresh pty through script(1),
+# with script's own stdin at EOF: script refuses to start when it inherits a
+# socket ("tcgetattr/ioctl: Operation not supported on socket"). The child
+# still gets the pty, so `[ -t 2 ]` is true inside, and a read from the
+# terminal reads EOF.
+#
+# TWO SPELLINGS, BECAUSE `script` IS ONE OF THE COMMANDS THAT DIFFERS MOST.
+# BSD takes the command as trailing operands after the file; util-linux takes
+# ONE file operand and wants the command in `-c`, and its `--version` exits 0
+# where BSD's refuses the flag. The BSD form handed to GNU is three operands
+# where it accepts one, so heartbeat.bats' arms once failed at this line in CI
+# (issue 0052). There is no fallback to a run without a pty: a test that needs
+# one proves nothing without it, so if no spelling works the test breaks.
+#
+# THE ONE HOME OF A RUN UNDER script(1) (issue I060f617). heartbeat.bats'
+# under_pty had its own copy, which told the two forms apart by another test.
 run_tty_eof() {
   if script --version >/dev/null 2>&1; then
     local quoted=""
