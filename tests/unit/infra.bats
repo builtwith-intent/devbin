@@ -212,9 +212,9 @@ XML
   # third word contains `xml`. Measured both ways: with xmllint absent and with
   # it present, status and regex were identical, so the arm could not tell
   # "the parser rejected bad input" from "the parser was never installed".
-  # That is verbatim the trap this project already wrote down in `help test`:
-  # a non-zero exit read as "devbin declined" when it meant "the thing devbin
-  # should not have run broke".
+  # This is the trap of a non-zero exit read as "devbin declined" when it
+  # meant "the thing devbin should not have run broke". Its rule, ask what else
+  # would make a test green, is in usage-rules.md, under Tests.
   assert_output_contains "malformed XML"
 }
 
