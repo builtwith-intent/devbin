@@ -5753,6 +5753,20 @@ devbin_docs_place() {
   return 1
 }
 
+# devbin_guide <root> <guide> -- one of devbin's guides as a message names it,
+# <guide> a file in docs/, an anchor such as #release allowed: its path where
+# devbin_docs_place finds the guides for the tree at <root>, else the guide and
+# why the guides are not here. THE ONE WORDING of a guide in a message (issue
+# Idef09ce), so no message names docs/ under the reader's directory.
+devbin_guide() {
+  local docs
+  if docs="$(devbin_docs_place "$1")"; then
+    printf '%s/%s\n' "$docs" "$2"
+  else
+    printf "%s among devbin's guides, which are not here: %s\n" "$2" "$docs"
+  fi
+}
+
 # _brew_unplaced_cause -- which of brew_unplaced_why's causes holds, one word:
 # unset (HOMEBREW_PREFIX empty or not set), relative (not an absolute path) or
 # empty (absolute, with no devbin under it). The one branch, so the reason

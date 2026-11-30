@@ -58,7 +58,7 @@ set -euo pipefail
 
 # usage -- the forms of the verbs this project offers, and only those.
 usage() {
-  local me="${DEVBIN_INVOKE:-bin/devbin} release" lead="usage:" v docs
+  local me="${DEVBIN_INVOKE:-bin/devbin} release" lead="usage:" v
   while IFS= read -r v; do
     if [ -z "$v" ] || ! offered "$v"; then continue; fi
     case "$v" in
@@ -120,12 +120,9 @@ usage() {
   fi
   # THE GUIDE BY ITS PLACE IN THIS MACHINE'S INSTALL (issue 0254): a bare
   # docs/configuration.md named a file in a checkout a brew user has not got.
+  # devbin_guide words it, as it words every guide a message names.
   printf '  Declared in the release: block of bin/.devbin/config.yaml; see\n'
-  if docs="$(devbin_docs_place "$PROJECT_ROOT")"; then
-    printf '  %s/configuration.md.\n' "$docs"
-  else
-    printf "  configuration.md among devbin's guides, which are not here: %s.\n" "$docs"
-  fi
+  printf '  %s.\n' "$(devbin_guide "$PROJECT_ROOT" configuration.md)"
 }
 
 # refuse <message> -- a usage refusal: usage on stderr, the reason, exit 1.
@@ -5390,7 +5387,7 @@ snapshot_build() {
   # THE KEYS, every one the sha depends on but the commit's own tree.
   list="$(cfg_release_get snapshot.list)"
   if [ -z "$list" ]; then
-    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $DEVBIN_DIR/config.yaml (docs/configuration.md#release); nothing written"
+    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $DEVBIN_DIR/config.yaml ($(devbin_guide "$PROJECT_ROOT" configuration.md#release)); nothing written"
     return 1
   fi
   author="$(cfg_release_get snapshot.author)"

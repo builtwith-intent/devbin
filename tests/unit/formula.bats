@@ -1298,7 +1298,8 @@ YAML
 # before @@INSTALL@@ in the install is refused, and only a comment or a blank
 # line may stand there.
 @test "0329-4: render refuses a template whose install runs a line before @@INSTALL@@, naming the line and T8, writing nothing, and renders one with a comment and a blank line there" {
-  local out="$DEVBIN_TEST_TMPDIR/tool.rb" t
+  local out="$DEVBIN_TEST_TMPDIR/tool.rb" t docs guide
+  local -a e
   assets_checkout
   t="$FX/packaging/homebrew/tool.rb"
   cp "$t" "$t.orig"
@@ -1309,7 +1310,18 @@ YAML
   awk '{ print } /^  def install$/ { print "    (libexec/\"bin\").install Dir[\"tool-*\"].first => \"tool\"" }' "$t.orig" >"$t"
   run formula render v1.2.4 "$out" "$DEVBIN_TEST_TMPDIR/c.rb" --sums "$SUMS"
   assert_failure
-  assert_output_contains "packaging/homebrew/tool.rb runs \"(libexec/\"bin\").install Dir[\"tool-*\"].first => \"tool\"\" in its install before @@INSTALL@@, and no template lays its assets out by hand (docs/dev-opt-brew.md T8)"
+  # T8's guide where devbin_docs_place finds the guides in the render's own
+  # environment, or why they are not here (issue Idef09ce), never docs/ under
+  # the directory the reader stands in. Built from devbin_docs_place here, not
+  # by devbin_guide, so the arm reads the message at any commit.
+  mapfile -t e < <(formula_env)
+  if docs="$(cd "$FX" && env "${e[@]}" bash -c '. "$1/helpers" && devbin_docs_place "$PROJECT_ROOT"' _ "$DEVBIN_LIB_DIR")"; then
+    guide="$docs/dev-opt-brew.md"
+  else
+    guide="dev-opt-brew.md among devbin's guides, which are not here: $docs"
+  fi
+  assert_output_contains "packaging/homebrew/tool.rb runs \"(libexec/\"bin\").install Dir[\"tool-*\"].first => \"tool\"\" in its install before @@INSTALL@@, and no template lays its assets out by hand (T8 in $guide): the install body"
+  refute_output_contains "(docs/dev-opt-brew.md"
   assert_file_not_exists "$out"
 }
 

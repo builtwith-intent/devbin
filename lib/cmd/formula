@@ -841,7 +841,7 @@ install_refusal() {
   fi
   before="$(install_before "$1")"
   if [ -n "$before" ]; then
-    printf '%s runs "%s" in its install before @@INSTALL@@, and no template lays its assets out by hand (docs/dev-opt-brew.md T8): the install body devbin generates lays out the stage it is given, and lines the template keeps go after @@INSTALL@@ -- pack each asset rooted at the install root\n' "$2" "$before"
+    printf '%s runs "%s" in its install before @@INSTALL@@, and no template lays its assets out by hand (T8 in %s): the install body devbin generates lays out the stage it is given, and lines the template keeps go after @@INSTALL@@ -- pack each asset rooted at the install root\n' "$2" "$before" "$(devbin_guide "$PROJECT_ROOT" dev-opt-brew.md)"
     return 0
   fi
   if [ -n "$F_BASH" ] && ! [[ $'\n'$1 =~ $'\n'[[:blank:]]*depends_on\ \"bash\" ]]; then

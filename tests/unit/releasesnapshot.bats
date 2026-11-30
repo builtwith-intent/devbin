@@ -418,6 +418,10 @@ EOF2
   run snap_in "$proj" snapshot v1.0.0 "$DEVBIN_TEST_TMPDIR/s"
   assert_failure
   assert_output_contains "release.snapshot.list is not declared"
+  # The guide by its place, as devbin_guide words it (issue Idef09ce), never
+  # docs/ under the directory the reader stands in.
+  assert_output_contains "configuration.md#release"
+  refute_output_contains "(docs/configuration.md"
   [ ! -e "$DEVBIN_TEST_TMPDIR/s" ] || fail "the refusal made $DEVBIN_TEST_TMPDIR/s"
   [ "$(fingerprint "$proj")" = "$before" ] || fail "the refusal wrote to the project"
   snap_tmp_empty
