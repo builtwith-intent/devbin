@@ -2,10 +2,9 @@
 #
 # The built-in `howto`: instructions written for an LLM, one topic a folder.
 #
-#   howto                 list every topic: its name, its source and its summary
-#   howto <topic>         print the topic, under a first line naming its source
-#   howto <glob>          list the topics whose name, summary or a keyword match
-#   ... --core            read devbin's own topics alone
+# ITS FORMS AND EXIT CODES ARE ON ITS PAGE, lib/pages/howto.md, and nowhere
+# else (issue Ie1666ab): this header and usage() each listed them too, and the
+# three disagreed on -h until one was corrected by hand.
 #
 # TWO SOURCES. Core topics ship with devbin, at howto/<topic>/index.md under
 # the library this runs from, so every project vendors them with the rest of
@@ -43,20 +42,9 @@ usage() {
   cat <<USAGE
 usage: $ME [<topic>|<glob>] [--core]
 
-  (none)     List every topic: its name, its source and its summary.
-  <topic>    Print the topic named, under a first line naming its source:
-             core, with the devbin version, or project, with its path.
-  <glob>     A word holding *, ? or [: list the topics whose name, summary or
-             a keyword match it, in any case. A list never prints a topic.
-  --core     Read devbin's own topics alone, so a project topic that overrides
-             one is passed over.
-
-  Project topics live at bin/.devbin/howto/<topic>/index.md, the project's
-  own, and override a core topic of the same name. forllms is core-only.
-  Exit 0 when the topic was printed or the list read, 1 for a word that names
-  no topic (the nearest names are listed), a glob that matches none, or a
-  header that is not the shape a topic needs.
-  See ${DEVBIN_INVOKE:-bin/devbin} help howto.
+  Lists, searches and prints instructions written for LLMs. Each form, where
+  topics live and the exit codes are on its page:
+  ${DEVBIN_INVOKE:-bin/devbin} help howto
 USAGE
 }
 

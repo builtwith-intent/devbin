@@ -579,3 +579,8 @@ $out"
 @test "Ie8e7bed: the refusal for what this project does not offer is worded in not_available_here alone" {
   assert_one_home lib/resolve:not_available_here '[[:punct:]] is not available here'
 }
+
+# bats test_tags=treescan
+@test "Ie1666ab: howto's forms are described on its page alone, and its usage points there" {
+  assert_one_home lib/pages/howto.md '[Ll]ist every topic:|[Rr]ead devbin.s own topics alone'
+}
