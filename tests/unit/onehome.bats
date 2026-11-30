@@ -218,3 +218,8 @@ $hits"
 @test "I6c9c291: the tests make a PATH without a tool in path_without alone" {
   assert_one_home tests/lib/test_helper.bash 'ln -sf? "\$\(command -v "\$[a-z]+"\)"|colon_split "\$PATH" entries' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I73678d9: the tests run awk over a log as bytes in log_awk alone, its stand-ins included" {
+  assert_one_home lib/helpers:log_awk 'LC_ALL=C awk "\$@"' lib tests/lib tests/unit
+}

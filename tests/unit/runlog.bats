@@ -883,12 +883,15 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   # A stand-in for an awk that fails all the same: the shell counter alone
   # exits 2. The run is green and ran a test, so only the counting is wrong.
   stand_in="$(count_for shell)"
+  # The real log_awk, kept under another name, runs every other counter, so a
+  # change to lib/helpers' byte rule reaches them (issue I73678d9).
+  eval "$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')"
   log_awk() {
     if [ "$1" = "$stand_in" ]; then
       printf 'awk: a stand-in failure\n' >&2
       return 2
     fi
-    LC_ALL=C awk "$@" # log_awk's own body, lib/helpers
+    real_log_awk "$@"
   }
   printf '1..1\nok 1 alpha\n' >tap.log
   run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.log
@@ -1157,13 +1160,16 @@ seal_build() {
   # each count is null, which a reader tells apart from a gate that counts
   # no tests (null counts).
   stand_in="$(count_for shell)"
+  # The real log_awk, kept under another name, runs every other counter, so a
+  # change to lib/helpers' byte rule reaches them (issue I73678d9).
+  eval "$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')"
   log_awk() {
     if [ "$1" = "$stand_in" ]; then
       printf '9 9 0 0\n'
       printf 'awk: a stand-in failure\n' >&2
       return 2
     fi
-    LC_ALL=C awk "$@" # log_awk's own body, lib/helpers
+    real_log_awk "$@"
   }
   run run_gate --suffix demo --grammar shell --out-dir logs -- bash -c 'printf "1..1\nnot ok 1 a\n"; exit 1'
   assert_exit_code 1
