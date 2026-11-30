@@ -91,6 +91,28 @@ teardown() { devbin_teardown; }
   [ "$status" -eq 0 ] || fail "refute_digest_line took a digest inside a line, or 13 or 11 digits, for a digest line: $output"
 }
 
+@test "tree_snapshot sees a new empty directory, a new link and a rewritten file, and nothing under its pruned path (Ibc1def1)" {
+  local t="$DEVBIN_TEST_TMPDIR/tree" before
+  mkdir -p "$t/keep" "$t/tmp/clean"
+  printf 'one\n' >"$t/keep/f"
+  before="$(tree_snapshot "$t" tmp/clean)"
+  # A sum of files alone misses these two.
+  mkdir "$t/keep/empty"
+  [ "$(tree_snapshot "$t" tmp/clean)" != "$before" ] || fail "a new empty directory was not seen"
+  rmdir "$t/keep/empty"
+  ln -s f "$t/keep/l"
+  [ "$(tree_snapshot "$t" tmp/clean)" != "$before" ] || fail "a new link was not seen"
+  rm "$t/keep/l"
+  printf 'two\n' >"$t/keep/f"
+  [ "$(tree_snapshot "$t" tmp/clean)" != "$before" ] || fail "a rewritten file was not seen"
+  printf 'one\n' >"$t/keep/f"
+  [ "$(tree_snapshot "$t" tmp/clean)" = "$before" ] || fail "the tree was put back, and the snapshot still differs"
+  # The pruned path, and tmp, which holds it, are not named.
+  printf 'x\n' >"$t/tmp/clean/made"
+  rm -r "$t/tmp"
+  [ "$(tree_snapshot "$t" tmp/clean)" = "$before" ] || fail "a change to the pruned path or its parent was seen"
+}
+
 @test "DEVBIN_HOME points at the checkout under test" {
   assert_file_exists "$DEVBIN_HOME/tests/lib/test_helper.bash"
   assert_file_exists "$DEVBIN_HOME/lib/helpers"

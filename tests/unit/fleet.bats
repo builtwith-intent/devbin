@@ -2156,9 +2156,9 @@ mkgroups() {
   for e in Solo GroupA/Child GroupB/Child; do
     printf '#!/usr/bin/env bash\nprintf ran >>"%s/ran"\n' "$ROOTS/$e" >"$ROOTS/$e/bin/devbin"
   done
-  before="$(cd "$ROOTS" && find . -type f -exec cksum {} + | LC_ALL=C sort)"
+  before="$(tree_snapshot "$ROOTS")"
   DEVBIN_FLEET_FROZEN="Solo NoSuchEstate" run_sweep --apply
-  [ "$(cd "$ROOTS" && find . -type f -exec cksum {} + | LC_ALL=C sort)" = "$before" ] ||
+  [ "$(tree_snapshot "$ROOTS")" = "$before" ] ||
     fail "the refused sweep wrote under the roots"
   assert_failure
   # Refused before the plan, naming only the name that matches none.

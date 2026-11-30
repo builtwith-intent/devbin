@@ -51,12 +51,6 @@ teardown() {
   devbin_teardown
 }
 
-# tree_sum <dir> -- every file's checksum and path under a directory, sorted: a
-# fingerprint that changes if anything under it is written.
-tree_sum() {
-  (cd "$1" && find . -type f -exec cksum {} + | LC_ALL=C sort)
-}
-
 # workflow_body_awk -- the awk program .github/workflows/release.yml runs to cut
 # a release note's body, read out of the workflow itself rather than copied, so
 # the arm holding notes_body to it cannot drift from the workflow it describes.
@@ -1119,12 +1113,12 @@ current RELEASES.md"
   sed_inplace 's/headline for 0\.1\.0/headline for 0.1.O/' "$PROJ/RELEASES.md"
   [ "$(grep -c 'headline for 0.1.O' "$PROJ/RELEASES.md")" -eq 1 ] || fail "the one-line edit did not land"
   local before
-  before="$(tree_sum "$PROJ")"
+  before="$(tree_snapshot "$PROJ")"
   run notes_views_check "$PROJ"
   assert_success
   assert_output_contains "current CHANGELOG.md"
   assert_output_contains "STALE RELEASES.md"
-  [ "$before" = "$(tree_sum "$PROJ")" ] || fail "views_check wrote under the root"
+  [ "$before" = "$(tree_snapshot "$PROJ")" ] || fail "views_check wrote under the root"
 
   rm "$PROJ/CHANGELOG.md"
   run notes_views_check "$PROJ"
@@ -1503,14 +1497,14 @@ $(cat "$shared/CHANGELOG.md")"
   mkchangelog
   notes_select changelog "" demo
   local before
-  before="$(tree_sum "$PROJ")"
+  before="$(tree_snapshot "$PROJ")"
   run notes_views "$PROJ"
   assert_success
   assert_output ""
   run notes_views_check "$PROJ"
   assert_success
   assert_output ""
-  [ "$before" = "$(tree_sum "$PROJ")" ]
+  [ "$before" = "$(tree_snapshot "$PROJ")" ]
   run notes_paths "$PROJ" 2.0.0
   assert_output "CHANGELOG.md"
   run notes_where 2.0.0
@@ -1794,11 +1788,11 @@ YAML
   proj="$(changelog_project)"
   printf '1.0.0\n' >"$proj/VERSION"
   printf '# Changelog\n\n## [1.0.0] - 2026-01-01\n\n- first\n' >"$proj/CHANGELOG.md"
-  before="$(tree_sum "$proj")"
+  before="$(tree_snapshot "$proj")"
   run devbin_run "$proj" release notes
   assert_success
   assert_output_contains "notes.kind changelog generates no views, so nothing was written"
-  [ "$before" = "$(tree_sum "$proj")" ]
+  [ "$before" = "$(tree_snapshot "$proj")" ]
 }
 
 # AT-2.2

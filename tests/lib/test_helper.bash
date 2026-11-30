@@ -1949,6 +1949,31 @@ assert_guides_at() {
 # header_of <proj> <key> -- one header value of <proj>'s manifest.
 manifest_of() { printf '%s/bin/.devbin/manifest.sha256\n' "$1"; }
 
+# tree_snapshot <dir> [<pruned>] -- every path under <dir>, sorted, with each
+# file's checksum and each symlink and directory named, so a run that made,
+# removed or rewrote anything under <dir> shows as a difference. <pruned>, a
+# path from <dir>, is not walked, and its parent directories are walked but
+# not named, since a run may make them to hold it (eg tmp/clean, where tmp
+# is made).
+#
+# THE ONE WITNESS THAT NOTHING WAS WRITTEN UNDER A TREE (issue Ibc1def1).
+# release.bats' tree_sum and an inline copy in fleet.bats summed files alone,
+# so a new directory or link went unseen. clean.bats' snapshot was this form.
+tree_snapshot() {
+  local -a skip=()
+  local p
+  if [ -n "${2:-}" ]; then
+    skip=(-path "./$2" -prune -o)
+    p="$2"
+    while [ "${p%/*}" != "$p" ]; do
+      p="${p%/*}"
+      skip+=(-path "./$p" -o)
+    done
+  fi
+  (cd "$1" && find . "${skip[@]}" -type f -exec cksum {} + -o -type l -print -o -type d -print) |
+    LC_ALL=C sort
+}
+
 # fakebin <dir> <name> [<body>] -- an executable <dir>/fakebin/<name>, for a
 # test to put first on PATH, so an arm can prove a command runs without the
 # real tool. With no <body> it prints `ran:<name> args=<its words>` and exits

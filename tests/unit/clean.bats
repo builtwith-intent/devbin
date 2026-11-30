@@ -746,25 +746,16 @@ pytest_cache() {
   done
 }
 
-# snapshot <dir> -- every path under <dir> except tmp/clean/, with each file's
-# checksum and each symlink named, so a run that created, removed or rewrote
-# anything outside tmp/clean/ shows as a difference. tmp/ itself is walked but
-# not listed: it is where tmp/clean/ is made.
-snapshot() {
-  (cd "$1" && find . -path ./tmp/clean -prune -o -path ./tmp -o -type f -exec cksum {} + \
-    -o -type l -print -o -type d -print | LC_ALL=C sort)
-}
-
 @test "--dry-run writes no Spotlight marker, says a real run would, and changes nothing outside tmp/clean/ (0131)" {
   proj="$(rustproj)"
   mkdir -p "$proj/redirected/debug/.fingerprint"
   cargo_tag "$proj/redirected"
   local before after
-  before="$(snapshot "$proj")"
+  before="$(tree_snapshot "$proj" tmp/clean)"
   runclean "$proj" rust --dry-run
   assert_success
   assert_output_contains "would mark $proj/redirected/.metadata_never_index"
-  after="$(snapshot "$proj")"
+  after="$(tree_snapshot "$proj" tmp/clean)"
   [ "$before" = "$after" ] || fail "the dry run changed the project outside tmp/clean/:
 $(diff <(printf '%s\n' "$before") <(printf '%s\n' "$after"))"
   # The control: the real run on the same tree does place it, and the snapshot
@@ -773,7 +764,7 @@ $(diff <(printf '%s\n' "$before") <(printf '%s\n' "$after"))"
   runclean "$proj" rust --force
   assert_success
   assert_file_exists "$proj/redirected/.metadata_never_index"
-  [ "$after" != "$(snapshot "$proj")" ] || fail "the snapshot did not see the marker the real run wrote"
+  [ "$after" != "$(tree_snapshot "$proj" tmp/clean)" ] || fail "the snapshot did not see the marker the real run wrote"
 }
 
 @test "one ignored directory is a directory, two are directories (0131)" {
