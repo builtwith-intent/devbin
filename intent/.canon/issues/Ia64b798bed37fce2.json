@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ia64b798bed37fce2",
   "origin": "01M8MECWSTHKV9W1TXS9Y6KPFK",
-  "realised": true,
   "slug": "is-cache-tool-matches-a-substring-so-a-two-word",
   "title": "is_cache_tool matches a substring, so a two-word value passes as a cache tool",
-  "status": "open",
+  "status": "closed",
   "severity": "medium",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`_word_in` (lib/helpers:417-425) says whether a value is one word of a vocabulary. `is_cache_tool` (:3999-4005) uses a substring `case` over `\" $_DEVBIN_CACHE_TOOLS \"`, and `is_core_verb` (:3844-3850) has its own loop. `is_cache_tool` accepts `cargo elixir`: config validation passes it (lib/config:2111), and `cache_tool_version` (lib/helpers:4014-4024) then runs a command of that name. `is_platform_word` (:3749-3752) states the whole-word rule.\n\n## What fixes it\n\nBoth call `_word_in`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`_word_in` (lib/helpers:417-425) says whether a value is one word of a vocabulary. `is_cache_tool` (:3999-4005) uses a substring `case` over `\" $_DEVBIN_CACHE_TOOLS \"`, and `is_core_verb` (:3844-3850) has its own loop. `is_cache_tool` accepts `cargo elixir`: config validation passes it (lib/config:2111), and `cache_tool_version` (lib/helpers:4014-4024) then runs a command of that name. `is_platform_word` (:3749-3752) states the whole-word rule.\n\n## What fixes it\n\nBoth call `_word_in`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed by unit Ia64b798, landed on main as ef07c515 from 33bc8467 after its Desk run, 01M8NS5Y5AMXVSHYAY9XYAJCDS, was green."
 }

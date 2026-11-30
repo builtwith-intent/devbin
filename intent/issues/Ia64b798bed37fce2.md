@@ -1,9 +1,10 @@
 ---
 issue: Ia64b798
 title: is_cache_tool matches a substring, so a two-word value passes as a cache tool
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 Both call `_word_in`. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Ia64b798, landed on main as ef07c515 from 33bc8467 after its Desk run, 01M8NS5Y5AMXVSHYAY9XYAJCDS, was green.
 
 ---
 
