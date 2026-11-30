@@ -1056,6 +1056,20 @@ YAML
   refute_output_contains "1 target tree(s)"
 }
 
+@test "If35d505: a .rustc_info.json that is a link makes no per-node target dir, as it makes no marker (0131)" {
+  # cargo_target_root takes the file as find's -type f does, so a link to one
+  # is no per-node dir's root, and no SHARED warning names the directory.
+  proj="$(rustproj)"
+  mktarget "$proj"
+  mkdir -p "$proj/target/n1" "$proj/infos"
+  : >"$proj/infos/rustc-info"
+  ln -s "$proj/infos/rustc-info" "$proj/target/n1/.rustc_info.json"
+  runclean "$proj" rust --dry-run
+  assert_success
+  refute_output_contains "per-node"
+  refute_output_contains "SHARED"
+}
+
 @test "--refuse-partial refuses a partial scan before anything is removed or marked, and a dry run says a real run would (0131)" {
   # fullcycle passes it: a cycle that removed some trees and then stopped at a
   # failed clean left them unbuilt.
@@ -1973,10 +1987,9 @@ _marker_in_fn() {
     fail "clean's walk, _clean_roots, could not be read"
   # Each is pinned by its test, not only its name: a half-deleted test, its
   # `-f` gone and the link test left, still names the marker.
-  for pair in '_clean_has_markers|"$d/CACHEDIR.TAG"' '_clean_marked_without_read|[ -f "$1/.rustc_info.json" ]' \
-    '_clean_marked_without_read|[ ! -L "$1/.rustc_info.json" ]' \
+  for pair in '_clean_has_markers|"$d/CACHEDIR.TAG"' '_clean_marked_without_read|cargo_target_root "$1"' \
     '_clean_marked_without_read|[ -d "$1/debug/.fingerprint" ]' '_clean_marked_without_read|[ -d "$1/release/.fingerprint" ]' \
-    'cargo_target_root|[ -f "$1/.rustc_info.json" ]'; do
+    'cargo_target_root|[ -f "$1/.rustc_info.json" ]' 'cargo_target_root|[ ! -L "$1/.rustc_info.json" ]'; do
     _marker_in_fn "$fns" "${pair%%|*}" "${pair#*|}" || fail "${pair%%|*} no longer tests for ${pair#*|} in its code"
   done
   for pair in "-name CACHEDIR.TAG" "-name .rustc_info.json" "CACHEDIR.TAG)" ".rustc_info.json)"; do

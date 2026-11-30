@@ -1754,8 +1754,8 @@ _clean_shown() {
 }
 
 # _clean_marked_without_read <dir> -- does <dir> carry a cargo marker that needs
-# no read: a .rustc_info.json that is a regular file and no link, as find's
-# -type f takes it, or a .fingerprint directory under debug/ or release/?
+# no read: a .rustc_info.json that is a regular file and no link
+# (cargo_target_root), or a .fingerprint directory under debug/ or release/?
 #
 # ONE HOME FOR THE QUESTION (issue 0131). The walk and the classification each
 # decided it, and disagreed: the walk skipped a tag only beside .rustc_info.json
@@ -1765,7 +1765,7 @@ _clean_shown() {
 # tag beside a symlinked .rustc_info.json was skipped for a candidate no other
 # line would add.
 _clean_marked_without_read() {
-  { [ -f "$1/.rustc_info.json" ] && [ ! -L "$1/.rustc_info.json" ]; } ||
+  cargo_target_root "$1" ||
     [ -d "$1/debug/.fingerprint" ] || [ -d "$1/release/.fingerprint" ]
 }
 
@@ -1902,10 +1902,12 @@ _clean_peer_dirs() {
 
 # cargo_target_root <dir> -- true when <dir> is a cargo target dir's root by
 # the file cargo writes there and nowhere else, .rustc_info.json (issue 0131,
-# measured on cargo 1.98.1). The one test that tells a per-node target dir
-# inside a tree (_clean_peer_dirs) from a target triple's (build_triple_dirs).
+# measured on cargo 1.98.1), a regular file and no link, as find's -type f
+# takes it. The one test of that file: it tells a per-node target dir inside a
+# tree (_clean_peer_dirs) from a target triple's (build_triple_dirs), and it is
+# the clean's first marker that needs no read (_clean_marked_without_read).
 cargo_target_root() {
-  [ -f "$1/.rustc_info.json" ]
+  [ -f "$1/.rustc_info.json" ] && [ ! -L "$1/.rustc_info.json" ]
 }
 
 # build_triple_dirs <dir> <out-var> -- the target-triple directories inside a
