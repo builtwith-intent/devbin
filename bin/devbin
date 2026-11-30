@@ -801,9 +801,9 @@ command_active "$command" || {
     # And where help prints its page, the refusal's one line says how to read it
     # (issue 0271): unoffered_page decides, as it does for help.
     if unoffered_page "$command" >/dev/null; then
-      warn "'$DEVBIN_INVOKE $command' is not available here: $reason (its page: $DEVBIN_INVOKE help $command)"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command" "$reason") (its page: $DEVBIN_INVOKE help $command)"
     else
-      warn "'$DEVBIN_INVOKE $command' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command" "$reason")"
     fi
   elif cfg_has "commands.$command.enabled" || [ -n "$(cfg_list "commands.$command")" ]; then
     warn "command '$command' is not active in this project (see: $DEVBIN_INVOKE help)"
@@ -892,7 +892,7 @@ case "$route" in
     # exited 2. The activation rule asks for deactivation to be visible, and
     # visible has to mean the same thing wherever the option came from.
     if reason="$(option_unavailable_reason "$command" "$word")"; then
-      warn "'$DEVBIN_INVOKE $command $word' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $command $word" "$reason")"
     else
       warn "option '$command $word' is not active in this project"
     fi

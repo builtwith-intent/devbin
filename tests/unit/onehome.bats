@@ -574,3 +574,8 @@ $out"
   [ -z "$out" ] || fail "a framework option is named again in a case arm:
 $out"
 }
+
+# bats test_tags=treescan
+@test "Ie8e7bed: the refusal for what this project does not offer is worded in not_available_here alone" {
+  assert_one_home lib/resolve:not_available_here '[[:punct:]] is not available here'
+}

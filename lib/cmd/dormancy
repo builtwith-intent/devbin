@@ -114,8 +114,8 @@ _dormancy_declared() {
       # switched off is named as test, not as its option.
       if ! command_active test; then
         why="$(command_unavailable_reason test)" ||
-          die "dormancy: 'test' is not available here, and devbin could not tell why"
-        die "dormancy: '${DEVBIN_INVOKE:-bin/devbin} test' is not available here: $why"
+          die "dormancy: $(not_available_here "${DEVBIN_INVOKE:-bin/devbin} test" "devbin could not tell why")"
+        die "dormancy: $(not_available_here "${DEVBIN_INVOKE:-bin/devbin} test" "$why")"
       fi
       why="$(option_unavailable_reason test rust)" ||
         die "dormancy: 'test rust' does not run here, and devbin could not tell why"

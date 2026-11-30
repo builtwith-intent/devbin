@@ -684,7 +684,7 @@ print_topic() {
         cat -- "${file#*$'\t'}" || return
         return 0
       fi
-      warn "'$DEVBIN_INVOKE $cmd' is not available here: $reason"
+      warn "$(not_available_here "$DEVBIN_INVOKE $cmd" "$reason")"
     else
       warn "unknown command: $cmd (try: $DEVBIN_INVOKE help)"
     fi

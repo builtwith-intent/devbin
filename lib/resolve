@@ -509,6 +509,16 @@ language_absence_reason() {
     "$1" "$(devbin_dir_shown)/config.yaml"
 }
 
+# not_available_here <invocation> <reason> -- THE ONE WORDING of the refusal
+# for a command, an option or a flag that devbin knows and this project does
+# not offer (issue Ie8e7bed): `'<invocation>' is not available here: <reason>`.
+# The dispatcher, help, dormancy and the framework option check each print it
+# from here, because a reader who has seen it once should not meet it again in
+# other words.
+not_available_here() {
+  printf "'%s' is not available here: %s\n" "$1" "$2"
+}
+
 # descend_words <test> <base> [word...] -- THE ONE DESCENT into
 # <base>.d/<word>, word by word, while <test> passes for the path one step
 # down (issue I3713f46). Prints <n> TAB <path>: how many words it took, and the
@@ -2300,7 +2310,7 @@ _assert_option_reaches_command() {
   [ -n "$cmd" ] || return 0
   framework_option_takes "$cmd" "$name" && return 0
   takers="$(framework_option_consumers "$name" | tr '\n' ' ')"
-  warn "'$DEVBIN_INVOKE $cmd --$name' is not available here: --$name applies to: ${takers% }"
+  warn "$(not_available_here "$DEVBIN_INVOKE $cmd --$name" "--$name applies to: ${takers% }")"
   exit 2
 }
 
