@@ -800,6 +800,10 @@ _tool_use_point_set() {
       [ -e "$target" ] || die "the opt install at $prefix has no bin/$name
        republish it:  bin/devbin install --force"
     fi
+    # Each link's place too, before any link moves (issue I1007f17): checked
+    # only as each link was pointed, a file at a later link's place stopped
+    # the run after the earlier links had moved, and left the set split.
+    _tool_use_place "$name" >/dev/null
     names+=("$name")
     targets+=("$target")
   done <<<"$links"
@@ -809,16 +813,23 @@ _tool_use_point_set() {
   done
 }
 
-# _tool_use_point <name> <target> -- point the link <name> at <target>. A file
-# standing where the link belongs is refused, never replaced: it is no choice
-# the switch made. An existing link is removed and made anew, never written
-# through.
-_tool_use_point() {
+# _tool_use_place <name> -- the path of the link <name>. A file standing where
+# the link belongs is refused, never replaced: it is no choice the switch made.
+_tool_use_place() {
   local p
   p="$(tool_link_path "$1")" || die "there is no home directory to keep the link in"
   if [ -e "$p" ] && [ ! -L "$p" ]; then
     die "$p is not a link, so it is no choice bin/devbin use made -- move it aside, then run this again"
   fi
+  printf '%s\n' "$p"
+}
+
+# _tool_use_point <name> <target> -- point the link <name> at <target>, at the
+# place _tool_use_place gives. An existing link is removed and made anew, never
+# written through.
+_tool_use_point() {
+  local p
+  p="$(_tool_use_place "$1")" || exit $?
   mkdir -p "${p%/*}" || die "cannot create ${p%/*} for the link"
   if [ -L "$p" ]; then rm -f "$p" || die "cannot remove the link $p"; fi
   ln -s "$2" "$p" || die "cannot write the link $p"

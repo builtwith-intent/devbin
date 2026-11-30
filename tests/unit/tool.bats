@@ -1493,3 +1493,24 @@ stamp_family() {
   assert_output_contains "FAIL  demo dev: target/release/demo-a prints "
   assert_output_contains "FAIL  demo dev: target/release/demo-b prints "
 }
+
+@test "I1007f17: a file at a later link's place refuses a tool's use before any link moves, so the set is not left split" {
+  # T5: a set of many links moves as one. The place of each link was checked
+  # only as that link was pointed, so a file at the second link's place
+  # stopped the run after the first had moved.
+  local proj cfg
+  proj="$(stamp_project)" || fail "the fixture's project could not be made"
+  cfg="$proj/bin/.devbin/config.yaml"
+  printf '#!/bin/sh\necho demo\n' >"$proj/bin/demo-sh"
+  chmod 755 "$proj/bin/demo-sh"
+  printf 'project:\n  name: demo\ninstall:\n  prefix: %s/opt-demo\n  links:\n    demo-cli: target/release/demo-cli\n    demo-sh: bin/demo-sh\ncommands:\n  build:\n    run: sh tools/build.sh\n' "$DEVBIN_TEST_TMPDIR" >"$cfg"
+  git -C "$proj" add -A && git -C "$proj" -c user.email=t@t -c user.name=t commit -qm "two links" || fail "the two links could not be committed"
+  run devbin_run "$proj" build
+  assert_success
+  mkdir -p "$HOME/.local/bin"
+  printf 'not a link\n' >"$HOME/.local/bin/demo-sh"
+  run devbin_run "$proj" use dev
+  assert_failure
+  assert_output_contains "$HOME/.local/bin/demo-sh is not a link, so it is no choice bin/devbin use made -- move it aside, then run this again"
+  [ ! -L "$HOME/.local/bin/demo-cli" ] || fail "the refused use pointed demo-cli at $(readlink "$HOME/.local/bin/demo-cli"), so the set is split"
+}
