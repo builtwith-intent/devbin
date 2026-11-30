@@ -525,7 +525,12 @@ macos:
   bundle_id: com.example.demo
 YAML
   )"
-  for sub in doctor store-creds app-sign app-notarize app-verify publish; do
+  # Every subcommand, read off the handler's SUBCOMMANDS line (issue Ic8e1a79):
+  # a hand list here once named 6 of its 11.
+  local subs
+  subs="$(sed -n 's/^SUBCOMMANDS="\([^"]*\)"$/\1/p' "$DEVBIN_LIB_DIR/cmd/macos")"
+  [ -n "$subs" ] || fail "no SUBCOMMANDS line was read in lib/cmd/macos"
+  for sub in $subs; do
     PATH="$stub:$PATH" run devbin_run "$proj" macos "$sub"
     [ "$status" -eq 2 ] || fail "macos $sub off macOS: exit $status, want 2: $output"
     assert_output_contains "macos: $sub runs on macOS only"
