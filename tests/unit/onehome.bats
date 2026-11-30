@@ -438,3 +438,11 @@ $out"
 @test "Ic191d24: the binaries' archive's name and root are made and checked in release_bin_plan alone" {
   assert_one_home lib/release.macos:release_bin_plan 'release_bin_(archive|name_problem|root_problem) "|release_bin_fill "[$]4"|release_bin_fill "[$]root|release_bin_fill "[$]bins_root'
 }
+
+# bats test_tags=treescan
+@test "Ibdea0b1: the line that tells a cut an attach happened opens with RELEASE_PUBLISHED_WORD, in lib/release.macos alone" {
+  assert_one_home lib/release.macos 'published:[ "]'
+  # The cut's stand-ins for macos read the word too. macos.bats asserts the line
+  # macos prints, which is the behaviour under test, so it keeps the words.
+  assert_one_home lib/release.macos 'published:[ "]' lib tests/unit/releasecut.bats
+}

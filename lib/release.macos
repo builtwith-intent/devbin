@@ -55,6 +55,24 @@ if ! declare -F seal_verdict >/dev/null || ! declare -F release_group_start >/de
 fi
 _DEVBIN_RELEASE_MACOS_LOADED=1
 
+# RELEASE_PUBLISHED_WORD -- the word that opens the line macos prints once it
+# has attached an asset, `published: <asset> on release <tag>`, which tells a
+# cut the attach happened. The one word (issue Ibdea0b1): macos prints it
+# (release_published_line), the cut reads it (release_published_in), and the
+# tests' stand-ins for macos say it as the built-in does.
+RELEASE_PUBLISHED_WORD="published:"
+
+# release_published_line <asset> <tag> -- the line, a blank line before it.
+release_published_line() {
+  printf '\n%s %s on release %s\n' "$RELEASE_PUBLISHED_WORD" "$1" "$2"
+}
+
+# release_published_in <file> -- true when <file>, a macos verb's output, says
+# it attached an asset.
+release_published_in() {
+  grep -q "^$RELEASE_PUBLISHED_WORD " "$1"
+}
+
 # What release_macos_start started: its job's pid, the file its group's id is
 # written to, the file its output goes to, the file the job table is written
 # to, and its state, running and then ended with its status. Empty until a

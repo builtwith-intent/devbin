@@ -4339,7 +4339,7 @@ cut_tail() {
         printf '\nrelease: bin-publish: %s macos bin-publish, the binaries'"'"' archive %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$bins_archive"
         gate_exec "$launcher" macos bin-publish >"$bins_out" 2>&1 || bins_rc=$?
         cat "$bins_out"
-        if grep -q '^published: ' "$bins_out"; then CUT_OUTWARD+=", attached $bins_archive to the release object for $tag"; fi
+        if release_published_in "$bins_out"; then CUT_OUTWARD+=", attached $bins_archive to the release object for $tag"; fi
         bins_last="$(awk 'NF { l = $0 } END { print l }' "$bins_out")"
         [ "$bins_rc" -eq 0 ] ||
           cut_fail object "$row_detail; macos bin-publish did not attach $bins_archive (exit $bins_rc): ${bins_last:-it said nothing}"
@@ -4347,7 +4347,7 @@ cut_tail() {
           cut_fail object "reading back whether $tag carries $bins_archive failed (exit $?)"
         [ "${answer%%$'\t'*}" = already ] ||
           cut_fail object "macos bin-publish finished, and $tag does not read back as carrying $bins_archive: ${answer#*$'\t'}"
-        if grep -q '^published: ' "$bins_out"; then
+        if release_published_in "$bins_out"; then
           row_state="done" row_detail+="; attached $bins_archive through macos bin-publish, ${answer#*$'\t'}"
         else
           row_detail+="; $bins_archive attached, ${answer#*$'\t'}"
@@ -4372,7 +4372,7 @@ cut_tail() {
         printf '\nrelease: publish: %s macos publish, the app %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$app_asset"
         gate_exec "$launcher" macos publish >"$app_out" 2>&1 || app_rc=$?
         cat "$app_out"
-        if grep -q '^published: ' "$app_out"; then CUT_OUTWARD+=", attached $app_asset to the release object for $tag"; fi
+        if release_published_in "$app_out"; then CUT_OUTWARD+=", attached $app_asset to the release object for $tag"; fi
         app_last="$(awk 'NF { l = $0 } END { print l }' "$app_out")"
         [ "$app_rc" -eq 0 ] ||
           cut_fail object "$row_detail; macos publish did not attach $app_asset (exit $app_rc): ${app_last:-it said nothing}"

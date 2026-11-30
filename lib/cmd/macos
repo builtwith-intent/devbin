@@ -1600,7 +1600,7 @@ cmd_publish() {
   "$launcher" release attach "$REL_VERSION" --from "$staging/asset" ||
     die "macos: release attach did not finish (above) -- run publish again once what it names is fixed: the attach reads what is already done first"
   _PUBLISHED=yes
-  printf '\npublished: %s on release %s\n' "$APP_ASSET" "$APP_TAG"
+  release_published_line "$APP_ASSET" "$APP_TAG"
   # THE LAST DROP (issue 0243): every record at or under the build root, so the
   # bundle id resolves to the installed app alone. A build can register its
   # product again after any drop, so one left is a warning and the exit stands.
@@ -1836,7 +1836,7 @@ cmd_bin_publish() {
   "$launcher" release attach "$REL_VERSION" --from "$out" ||
     die "macos: release attach did not finish (above) -- nothing more is uploaded"
   rm -rf "$staging"
-  printf '\npublished: %s on release %s\n' "$archive" "$APP_TAG"
+  release_published_line "$archive" "$APP_TAG"
 }
 
 # leg: what a cut's macOS stage runs, before the tag, for what the project

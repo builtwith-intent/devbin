@@ -3402,6 +3402,14 @@ publish_cut_answered() {
   if git -C "$proj" rev-parse -q --verify refs/tags/v1.0.1 >/dev/null; then fail "a tag was made"; fi
 }
 
+# published_word -- the word the built-in macos's line opens with once it has
+# attached an asset, read from lib/release.macos (RELEASE_PUBLISHED_WORD), so
+# the stand-ins below say published as the built-in does (issue Ibdea0b1).
+published_word() {
+  # shellcheck disable=SC2016 # expanded by the inner shell
+  bash -c '. "$1/helpers" && . "$1/runlog" && . "$1/release.notes" && . "$1/release.steps" && . "$1/release.macos" && printf "%s" "$RELEASE_PUBLISHED_WORD"' _ "$DEVBIN_LIB_DIR"
+}
+
 # The host triple cut_bins_project's stub rustc names, which the binaries'
 # archive's name carries (release_bin_archive).
 BINS_TRIPLE="aarch64-apple-darwin"
@@ -3432,6 +3440,7 @@ cut_bins_project() {
   create_test_command "$proj" macos "$(printf '%s\n' '#!/usr/bin/env bash' 'set -euo pipefail' \
     "$(macos_stub_doctor)" \
     "T='$DEVBIN_TEST_TMPDIR'" \
+    "W='$(published_word)'" \
     'cd "$(git rev-parse --show-toplevel)"' \
     'printf "%s %s\n" "$1" "$(git rev-parse HEAD)" >>"$T/macos.calls"' \
     'case "$1" in' \
@@ -3443,7 +3452,7 @@ cut_bins_project() {
     '    d="$(mktemp -d "$T/bins.XXXXXX")"' \
     '    printf "the binaries of %s\n" "$v" >"$d/$name"' \
     '    ./bin/devbin release attach "$v" --from "$d"' \
-    '    printf "\npublished: %s on release v%s\n" "$name" "$v"' \
+    '    printf "\n%s %s on release v%s\n" "$W" "$name" "$v"' \
     '    ;;' \
     '  *)' \
     '    printf "the stub macos does not answer %s\n" "$1" >&2' \
@@ -3529,6 +3538,7 @@ cut_app_project() {
   create_test_command "$proj" macos "$(printf '%s\n' '#!/usr/bin/env bash' 'set -euo pipefail' \
     "$(macos_stub_doctor)" \
     "T='$DEVBIN_TEST_TMPDIR'" \
+    "W='$(published_word)'" \
     'cd "$(git rev-parse --show-toplevel)"' \
     'printf "%s %s\n" "$1" "$(git rev-parse HEAD)" >>"$T/macos.calls"' \
     'case "$1" in' \
@@ -3539,7 +3549,7 @@ cut_app_project() {
     '    d="$(mktemp -d "$T/app.XXXXXX")"' \
     '    printf "the app of %s\n" "$v" >"$d/Demo.app.zip"' \
     '    ./bin/devbin release attach "$v" --from "$d"' \
-    '    printf "\npublished: Demo.app.zip on release v%s\n" "$v"' \
+    '    printf "\n%s Demo.app.zip on release v%s\n" "$W" "$v"' \
     '    ;;' \
     '  *)' \
     '    printf "the stub macos does not answer %s\n" "$1" >&2' \
