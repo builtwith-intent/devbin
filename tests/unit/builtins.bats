@@ -1034,3 +1034,27 @@ SH
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check format
   refute_output_contains "no tests ran (--allow-empty)"
 }
+
+@test "I70f93a5: test shell handed a path runs that path alone, as devbin's own test bats does, and adds tests/ only when no argument is a path" {
+  # It ran `bats tests <args>`, so a targeted run took in the whole of tests/.
+  # Both now take their command from bats_suite_cmd (lib/batsuite).
+  local proj
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - shell
+YAML
+  )"
+  mkdir -p "$proj/tests"
+  printf '%s\n' '@test "a fine" { true; }' >"$proj/tests/a.bats"
+  printf '%s\n' '@test "b broken" { false; }' >"$proj/tests/b.bats"
+  run_in_project "$proj" test shell tests/a.bats
+  assert_success
+  assert_output_contains "ok 1 a fine"
+  refute_output_contains "b broken"
+  # The control: a filter is no path, so tests/ is added and both files run.
+  run_in_project "$proj" test shell --filter broken
+  assert_failure
+  assert_output_contains "not ok 1 b broken"
+}

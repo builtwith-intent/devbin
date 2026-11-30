@@ -17,6 +17,8 @@ set -euo pipefail
 . "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
 # shellcheck source=lib/runlog
 . "${DEVBIN_LIB}/runlog"
+# shellcheck source=lib/batsuite
+. "${DEVBIN_LIB}/batsuite"
 
 cd "$PROJECT_ROOT"
 
@@ -52,9 +54,9 @@ run_failed() {
   local -a seals files=() names=()
   local seal f n re="" line i c
   shopt -s nullglob
-  seals=(tmp/test/*.bats.errors)
+  seals=("$(gate_out_dir test)"/*.bats.errors)
   shopt -u nullglob
-  [ "${#seals[@]}" -gt 0 ] || die "no bats run is sealed under tmp/test/, so no test is known to have failed -- run ${DEVBIN_INVOKE:-bin/devbin} test all"
+  [ "${#seals[@]}" -gt 0 ] || die "no bats run is sealed under $(gate_out_dir test)/, so no test is known to have failed -- run ${DEVBIN_INVOKE:-bin/devbin} test all"
   seal="${seals[${#seals[@]} - 1]}"
   if [ ! -s "$seal" ]; then
     printf 'no test failed in the last bats run (%s): nothing to run\n' "$seal"
@@ -80,7 +82,7 @@ run_failed() {
   done
   printf 'rerunning the %s test(s) the last run failed (%s), in %s file(s)\n' "${#names[@]}" "$seal" "${#files[@]}"
   run_gate --label "tests (bats, failed)" --suffix bats --grammar shell \
-    --out-dir tmp/test \
+    --out-dir "$(gate_out_dir test)" \
     --source "devbin's own test handler -- a literal command line in bin/.devbin/cmd/test, not config" \
     -- bats --filter "^($re)\$" "${files[@]}"
 }
@@ -106,64 +108,24 @@ case "${1:-}" in
   bats)
     shift
     require_tool bats "install with: brew install bats-core, or apt-get install bats"
-    # PATHS AND FLAGS GO TO BATS AS GIVEN (issue 0092), which is what help
-    # promises: `test bats tests/unit/help.bats` runs that file, and
-    # `--filter` is bats's own. Until 0092 this ran `bats tests/unit` whatever
-    # it was handed, so a targeted run through devbin was a full suite.
-    # tests/unit is added only when no argument is a path. A flag's VALUE is
-    # never read as one: `--filter tests` names a pattern, not the directory.
-    # The list is a copy of bats's vocabulary, so testhandler.bats holds it against
-    # the installed bats's own --help, which once caught a missing --negative-filter.
-    #
     # THE WRAPPER FLAGS ARE THE GATE'S, split off by gate_split_args, the one
     # parser every gate site uses (0087). Before 0092 they were dropped with
     # everything else, so `test bats --purge` purged nothing; forwarded whole,
-    # bats would refuse them.
+    # bats would refuse them. What bats runs, the whole suite in lanes or a
+    # targeted run, is bats_suite_cmd's (lib/batsuite), `test shell`'s too
+    # (issue I70f93a5).
     gate_split_args "$@"
-    have_path=0
-    skip_next=0
-    for arg in ${DEVBIN_GATE_ARGS[@]+"${DEVBIN_GATE_ARGS[@]}"}; do
-      if [ "$skip_next" = 1 ]; then
-        skip_next=0
-        continue
-      fi
-      case "$arg" in
-        -f | --filter | --negative-filter | -j | --jobs | -F | --formatter | -o | --output | \
-          --filter-status | --filter-tags | --report-formatter | \
-          --setup-suite-file | --gather-test-outputs-in | \
-          --code-quote-style | --line-reference-format | --parallel-binary-name)
-          skip_next=1
-          ;;
-        -*) ;;
-        *) have_path=1 ;;
-      esac
-    done
-    # THE WHOLE SUITE RUNS IN TWO LANES (issue 0190): handed nothing for bats,
-    # which is what `test all` hands it, the run goes to the core's lanes
-    # runner, lib/bats-lanes, which DEVBIN_LIB names here and in every install
-    # (issue 0339). That runs the suite under bats --jobs where GNU parallel is
-    # installed, then the tests tagged serial one at a time, and says on its
-    # first line which it did and why. It reads a relative directory from
-    # wherever it is called, so it is handed the suite's absolute path. A run
-    # handed paths or bats flags is a targeted run, and bats gets exactly what
-    # it was handed, as before. The split args stay visible on the run_gate
-    # line, where dispatch.bats's raw-argv scan reads them; for the lanes there
-    # are none.
-    if [ "${#DEVBIN_GATE_ARGS[@]}" -eq 0 ]; then
-      gate_cmd=("$DEVBIN_LIB/bats-lanes" "$PROJECT_ROOT/tests/unit")
-    else
-      [ "$have_path" = 1 ] || DEVBIN_GATE_ARGS+=(tests/unit)
-      gate_cmd=(bats)
-    fi
+    gate_cmd=()
+    bats_suite_cmd gate_cmd tests/unit ${DEVBIN_GATE_ARGS[@]+"${DEVBIN_GATE_ARGS[@]}"}
     # Through run_gate, so Devbin's own suite is SEALED like any other gate:
-    # the run writes tmp/test/<stamp>.bats.{out,errors} and prints its own
-    # verdict path. If the sealed-gate subsystem breaks, Devbin's own test
-    # command breaks before it can reach a live project.
+    # the run writes its .bats.{out,errors} pair under gate_out_dir test and
+    # prints its own verdict path. If the sealed-gate subsystem breaks,
+    # Devbin's own test command breaks before it can reach a live project.
     run_gate --label "tests (bats)" --suffix bats --grammar shell \
       ${DEVBIN_GATE_FLAGS[@]+"${DEVBIN_GATE_FLAGS[@]}"} \
-      --out-dir tmp/test \
+      --out-dir "$(gate_out_dir test)" \
       --source "devbin's own test handler -- a literal command line in bin/.devbin/cmd/test, not config" \
-      -- "${gate_cmd[@]}" ${DEVBIN_GATE_ARGS[@]+"${DEVBIN_GATE_ARGS[@]}"}
+      -- "${gate_cmd[@]}"
     ;;
   scans)
     # THE TREE SCANS ALONE: every arm tagged `treescan`, the arms whose verdict
@@ -181,7 +143,7 @@ case "${1:-}" in
     require_tool bats "install with: brew install bats-core, or apt-get install bats"
     run_gate --label "tests (bats, tree scans)" --suffix bats --grammar shell \
       ${DEVBIN_GATE_FLAGS[@]+"${DEVBIN_GATE_FLAGS[@]}"} \
-      --out-dir tmp/test \
+      --out-dir "$(gate_out_dir test)" \
       --source "devbin's own test handler -- a literal command line in bin/.devbin/cmd/test, not config" \
       -- bats --filter-tags treescan tests/unit
     ;;

@@ -1814,6 +1814,9 @@ gate_source_of() {
   printf '. "%s/config"\n' "$DEVBIN_LIB" >"$shim/config"
   printf '. "%s/builtins"\n' "$DEVBIN_LIB" >"$shim/builtins"
   printf '. "%s/resolve"\n' "$DEVBIN_LIB" >"$shim/resolve"
+  # devbin's own test handler forms its bats run in lib/batsuite (issue
+  # I70f93a5).
+  printf '. "%s/batsuite"\n' "$DEVBIN_LIB" >"$shim/batsuite"
   # devbin's own handlers, as a real install has them: fullcycle asks whether
   # each catalogue option it would run has its handler (issue 0134), and a
   # shim with no cmd/ reads test.rust as unrunnable and refuses the cycle.

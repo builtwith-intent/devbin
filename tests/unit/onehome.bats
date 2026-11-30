@@ -271,3 +271,8 @@ $out"
 @test "I5a59d09: a critic gate's armed census is read in critic_require_armed alone" {
   assert_one_home lib/critic:critic_require_armed '\.armed // empty|armed in total'
 }
+
+# bats test_tags=treescan
+@test "I70f93a5: the command that runs a bats suite, whole in lanes or targeted, is formed in bats_suite_cmd alone" {
+  assert_one_home lib/batsuite:bats_suite_cmd '--negative-filter|/bats-lanes" "\$PROJECT_ROOT'
+}

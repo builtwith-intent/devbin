@@ -27,6 +27,7 @@ handler_argv() {
   : >"$root/tests/unit/one.bats"
   : >"$root/tests/unit/two.bats"
   printf '. "%s/helpers"\n' "$DEVBIN_LIB" >"$shim/helpers"
+  printf '. "%s/batsuite"\n' "$DEVBIN_LIB" >"$shim/batsuite"
   cat >"$shim/runlog" <<SH
 . "$DEVBIN_LIB/runlog"
 run_gate() {
