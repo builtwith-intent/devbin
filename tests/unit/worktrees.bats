@@ -779,3 +779,17 @@ EOF
   written="$(find "$proj/.git" -newer "$marker")"
   [ -z "$written" ] || fail "the report wrote under .git: $written"
 }
+
+@test "I5771f89: scratch_outside refuses a TMPDIR inside the project typed in another case, on a disk that folds case" {
+  # physical_dir keeps the case a path is typed in, so a compare of the two
+  # paths' text let a TMPDIR inside the project through when it was typed in
+  # other letters, and the scratch was made inside it. Asked by identity, it is
+  # refused, and nothing is made. worktrees and release make their scratch here.
+  local proj="$DEVBIN_TEST_TMPDIR/casedproj" other="$DEVBIN_TEST_TMPDIR/CASEDPROJ"
+  mkdir -p "$proj/tmp"
+  [ "$other" -ef "$proj" ] || skip "this disk keeps case apart, so no other spelling names the project"
+  run env TMPDIR="$other/tmp" DEVBIN_LIB="$DEVBIN_LIB_DIR" bash -c '. "$DEVBIN_LIB/helpers" && scratch_outside worktrees "$1" probe' _ "$proj"
+  assert_failure
+  assert_output_contains "is inside the project"
+  [ -z "$(ls -A "$proj/tmp")" ] || fail "a scratch directory was made inside the project: $(ls -A "$proj/tmp")"
+}

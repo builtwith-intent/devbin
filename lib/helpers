@@ -1992,13 +1992,13 @@ cargo_target_dir_why() {
 # build, so its longest existing ancestor is resolved by physical_dir and the
 # rest appended; a link inside the project to a directory outside it is not
 # followed by the clean's find, so a tree beneath one is outside. Containment
-# is asked with -ef up the resolved ancestor, not by comparing text: /var and
+# is asked of path_at_or_below, by identity, not by comparing text: /var and
 # /private/var name one directory on macOS, and APFS ignores case, so a value
 # spelled either way was refused though it is the project's. The rest may hold
 # no `.` or `..`, since where those land beneath a directory that does not
 # exist yet cannot be read. <root> itself is no tree the clean removes either.
 cargo_tree_outside_why() {
-  local t="$1" root="$2" pa x shown why rc=0
+  local t="$1" root="$2" pa shown why rc=0
   # THE VALUE FIRST, in cargo_target_dir_why's words: empty, holding a newline,
   # the root, or relative, which the walk up below never ends on (a relative
   # value spun it for 11 minutes). What passes is absolute and below the root.
@@ -2034,11 +2034,7 @@ cargo_tree_outside_why() {
     printf '%s\n' "is the project root, which the clean does not remove, and the release artefacts left there would read as this cycle's"
     return 0
   fi
-  x="$pa"
-  while :; do
-    [ "$x" -ef "$root" ] && return 0
-    _path_parent x || break
-  done
+  path_at_or_below "$pa" "$root" && return 0
   if [ "$pa" = "$t" ]; then
     printf '%s\n' "is outside the project, which the clean does not reach, and the release artefacts left there would read as this cycle's"
   else
@@ -2105,6 +2101,29 @@ _path_parent() {
   [ "$_pp_p" != / ] || return 1
   _pp_p="${_pp_p%/*}"
   [ -n "$_pp_p" ] || _pp_p=/
+}
+
+# path_at_or_below <path> <dir> -- true when <path> is <dir> or lies beneath
+# it: <path> and each directory above it are asked by identity (-ef) against
+# <dir>, never by comparing text. /var and /private/var name one directory on
+# macOS, APFS ignores case, and a leading // or a `..` after a link spells a
+# directory another way. <path> is absolute, placed as it resolves
+# (path_place) or resolved (physical_dir); a part of it that does not exist
+# yet is no directory, and the walk passes it by. 2, at once, for a path that
+# is not absolute, which the walk up never ends on. THE ONE ANSWER to whether
+# a path is at or below another (issue I5771f89): a build tree
+# (cargo_tree_outside_why), a release snapshot and a scratch directory
+# (scratch_outside) are asked here.
+path_at_or_below() {
+  local x="$1"
+  case "$x" in
+    /*) ;;
+    *) return 2 ;;
+  esac
+  while :; do
+    [ "$x" -ef "$2" ] && return 0
+    _path_parent x || return 1
+  done
 }
 
 # build_tree_rebuildable <tree> <manifest> -- 0 when <manifest> sits beside
@@ -3091,8 +3110,11 @@ mtime_epoch() {
 # reports. The check is made BEFORE anything is created, on physical paths, so
 # a symlinked $TMPDIR cannot hide inside, through physical_dir, the one turn of
 # a directory into one: a copy of its own kept a leading //, so a root spelled
-# that way walked past the check (issue 0162). `release` and `worktrees` both
-# make their scratch here (issue 0245).
+# that way walked past the check (issue 0162). Inside is asked of
+# path_at_or_below, by identity: a compare of the two paths' text missed a
+# TMPDIR typed in another case than the project's directory, on a disk that
+# folds case, since physical_dir keeps the case typed (issue I5771f89).
+# `release` and `worktrees` both make their scratch here (issue 0245).
 scratch_outside() {
   local who="$1" root base dir
   if ! physical_dir "$2" root; then
@@ -3103,12 +3125,10 @@ scratch_outside() {
     warn "$who: TMPDIR (${TMPDIR:-/tmp}) is not a directory, so there is nowhere to make a scratch directory"
     return 1
   fi
-  case "$base/" in
-    "$root"/*)
-      warn "$who: TMPDIR ($base) is inside the project ($root), and a scratch made there is dirt this run would then report -- point TMPDIR outside the project"
-      return 1
-      ;;
-  esac
+  if path_at_or_below "$base" "$root"; then
+    warn "$who: TMPDIR ($base) is inside the project ($root), and a scratch made there is dirt this run would then report -- point TMPDIR outside the project"
+    return 1
+  fi
   if ! dir="$(mktemp -d "$base/$3.XXXXXX")"; then
     warn "$who: cannot make a scratch directory under $base"
     return 1

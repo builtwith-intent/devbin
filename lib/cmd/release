@@ -5373,7 +5373,7 @@ _snapshot_history() {
 # `$(...)`, because it opens the run's scratch and its trap (open_scratch).
 snapshot_build() {
   local commit="$1" dir="$2" no_parent="$3"
-  local list author name email template url branch up root placed x work vfile ver pname message
+  local list author name email template url branch up root placed work vfile ver pname message
   local text spec rec mode rest fmt own rc heads sha ref tip="" got err date made=no
   local parent="" tparent ttree trial
   local -a specs=() blobs=()
@@ -5421,9 +5421,9 @@ snapshot_build() {
   fi
   # A REPOSITORY INSIDE THE WORKROOM is one `git add -A` away from an embedded
   # repository in it, so the snapshot is made outside the project. Placed as it
-  # resolves (path_place) and asked by identity up its ancestors, as
-  # cargo_tree_outside_why asks, never by comparing text: APFS ignores case, and
-  # a leading // or a `..` after a link spells the project's directory another
+  # resolves (path_place) and asked by identity up its ancestors
+  # (path_at_or_below), never by comparing text: APFS ignores case, and a
+  # leading // or a `..` after a link spells the project's directory another
   # way. What is made from here is the placed path.
   if ! physical_dir "$PROJECT_ROOT" root; then
     SNAPSHOT_WHY="cannot resolve the project root $PROJECT_ROOT -- nothing written"
@@ -5433,14 +5433,10 @@ snapshot_build() {
     SNAPSHOT_WHY="$dir cannot be placed where it resolves, so whether it is inside the project cannot be known -- nothing written"
     return 1
   fi
-  x="$placed"
-  while :; do
-    if [ "$x" -ef "$root" ]; then
-      SNAPSHOT_WHY="$dir is inside the project $root, where a snapshot would be a repository inside the workroom -- make it outside; nothing written"
-      return 1
-    fi
-    _path_parent x || break
-  done
+  if path_at_or_below "$placed" "$root"; then
+    SNAPSHOT_WHY="$dir is inside the project $root, where a snapshot would be a repository inside the workroom -- make it outside; nothing written"
+    return 1
+  fi
 
   # THE MESSAGE, filled from the commit's own tree: {version} is the version
   # its file project.version_from names declares, read through the one reader,

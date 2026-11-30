@@ -238,3 +238,8 @@ $hits"
 @test "Ib2e39e1: where a path that need not exist lands is worked out in path_place alone" {
   assert_one_home lib/helpers:path_place 'rest="[^"]*[$][{][a-z_]+##[*]/[}]'
 }
+
+# bats test_tags=treescan
+@test "I5771f89: whether a path is at or below a directory is asked up its ancestors in path_at_or_below alone" {
+  assert_one_home lib/helpers:path_at_or_below '\[ "[$]x" -ef '
+}
