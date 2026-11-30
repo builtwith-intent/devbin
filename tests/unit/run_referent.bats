@@ -380,14 +380,14 @@ YAML
 @test "ARTEFACT GREEN: the run's OWN .out log carries the referent" {
   export DEVBIN_RUN_REFERENT="cafe1234 clean"
   run_gate --suffix demo --out-dir logs -- true
-  assert_file_contains "$(readlink -f logs/LATEST_DEMO.out)" "measured: cafe1234 clean"
+  assert_file_contains "$(seal_of logs demo out)" "measured: cafe1234 clean"
 }
 
 @test "ARTEFACT RED: a failing run's own .out log carries it too" {
   export DEVBIN_RUN_REFERENT="cafe1234 +3 dirty"
   run run_gate --suffix demo --out-dir logs -- false
   assert_failure
-  assert_file_contains "$(readlink -f logs/LATEST_DEMO.out)" "measured: cafe1234 +3 dirty"
+  assert_file_contains "$(seal_of logs demo out)" "measured: cafe1234 +3 dirty"
 }
 
 @test "ARTEFACT: the referent reaches the SEAL, via the tail fallback" {
@@ -407,13 +407,13 @@ YAML
   # failure this issue is about, arrived at from the other side.
   unset DEVBIN_RUN_REFERENT
   run_gate --suffix demo --out-dir logs -- true
-  refute_file_contains "$(readlink -f logs/LATEST_DEMO.out)" "measured:"
+  refute_file_contains "$(seal_of logs demo out)" "measured:"
 }
 
 @test "ARTEFACT: an EMPTY referent writes nothing -- not a bare 'measured:'" {
   export DEVBIN_RUN_REFERENT=""
   run_gate --suffix demo --out-dir logs -- true
-  refute_file_contains "$(readlink -f logs/LATEST_DEMO.out)" "measured:"
+  refute_file_contains "$(seal_of logs demo out)" "measured:"
 }
 
 @test "ARTEFACT: the referent is TAGGED, so no grammar can seal a verdict out of it" {

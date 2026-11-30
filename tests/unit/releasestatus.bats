@@ -318,7 +318,7 @@ release:
   commit_all "$proj" "a probe gate"
   cut_to_tag_stop "$proj" v1.0.0
   sha="$(git -C "$proj" rev-parse HEAD)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_GATES.out")" && [ -f "$out" ] || fail "the cut left no GATES pair"
+  out="$(seal_of "$proj/tmp/release" gates out)" || fail "the cut left no GATES pair"
   # A green whose close line names no clean commit: a record of nothing.
   sed "s/^devbin| commit at close: .*/devbin| commit at close: $sha +dirty/" "$out" >"$out.new" && mv "$out.new" "$out"
   run release_in "$proj" status v1.0.0

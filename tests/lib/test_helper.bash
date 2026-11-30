@@ -1117,8 +1117,11 @@ inode_of() {
   ls -i "$1" | awk '{ print $1 }'
 }
 
-# seal_of <dir> <suffix> -- the seal THIS run wrote, resolved through the
-# LATEST_* pointer, for tests that then read the file.
+# seal_of <dir> <suffix> [<ext>] -- the file THIS run wrote, resolved through
+# the LATEST_<SUFFIX>.<ext> pointer under <dir>, as an absolute path, for tests
+# that then read it. <ext> is errors, the seal, unless given (eg out). rc 1,
+# naming the pointer on stderr, when it resolves to no file, so an arm never
+# reads an empty path as a seal.
 #
 # ONE HOME, because more than one file needs it. Tests resolve the pointer here where
 # production code deliberately never does: `print_run_verdict` names the seal
@@ -1126,8 +1129,19 @@ inode_of() {
 # single-writer inside its own tmpdir, so the pointer is safe to follow -- and
 # that difference is the reason this belongs in the harness rather than being
 # copied into each suite that wants it.
+#
+# THE ONE RESOLVER OF THE POINTER IN THE TESTS (issue Ie54e77f).
+# release_fixtures.bash' release_seal, and releasecut.bats, releasestatus.bats,
+# run_referent.bats and runlog.bats, each ran readlink -f on it by hand.
 seal_of() {
-  printf '%s' "$(readlink -f "$1/LATEST_$(printf '%s' "$2" | tr '[:lower:]' '[:upper:]').errors" 2>/dev/null || true)"
+  local p f
+  p="$1/LATEST_$(printf '%s' "$2" | tr '[:lower:]' '[:upper:]').${3:-errors}"
+  if f="$(readlink -f "$p" 2>/dev/null)" && [ -f "$f" ]; then
+    printf '%s\n' "$f"
+    return 0
+  fi
+  printf 'seal_of: %s names no file\n' "$p" >&2
+  return 1
 }
 
 assert_symlink_exists() {

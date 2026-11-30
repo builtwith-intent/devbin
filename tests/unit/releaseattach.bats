@@ -995,7 +995,7 @@ $3}")"
   assert_state object FAILED
   [[ "$(row_of object)" == *"the attach stopped at upload"* ]] || fail "the object row: $(row_of object)"
   [ ! -e "$DEVBIN_TEST_TMPDIR/after.ran" ] || fail "an after: command ran after the attach failed: $output"
-  seal="$(release_seal "$proj")" || fail "$output"
+  seal="$(seal_of "$proj/tmp/release" release)" || fail "$output"
   assert_release_seal "$seal" failed "$output"
 }
 

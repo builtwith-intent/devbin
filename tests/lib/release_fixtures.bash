@@ -620,19 +620,6 @@ release_in() {
   PATH="$DEVBIN_TEST_TMPDIR/stubs:$PATH" devbin_run "$proj" release "$@"
 }
 
-# release_seal <proj> -- the cut's RELEASE seal, the .errors file
-# LATEST_RELEASE.errors points at, as an absolute path; rc 1, saying so on
-# stderr, when the cut left none.
-release_seal() {
-  local seal
-  if seal="$(readlink -f "$1/tmp/release/LATEST_RELEASE.errors")" && [ -f "$seal" ]; then
-    printf '%s\n' "$seal"
-    return 0
-  fi
-  printf 'the cut left no RELEASE seal under %s/tmp/release/\n' "$1" >&2
-  return 1
-}
-
 # assert_release_seal <seal> <state> <text> -- the cut's RELEASE seal <seal>
 # is closed in <state>, `green` or `failed`, as lib/runlog's seal_state words
 # it: the one classifier every reader of a seal asks, so the arm reads the

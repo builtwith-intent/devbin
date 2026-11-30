@@ -188,3 +188,8 @@ $hits"
 @test "Ibc1def1: the tests witness that nothing was written under a tree in tree_snapshot alone" {
   assert_one_home tests/lib/test_helper.bash:tree_snapshot '-exec cksum \{\} \+' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "Ie54e77f: the tests resolve a gate's LATEST_<SUFFIX> pointer in seal_of alone" {
+  assert_one_home tests/lib/test_helper.bash:seal_of 'readlink -f[^)]*LATEST_|readlink -f "\$p"' tests/lib tests/unit
+}

@@ -165,7 +165,7 @@ teardown() { devbin_teardown; }
     bash -c 'printf "\033[31mError: it broke\033[0m\n"; exit 1'
   assert_failure
   esc="$(printf '\033')"
-  log="$(readlink -f logs/LATEST_DEMO.out)"
+  log="$(seal_of logs demo out)"
   seal="$(seal_of logs demo)"
   grep -q "$esc" "$log"
   ! grep -q "$esc" "$seal"
@@ -214,7 +214,7 @@ teardown() { devbin_teardown; }
   assert_symlink_exists logs/LATEST_DEMO.out
   assert_symlink_exists logs/LATEST_DEMO.errors
   # Relative targets, so `tail -f` follows from anywhere.
-  [ "$(readlink logs/LATEST_DEMO.out)" = "$(basename "$(readlink -f logs/LATEST_DEMO.out)")" ]
+  [ "$(readlink logs/LATEST_DEMO.out)" = "$(basename "$(seal_of logs demo out)")" ]
 }
 
 @test "the verdict line names this run's own seal, never the LATEST pointer" {
@@ -243,7 +243,7 @@ teardown() { devbin_teardown; }
     printf 'old\n' >"logs/$stamp.demo.errors"
   done
   run_gate --suffix demo --out-dir logs --purge -- true
-  current="$(readlink -f logs/LATEST_DEMO.out)"
+  current="$(seal_of logs demo out)"
   assert_file_exists "$current"
   assert_file_not_exists logs/20200101-0101.demo.out
   assert_file_not_exists logs/20200102-0202.demo.errors
@@ -1911,7 +1911,7 @@ $findings"
 
 @test "the run log names the platform it ran on" {
   run_gate --suffix demo --out-dir logs -- true
-  assert_file_contains "$(readlink -f logs/LATEST_DEMO.out)" "platform:"
+  assert_file_contains "$(seal_of logs demo out)" "platform:"
 }
 
 @test "the platform line names the OS AND the bash, because both are axes" {
@@ -1920,7 +1920,7 @@ $findings"
   # Matched by shape: pinning the values would red this on every other machine,
   # which is the opposite of what the line is for.
   run_gate --suffix demo --out-dir logs -- true
-  local log; log="$(readlink -f logs/LATEST_DEMO.out)"
+  local log; log="$(seal_of logs demo out)"
   grep -qE '^devbin\|[[:space:]]+platform: .+ / bash .+$' "$log" ||
     fail "the platform line is not the expected shape:
 $(grep platform "$log" || echo '(no platform line at all)')"
@@ -1940,7 +1940,7 @@ $(grep platform "$log" || echo '(no platform line at all)')"
   # carried a bracket or a `: error: ` would not be.
   run_gate --suffix demo --grammar credo --out-dir logs -- true
   assert_file_empty logs/LATEST_DEMO.errors
-  grep -q "^devbin| *platform:" "$(readlink -f logs/LATEST_DEMO.out)"
+  grep -q "^devbin| *platform:" "$(seal_of logs demo out)"
 }
 
 # ============================================================================
@@ -1981,18 +1981,18 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   local sha
   sha="$(git rev-parse HEAD)"
   run_gate --suffix demo --out-dir logs -- true
-  [ "$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")" = "$sha"$'\n'"$sha" ] ||
-    fail "on a clean tree: '$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")'"
+  [ "$(seal_commits "$(seal_of logs demo out)")" = "$sha"$'\n'"$sha" ] ||
+    fail "on a clean tree: '$(seal_commits "$(seal_of logs demo out)")'"
   printf 'two\n' >file
   run_gate --suffix demo --out-dir logs -- true
-  [ "$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")" = "$sha +dirty"$'\n'"$sha +dirty" ] ||
-    fail "on a dirty tree: '$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")'"
+  [ "$(seal_commits "$(seal_of logs demo out)")" = "$sha +dirty"$'\n'"$sha +dirty" ] ||
+    fail "on a dirty tree: '$(seal_commits "$(seal_of logs demo out)")'"
   mkdir -p "$DEVBIN_TEST_TMPDIR/plain"
   cd "$DEVBIN_TEST_TMPDIR/plain"
   export PROJECT_ROOT="$PWD"
   run_gate --suffix demo --out-dir logs -- true
-  [ "$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")" = "unknown"$'\n'"unknown" ] ||
-    fail "outside a checkout: '$(seal_commits "$(readlink -f logs/LATEST_DEMO.out)")'"
+  [ "$(seal_commits "$(seal_of logs demo out)")" = "unknown"$'\n'"unknown" ] ||
+    fail "outside a checkout: '$(seal_commits "$(seal_of logs demo out)")'"
 }
 
 # AT-1.4
@@ -2005,7 +2005,7 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   run seal_verdict logs demo "$sha" "$plat"
   assert_success
   [ "$(verdict_word)" = green ] || fail "its own commit: $output"
-  assert_output_contains "$(basename "$(readlink -f logs/LATEST_DEMO.errors)")"
+  assert_output_contains "$(basename "$(seal_of logs demo)")"
   run seal_verdict logs demo "$(printf '%040d' 0)" "$plat"
   [ "$(verdict_word)" = none ] || fail "another commit: $output"
   run seal_verdict logs demo "$sha" "Plan9 4 mips / bash 9.9"
@@ -2020,7 +2020,7 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   plat="$(platform_identity)"
   other="Plan9 4 mips / bash 9.9"
   run_gate --suffix demo --out-dir logs -- true
-  green="$(readlink -f logs/LATEST_DEMO.out)"
+  green="$(seal_of logs demo out)"
   run seal_verdict logs demo "$sha" ""
   [ "$(verdict_word)" = green ] || fail "one green run, no platform named: $output"
   # Left out, the platform is a caller's slip, never read as empty.
@@ -2030,7 +2030,7 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   # A newer red, its pair written on another platform: named, this platform
   # reads its own older green; unnamed, the newest record's platform decides.
   run run_gate --suffix demo --out-dir logs -- false
-  red="$(readlink -f logs/LATEST_DEMO.out)"
+  red="$(seal_of logs demo out)"
   [ "$green" != "$red" ] || fail "the two runs share one pair"
   sed "s#^devbin|   platform: .*#devbin|   platform: $other#" "$red" >"$red.new" && mv "$red.new" "$red"
   grep -qxF "devbin|   platform: $other" "$red" || fail "the red pair's platform line was not rewritten: $(grep 'platform:' "$red")"
@@ -2103,9 +2103,9 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   sha="$(git rev-parse HEAD)"
   plat="$(platform_identity)"
   run_gate --suffix demo --out-dir logs -- true
-  green="$(readlink -f logs/LATEST_DEMO.out)"
+  green="$(seal_of logs demo out)"
   run run_gate --suffix demo --out-dir logs -- false
-  red="$(readlink -f logs/LATEST_DEMO.out)"
+  red="$(seal_of logs demo out)"
   [ "$green" != "$red" ] || fail "the two runs share one pair"
   touch -t 202601010000.00 "$green"
   touch -t 202601010001.00 "$red"
@@ -2131,9 +2131,9 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   sha="$(git rev-parse HEAD)"
   plat="$(platform_identity)"
   run_gate --suffix demo --out-dir logs -- true
-  old="$(readlink -f logs/LATEST_DEMO.out)"
+  old="$(seal_of logs demo out)"
   run_gate --suffix demo --out-dir logs -- true
-  new="$(readlink -f logs/LATEST_DEMO.out)"
+  new="$(seal_of logs demo out)"
   [ "$old" != "$new" ] || fail "the two runs share one pair"
   touch -t 202601010000.00 "$old"
   touch -t 202601010001.00 "$new"
@@ -2152,7 +2152,7 @@ verdict_word() { printf '%s' "${output%%$'\t'*}"; }
   sha="$(git rev-parse HEAD)"
   plat="$(platform_identity)"
   run_gate --suffix demo --out-dir logs -- true
-  out="$(readlink -f logs/LATEST_DEMO.out)"
+  out="$(seal_of logs demo out)"
   chmod 000 "$out"
   run seal_verdict logs demo "$sha" "$plat"
   chmod 644 "$out"

@@ -165,7 +165,7 @@ date_day_path() {
   proj="$(cut_project)"
   cut_to_tag_stop "$proj" v1.0.1
   local seal
-  seal="$(readlink -f "$proj/tmp/release/LATEST_GATES.errors")" && [ -f "$seal" ] ||
+  seal="$(seal_of "$proj/tmp/release" gates)" ||
     fail "the cut left no gates seal under tmp/release/"
   # What a run killed before its seal leaves: the in-flight marker, from its one home.
   bash -c '. "$1/helpers" && . "$1/runlog" && inflight_marker' _ "$DEVBIN_LIB_DIR" >"$seal"
@@ -182,7 +182,7 @@ date_day_path() {
   proj="$(cut_project)"
   run release_in "$proj" v1.0.1 --yes
   assert_success
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] ||
+  out="$(seal_of "$proj/tmp/release" release out)" ||
     fail "the cut left no RELEASE seal under tmp/release/"
   sha="$(git -C "$proj" rev-parse 'v1.0.1^{commit}')"
   clock='[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z'
@@ -200,7 +200,7 @@ date_day_path() {
   assert_success
   gate_ran || fail "release gates ran no gate"
   local out
-  out="$(readlink -f "$proj/tmp/release/LATEST_GATES.out")" && [ -f "$out" ] ||
+  out="$(seal_of "$proj/tmp/release" gates out)" ||
     fail "release gates left no GATES seal under tmp/release/"
   grep -qxF "devbin|   commit: $(git -C "$proj" rev-parse HEAD)" "$out" ||
     fail "the seal does not name HEAD as the commit it ran on: $(grep -F 'commit' "$out" || echo '(no commit line)')"
@@ -212,15 +212,15 @@ date_day_path() {
   run release_in "$proj" gates --rerun
   [ "$status" -eq 1 ] || fail "want exit 1 when a gate fails, got $status: $output"
   assert_output_contains "gate 'probe' failed (exit 4)"
-  [ -s "$(readlink -f "$proj/tmp/release/LATEST_GATES.errors")" ] || fail "a red run sealed empty"
+  [ -s "$(seal_of "$proj/tmp/release" gates)" ] || fail "a red run sealed empty"
   rm -f "$DEVBIN_TEST_TMPDIR/gate.sh" "$DEVBIN_TEST_TMPDIR/gate.calls"
-  out="$(readlink -f "$proj/tmp/release/LATEST_GATES.out")"
+  out="$(seal_of "$proj/tmp/release" gates out)"
   printf 'dirt\n' >>"$proj/README.md"
   run release_in "$proj" gates
   [ "$status" -eq 1 ] || fail "want exit 1 on a dirty tree, got $status: $output"
   assert_output_contains "is not one commit, clean"
   if gate_ran; then fail "a gate ran on a tree that is not one commit"; fi
-  [ "$(readlink -f "$proj/tmp/release/LATEST_GATES.out")" = "$out" ] || fail "a dirty tree's run left a GATES seal"
+  [ "$(seal_of "$proj/tmp/release" gates out)" = "$out" ] || fail "a dirty tree's run left a GATES seal"
 }
 
 @test "release gates reads its record first: over a sealed green for HEAD on this platform it prints the legs row already and runs nothing (ST0011 WP02)" {
@@ -2055,7 +2055,7 @@ assert_nothing_public() {
   assert_output_contains "release: legs: the candidate candidate/v1.0.1 was deleted from origin"
   if remote_holds refs/heads/candidate/v1.0.1; then fail "the candidate is still on the remote after the tag was pushed"; fi
   # The RELEASE seal's line for each leg.
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   grep -qE "^devbin\| leg: candidate green $rel [0-9]+s run 7\$" "$out" ||
     fail "no leg line for the candidate's green: $(grep -F 'leg:' "$out" || echo '(none)')"
   grep -qE "^devbin\| leg: local green $rel [0-9]+s " "$out" ||
@@ -2286,7 +2286,7 @@ $output"
   assert_output_contains "release: legs: the local gates were stopped, their whole process group, and their output follows"
   # The seal names the run the stop ended, never the loop's last read of it
   # as running.
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] ||
+  out="$(seal_of "$proj/tmp/release" release out)" ||
     fail "the cut left no RELEASE seal under tmp/release/"
   grep -qE "^devbin\| leg: local none [0-9a-f]+ [0-9]+s release\.gates were stopped by the cut at [0-9a-f]+ before they ended\$" "$out" ||
     fail "the seal's local line does not say the stop ended the run: $(grep -F 'leg:' "$out" || echo '(none)')"
@@ -2361,7 +2361,7 @@ $output"
     n=$((n + 1))
   done
   if kill -0 -- "-$pid" 2>/dev/null; then fail "the cut's process group still runs: $(cat "$DEVBIN_TEST_TMPDIR/cut.out")"; fi
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] ||
+  out="$(seal_of "$proj/tmp/release" release out)" ||
     fail "the cut left no RELEASE log under tmp/release/"
   grep -qxF "release: legs: the local gates were stopped as the run ended, their whole process group" "$out" ||
     fail "the RELEASE log does not say the gates were stopped: $(cat "$out")"
@@ -2773,7 +2773,7 @@ $output"
   done
   if grep -qE '^release: legs: .* legs\.far ' <<<"$output"; then fail "far was started or read:
 $output"; fi
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   for leg in local legs.near macos; do
     grep -qE "^devbin\| leg: $(sed 's/\./\\./g' <<<"$leg") green $rel [0-9]+s " "$out" ||
       fail "no green leg line for $leg at $rel: $(grep -F 'leg:' "$out" || echo '(none)')"
@@ -2844,7 +2844,7 @@ $output"
 $output"; fi
   # Both hosts ran at the release commit and were sealed green.
   rel="$(git -C "$proj" rev-parse HEAD)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   for leg in legs.near legs.next; do
     grep -qE "^devbin\| leg: $(sed 's/\./\\./g' <<<"$leg") green $rel [0-9]+s " "$out" ||
       fail "no green leg line for $leg at $rel: $(grep -F 'leg:' "$out" || echo '(none)')"
@@ -2873,7 +2873,7 @@ $output"; fi
   leg_said_before legs.near held local failed
   assert_output_contains "release: legs: legs.near was not started, since local did not read green, so nothing was sent to near"
   rel="$(git -C "$proj" rev-parse HEAD)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   grep -qxF "devbin| leg: legs.near none $rel 0s not started: local did not read green" "$out" ||
     fail "no line recording legs.near as not started: $(grep -F 'leg:' "$out" || echo '(none)')"
   [ -z "$(git -C "$proj" tag -l v1.0.1)" ] || fail "the stopped cut tagged v1.0.1"
@@ -3134,7 +3134,7 @@ two" ] || fail "the hand run did not get the cut's target and its literal words:
   run release_in "$proj" v1.0.1 --yes
   assert_success
   [ -e "$DEVBIN_TEST_TMPDIR/after.ran" ] || fail "the after: command did not run: $output"
-  seal="$(release_seal "$proj")" || fail "$output"
+  seal="$(seal_of "$proj/tmp/release" release)" || fail "$output"
   assert_release_seal "$seal" green "$output"
 }
 
@@ -3146,7 +3146,7 @@ two" ] || fail "the hand run did not get the cut's target and its literal words:
   run release_in "$proj" v1.0.1 --yes
   [ "$status" -eq 1 ] || fail "want exit 1, got $status: $output"
   [ -e "$DEVBIN_TEST_TMPDIR/after.ran" ] || fail "the after: command did not run: $output"
-  seal="$(release_seal "$proj")" || fail "$output"
+  seal="$(seal_of "$proj/tmp/release" release)" || fail "$output"
   assert_release_seal "$seal" failed "$output"
   grep -qF "after: sh $DEVBIN_TEST_TMPDIR/after.sh failed" "$seal" ||
     fail "the seal does not name the after: command that failed: $(cat "$seal")"
@@ -3174,7 +3174,7 @@ two" ] || fail "the hand run did not get the cut's target and its literal words:
   done
   if kill -0 -- "-$pid" 2>/dev/null; then fail "the cut's group still runs ${bound}s after its job ended: $(cat "$out")"; fi
   [ "$rc" -eq "$((128 + $(kill -l "$sig")))" ] || fail "want exit 128 plus SIG$sig's number, got $rc: $(cat "$out")"
-  seal="$(release_seal "$proj")" || fail "$(cat "$out")"
+  seal="$(seal_of "$proj/tmp/release" release)" || fail "$(cat "$out")"
   assert_release_seal "$seal" failed "$(cat "$out")"
   grep -qF "SIG$sig" "$seal" || fail "the seal does not name SIG$sig: $(cat "$seal")"
 }
@@ -4351,7 +4351,7 @@ STUB
   assert_stopped_at legs
   grep -qF "candidate failed: $want" <<<"$output" || fail "the loop's line does not carry the failed line whole: $output"
   [[ "$(row_of legs)" == *"candidate is red: $want"* ]] || fail "the legs row does not carry the failed line whole: $(row_of legs)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   grep -qF "s $want" <<<"$(grep -F 'leg: candidate failed ' "$out")" ||
     fail "the RELEASE seal's candidate line does not carry the failed line whole: $(grep -F 'leg:' "$out" || echo '(none)')"
 }
@@ -4669,7 +4669,7 @@ $output"
   assert_state tag FAILED
   rel="$(git -C "$proj" rev-parse HEAD)"
   [[ "$(git -C "$proj" log -1 --format=%s)" == "release: "* ]] || fail "HEAD is not the release commit: $(git -C "$proj" log --oneline -3)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   [ ! -e "$DEVBIN_TEST_TMPDIR/project-cache.calls" ] ||
     fail "the cut ran the project's own cache: $(cat "$DEVBIN_TEST_TMPDIR/project-cache.calls")"
   # The key devbin's own cache gives at the release commit, read with the
@@ -4770,7 +4770,7 @@ $output"
   cut_to_tag_stop "$proj" v1.0.1
   rel="$(git -C "$proj" rev-parse HEAD)"
   [[ "$(git -C "$proj" log -1 --format=%s)" == "release: "* ]] || fail "HEAD is not the release commit: $(git -C "$proj" log --oneline -3)"
-  out="$(readlink -f "$proj/tmp/release/LATEST_RELEASE.out")" && [ -f "$out" ] || fail "the cut left no RELEASE seal under tmp/release/"
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE seal under tmp/release/"
   for a in "${arts[@]}"; do
     key="$(devbin_run "$proj" cache key "$a" --commit "$rel")" || fail "the arm cannot key $a at $rel: $key"
     grep -qxF "devbin| cache"$'\t'"$a"$'\t'"$key" "$out" ||
