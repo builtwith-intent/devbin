@@ -2150,8 +2150,7 @@ cfg_validate() {
       printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2
       rc=1
     elif _cfg_path_command_line "$k" && ! has_words "$v"; then
-      printf 'config: %s: %s: "%s" holds no words, so there is no command to run\n' \
-        "$_DEVBIN_CFG_FILE" "$k" "$v" >&2
+      printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$_DEVBIN_NO_WORDS" >&2
       rc=1
     fi
   done <<EOF

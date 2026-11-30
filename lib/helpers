@@ -587,12 +587,17 @@ run_words() {
   fi
 }
 
-# warn_no_words <key> -- the ONE sentence devbin says when a declared command
-# line holds no words. run_words says it at the site, where the words are about
-# to be run; a caller that may not glob says it through has_words and this. Two
+# _DEVBIN_NO_WORDS -- the ONE sentence devbin says when a declared command line
+# holds no words, after the key that holds it. warn_no_words says it below, and
+# cfg_validate (lib/config) in its own refusal's frame.
+_DEVBIN_NO_WORDS="holds no words, so there is no command to run"
+
+# warn_no_words <key> -- the sentence for a declared command line that holds
+# no words. run_words says it at the site, where the words are about to be
+# run; a caller that may not glob says it through has_words and this. Two
 # readers of a command line and one sentence, rather than the same sentence
 # written out wherever it happens to be needed (issue 0082).
-warn_no_words() { warn "$1 holds no words, so there is no command to run"; }
+warn_no_words() { warn "$1 $_DEVBIN_NO_WORDS"; }
 
 # link_step <link> -- print the path <link> names, one step: its content, and a
 # relative content joined to the link's directory as written. Returns 1 when
