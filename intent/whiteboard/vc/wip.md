@@ -3,8 +3,8 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-30 12:30Z
-status: paused
+heartbeat_at: 2026-11-30 13:56Z
+status: active
 focus: "2026-11-30 12:30Z by date -u: closed for hv's lid; the Desk is held (01M8P6E3HNK7JDJF7TDA1FQ0JB). Next session: unhold, sec10 first, then Cybri ic's final run, devbin-dc's part 2 run; devbin main's push waits for hv."
 claims: []
 ---
@@ -18,6 +18,7 @@ claims: []
 ## TODO
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
+- For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
 
 ## Holds
 
@@ -67,6 +68,8 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-11-29 19:27Z by date -u, hv's words: 'can you also ask the non-pushed repos to also check in and conmit snd push at their next push'. vc's reading: in each project where the devbin 0.1.37 sweep committed and devbin-vc did not push (Cybri, Gtools, Intent, Molt, Utilz, Pipeliner and Arca/arca_catalog/ex), its vc commits its open work and, at its next push, pushes main with the sweep commit, by the project's own push rules, and tells devbin-vc. cybri-vc is told live. The vcs that do not run read it in part 4 of the estate plan at their next start. Cards has no remote, so hv decides whether it gets one.
 - hv in devbin-vc's window, read by 2026-11-30 09:21Z by date -u, hv's words: 'ok, go with A on decision 16'. hv chose option A of vc's question under hv decision 16 (the line between cc and dc); the option text is vc's wording: cc builds each fix whole, including the callers in dc's files, and dc reads those changes before they land. It frees the 14 fixes that waited on it: dc's A04, A07, A10, C06, C08 and E01, cc's 6 lib/helpers issues, I70003ef (bin/devbin) and I6e77787 (lib/runlog). cc and dc act on it after fold 19's bounce.
 - hv in devbin-vc's window, read by 2026-11-30 11:05Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' vc's reading: no run is on the Desk, so the fold starts now. vc holds the Desk; each team folds at its next gap with no release, commits its own paths, holds, and replies FOLDED; vc tallies the replies in fold-tally-20.md, folds itself, tells hv, and bounces every team after its own compact.
+- hv in devbin-vc's window, read by 2026-11-30 14:57Z by date -u, hv's words: 'Go on the plan, with your recommendations; and let laksa-vc get going, too.' vc's reading: go on the unified plan of ~/Devel/scratch/devbin-vc/20261130/plan-22.md with vc's recommendations: the Desk unheld; sec10's derived ceilings (M) are in scope; dc's C01 accepted (v2-only installs refused by check critic); devbin's push once part 2 lands, so CI proves C09 to C11. AE's order as its vc proposed in its Q1. Open, not ruled: the Cybri push's timing, AE's Q2 to Q6, the new team's Q1 to Q4, Molt's round (asked in molt-vc's window).
+- hv in devbin-vc's window, read by 2026-11-30 16:25Z by date -u: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' Desk held 01M8PMCP9AY597DAEC062ZNVQF; tally ~/Devel/scratch/devbin-vc/20261130/fold-tally-22.md.
 
 ---
 
