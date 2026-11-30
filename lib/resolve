@@ -2014,11 +2014,11 @@ report_unrunnable() {
 # not targets.
 #
 # Every current member is a flag exporting `true`. A valued framework option
-# would turn this pair list into a wider table; make that change when there is
-# one.
+# would add a column to this table; make that change when there is one.
 #
 # EACH MEMBER CARRIES THE LANGUAGE WHOSE COMMANDS CONSUME IT AND THE BUILT-INS
-# THAT ACTUALLY READ IT (`<name>:<lang>:<cmd>[,<cmd>...]`). Framework options
+# THAT ACTUALLY READ IT, AND ITS SUMMARY, one row a member as
+# `<name> TAB <lang> TAB <cmd>[,<cmd>...] TAB <summary>`. Framework options
 # were always meant to exist exactly as built-in commands do, under the same
 # resolution order and activation rule; the analogy was simply never carried
 # into the code, so the option's activation was wired to nothing while its
@@ -2046,22 +2046,34 @@ report_unrunnable() {
 # reads DEVBIN_OPT_IEX and picks a different command line for it, which devbin
 # cannot know by looking. The catalogue's tier-4 discipline: ship the rig, let
 # the project name its target.
-_DEVBIN_FRAMEWORK_OPTIONS="iex:elixir:server"
+#
+# THE SUMMARY IS A COLUMN, as each catalogue row carries its own (issue
+# I685242a): a case in framework_option_summary named the members a second
+# time, so a member with no arm printed an empty summary and said nothing.
+# "The surface", singular and generic, is what made --iex read as a modifier
+# any surface would honour. It is the server's, and issue 0009 is what a
+# too-general summary costs when someone believes it.
+_DEVBIN_FRAMEWORK_OPTIONS=$'iex\telixir\tserver\tStart the server in IEx rather than plain'
+
+# _framework_option_field <name> <column> -- one column of this framework
+# option's row, counted from 1 for the name; 1 when devbin does not own the
+# name. The one reader of _DEVBIN_FRAMEWORK_OPTIONS.
+_framework_option_field() {
+  local row
+  local -a col
+  while IFS= read -r row; do
+    IFS=$'\t' read -r -a col <<<"$row"
+    [ "${col[0]}" = "$1" ] || continue
+    printf '%s\n' "${col[$(($2 - 1))]}"
+    return 0
+  done <<<"$_DEVBIN_FRAMEWORK_OPTIONS"
+  return 1
+}
 
 # _framework_option_lang <name> -- the language whose commands consume this
 # framework option, or return 1 when devbin does not own the name at all.
 _framework_option_lang() {
-  local pair rest
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    case "$pair" in
-      "$1":*)
-        rest="${pair#*:}"
-        printf '%s\n' "${rest%%:*}"
-        return 0
-        ;;
-    esac
-  done
-  return 1
+  _framework_option_field "$1" 2
 }
 
 # framework_option_consumers <name> -- every command that reads this option
@@ -2074,29 +2086,24 @@ _framework_option_lang() {
 # Public because both the dispatcher (to refuse) and help (to say what the flag
 # applies to) need the same answer, and two derivations of one fact drift.
 framework_option_consumers() {
-  local pair rest v c tier
+  local cols v c tier
   local -a _consumers
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    case "$pair" in
-      "$1":*)
-        rest="${pair#*:}"
-        IFS=, read -ra _consumers <<<"${rest#*:}"
-        for c in "${_consumers[@]}"; do
-          # DEVBIN'S OWN CONSUMER READS THE FLAG THROUGH devbin's
-          # IMPLEMENTATION, or through a project HANDLER, which may read the
-          # canonical export -- every corpus project runs `server` from
-          # one. A command-level `run:` is neither: it is a line devbin execs as
-          # written, so nothing devbin knows reads the flag there, and it counts
-          # only when the project names it below (issue 0128). Before 0128,
-          # `server --iex` over `commands.server.run: mix myserver` was
-          # accepted, exported, and ran the line unchanged at exit 0.
-          tier="$(project_tier "$c")" || return 1
-          [ "$tier" = run ] && continue
-          printf '%s\n' "$c"
-        done
-        ;;
-    esac
-  done
+  if cols="$(_framework_option_field "$1" 3)"; then
+    IFS=, read -ra _consumers <<<"$cols"
+    for c in "${_consumers[@]}"; do
+      # DEVBIN'S OWN CONSUMER READS THE FLAG THROUGH devbin's
+      # IMPLEMENTATION, or through a project HANDLER, which may read the
+      # canonical export -- every corpus project runs `server` from
+      # one. A command-level `run:` is neither: it is a line devbin execs as
+      # written, so nothing devbin knows reads the flag there, and it counts
+      # only when the project names it below (issue 0128). Before 0128,
+      # `server --iex` over `commands.server.run: mix myserver` was
+      # accepted, exported, and ran the line unchanged at exit 0.
+      tier="$(project_tier "$c")" || return 1
+      [ "$tier" = run ] && continue
+      printf '%s\n' "$c"
+    done
+  fi
   while IFS= read -r v; do
     [ -n "$v" ] && printf '%s\n' "$v"
   done < <(cfg_items "options.$1.commands")
@@ -2161,24 +2168,19 @@ framework_option_takes() {
 # Scoped, like every other reader of the table: help lists what this project is
 # actually offered, which is the whole reason the listing is generated.
 framework_options() {
-  local pair name
-  for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
-    name="${pair%%:*}"
+  local row name
+  while IFS= read -r row; do
+    name="${row%%$'\t'*}"
     _framework_option "$name" || continue
     printf '%s\n' "$name"
-  done
+  done <<<"$_DEVBIN_FRAMEWORK_OPTIONS"
   return 0
 }
 
+# framework_option_summary <name> -- the summary column of this framework
+# option's row; 1 when devbin does not own the name.
 framework_option_summary() {
-  case "$1" in
-    # "the surface", singular and generic, is what made this flag read as a
-    # modifier any surface would honour. It is the server's, and issue 0009 is
-    # what a too-general summary costs when someone believes it.
-    iex) printf 'Start the server in IEx rather than plain\n' ;;
-    *) return 1 ;;
-  esac
-  return 0
+  _framework_option_field "$1" 4
 }
 
 # _framework_export_name <name> -- the canonical variable a built-in reads.

@@ -563,3 +563,14 @@ $out"
   [ -z "$out" ] || fail "a command's options are asked for by their two lists, not command_option_candidates:
 $out"
 }
+
+# bats test_tags=treescan
+@test "I685242a: a framework option's summary is a column of _DEVBIN_FRAMEWORK_OPTIONS, and no case names a member again" {
+  assert_one_home lib/resolve 'Start the server in IEx rather than plain'
+  # A case arm per member was the second list: a member with no arm printed
+  # an empty summary and said nothing.
+  local out
+  out="$(cd "$DEVBIN_HOME" && LC_ALL=C grep -rnE '^[[:space:]]*iex\)' lib bin/devbin bin/.devbin/cmd)" || true
+  [ -z "$out" ] || fail "a framework option is named again in a case arm:
+$out"
+}
