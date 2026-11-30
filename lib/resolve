@@ -222,9 +222,23 @@ option_declared() {
   [ -n "$(cfg_list "commands.$1.options.$2")" ]
 }
 
+# option_switched_off <command> <option> -- true when config switches the
+# option off with `enabled: false`. The one place that key is read for an
+# option (issue Ide32a80).
+option_switched_off() {
+  is_false_word "$(cfg_get "commands.$1.options.$2.enabled" true)"
+}
+
+# command_switched_off <command> -- true when config switches the command off
+# with `enabled: false`. The one place that key is read for a command (issue
+# Ide32a80).
+command_switched_off() {
+  is_false_word "$(cfg_get "commands.$1.enabled" true)"
+}
+
 option_active() {
   local cmd="$1" opt="$2" lang
-  is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)" && return 1
+  option_switched_off "$cmd" "$opt" && return 1
   # Declared for other platforms, it is inactive here, as an option whose
   # language the project does not declare is: never failed (ST0011 WP-17).
   # The word, where given, passes on as given, an empty one included.
@@ -402,7 +416,7 @@ option_unavailable_reason() {
   # false` is the project's own word about this option, and the refusal names
   # it the same way wherever the option came from (issue 0128; under a command
   # the project owned this said only that the option was not active).
-  if is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)"; then
+  if option_switched_off "$cmd" "$opt"; then
     printf 'it is disabled in %s\n' "$(devbin_dir_shown)/config.yaml"
     return 0
   fi
@@ -539,7 +553,7 @@ _options_switched_off() {
   local cmd="$1" opt off=""
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
-    if is_false_word "$(cfg_get "commands.$cmd.options.$opt.enabled" true)"; then
+    if option_switched_off "$cmd" "$opt"; then
       off="$off $opt"
     fi
   done <<EOF
@@ -571,7 +585,7 @@ command_unavailable_reason() {
   local cmd="$1" lang off n_off n_all hint needs said
   command_active "$cmd" && return 1
   devbin_tree_refusal "$cmd" && return 0
-  if is_false_word "$(cfg_get "commands.$cmd.enabled" true)"; then
+  if command_switched_off "$cmd"; then
     printf 'it is disabled in %s\n' "$(devbin_dir_shown)/config.yaml"
     return 0
   fi
@@ -653,7 +667,7 @@ EOF
     # Found on a fresh install with `languages:` still commented out. Both
     # callers are fixed by this one branch, which is why it
     # belongs here and not in the help renderer.
-    if [ -n "$(builtin_options "$cmd")" ] || [ -n "$(cfg_list "commands.$cmd.options")" ]; then
+    if [ -n "$(command_option_candidates "$cmd")" ]; then
       # WHEN EVERY OPTION WANTS SOMETHING IN THE TREE, SAY THAT (issue 0156):
       # `docs` ships one option, `agents`, inactive without intent/, and the
       # languages remedy below was the wrong advice for it.
@@ -792,7 +806,7 @@ all_excluded_why() {
 # zero gates, which is the false-green the sealed gates exist to prevent.
 command_active() {
   local cmd="$1" lang
-  is_false_word "$(cfg_get "commands.$cmd.enabled" true)" && return 1
+  command_switched_off "$cmd" && return 1
   # A command the project owns is always active: a handler's presence IS the
   # declaration, and so is a config-declared `run:`. The `run:` half sits AHEAD
   # of the option check below rather than after it. Behind it, the catalogue's
@@ -815,7 +829,7 @@ command_active() {
   # that exists but can run nothing would offer an empty `all` and report
   # success for having run zero gates -- the false green the sealed gates exist
   # to prevent.
-  if [ -n "$(cfg_list "commands.$cmd.options")" ] || [ -n "$(builtin_options "$cmd")" ]; then
+  if [ -n "$(command_option_candidates "$cmd")" ]; then
     [ -n "$(command_options "$cmd")" ] && return 0
     return 1
   fi

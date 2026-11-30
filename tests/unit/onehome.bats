@@ -551,3 +551,15 @@ $out"
 @test "I3713f46: the descent into <base>.d/<word> is made in descend_words alone, for a sub-handler and for a help page" {
   assert_one_home lib/resolve:descend_words '\$[a-z_]+\.d/\$1'
 }
+
+# bats test_tags=treescan
+@test "Ide32a80: an option or a command switched off is read in option_switched_off and command_switched_off alone, and has options asks command_option_candidates" {
+  assert_one_home lib/resolve:option_switched_off 'commands\.\$[a-z0-9_]+\.options\.\$[a-z0-9_]+\.enabled" true\)'
+  assert_one_home lib/resolve:command_switched_off 'commands\.\$[a-z0-9_]+\.enabled" true\)'
+  # Whether a command has any option is command_option_candidates' answer,
+  # never the two lists it joins, asked one after the other.
+  local out
+  out="$(cd "$DEVBIN_HOME" && LC_ALL=C grep -rnE -- '-n "\$\((builtin_options|cfg_list) [^)]*\)" \] \|\| \[ -n "\$\((builtin_options|cfg_list) ' lib bin/devbin bin/.devbin/cmd)" || true
+  [ -z "$out" ] || fail "a command's options are asked for by their two lists, not command_option_candidates:
+$out"
+}
