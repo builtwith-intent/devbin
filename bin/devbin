@@ -734,7 +734,8 @@ set -- "${DEVBIN_ARGS[@]+"${DEVBIN_ARGS[@]}"}"
 # Adding `clean` is what made it worth measuring rather than assuming -- a
 # seventh row on a list that was already the most expensive thing in startup.
 if is_gate_command "$command"; then
-  printf -v _devbin_active_var 'DEVBIN_ACTIVE_%s' "$(upper_snake "$command")"
+  _devbin_active_var=""
+  active_options_var "$command" _devbin_active_var
   printf -v "$_devbin_active_var" '%s' "$(command_options "$command" | tr '\n' ' ')"
   export "${_devbin_active_var?}"
   unset _devbin_active_var

@@ -228,3 +228,8 @@ $hits"
 @test "I4b5a60a: the tests make a project that declares rust in rustproj alone" {
   assert_one_home tests/lib/test_helper.bash:rustproj '^rustproj(_norebuild)?\(\) \{' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I70003ef: the name of a gate command's active-options variable is formed in active_options_var alone" {
+  assert_one_home lib/builtins:active_options_var 'DEVBIN_ACTIVE_%s'
+}

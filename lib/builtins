@@ -382,6 +382,16 @@ is_gate_command() {
   [[ "$_DEVBIN_BUILTIN_CATALOGUE" == *$'\n'"$1".* ]]
 }
 
+# active_options_var <command> <out-var> -- the name of the variable that
+# carries a gate command's active options, DEVBIN_ACTIVE_<COMMAND>, into
+# <out-var>: THE ONE STATEMENT of the name (issue I70003ef). The dispatcher
+# exports the variable under it, and usage_options_for reads it. A nameref, not
+# a subshell, since the dispatcher asks it on every gate command's start.
+active_options_var() {
+  local -n _aov_out="$2"
+  printf -v _aov_out 'DEVBIN_ACTIVE_%s' "$(upper_snake "$1")"
+}
+
 # usage_options_for <command> -- the usage line's option list, |-joined.
 #
 # The ACTIVE set the dispatcher exported (issue 0007): the catalogue is the
@@ -389,13 +399,13 @@ is_gate_command() {
 # arms that refuse, another's advertised four disabled ones and omitted the
 # only one that runs. The derivation (language axis + config enabled: + declared
 # options) lives dispatcher-side as command_options; re-deriving it here would
-# be a second copy, so this reads the export, DEVBIN_ACTIVE_<COMMAND>, named as
+# be a second copy, so this reads the export, named by active_options_var as
 # the dispatcher names it, and falls back to the raw catalogue only when a
 # handler drives gatecmd outside the dispatcher.
 usage_options_for() {
   local cmd="$1" var active=""
   if is_gate_command "$cmd"; then
-    printf -v var 'DEVBIN_ACTIVE_%s' "$(upper_snake "$cmd")"
+    active_options_var "$cmd" var
     active="${!var:-}"
   fi
   if [ -n "${active// /}" ]; then
