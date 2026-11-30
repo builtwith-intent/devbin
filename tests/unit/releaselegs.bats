@@ -1307,3 +1307,22 @@ TABLE
     "failed	the red leg ended (exit 3) at ${sha:0:12}, and the newest record of it reads green: its record" \
     "stop none 1" "stop slow 0, state ended" "running slow 1")"
 }
+
+# ============================================================================
+# ONE LAYOUT OF A HOST'S ~/work (issue I3ed44da)
+# ============================================================================
+
+@test "I3ed44da: release_leg_layout places each part of a project's leg under work/, a run by its sha's first twelve, refuses a part it has not got, and is sent to the host" {
+  local sha
+  sha="$(printf '%040d' 0 | tr 0 b)"
+  [ "$(release_leg_layout repo demo)" = work/demo-leg.git ] || fail "repo: $(release_leg_layout repo demo)"
+  [ "$(release_leg_layout lock demo)" = work/demo-leg.lock ] || fail "lock: $(release_leg_layout lock demo)"
+  [ "$(release_leg_layout cache demo)" = work/demo-leg.cache ] || fail "cache: $(release_leg_layout cache demo)"
+  [ "$(release_leg_layout run demo "$sha")" = "work/demo-leg-${sha:0:12}" ] || fail "run: $(release_leg_layout run demo "$sha")"
+  [ "$(release_leg_layout runs demo)" = work/demo-leg- ] || fail "runs: $(release_leg_layout runs demo)"
+  run release_leg_layout tree demo
+  assert_failure
+  assert_output "release_leg_layout: no part tree of a leg"
+  [[ " ${RELEASE_LEG_REMOTE_SHARED[*]} " == *" release_leg_layout "* ]] ||
+    fail "release_leg_layout is not among the functions sent to a host: ${RELEASE_LEG_REMOTE_SHARED[*]}"
+}

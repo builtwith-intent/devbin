@@ -73,6 +73,13 @@ ${out:-nothing}" ;;
 }
 
 # bats test_tags=treescan
+@test "I3ed44da: a leg host's paths under ~/work are written in release_leg_layout alone" {
+  # A variable or %s before -leg is a name built in code; release's page names
+  # the layout to its reader as <project>-leg, which is no copy.
+  assert_one_home lib/release.legs:release_leg_layout '(%s|[$][{]?[[:alnum:]_]+[}]?)-leg(\.(git|lock|cache)|-)'
+}
+
+# bats test_tags=treescan
 @test "I8a36ebc: a cut's background leg is tracked, read once ended, and stopped by the leg tracker in lib/release.steps alone" {
   assert_one_home lib/release.steps:release_track_running 'release_job_running "'
   assert_one_home lib/release.steps:release_track_stop 'release_run_stop [_[:alnum:]]'
