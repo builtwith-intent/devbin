@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-30 12:30Z
-status: paused
-focus: "dc's Highlander stack: part 3 landed and closed; part 2 (C01 C02 C03 C05 C07 C09 C10 C11 C12) built in scratch hl1130 branch p2 on main c4a3c709, single arms proven, unrun at its tip; next: lint dry run, rebase, path list to cc, one Desk run, bank"
+heartbeat_at: 2026-11-30 15:43Z
+status: active
+focus: "Part 2 green (Desk run 01M8PGQJFQNDYC424JNXAZH7BD), nine units banked and handed to vc to land; next: close the nine issues and drop the banks after the landing"
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- Part 2 of the Highlander stack: in ~/Devel/scratch/devbin-dc/hl1130/clone branch p2. Next: lint.sh dry run at the tip (check lint was red at SC2154, now fixed, not rerun), shellcheck of the 13 changed test and .github files, rebase onto main, path list to cc (decision 83), one Desk run with the p3run kit, fold the wip commits into units, bank. Tell vc: C01 drops lib/critic's Intent v2 census fallback (directive 12); C07 changes test shell's targeted run to add tests only when no argument is a path; C10 moves WSL's suite packages to after the clone.
+- Part 1 of the Highlander stack (the release core), the rest of the 51-unit plan, on lib/release*, formula and the legs: build with single-arm proofs, grep every caller and fixture of each change, then one Desk run at its tip, a path list to cc, a bank. Starts on vc's word; cc's step 2 rebases onto part 2 first.
 
 ## Holds
 

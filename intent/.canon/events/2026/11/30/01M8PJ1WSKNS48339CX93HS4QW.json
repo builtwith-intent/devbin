@@ -1,0 +1,15 @@
+{
+  "id": "01M8PJ1WSKNS48339CX93HS4QW",
+  "ts": "2026-11-30T15:44:23.859Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Part 1 of the Highlander stack (the release core), the rest of the 51-unit plan, on lib/release*, formula and the legs: build with single-arm proofs, grep every caller and fixture of each change, then one Desk run at its tip, a path list to cc, a bank. Starts on vc's word; cc's step 2 rebases onto part 2 first."
+  }
+}

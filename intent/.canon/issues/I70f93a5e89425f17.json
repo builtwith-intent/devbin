@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I70f93a5e89425f17",
   "origin": "01M8MD6YQERT3MG3MAXH52N3VP",
-  "realised": true,
   "slug": "devbin-s-own-test-command-runs-a-bats-suite-as-t",
   "title": "devbin's own test command runs a bats suite as the shipped test shell does, with its own copy",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nbin/.devbin/cmd/test:106-167 (its `bats` branch) runs a whole suite through lib/bats-lanes, a targeted run through bats, sealed. lib/cmd/test:26 (`builtin_test_shell`) does the same for every project. devbin's handler shadows the built-in, so devbin never runs `test shell` itself. They differ in the suite's directory, the suffix and where a targeted run's paths go. The handler also writes `tmp/test` eight times, where every lib caller asks `gate_out_dir` (lib/runlog:2146).\n\n## One home\n\n`builtin_test_shell`, with the suite's directory as a parameter. The handler calls it, and its seal directory comes from `gate_out_dir`.\n\n## Size\n\nM. Medium confidence: the handler's extra verbs (scans, --failed, --weights) stay its own. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nbin/.devbin/cmd/test:106-167 (its `bats` branch) runs a whole suite through lib/bats-lanes, a targeted run through bats, sealed. lib/cmd/test:26 (`builtin_test_shell`) does the same for every project. devbin's handler shadows the built-in, so devbin never runs `test shell` itself. They differ in the suite's directory, the suffix and where a targeted run's paths go. The handler also writes `tmp/test` eight times, where every lib caller asks `gate_out_dir` (lib/runlog:2146).\n\n## One home\n\n`builtin_test_shell`, with the suite's directory as a parameter. The handler calls it, and its seal directory comes from `gate_out_dir`.\n\n## Size\n\nM. Medium confidence: the handler's extra verbs (scans, --failed, --weights) stay its own. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I70f93a5, landed on main as 5e322a94 by fast-forward from its bank after its Desk run, 01M8PGQJFQNDYC424JNXAZH7BD, was green."
 }
