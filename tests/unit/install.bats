@@ -989,6 +989,26 @@ _manifest_with_source() {
   [ "$(install_prefix_configured)" = '~/opt/devbin' ]
 }
 
+@test "I6b0a693: a relative HOME starts no path, as an empty one starts none: install.prefix keeps its ~, path_expand refuses one, and no link has a place" {
+  # One rule, home_dir's: HOME starts a path only when it is absolute. A
+  # relative one read as a home started `~/opt/devbin` from wherever a command
+  # ran, while path_expand refused the same `~`.
+  # shellcheck source=lib/config
+  . "$DEVBIN_LIB_DIR/config"
+  cfg="$DEVBIN_TEST_TMPDIR/config.yaml"
+  printf 'install:\n  prefix: ~/opt/devbin\n' >"$cfg"
+  cfg_load "$cfg"
+  export HOME="rel/home"
+  [ "$(install_prefix_configured)" = '~/opt/devbin' ] ||
+    fail "install.prefix under a relative HOME reads: $(install_prefix_configured)"
+  run path_expand '~/x'
+  assert_failure 1
+  assert_output HOME
+  run tool_link_path demo
+  assert_failure 1
+  assert_output ''
+}
+
 @test "manifest_source expands ~/ and a bare ~ against HOME (0069)" {
   export HOME="$DEVBIN_TEST_TMPDIR/home"
   d="$DEVBIN_TEST_TMPDIR/consumer"

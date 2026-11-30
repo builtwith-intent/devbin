@@ -5163,7 +5163,9 @@ lib_rel() {
 # followed by the whole absolute path, and the reader would expand `~/opt` to
 # `/opt`, a real directory that is not the one meant -- and a publish would
 # write into it. Verbatim is refused downstream BY NAME; a wrong absolute path
-# is not. A HOME of `/` trims to empty and is treated the same way. That example
+# is not. A HOME of `/` trims to empty and is treated the same way, and so is a
+# relative HOME, which would start a path from wherever a command runs: each
+# asks home_dir, the one rule for when HOME can start a path. That example
 # is described rather than written out: a consumer's guard refuses any tracked
 # file carrying a home-shaped path, and no pattern can tell prose from a path
 # (issue 0109).
@@ -5179,10 +5181,26 @@ lib_rel() {
 # there does not merely fail to suppress -- it makes the whole expression
 # unparseable, so every later check in the file is silently skipped. Measured,
 # not assumed (moved here from `install_prefix_configured` with the code).
+#
+# home_dir <var> -- <var> set to HOME with a trailing / trimmed, when that is an
+# absolute path below /: THE ONE RULE for when HOME can start a path. An empty
+# or relative HOME, or a HOME of / (which trims to empty), locates no home
+# directory, so <var> is set empty and the rc is 1. home_relative, home_expand,
+# xdg_dir, path_expand, devbin_home_pointer and tool_link_path each ask here.
+home_dir() {
+  local -n _hd_out="$1"
+  _hd_out="${HOME:-}"
+  _hd_out="${_hd_out%/}"
+  case "$_hd_out" in
+    /*) return 0 ;;
+  esac
+  _hd_out=""
+  return 1
+}
+
 home_relative() {
-  local path="$1" home="${HOME:-}"
-  home="${home%/}"
-  if [ -n "$home" ]; then
+  local path="$1" home
+  if home_dir home; then
     case "$path" in
       "$home")
         printf '%s\n' '~'
@@ -5199,9 +5217,8 @@ home_relative() {
 }
 
 home_expand() {
-  local v="$1" home="${HOME:-}"
-  home="${home%/}"
-  if [ -n "$home" ]; then
+  local v="$1" home
+  if home_dir home; then
     # shellcheck disable=SC2088
     case "$v" in
       '~') v="$home" ;;
@@ -5221,7 +5238,7 @@ home_expand() {
 # own reading of XDG_DATA_HOME, retired with it (issue 0213). lib/infra reads
 # its machine profile's directory here too (issue 0272).
 xdg_dir() {
-  local v d home="${HOME:-}"
+  local v d home
   case "$1" in
     state) v="${XDG_STATE_HOME:-}" d=.local/state ;;
     data) v="${XDG_DATA_HOME:-}" d=.local/share ;;
@@ -5236,11 +5253,8 @@ xdg_dir() {
       return 0
       ;;
   esac
-  home="${home%/}"
-  case "$home" in
-    /*) printf '%s/%s\n' "$home" "$d" ;;
-    *) return 1 ;;
-  esac
+  home_dir home || return 1
+  printf '%s/%s\n' "$home" "$d"
 }
 
 # path_expand <path> -- <path> with a leading `~` or `~/` (home_expand), `$HOME`
@@ -5258,17 +5272,15 @@ xdg_dir() {
 # rather than read as a path in the project. Pure but for the environment it
 # reads.
 path_expand() {
-  local p="$1" name rest base head tail home="${HOME:-}"
-  home="${home%/}"
+  local p="$1" name rest base head tail home
+  home_dir home || :
   # shellcheck disable=SC2088
   case "$p" in
     '~' | '~/'*)
-      case "$home" in
-        /*)
-          home_expand "$p"
-          return 0
-          ;;
-      esac
+      if [ -n "$home" ]; then
+        home_expand "$p"
+        return 0
+      fi
       printf 'HOME\n'
       return 1
       ;;
@@ -5312,10 +5324,7 @@ path_expand() {
     return 2
   fi
   case "$name" in
-    HOME)
-      base="$home"
-      case "$base" in /*) ;; *) base="" ;; esac
-      ;;
+    HOME) base="$home" ;;
     XDG_STATE_HOME) base="$(xdg_dir state)" || base="" ;;
     XDG_DATA_HOME) base="$(xdg_dir data)" || base="" ;;
     XDG_CONFIG_HOME) base="$(xdg_dir config)" || base="" ;;
@@ -5334,19 +5343,18 @@ path_expand() {
 
 # devbin_home_pointer -- where the machine pointer was kept: one line, an
 # install's absolute root (issue 0153), in the XDG data directory, where
-# XDG_DATA_HOME counts only when it is absolute; otherwise ~/.local/share. An
-# empty HOME locates nothing.
+# XDG_DATA_HOME counts only when it is absolute; otherwise ~/.local/share. A
+# HOME that home_dir does not take locates nothing.
 #
 # RETIRED (issue 0213). The link `devbin use` writes is the one record of which
 # install this machine reads (devbin_link_path), and nothing reads this file.
 # Doctor asks where it is only to name one still on a machine, with its remedy.
 devbin_home_pointer() {
-  local d="${XDG_DATA_HOME:-}" home="${HOME:-}"
+  local d="${XDG_DATA_HOME:-}" home
   case "$d" in
     /*) ;;
     *)
-      home="${home%/}"
-      [ -n "$home" ] || return 1
+      home_dir home || return 1
       d="$home/.local/share"
       ;;
   esac
@@ -5805,14 +5813,13 @@ devbin_checkout_clause() {
 
 # devbin_link_path -- the link that records which devbin install this machine
 # reads: $HOME/.local/bin/devbin, the one link `devbin use` writes and removes
-# (docs/dev-opt-brew.md, T5). Every reader asks here for its place. An empty
-# HOME locates nothing. tool_link_path <link> is the same place for any of a
-# tool's links, $HOME/.local/bin/<link>.
+# (docs/dev-opt-brew.md, T5). Every reader asks here for its place. A HOME that
+# home_dir does not take locates nothing. tool_link_path <link> is the same
+# place for any of a tool's links, $HOME/.local/bin/<link>.
 devbin_link_path() { tool_link_path "$DEVBIN_SELF"; }
 tool_link_path() {
-  local home="${HOME:-}"
-  home="${home%/}"
-  [ -n "$home" ] || return 1
+  local home
+  home_dir home || return 1
   printf '%s\n' "$home/.local/bin/$1"
 }
 
