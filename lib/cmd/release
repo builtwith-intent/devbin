@@ -5250,19 +5250,32 @@ _snapshot_select() {
 # pre-flight and by release attach: the assets' run is on the snapshot, which
 # holds only what the list selects. 3, never 2, for what cannot be read: 2 is
 # the dispatcher's word under lib/cmd.
+# _snapshot_list_specs <array-var> <repo> <commit> <list> -- <array-var> set to
+# the paths <list>, the release.snapshot.list file in <commit>'s tree in
+# <repo>, names (pathlist_specs). Status 1, with SNAPSHOT_WHY, when <list> is no
+# file there; status 3, with SNAPSHOT_WHY and <array-var> empty, when it names
+# no path. The one reading of a commit's list, which snapshot_selects,
+# snapshot_build and _snapshot_history ask (issue Ibda348f).
+_snapshot_list_specs() {
+  local -n _sls_out="$1"
+  local text
+  _sls_out=()
+  if ! text="$(_snapshot_git -C "$2" cat-file blob "$3:$4" 2>/dev/null)"; then
+    SNAPSHOT_WHY="release.snapshot.list is $4, and ${3:0:12} holds no such file to read"
+    return 1
+  fi
+  mapfile -t _sls_out < <(pathlist_specs "$text")
+  if [ "${#_sls_out[@]}" -eq 0 ]; then
+    SNAPSHOT_WHY="the list $4 at ${3:0:12} names no path"
+    return 3
+  fi
+}
+
 snapshot_selects() {
-  local commit="$1" list="$2" want="$3" work="$4" text rec
+  local commit="$1" list="$2" want="$3" work="$4" rec
   local -a specs=()
   SNAPSHOT_WHY=""
-  if ! text="$(_snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$list" 2>/dev/null)"; then
-    SNAPSHOT_WHY="release.snapshot.list is $list, and ${commit:0:12} holds no such file to read"
-    return 3
-  fi
-  mapfile -t specs < <(pathlist_specs "$text")
-  if [ "${#specs[@]}" -eq 0 ]; then
-    SNAPSHOT_WHY="the list $list at ${commit:0:12} names no path"
-    return 3
-  fi
+  _snapshot_list_specs specs "$PROJECT_ROOT" "$commit" "$list" || return 3
   _snapshot_select "$PROJECT_ROOT" "$commit" "$work/selects.index" "$work/selects.out" "${specs[@]}" || return 3
   while IFS= read -r -d '' rec; do
     [ "${rec#*$'\t'}" != "$want" ] || return 0
@@ -5310,7 +5323,7 @@ _snapshot_abort() {
 # carries none). rc 1 with SNAPSHOT_WHY naming the first commit that is not,
 # and who made it. Its scratch is under <work>.
 _snapshot_history() {
-  local repo="$1" tip="$2" list="$3" author="$4" work="$5" line c text who byline extra err
+  local repo="$1" tip="$2" list="$3" author="$4" work="$5" line c who byline extra err lrc
   shift 5
   local -a given=("$@") walk=() own=()
   SNAPSHOT_WHY=""
@@ -5334,10 +5347,13 @@ _snapshot_history() {
       SNAPSHOT_WHY="the publish branch's history holds ${c:0:12}, $byline, not by release.snapshot.author ($author), so it is no snapshot"
       return 1
     fi
-    if text="$(_snapshot_git -C "$repo" cat-file blob "$c:$list" 2>/dev/null)"; then
-      mapfile -t own < <(pathlist_specs "$text")
-    else
+    # A commit whose tree holds no list carries the paths given; one whose list
+    # names none is refused below.
+    lrc=0
+    _snapshot_list_specs own "$repo" "$c" "$list" || lrc=$?
+    if [ "$lrc" = 1 ]; then
       own=("${given[@]}")
+      SNAPSHOT_WHY=""
     fi
     if [ "${#own[@]}" -eq 0 ]; then
       SNAPSHOT_WHY="the publish branch's history holds ${c:0:12}, $byline, whose list $list names no path, so it is no snapshot"
@@ -5378,7 +5394,7 @@ _snapshot_history() {
 snapshot_build() {
   local commit="$1" dir="$2" no_parent="$3"
   local list author name email template url branch up root placed work vfile ver pname message
-  local text spec rec mode rest fmt own rc heads sha ref tip="" got err date made=no
+  local spec rec mode rest fmt own rc heads sha ref tip="" got err date made=no
   local parent="" tparent ttree trial
   local -a specs=() blobs=()
   SNAPSHOT_WHY="" SNAPSHOT_DIR="" SNAPSHOT_COMMIT="" SNAPSHOT_TREE="" SNAPSHOT_PARENT=""
@@ -5468,13 +5484,8 @@ snapshot_build() {
   message="${message//\{version\}/"$ver"}"
 
   # THE LIST, read from the commit's own tree, and what it selects.
-  if ! text="$(_snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$list" 2>/dev/null)"; then
-    SNAPSHOT_WHY="release.snapshot.list is $list, and ${commit:0:12} holds no such file to read -- nothing written"
-    return 1
-  fi
-  mapfile -t specs < <(pathlist_specs "$text")
-  if [ "${#specs[@]}" -eq 0 ]; then
-    SNAPSHOT_WHY="the list $list at ${commit:0:12} names no path -- nothing written"
+  if ! _snapshot_list_specs specs "$PROJECT_ROOT" "$commit" "$list"; then
+    SNAPSHOT_WHY+=" -- nothing written"
     return 1
   fi
   if ! _snapshot_select "$PROJECT_ROOT" "$commit" "$work/index" "$work/sel" "${specs[@]}"; then

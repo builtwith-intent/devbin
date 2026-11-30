@@ -402,3 +402,8 @@ $out"
   # pre-flight, of one remote it names, which is another question.
   assert_one_home lib/cmd/release:publish_url_naming 'release_remote_naming "[$]1"|release_remote_naming "[$]url"'
 }
+
+# bats test_tags=treescan
+@test "Ibda348f: a commit's release.snapshot.list is read in _snapshot_list_specs alone" {
+  assert_one_home lib/cmd/release:_snapshot_list_specs 'pathlist_specs "|holds no such file to read|[}] names no path'
+}
