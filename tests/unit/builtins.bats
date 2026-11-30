@@ -138,7 +138,9 @@ critic"
   # shellcheck source=lib/runlog
   . "$DEVBIN_LIB_DIR/runlog"
   known="$(grammar_names)"
-  for cmd in check test db fmt; do
+  # Every command in the catalog, read from it: a hand list here once named
+  # four and missed the clean, deps and docs options (issue Ie5a529a).
+  for cmd in $(builtin_commands); do
     while IFS= read -r opt; do
       [ -n "$opt" ] || continue
       g="$(builtin_option_grammar "$cmd" "$opt")"
