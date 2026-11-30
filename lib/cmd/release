@@ -4042,22 +4042,7 @@ cut_object_left() {
   # and a cut stop where bin-publish would. An object still to be made carries
   # none yet; one to be set is read as it stands.
   if [ -n "${bins_archive:-}" ]; then
-    if [ "$object_work" = create ]; then
-      bins_work=yes
-      left+=("pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS")
-    else
-      answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$bins_archive")" ||
-        cut_fail confirm "reading whether $tag carries $bins_archive failed (exit $?)"
-      case "${answer%%$'\t'*}" in
-        already) bins_detail="$bins_archive attached, ${answer#*$'\t'}" ;;
-        absent)
-          bins_work=yes
-          left+=("pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS: ${answer#*$'\t'}")
-          ;;
-        pending) cut_fail confirm "$(release_bins_pending "$tag" "$bins_archive" "${answer#*$'\t'}")" ;;
-        *) cut_fail confirm "${answer#*$'\t'}" ;;
-      esac
-    fi
+    _cut_asset_left "$bins_archive" "pack and attach the binaries' archive $bins_archive through macos bin-publish" bins_work bins_detail
   fi
   # THE APP'S ZIP (issue 0329), named at pre-flight where the object step runs
   # macos publish, is work left on the same terms, read by the same read
@@ -4065,22 +4050,81 @@ cut_object_left() {
   # naming it, and refused where SHA256SUMS disagrees, since publish never zips
   # over an asset the release carries.
   if [ -n "${app_asset:-}" ]; then
-    if [ "$object_work" = create ]; then
-      app_work=yes
-      left+=("zip and attach the app $app_asset through macos publish, and SHA256SUMS")
-    else
-      answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$app_asset")" ||
-        cut_fail confirm "reading whether $tag carries $app_asset failed (exit $?)"
-      case "${answer%%$'\t'*}" in
-        already) app_detail="$app_asset attached, ${answer#*$'\t'}" ;;
-        absent)
-          app_work=yes
-          left+=("zip and attach the app $app_asset through macos publish, and SHA256SUMS: ${answer#*$'\t'}")
-          ;;
-        pending) cut_fail confirm "$(release_bins_pending "$tag" "$app_asset" "${answer#*$'\t'}")" ;;
-        *) cut_fail confirm "${answer#*$'\t'}" ;;
-      esac
-    fi
+    _cut_asset_left "$app_asset" "zip and attach the app $app_asset through macos publish" app_work app_detail
+  fi
+}
+
+# _cut_asset_left <asset> <what> <work-var> <detail-var> -- the confirm step's
+# reading of one asset a macos verb attaches in the object step, the binaries'
+# archive or the app's zip: work left, appended to the caller's left as <what>,
+# and <work-var> set to yes, while the object is still to be made or the
+# release does not carry <asset>; <detail-var> set where it carries it with
+# SHA256SUMS naming it; and the cut stopped where SHA256SUMS disagrees
+# (release_bins_pending), since neither verb attaches over an asset the
+# release carries. Read through the verbs' own read (release_bins_read), so the
+# question, the object step and the verb cannot disagree. Reads the caller's
+# object_work, repo and tag. The one flow for both assets (issue Icd8ca2e).
+_cut_asset_left() {
+  local asset="$1" what="$2" answer
+  local -n _cal_work="$3" _cal_detail="$4"
+  if [ "$object_work" = create ]; then
+    _cal_work=yes
+    left+=("$what, and SHA256SUMS")
+    return 0
+  fi
+  answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$asset")" ||
+    cut_fail confirm "reading whether $tag carries $asset failed (exit $?)"
+  case "${answer%%$'\t'*}" in
+    already) _cal_detail="$asset attached, ${answer#*$'\t'}" ;;
+    absent)
+      _cal_work=yes
+      left+=("$what, and SHA256SUMS: ${answer#*$'\t'}")
+      ;;
+    pending) cut_fail confirm "$(release_bins_pending "$tag" "$asset" "${answer#*$'\t'}")" ;;
+    *) cut_fail confirm "${answer#*$'\t'}" ;;
+  esac
+}
+
+# _cut_asset_attach <asset> <verb> <what> <noun> <unreached> -- the object
+# step's attach of one asset through `macos <verb>`, run through the caller's
+# launcher where the confirm step named it as work left: <what> is the work in
+# the confirm's words, <noun> names the asset in the run's own line, and
+# <unreached> is the dry run's note. A dry run says what it would do. A real
+# run prints the verb's output, adds the attach to CUT_OUTWARD where the verb
+# says published (release_published_in), and reads the release back by the
+# verb's own read (release_bins_read): the row is done where the verb said
+# published, and names the asset as attached where it found it there. A
+# failure stops the cut, the object made and standing. Sets the caller's
+# row_state and row_detail, and reads its dry_run, confirmed, launcher, repo
+# and tag. The one flow for both assets (issue Icd8ca2e).
+_cut_asset_attach() {
+  local asset="$1" verb="$2" what="$3" noun="$4" unreached="$5"
+  local out="$SCRATCH/$verb.out" rc=0 last answer
+  if [ "$dry_run" = 1 ]; then
+    row_state=would
+    row_detail+="; then $what, and SHA256SUMS"
+    CUT_UNREACHED+=("$unreached")
+    return 0
+  fi
+  # NO ARM REACHES IT: the asset is work left, so the confirm step has
+  # confirmed it or stopped the run. Kept so the object step never attaches on
+  # its own say-so.
+  [ "$confirmed" = yes ] || cut_fail object "$noun has work left and nobody confirmed attaching it"
+  printf '\nrelease: %s: %s macos %s, %s %s\n' "$verb" "${DEVBIN_INVOKE:-bin/devbin}" "$verb" "$noun" "$asset"
+  gate_exec "$launcher" macos "$verb" >"$out" 2>&1 || rc=$?
+  cat "$out"
+  if release_published_in "$out"; then CUT_OUTWARD+=", attached $asset to the release object for $tag"; fi
+  last="$(awk 'NF { l = $0 } END { print l }' "$out")"
+  [ "$rc" -eq 0 ] ||
+    cut_fail object "$row_detail; macos $verb did not attach $asset (exit $rc): ${last:-it said nothing}"
+  answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$asset")" ||
+    cut_fail object "reading back whether $tag carries $asset failed (exit $?)"
+  [ "${answer%%$'\t'*}" = already ] ||
+    cut_fail object "macos $verb finished, and $tag does not read back as carrying $asset: ${answer#*$'\t'}"
+  if release_published_in "$out"; then
+    row_state="done" row_detail+="; attached $asset through macos $verb, ${answer#*$'\t'}"
+  else
+    row_detail+="; $asset attached, ${answer#*$'\t'}"
   fi
 }
 
@@ -4327,31 +4371,9 @@ cut_tail() {
       # HERE, the object made and standing, and the formula step unrun.
       if [ "$bins_work" != yes ]; then
         row_detail+="${bins_detail:+; $bins_detail}"
-      elif [ "$dry_run" = 1 ]; then
-        row_state=would
-        row_detail+="; then pack and attach the binaries' archive $bins_archive through macos bin-publish, and SHA256SUMS"
-        CUT_UNREACHED+=("the object step's bin-publish: a dry run packs and attaches nothing")
       else
-        # NO ARM REACHES IT: the archive is work left, so the confirm step has confirmed
-        # it or stopped the run. Kept so the object step never packs on its own say-so.
-        [ "$confirmed" = yes ] || cut_fail object "the binaries' archive has work left and nobody confirmed attaching it"
-        local bins_out="$SCRATCH/bin-publish.out" bins_rc=0 bins_last
-        printf '\nrelease: bin-publish: %s macos bin-publish, the binaries'"'"' archive %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$bins_archive"
-        gate_exec "$launcher" macos bin-publish >"$bins_out" 2>&1 || bins_rc=$?
-        cat "$bins_out"
-        if release_published_in "$bins_out"; then CUT_OUTWARD+=", attached $bins_archive to the release object for $tag"; fi
-        bins_last="$(awk 'NF { l = $0 } END { print l }' "$bins_out")"
-        [ "$bins_rc" -eq 0 ] ||
-          cut_fail object "$row_detail; macos bin-publish did not attach $bins_archive (exit $bins_rc): ${bins_last:-it said nothing}"
-        answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$bins_archive")" ||
-          cut_fail object "reading back whether $tag carries $bins_archive failed (exit $?)"
-        [ "${answer%%$'\t'*}" = already ] ||
-          cut_fail object "macos bin-publish finished, and $tag does not read back as carrying $bins_archive: ${answer#*$'\t'}"
-        if release_published_in "$bins_out"; then
-          row_state="done" row_detail+="; attached $bins_archive through macos bin-publish, ${answer#*$'\t'}"
-        else
-          row_detail+="; $bins_archive attached, ${answer#*$'\t'}"
-        fi
+        _cut_asset_attach "$bins_archive" bin-publish "pack and attach the binaries' archive $bins_archive through macos bin-publish" \
+          "the binaries' archive" "the object step's bin-publish: a dry run packs and attaches nothing"
       fi
       # THE APP'S ZIP (issue 0329), on the binaries' archive's terms: macos
       # publish through the launcher, where the confirm step named the zip as
@@ -4360,27 +4382,9 @@ cut_tail() {
       # THE CUT HERE, the object made and standing, and the formula step unrun.
       if [ "$app_work" != yes ]; then
         row_detail+="${app_detail:+; $app_detail}"
-      elif [ "$dry_run" = 1 ]; then
-        row_state=would
-        row_detail+="; then zip and attach the app $app_asset through macos publish, and SHA256SUMS"
-        CUT_UNREACHED+=("the object step's publish of the app: a dry run zips and attaches nothing")
       else
-        # NO ARM REACHES IT: the zip is work left, so the confirm step has confirmed
-        # it or stopped the run. Kept so the object step never zips on its own say-so.
-        [ "$confirmed" = yes ] || cut_fail object "the app's zip has work left and nobody confirmed attaching it"
-        local app_out="$SCRATCH/app-publish.out" app_rc=0 app_last
-        printf '\nrelease: publish: %s macos publish, the app %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$app_asset"
-        gate_exec "$launcher" macos publish >"$app_out" 2>&1 || app_rc=$?
-        cat "$app_out"
-        if release_published_in "$app_out"; then CUT_OUTWARD+=", attached $app_asset to the release object for $tag"; fi
-        app_last="$(awk 'NF { l = $0 } END { print l }' "$app_out")"
-        [ "$app_rc" -eq 0 ] ||
-          cut_fail object "$row_detail; macos publish did not attach $app_asset (exit $app_rc): ${app_last:-it said nothing}"
-        answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$tag" "$app_asset")" ||
-          cut_fail object "reading back whether $tag carries $app_asset failed (exit $?)"
-        [ "${answer%%$'\t'*}" = already ] ||
-          cut_fail object "macos publish finished, and $tag does not read back as carrying $app_asset: ${answer#*$'\t'}"
-        row_state="done" row_detail+="; attached $app_asset through macos publish, ${answer#*$'\t'}"
+        _cut_asset_attach "$app_asset" publish "zip and attach the app $app_asset through macos publish" \
+          "the app" "the object step's publish of the app: a dry run zips and attaches nothing"
       fi
       cut_row object "$row_state" "$row_detail"
       ;;

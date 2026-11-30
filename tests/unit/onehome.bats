@@ -446,3 +446,9 @@ $out"
   # macos prints, which is the behaviour under test, so it keeps the words.
   assert_one_home lib/release.macos 'published:[ "]' lib tests/unit/releasecut.bats
 }
+
+# bats test_tags=treescan
+@test "Icd8ca2e: the confirm's reading and the object step's attach of an asset a macos verb attaches are written once each, for the archive and the app's zip" {
+  assert_one_home lib/cmd/release:_cut_asset_left 'reading whether [$]tag carries'
+  assert_one_home lib/cmd/release:_cut_asset_attach 'reading back whether [$]tag carries|does not read back as carrying'
+}
