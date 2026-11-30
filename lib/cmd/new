@@ -160,7 +160,7 @@ test_dir() {
     [ -n "$f" ] || continue
     rel="${f#"$PROJECT_ROOT"/}"
     case "/$rel" in
-      */bin/.devbin/lib/*) continue ;;
+      */"$DEVBIN_LIB_REL"/*) continue ;;
     esac
     if [ "${rel%/*}" != "$rel" ] && git_marker_above "${f%/*}" "$PROJECT_ROOT"; then
       continue

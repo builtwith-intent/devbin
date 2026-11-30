@@ -379,7 +379,7 @@ main() {
     return 0
   fi
   if is_devbin_installed "$dstroot" && [ -z "$force" ]; then
-    warn "devbin is already installed at $dstroot/bin/.devbin/lib"
+    warn "devbin is already installed at $dstroot/$DEVBIN_LIB_REL"
     warn "  to re-vendor the runtime:   $DEVBIN_INVOKE install --into $dstroot --force"
     warn "  to update it in place:      cd $dstroot && bin/devbin upgrade"
     return 1

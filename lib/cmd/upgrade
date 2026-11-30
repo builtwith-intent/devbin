@@ -158,7 +158,7 @@ main() {
       warn "this is the devbin source checkout -- it runs lib/ in place, so there is nothing vendored to upgrade"
       warn "  the checkout moves with git; a project installed from it picks that up with ITS bin/devbin upgrade"
     else
-      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/bin/.devbin/lib"
+      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/$DEVBIN_LIB_REL"
       warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
     fi
     return 1

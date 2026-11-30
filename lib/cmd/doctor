@@ -476,7 +476,7 @@ _check_unowned() {
   owned="$(printf '%s\n' "$states" | cut -f2)"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    rel="bin/.devbin/lib/${f#"$DEVBIN_LIB"/}"
+    rel="$DEVBIN_LIB_REL/${f#"$DEVBIN_LIB"/}"
     list_contains "$owned" "$rel" && continue
     [ "$unowned" -eq 0 ] && _note "unowned files under bin/.devbin/lib -- devbin neither tracks nor replaces these"
     unowned=$((unowned + 1))

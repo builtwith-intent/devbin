@@ -302,3 +302,12 @@ $out"
   [ -z "$out" ] || fail "worded outside lib/helpers:
 $out"
 }
+
+# bats test_tags=treescan
+@test "I7ebd0a6 and Id576a62: the vendored runtime's place and the manifest's are written in lib/helpers alone, and code builds each path from them" {
+  # Each form a path in code takes: joined to a root, a case pattern, a printf
+  # format, a strip, a test, an assignment, a find -path glob, an awk regex.
+  # A sentence a user reads names the place in prose, and none of these match it.
+  assert_one_home lib/helpers '/bin/\.devbin/lib"|bin/\.devbin/lib/[?*%]|#bin/\.devbin/lib|!= bin/\.devbin/lib|="bin/\.devbin/lib|\*/bin/\.devbin/|\\/bin\\/\\\.devbin'
+  assert_one_home lib/helpers 'bin/\.devbin/manifest\.sha256["'"'"']'
+}

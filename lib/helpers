@@ -4857,8 +4857,8 @@ _generated_doc_assemble() {
 # here.
 devbin_lib_dir() {
   local root="$1"
-  if [ -d "$root/bin/.devbin/lib" ]; then
-    printf '%s\n' "$root/bin/.devbin/lib"
+  if [ -d "$root/$DEVBIN_LIB_REL" ]; then
+    printf '%s\n' "$root/$DEVBIN_LIB_REL"
     return 0
   fi
   if [ -d "$root/lib" ]; then
@@ -4888,7 +4888,7 @@ is_devbin_source() {
 # too, via the source-checkout fallback, and calling the source tree "installed"
 # would have `upgrade` try to re-vendor Devbin into itself.
 is_devbin_installed() {
-  [ -d "$1/bin/.devbin/lib" ]
+  [ -d "$1/$DEVBIN_LIB_REL" ]
 }
 
 # is_devbin_dev_tree <root> -- true when <root> is devbin's own SOURCE checkout.
@@ -4911,6 +4911,11 @@ is_devbin_dev_tree() {
 # Highlander breach this project names first. lib/install sources this file
 # and calls them unchanged.
 DEVBIN_MANIFEST_REL="bin/.devbin/manifest.sha256"
+
+# DEVBIN_LIB_REL -- where an install keeps devbin's vendored runtime, from its
+# root. devbin_lib_dir, the install and upgrade code, doctor, new and the
+# install census each build the path from it (issues I7ebd0a6 and Id576a62).
+DEVBIN_LIB_REL="bin/.devbin/lib"
 
 # DEVBIN_SELF -- devbin's own name, as one of the tools the dev/opt/brew code
 # serves (docs/dev-opt-brew.md; issue 0326): its formula's name, its one link

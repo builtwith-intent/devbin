@@ -97,7 +97,7 @@ main() {
       warn "devbin is not installed here -- this is the devbin source checkout, which runs lib/ in place"
       warn "  there is nothing vendored to compare; a project installed FROM it can ask its own $DEVBIN_INVOKE vendor"
     else
-      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/bin/.devbin/lib"
+      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/$DEVBIN_LIB_REL"
       warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
     fi
     return 1
