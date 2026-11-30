@@ -2510,6 +2510,16 @@ cut_remotes() {
   fi
 }
 
+# cut_remote_problem <entry> -- why an entry cut_remotes gave names no remote,
+# printed, at status 0; status 1, printing nothing, when it names one. The one
+# check of an entry, which a cut's pre-flight refuses on and release status
+# reads as UNREADABLE (issue Id1224d8). Named through release_url_shown: an
+# entry can be a url, and a url can carry a token (issue 0189).
+cut_remote_problem() {
+  ! git remote get-url "$1" >/dev/null 2>&1 || return 1
+  printf 'remote %s is declared and does not exist\n' "$(release_url_shown "$1")"
+}
+
 # cut_read_remotes <mode> <step> -- every remote the cut pushes to, read for the
 # push step in <mode>: `push`, or `push-new` while the commit step has still to
 # make the release commit on HEAD (release_read_remote). CUT_PLAN is left
@@ -2963,6 +2973,7 @@ cut_run() {
   # runs: found by the purge, it ended a cut whose gates had passed with no row
   # and no summary.
   local keep_why
+  local remote_why
   if [ "${#gl[@]}" -gt 0 ] && [ "$source" = HEAD ] && keep_why="$(runlog_keep_runs_problem)"; then
     refusals+=("$keep_why, and the gates' run purges its older runs by it")
   fi
@@ -2976,10 +2987,8 @@ cut_run() {
   while IFS= read -r remote <&3; do
     [ -n "$remote" ] || continue
     nremote=$((nremote + 1))
-    if ! git remote get-url "$remote" >/dev/null 2>&1; then
-      # Named through release_url_shown: an entry can be a url, and a url can
-      # carry a token (issue 0189).
-      refusals+=("remote $(release_url_shown "$remote") is declared and does not exist")
+    if remote_why="$(cut_remote_problem "$remote")"; then
+      refusals+=("$remote_why")
       continue
     fi
     # A PUBLISHING CUT NEVER PUSHES THE WORKROOM TO THE PUBLIC REPOSITORY
@@ -5898,25 +5907,21 @@ status_report() {
 
   local remotes remote r_state r_detail branch
   branch="$(cfg_release_get branch)"
-  if cfg_release_declared remotes; then
-    remotes="$(cfg_release_list remotes)"
-  else
-    remotes="$(git remote)" || die "release status: cannot list this repository's remotes"
-  fi
+  remotes="$(cut_remotes)" || die "release status: cannot list this repository's remotes"
   push_state=already push_detail=""
   if [ -z "$remotes" ]; then
     push_state=UNREADABLE push_detail="this repository has no remote to push to"
   fi
   while IFS= read -r remote; do
     [ -n "$remote" ] || continue
-    local answer
+    local answer r_why
     # AN ENTRY THAT NAMES NO REMOTE IS NOT READ, as pre-flight refuses it (issue
     # 0189): it can be a url, whose userinfo would reach this row in devbin's
     # words and in git's.
-    if git remote get-url "$remote" >/dev/null 2>&1; then
-      answer="$(release_read_remote "$remote" "$branch" "$tag" "$commit")"
+    if r_why="$(cut_remote_problem "$remote")"; then
+      answer="UNREADABLE"$'\t'"$r_why"
     else
-      answer="UNREADABLE"$'\t'"remote $(release_url_shown "$remote") is declared and does not exist"
+      answer="$(release_read_remote "$remote" "$branch" "$tag" "$commit")"
     fi
     r_state="${answer%%$'\t'*}"
     r_detail="${answer#*$'\t'}"

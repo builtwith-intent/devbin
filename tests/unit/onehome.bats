@@ -387,3 +387,11 @@ $out"
 @test "Ie35e206: a formula template's def install line is matched in install_def_indent alone" {
   assert_one_home lib/cmd/formula:install_def_indent 'install\[\[:blank:\]\]\*'
 }
+
+# bats test_tags=treescan
+@test "Id1224d8: the remotes a release pushes to, and the check that each names one, are written in cut_remotes and cut_remote_problem alone" {
+  # lib/config reads the list too, to validate it, which is no reading of the
+  # remotes a cut pushes to.
+  assert_one_home lib/cmd/release:cut_remotes 'cfg_release_list remotes' lib/cmd bin/devbin bin/.devbin/cmd
+  assert_one_home lib/cmd/release:cut_remote_problem 'is declared and does not exist'
+}
