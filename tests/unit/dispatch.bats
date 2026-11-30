@@ -3910,3 +3910,23 @@ YAML
   refute_output_contains "was given arguments"
   [ -d "$proj/target/debug" ] || fail "--dry-run removed the target tree: $output"
 }
+
+@test "Iec6abb0: a working directory inside the project is not foreign when devbin is reached by the project's path in other letters, on a disk that folds case" {
+  # pwd -P and the path devbin was reached by each keep the case they were
+  # typed in, so a compare of their text refused the project's own directory.
+  # The control: a directory outside the project is still refused.
+  local proj other
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  other="$(printf '%s' "$proj" | tr '[:lower:]' '[:upper:]')"
+  [ "$other" -ef "$proj" ] || skip "this disk keeps case apart, so no other spelling names the project"
+  run bash -c 'cd "$1" && exec "$2/bin/devbin" help' _ "$proj" "$other"
+  assert_success
+  refute_output_contains "not your current project"
+  run bash -c 'cd "$1" && exec "$2/bin/devbin" help' _ "$DEVBIN_TEST_TMPDIR" "$other"
+  assert_exit_code 4
+  assert_output_contains "not your current project"
+}

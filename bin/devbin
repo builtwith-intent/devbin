@@ -173,33 +173,34 @@ if [ "$_devbin_wrong_tree_check" = yes ] &&
 fi
 if [ "$_devbin_wrong_tree_check" = yes ]; then
   _devbin_cwd="$(pwd -P 2>/dev/null || pwd)"
-  case "$_devbin_cwd" in
-    "$PROJECT_ROOT" | "$PROJECT_ROOT"/*) ;;
-    *)
-      {
-        printf 'devbin: refusing to run -- this is not your current project.\n\n'
-        # THE ARGUMENT IS NAMED FIRST, AND IT IS NOT DECORATION (issue 0039).
-        # This guard runs BEFORE command resolution, so it cannot know whether
-        # what it was given is a command at all -- and it was telling callers
-        # their LOCATION was wrong when their VERB was. A user typed `init`, which
-        # devbin does not have, and got a refusal about paths. Echoing the word
-        # back lets the reader spot their own typo without this guard needing to
-        # resolve it, which is the whole reason it can run this early.
-        printf '  you asked for:          %s\n' "${1:-(no command)}"
-        printf '  you are standing in:    %s\n' "$_devbin_cwd"
-        printf '  this devbin belongs to: %s\n' "$PROJECT_ROOT"
-        printf '  it was reached as:      %s\n\n' "$0"
-        printf 'Every command would act on %s, not on where you are.\n' "$PROJECT_ROOT"
-        printf 'Run that project'"'"'s own bin/devbin, or cd into it first.\n'
-      } >&2
-      # 4, NOT 2. This dispatcher already exits 2 for an unknown command and 3
-      # elsewhere, and suite assertions turn on that 2 -- so a guard
-      # sharing it would let a test asserting a usage refusal be satisfied by a
-      # WRONG-TREE refusal instead. Different refusals need different codes or
-      # the green stops naming its own cause.
-      exit 4
-      ;;
-  esac
+  # INSIDE IS ASKED BY IDENTITY, of path_at_or_below (issue Iec6abb0). pwd -P
+  # and PROJECT_ROOT, made from the path this file was reached by, each keep
+  # the case they were typed in, so a compare of their text refused a project's
+  # own directory, reached in other letters, on a disk that folds case.
+  if ! path_at_or_below "$_devbin_cwd" "$PROJECT_ROOT"; then
+    {
+      printf 'devbin: refusing to run -- this is not your current project.\n\n'
+      # THE ARGUMENT IS NAMED FIRST, AND IT IS NOT DECORATION (issue 0039).
+      # This guard runs BEFORE command resolution, so it cannot know whether
+      # what it was given is a command at all -- and it was telling callers
+      # their LOCATION was wrong when their VERB was. A user typed `init`, which
+      # devbin does not have, and got a refusal about paths. Echoing the word
+      # back lets the reader spot their own typo without this guard needing to
+      # resolve it, which is the whole reason it can run this early.
+      printf '  you asked for:          %s\n' "${1:-(no command)}"
+      printf '  you are standing in:    %s\n' "$_devbin_cwd"
+      printf '  this devbin belongs to: %s\n' "$PROJECT_ROOT"
+      printf '  it was reached as:      %s\n\n' "$0"
+      printf 'Every command would act on %s, not on where you are.\n' "$PROJECT_ROOT"
+      printf 'Run that project'"'"'s own bin/devbin, or cd into it first.\n'
+    } >&2
+    # 4, NOT 2. This dispatcher already exits 2 for an unknown command and 3
+    # elsewhere, and suite assertions turn on that 2 -- so a guard
+    # sharing it would let a test asserting a usage refusal be satisfied by a
+    # WRONG-TREE refusal instead. Different refusals need different codes or
+    # the green stops naming its own cause.
+    exit 4
+  fi
   unset _devbin_cwd
 fi
 unset _devbin_wrong_tree_check

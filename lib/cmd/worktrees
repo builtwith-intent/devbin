@@ -983,17 +983,19 @@ _wt_list_read || exit 1
 # AND OUTSIDE EVERY WORKTREE THE LIST NAMES. The check above knew only the
 # directory it was given, which for a linked worktree's project is not the main
 # worktree: a TMPDIR inside the main worktree, or inside another linked one,
-# passed it, and the scratch was then dirt in a tree this run reports.
+# passed it, and the scratch was then dirt in a tree this run reports. Inside
+# is asked of path_at_or_below, by identity (issue Iec6abb0): git keeps a linked
+# worktree's path in the case it was typed in at `worktree add`, so a compare
+# with the scratch's getcwd spelling missed one added in other letters, on a
+# disk that folds case.
 _wt_scratch_outside_all() {
   local n phys
   physical_dir "$SCRATCH" phys getcwd || return 1
   for ((n = 0; n < ${#WT_PATH[@]}; n++)); do
-    case "$phys/" in
-      "${WT_PATH[n]%/}"/*)
-        warn "worktrees: TMPDIR (${phys%/*}) is inside the worktree ${WT_PATH[n]}, and a scratch made there is dirt this run would then report -- point TMPDIR outside every worktree of the repository"
-        return 1
-        ;;
-    esac
+    if path_at_or_below "$phys" "${WT_PATH[n]}"; then
+      warn "worktrees: TMPDIR (${phys%/*}) is inside the worktree ${WT_PATH[n]}, and a scratch made there is dirt this run would then report -- point TMPDIR outside every worktree of the repository"
+      return 1
+    fi
   done
 }
 _wt_scratch_outside_all || die "worktrees: no scratch directory outside the repository's worktrees (above), so nothing was read"

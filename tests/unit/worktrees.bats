@@ -793,3 +793,27 @@ EOF
   assert_output_contains "is inside the project"
   [ -z "$(ls -A "$proj/tmp")" ] || fail "a scratch directory was made inside the project: $(ls -A "$proj/tmp")"
 }
+
+@test "Iec6abb0: a TMPDIR inside a linked worktree that git records in other letters is refused, on a disk that folds case" {
+  # git keeps a linked worktree's path in the case it was typed in at
+  # `worktree add`, and the scratch's path is the disk's spelling, so a compare
+  # of their text let a TMPDIR inside that worktree through, and the run went
+  # on with its scratch inside a tree it reports. The path is read back from
+  # git's own list, as the run reads it.
+  local proj other wt listed disk scratch
+  proj="$(wt_project)"
+  other="$(printf '%s' "$DEVBIN_TEST_TMPDIR" | tr '[:lower:]' '[:upper:]')"
+  [ "$other" -ef "$DEVBIN_TEST_TMPDIR" ] || skip "this disk keeps case apart, so no other spelling names the directory"
+  wt_git -C "$proj" worktree add -q --detach "$other/linked" main
+  wt="$DEVBIN_TEST_TMPDIR/linked"
+  listed="$(wt_git -C "$proj" worktree list --porcelain | sed -n 's/^worktree //p' | sed -n 2p)"
+  disk="$(cd "$wt" && env pwd -P)"
+  [ -n "$listed" ] && [ "$listed" != "$disk" ] ||
+    skip "git records the worktree as the disk spells it here, so no compare of text can miss it"
+  scratch="$wt/scratch"
+  mkdir -p "$scratch"
+  TMPDIR="$scratch" run devbin_run "$proj" worktrees report
+  assert_failure
+  assert_output_contains "is inside the worktree $listed,"
+  [ -z "$(ls -A "$scratch")" ] || fail "a scratch was left inside the linked worktree: $(ls -A "$scratch")"
+}

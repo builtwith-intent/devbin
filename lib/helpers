@@ -2113,7 +2113,10 @@ _path_parent() {
 # is not absolute, which the walk up never ends on. THE ONE ANSWER to whether
 # a path is at or below another (issue I5771f89): a build tree
 # (cargo_tree_outside_why), a release snapshot and a scratch directory
-# (scratch_outside) are asked here.
+# (scratch_outside) are asked here, and so are the working directory against
+# the project (bin/devbin's wrong-tree guard) and a scratch against each
+# worktree (worktrees), whose compares of text missed a spelling in other
+# letters (issue Iec6abb0).
 path_at_or_below() {
   local x="$1"
   case "$x" in
