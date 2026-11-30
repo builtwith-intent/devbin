@@ -276,3 +276,8 @@ $out"
 @test "I70f93a5: the command that runs a bats suite, whole in lanes or targeted, is formed in bats_suite_cmd alone" {
   assert_one_home lib/batsuite:bats_suite_cmd '--negative-filter|/bats-lanes" "\$PROJECT_ROOT'
 }
+
+# bats test_tags=treescan
+@test "I59564bc: a Markdown table is rendered in md_table alone" {
+  assert_one_home lib/helpers:md_table 'k < w\[i\] \+ 2'
+}

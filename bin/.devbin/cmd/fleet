@@ -1406,28 +1406,6 @@ EOF
   return 0
 }
 
-# md_table -- TSV on stdin (first line is the header) -> a column-aligned
-# markdown table. ONE renderer, because the standard asks for aligned columns
-# and hand-padded tables drift the moment a value grows by a character.
-md_table() {
-  awk -F'\t' '
-    { for (i = 1; i <= NF; i++) { r[NR, i] = $i; if (length($i) > w[i]) w[i] = length($i) }
-      if (NF > nf) nf = NF; rows = NR }
-    END {
-      for (n = 1; n <= rows; n++) {
-        line = "|"
-        for (i = 1; i <= nf; i++) line = line " " sprintf("%-*s", w[i], r[n, i]) " |"
-        print line
-        if (n == 1) {
-          sep = "|"
-          for (i = 1; i <= nf; i++) { d = ""; for (k = 0; k < w[i] + 2; k++) d = d "-"; sep = sep d "|" }
-          print sep
-        }
-      }
-    }
-  '
-}
-
 # render_doc -- the whole document, off ONE scan.
 #
 # Takes a single snapshot and renders every view from it, rather than scanning
