@@ -728,6 +728,74 @@ EOF
   return 0
 }
 
+# help_args <tree_kind> <launcher> [args...] -- help's own arguments, parsed in one
+# place for a project's help and an install's (issue If0fdff9). Sets HELP_WHY
+# to yes or empty, and HELP_TOPIC to the words that name the topic. <tree_kind> is
+# project or install. An install has no project, so it declares no shared
+# option and has no command called why. 2, after a warning that names
+# <launcher>, for a flag help does not take.
+#
+# A declared shared option is DISCARDED here rather than applied, with its
+# value when it takes one, while an undeclared flag is refused. Both halves
+# matter: silently accepting `--wyh` would print the listing and leave the
+# reader believing they had asked for something.
+#
+# The loop shape resembles parse_common_opts and the knowledge does not: what
+# counts as a shared option is still answered by _shared_option_declared, in one
+# place. This one throws them away, that one applies them.
+help_args() {
+  local tree_kind="$1" launcher="$2" name
+  shift 2
+  HELP_WHY=""
+  HELP_TOPIC=()
+  while [ $# -gt 0 ]; do
+    case "$1" in
+      --why)
+        HELP_WHY=yes
+        shift
+        ;;
+      why)
+        # `--why` is always the flag. Bare `why` is the flag too, UNLESS the
+        # project ships a command called `why` -- then its topic wins, because a
+        # command help cannot describe is worse than a flag with one spelling.
+        if [ "$tree_kind" = project ] && is_command why; then
+          HELP_TOPIC+=("$1")
+        else
+          HELP_WHY=yes
+        fi
+        shift
+        ;;
+      -h | --help)
+        # Help answering its own -h with "unknown help option" is the one answer
+        # it must never give: this is what somebody types when they are already
+        # lost.
+        shift
+        ;;
+      --*=* | --* | -?*)
+        name="${1%%=*}"
+        name="${name#--}"
+        if [ "$tree_kind" != project ] || ! _shared_option_declared "$name"; then
+          warn "unknown help option: $1 (try: $launcher help)"
+          return 2
+        fi
+        if [ "$name" != "${1#--}" ] || _shared_option_is_flag "$name"; then
+          shift
+        else
+          # Consume its value too, when there is one. A trailing `--env` with
+          # nothing after it is not an error here: help is not applying it.
+          [ $# -ge 2 ] && shift
+          shift
+        fi
+        ;;
+      *)
+        HELP_TOPIC+=("$1")
+        shift
+        ;;
+    esac
+  done
+  return 0
+}
+
 # install_help [-h | --help | --why] [<topic>...] -- help from a machine install
 # (issue 0251): a line saying what this tree is and how to seed a project from
 # it, then devbin's own page for <topic>, or with no topic every command devbin
@@ -744,21 +812,10 @@ EOF
 # help refuses one it has not declared.
 install_help() {
   local launcher page="" cmds table
-  local -a topic=()
   launcher="$(launcher_shown "$PROJECT_ROOT")"
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      -h | --help | --why | why) ;;
-      -*)
-        warn "unknown help option: $1 (try: $launcher help)"
-        return 2
-        ;;
-      *) topic+=("$1") ;;
-    esac
-    shift
-  done
-  if [ "${#topic[@]}" -gt 0 ] && ! page="$(_help_walk "$DEVBIN_LIB/pages" "${topic[@]}")"; then
-    warn "devbin ships no page for '${topic[*]}' (try: $launcher help)"
+  help_args install "$launcher" "$@" || return
+  if [ "${#HELP_TOPIC[@]}" -gt 0 ] && ! page="$(_help_walk "$DEVBIN_LIB/pages" "${HELP_TOPIC[@]}")"; then
+    warn "devbin ships no page for '${HELP_TOPIC[*]}' (try: $launcher help)"
     return 2
   fi
   printf '%s -- a machine install, not a project.\n' "$(devbin_tree_line "$PROJECT_ROOT")"
@@ -785,78 +842,15 @@ install_help() {
 # purpose: asking for help must not be able to FAIL on a bad shared-option
 # value, because help is the thing a person reaches for when they got the value
 # wrong. `devbin help --env nope` prints help; it does not report that `nope` is
-# not a valid environment.
-#
-# So a declared shared option is DISCARDED here rather than applied -- with its
-# value, when it takes one -- while an undeclared flag is refused. Both halves
-# matter: silently accepting `--wyh` would print the listing and leave the
-# reader believing they had asked for something.
-#
-# The loop shape resembles parse_common_opts and the knowledge does not: what
-# counts as a shared option is still answered by _shared_option_declared, in one
-# place. This one throws them away, that one applies them.
+# not a valid environment. help_args parses them, as it does an install's.
 help_main() {
-  local why="" name
-  local -a topic=()
-  while [ $# -gt 0 ]; do
-    case "$1" in
-      --why)
-        why=yes
-        shift
-        ;;
-      why)
-        # `--why` is always the flag. Bare `why` is the flag too, UNLESS the
-        # project ships a command called `why` -- then its topic wins, because a
-        # command help cannot describe is worse than a flag with one spelling.
-        if is_command why; then
-          topic+=("$1")
-        else
-          why=yes
-        fi
-        shift
-        ;;
-      -h | --help)
-        # Help answering its own -h with "unknown help option" is the one answer
-        # it must never give: this is what somebody types when they are already
-        # lost.
-        shift
-        ;;
-      --*=*)
-        name="${1%%=*}"
-        name="${name#--}"
-        _shared_option_declared "$name" || {
-          warn "unknown help option: $1 (try: $DEVBIN_INVOKE help)"
-          return 2
-        }
-        shift
-        ;;
-      --* | -?*)
-        name="${1#--}"
-        _shared_option_declared "$name" || {
-          warn "unknown help option: $1 (try: $DEVBIN_INVOKE help)"
-          return 2
-        }
-        if _shared_option_is_flag "$name"; then
-          shift
-        else
-          # Consume its value too, when there is one. A trailing `--env` with
-          # nothing after it is not an error here: help is not applying it.
-          [ $# -ge 2 ] && shift
-          shift
-        fi
-        ;;
-      *)
-        topic+=("$1")
-        shift
-        ;;
-    esac
-  done
+  help_args project "$DEVBIN_INVOKE" "$@" || return
 
   # Guarded expansion: an empty array under `set -u` aborts on bash 3.2, the
   # /bin/bash on every Mac (a floor issue 0022 has since dropped; idiom kept).
-  set -- "${topic[@]+"${topic[@]}"}"
+  set -- "${HELP_TOPIC[@]+"${HELP_TOPIC[@]}"}"
   if [ $# -eq 0 ]; then
-    if [ -n "$why" ]; then
+    if [ -n "$HELP_WHY" ]; then
       print_help --why
     else
       print_help

@@ -531,3 +531,8 @@ $out"
 @test "Iaa13da5: the project checks' directory is named in project_checks_dir alone, which check_handlers asks" {
   assert_one_home lib/cmd/doctor:project_checks_dir '%s/cmd/doctor\.d|^[[:space:]]*doctor\.d\)'
 }
+
+# bats test_tags=treescan
+@test "If0fdff9: help's own arguments are parsed in help_args alone, for a project's help and an install's" {
+  assert_one_home lib/help:help_args 'unknown help option'
+}
