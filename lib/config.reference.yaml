@@ -10,8 +10,9 @@
 #
 #   yes   two-space indent, nested maps, `key: value`, scalar sequences
 #         (`- item`), `#` comments, quoted scalars, blank lines, `---`
-#   no    tabs, odd or jumped indent, duplicate keys, anchors/aliases (& *),
-#         block scalars (| >), flow collections ({ [), sequences of maps
+#   no    tabs, odd or jumped indent, duplicate keys, anchors and aliases
+#         (& *), block scalars (| >), flow collections ({ [), sequences of
+#         maps, a key nested under a key that has a value
 #
 # A file outside the subset is REFUSED rather than half-read. That is deliberate:
 # every project's config stays readable in the same shape.

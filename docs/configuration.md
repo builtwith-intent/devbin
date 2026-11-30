@@ -12,14 +12,15 @@ A test holds this page to the schema. Each path the validator accepts has a row 
 
 Config is YAML, but a **restricted subset**, and the restriction is enforced rather than assumed. A file outside the subset is refused with the file and the line, not half-read.
 
-| Supported                           | Refused                         |
-| ----------------------------------- | ------------------------------- |
-| two-space indent                    | tabs, odd indent, jumped indent |
-| nested maps, `key: value`           | duplicate keys                  |
-| scalar sequences (`- item`)         | sequences of maps               |
-| `#` comments, whole-line and inline | anchors and aliases (`&`, `*`)  |
-| quoted scalars, blank lines, `---`  | block scalars                   |
-|                                     | flow collections (`{`, `[`)     |
+| Supported                           | Refused                                   |
+| ----------------------------------- | ----------------------------------------- |
+| two-space indent                    | tabs, odd or jumped indent                |
+| nested maps, `key: value`           | duplicate keys                            |
+| scalar sequences (`- item`)         | sequences of maps                         |
+| `#` comments, whole-line and inline | anchors and aliases (`&`, `*`)            |
+| quoted scalars, blank lines, `---`  | block scalars                             |
+|                                     | flow collections (`{`, `[`)               |
+|                                     | a key nested under a key that has a value |
 
 A list item takes the same checks as a key's value, so `- [a, b]` and `- *x` are refused.
 

@@ -21,7 +21,7 @@
 #                        scalar sequences (`- item`), `#` comments,
 #                        single/double quoted scalars, blank lines, `---`
 #   Rejected             tabs, odd or jumped indent, duplicate keys,
-#                        anchors/aliases (& *), block scalars (| >),
+#                        anchors and aliases (& *), block scalars (| >),
 #                        flow collections ({ [), sequences of maps,
 #                        a key nested under a key that has a value
 #

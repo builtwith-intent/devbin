@@ -641,6 +641,28 @@ YAML
   [ "$(printf '%s' "$line" | grep -oE '`(true|yes|1|false|no|0|[a-z0-9]+)`' | sed -n '1,6p' | tr -d '`' | tr '\n' ' ')" = "$_DEVBIN_TRUE_WORDS $_DEVBIN_FALSE_WORDS " ]
 }
 
+@test "Iaec4469: the reference and the configuration page each name every refusal of the YAML subset that lib/config states" {
+  # lib/config's header is the one statement of the subset's refusals. Each
+  # item, less its parenthesis, must be in the reference's grammar block and
+  # in the page's grammar section, read with their lines joined.
+  local items ref page part word missing=""
+  local -a parts
+  items="$(awk '/^#   Rejected / { on = 1; sub(/^#   Rejected +/, "") } on && /^#[[:space:]]*$/ { exit } on { sub(/^#[[:space:]]*/, ""); printf "%s ", $0 }' "$DEVBIN_LIB_DIR/config")"
+  ref="$(awk '/^#   no / { on = 1 } on && !/^#   (no |      )/ { exit } on { sub(/^#[[:space:]]*(no[[:space:]]+)?/, ""); printf "%s ", $0 }' "$DEVBIN_LIB_DIR/config.reference.yaml")"
+  page="$(awk '/^## The grammar$/ { on = 1; next } on && /^## / { exit } on { printf "%s ", $0 }' "$DEVBIN_HOME/docs/configuration.md")"
+  [ -n "$items" ] || fail "no refusal read out of lib/config's header"
+  [ -n "$ref" ] && [ -n "$page" ] || fail "a doc's grammar block could not be read"
+  IFS=, read -r -a parts <<<"$items"
+  for part in "${parts[@]}"; do
+    word="$(sed -E 's/ *\([^)]*\) *$//; s/^ +//; s/ +$//' <<<"$part")"
+    [ -n "$word" ] || continue
+    [[ "$ref" == *"$word"* ]] || missing+="lib/config.reference.yaml: $word"$'\n'
+    [[ "$page" == *"$word"* ]] || missing+="docs/configuration.md: $word"$'\n'
+  done
+  [ -z "$missing" ] || fail "a doc does not name a refusal that lib/config states:
+$missing"
+}
+
 @test "every schema key appears in the annotated reference config" {
   local k missing=""
   for k in $(schema_keys); do
