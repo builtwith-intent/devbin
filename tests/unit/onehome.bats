@@ -365,3 +365,8 @@ $out"
 @test "Id584cc6: clearing git's local variables, and its two refusals, are written in require_git_local_env_cleared alone" {
   assert_one_home lib/helpers:require_git_local_env_cleared 'the line naming them could not be written|cannot list its local variables'
 }
+
+# bats test_tags=treescan
+@test "I4dae3c1: which tag is the newest release is read in lib/release.steps alone" {
+  assert_one_home lib/release.steps 'release_versions "'
+}

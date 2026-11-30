@@ -1149,12 +1149,13 @@ cmd_render() {
 }
 
 # newest_release_tag -- the tag of the newest release in this checkout, read as
-# the core reads it for --patch. Dies when no tag names one.
+# the core reads it for --patch: release_previous_tag with no tag of its own
+# (issue I4dae3c1). Dies when no tag names one.
 newest_release_tag() {
-  local versions
-  versions="$(release_versions "$F_TPL")" || die "cannot read which tags name a release (above)"
-  [ -n "$versions" ] || die "no tag matches the release tag template '$F_TPL', so there is no release to publish"
-  release_tag_name "$F_TPL" "${versions%%$'\n'*}"
+  local tag
+  tag="$(release_previous_tag "$F_TPL" "")" || die "cannot read which tags name a release (above)"
+  [ -n "$tag" ] || die "no tag matches the release tag template '$F_TPL', so there is no release to publish"
+  printf '%s\n' "$tag"
 }
 
 # default_tap -- the tap Homebrew finds as <owner>/<name>: homebrew-<name> under
