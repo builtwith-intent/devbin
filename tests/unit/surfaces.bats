@@ -707,6 +707,26 @@ YAML
   refute_output_contains ".webapp_repl_history"
 }
 
+@test "I5fcd4a2: repl with an empty or relative HOME writes no history at / or under the project, starts, and names the variable that keeps one" {
+  proj="$(mkproj webapp <<'YAML'
+project:
+  name: webapp
+  languages:
+    - elixir
+YAML
+  )"
+  local bin h
+  bin="$(fakebin "$proj" rlwrap)"
+  fakebin "$proj" mix >/dev/null
+  for h in "" rel/home /; do
+    HOME="$h" PATH="$bin:$PATH" run devbin_run "$proj" repl
+    assert_success
+    refute_output_contains "ran:rlwrap"
+    assert_output_contains "ran:mix args=webapp.cli repl"
+    assert_output_contains "set WEBAPP_REPL_HISTORY to keep one"
+  done
+}
+
 @test "config's own summary still overrides the catalogue's wording" {
   proj="$(mkproj demo <<'YAML'
 project:
