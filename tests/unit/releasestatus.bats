@@ -674,16 +674,15 @@ $(cat "$DEVBIN_TEST_TMPDIR/ssh.calls")"
 @test "without gh the release object is UNREADABLE, and object: none never asks" {
   proj="$(released_project)"
   tag_release "$proj"
-  # A PATH holding git and the shell's basics but no gh at all.
-  mkdir -p "$DEVBIN_TEST_TMPDIR/nogh"
-  local t
-  for t in git bash sh awk sed grep cat mktemp rm tar find sort tr head cut date wc dirname basename env mkdir ls readlink cksum uname printf cp mv chmod touch diff tee od xargs; do
-    [ -x "$(command -v "$t" 2>/dev/null)" ] && ln -sf "$(command -v "$t")" "$DEVBIN_TEST_TMPDIR/nogh/$t"
-  done
-  run env PATH="$DEVBIN_TEST_TMPDIR/nogh" bash -c "cd '$proj' && ./bin/devbin release status v1.0.0"
+  # The test's own PATH with every gh on it hidden (path_without, issue
+  # I6c9c291): a hand list of tools here once left out tools the release
+  # calls, so the run could fail for another reason and still print "gh".
+  local nogh
+  nogh="$(path_without gh)" || fail "path_without could not hide gh"
+  run env PATH="$nogh" bash -c "cd '$proj' && ./bin/devbin release status v1.0.0"
   assert_failure
   assert_state object UNREADABLE
-  assert_output_contains "gh"
+  assert_output_contains "gh is not installed"
 }
 
 # ============================================================================

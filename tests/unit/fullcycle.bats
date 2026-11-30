@@ -3937,12 +3937,10 @@ _machine_fixture() {
   need_cargo
   local proj out bin; proj="$(rustproj)"
   real_crate "$proj/crate"
-  # A PATH of the tools it runs, less jq: macOS ships /usr/bin/jq, so a PATH
-  # of the system directories would hold one.
-  bin="$DEVBIN_TEST_TMPDIR/nojq"
-  mkdir -p "$bin"
-  local tool
-  for tool in cargo mktemp grep rm; do ln -s "$(command -v "$tool")" "$bin/$tool"; done
+  # The test's PATH with every jq on it hidden (path_without, issue
+  # I6c9c291): macOS ships /usr/bin/jq, so a PATH of the system directories
+  # would hold one.
+  bin="$(path_without jq)" || fail "path_without could not hide jq"
   out="$(fixture_run "$proj" 'PATH="$2"; command -v jq >/dev/null && { echo HAS-JQ; exit 0; }; rc=0; cargo_build_dir "$1" t r 2>&1 || rc=$?; echo "rc=$rc"' "$proj/crate" "$bin")"
   [ "$out" != HAS-JQ ] || fail "jq was still found"
   [[ "$out" == *"jq is not on PATH, so cargo's answer for where "*"/crate builds cannot be read"* ]] || fail "$out"

@@ -213,3 +213,8 @@ $hits"
 @test "Ie80d3be: the tests set up a formula publish, its template, tap config and brew stub, in release_fixtures alone" {
   assert_one_home tests/lib/release_fixtures.bash '\\tinsteadOf = ssh://git@github\.com/|\[ "\$1" = --repository \]|cp "\$DEVBIN_HOME/packaging/homebrew/devbin\.rb" "\$(proj|1)/' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I6c9c291: the tests make a PATH without a tool in path_without alone" {
+  assert_one_home tests/lib/test_helper.bash 'ln -sf? "\$\(command -v "\$[a-z]+"\)"|colon_split "\$PATH" entries' tests/lib tests/unit
+}
