@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I3986c9befc75e14d",
   "origin": "01M8MED033Q9NMMC6KPZQ9KSGB",
-  "realised": true,
   "slug": "some-macos-keys-and-defaults-sit-outside-devbin",
   "title": "Some macos keys and defaults sit outside _DEVBIN_MACOS_SCHEMA",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`_DEVBIN_MACOS_SCHEMA` (lib/config:885-899) is \"THE ONE STATEMENT OF THE MACOS KEYS\" (:861-862). `macos.pack.name`, `pack.root` and `pack.files` (a list) are literals in `_cfg_path_known` (:509-511) and in their readers (:1009, :1019, :1024), and `pack.name`'s default is at :1019. \"(default devbin)\" at :1887 and \"its default, release\" at :2175 restate table defaults (rows :891, :896). The reference's macos: and formula: values (lib/config.reference.yaml:709, 720, 745, 750, 754) are not tied to their tables, as the release block's are (releasecore.bats:871).\n\n## What fixes it\n\nThe table holds every key and default (the release table already holds dotted keys and lists); messages read `_cfg_macos_row`; the macos: and formula: blocks get an arm like releasecore.bats:871. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`_DEVBIN_MACOS_SCHEMA` (lib/config:885-899) is \"THE ONE STATEMENT OF THE MACOS KEYS\" (:861-862). `macos.pack.name`, `pack.root` and `pack.files` (a list) are literals in `_cfg_path_known` (:509-511) and in their readers (:1009, :1019, :1024), and `pack.name`'s default is at :1019. \"(default devbin)\" at :1887 and \"its default, release\" at :2175 restate table defaults (rows :891, :896). The reference's macos: and formula: values (lib/config.reference.yaml:709, 720, 745, 750, 754) are not tied to their tables, as the release block's are (releasecore.bats:871).\n\n## What fixes it\n\nThe table holds every key and default (the release table already holds dotted keys and lists); messages read `_cfg_macos_row`; the macos: and formula: blocks get an arm like releasecore.bats:871. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed by unit I3986c9b, landed on main as 78b886a0 from 772e60a9 after its Desk run, 01M8NZTQ75N7GRKX3V7278F1HD, was green."
 }

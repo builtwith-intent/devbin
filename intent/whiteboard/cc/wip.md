@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 09:21Z
+heartbeat_at: 2026-11-30 10:50Z
 status: active
-focus: "FOLD 19: folded and holding for vc's bounce. run2 was red on one arm; next, the pipe-sound fix in I636dc0f, a rebase, and one Desk run over ten banked units. Decision 16 is still with hv."
+focus: "Bounced and working. run3 is landed and twelve of its issues are closed; I7f56020 waits for its ci-state unit. Decision 16 ruled A: cc builds whole fixes, dc reads its files. Next: the Q1-freed units, from I57530a2."
 claims: []
 ---
 

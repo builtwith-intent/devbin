@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ief33ca54e2872767",
   "origin": "01M8MECZ0GSBC7EXHXZE2CNR8Y",
-  "realised": true,
   "slug": "squeezing-a-path-s-slashes-is-written-twice-in-l",
   "title": "Squeezing a path's slashes is written twice in lib/helpers",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`_find_walk_tidy` (lib/helpers:2889-2895) makes each run of `/` one and drops a trailing `/`; `cargo_tree_outside_why` does the same inline (:2003-2004).\n\n## What fixes it\n\n`_find_walk_tidy` under a general name, called by both. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`_find_walk_tidy` (lib/helpers:2889-2895) makes each run of `/` one and drops a trailing `/`; `cargo_tree_outside_why` does the same inline (:2003-2004).\n\n## What fixes it\n\n`_find_walk_tidy` under a general name, called by both. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed by unit Ief33ca5, landed on main as d916ba7a from 6e2b494b after its Desk run, 01M8NZTQ75N7GRKX3V7278F1HD, was green."
 }

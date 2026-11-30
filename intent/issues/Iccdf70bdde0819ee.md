@@ -1,9 +1,10 @@
 ---
 issue: Iccdf70b
 title: The keg that holds a libexec root is worked out inline beside brew_keg_root
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 Both call `brew_keg_root`. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Iccdf70b, landed on main as 2e830cb3 from 411fe37d after its Desk run, 01M8NZTQ75N7GRKX3V7278F1HD, was green.
 
 ---
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I6a89b391b77fa79d",
   "origin": "01M8MED0A3TRE5MRSQJBFTAS2K",
-  "realised": true,
   "slug": "no-accessor-reads-a-config-sequence-s-items-so-e",
   "title": "No accessor reads a config sequence's items, so each caller loops for itself",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`for i in $(cfg_list P); do cfg_get \"P.$i\"` is at lib/config:749, 1009, 1351, 1368, 1620, 1850, 1951, 1956 and 1962 (and 1216 as a pipeline), lib/help:146 and 404, lib/resolve:2023 and 2180, lib/infra:395 and lib/cmd/worktrees:216-219. Each lib/config copy pins IFS, issue 0066's fix (:747, 1008, 1344, 1367, 1604, 1849, 1947). The copies in lib/help, lib/resolve and lib/infra do not, so a caller's `IFS=` would join their indices into one.\n\n## What fixes it\n\nOne `cfg_items <path>` beside `cfg_list` in lib/config. Size M.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`for i in $(cfg_list P); do cfg_get \"P.$i\"` is at lib/config:749, 1009, 1351, 1368, 1620, 1850, 1951, 1956 and 1962 (and 1216 as a pipeline), lib/help:146 and 404, lib/resolve:2023 and 2180, lib/infra:395 and lib/cmd/worktrees:216-219. Each lib/config copy pins IFS, issue 0066's fix (:747, 1008, 1344, 1367, 1604, 1849, 1947). The copies in lib/help, lib/resolve and lib/infra do not, so a caller's `IFS=` would join their indices into one.\n\n## What fixes it\n\nOne `cfg_items <path>` beside `cfg_list` in lib/config. Size M.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed by unit I6a89b39, landed on main as 5398ea4c from 9e221539 after its Desk run, 01M8NZTQ75N7GRKX3V7278F1HD, was green."
 }
