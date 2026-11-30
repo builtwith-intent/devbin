@@ -1969,7 +1969,7 @@ cargo_target_dir_why() {
 # THE VALUE IS JUDGED FIRST, BY cargo_target_dir_why, so one value has one
 # verdict wherever it is asked (issue 0166). This held a guard of its own that
 # knew only "not absolute", and tidied `/` to an empty string, which
-# cargo_place answered with a 3 that nothing here read: the filesystem root,
+# path_place answered with a 3 that nothing here read: the filesystem root,
 # under any number of slashes, came out "outside the project". No caller met
 # it, since each asks cargo_target_dir_why first; a direct question did.
 #
@@ -2008,11 +2008,11 @@ cargo_tree_outside_why() {
     return 0
   fi
   path_tidy t
-  cargo_place "$t" pa || rc=$?
+  path_place "$t" pa || rc=$?
   # ONLY 0 GOES ON TO THE WALK (issue 0166): a status read by no branch here
   # walked an empty path to "outside", as the root's 3 did. A 3, a path that is
   # not absolute, cannot follow the value check above; it, and any status
-  # cargo_place may come to return, is named by its number and never walked.
+  # path_place may come to return, is named by its number and never walked.
   case "$rc" in
     0) ;;
     2)
@@ -2026,7 +2026,7 @@ cargo_tree_outside_why() {
       ;;
     *)
       printf -v shown '%q' "$t"
-      printf '%s\n' "cannot be placed: cargo_place answered $rc for $shown, a status this does not read"
+      printf '%s\n' "cannot be placed: path_place answered $rc for $shown, a status this does not read"
       return 0
       ;;
   esac
@@ -2047,52 +2047,55 @@ cargo_tree_outside_why() {
   fi
 }
 
-# cargo_place <path> <out-var> -- <path>, absolute, placed as it resolves, into
+# path_place <path> <out-var> -- <path>, absolute, placed as it resolves, into
 # <out-var>: its longest existing ancestor resolved by physical_dir, the rest
-# appended as written (issue 0150; cargo_tree_outside_why's until then). The
-# one statement of where a tree devbin did not make lands: the path need not
-# exist, as a build tree before its build does not. 1 when the ancestor cannot
-# be entered, <out-var> then holding it; 3, at once, when <path> is not
-# absolute; 2 when the rest names . or ..,
-# since where those land beneath a directory that does not exist yet cannot be
-# read. A `..` in the existing part is the kernel's, and is resolved with it,
-# so cargo's `native/cli/../../target` is placed at the project's target.
+# appended as written (issue 0150; cargo_tree_outside_why's until then, and
+# cargo_place until issue Ib2e39e1 gave it a name that is no one caller's). THE
+# ONE STATEMENT of where a path that need not exist lands, as a build tree
+# before its build does not: the gate's out dir (_gate_out_ignore_file) and a
+# dark link's target (fullcycle) are placed here too. The walk up stops at the
+# first entry there at all, a file or a link to nothing among them, and takes
+# _path_parent as its step. 1 when that entry cannot be entered, <out-var> then
+# holding it; 3, at once, when <path> is not absolute; 2 when the rest names .
+# or .., since where those land beneath a directory that does not exist yet
+# cannot be read. A `..` in the existing part is the kernel's, and is resolved
+# with it, so cargo's `native/cli/../../target` is placed at the project's
+# target.
 #
 # GETCWD, an optional third argument, places the existing part as the
 # filesystem spells it (physical_dir's getcwd), not as it was typed: on a
 # case-insensitive volume the two differ, and a caller comparing against a path
 # another tool recorded, as macos does against Launch Services' records (issue
 # 0243), needs the filesystem's.
-cargo_place() {
-  local _cp_t="$1" _cp_a _cp_rest="" _cp_pa
-  local -n _cp_out="$2"
+path_place() {
+  local _pl_t="$1" _pl_a _pl_rest="" _pl_pa
+  local -n _pl_out="$2"
   # An absolute path only, returning 3 at once for any other: the walk up
   # below never ends on one with no leading /.
-  case "$_cp_t" in
+  case "$_pl_t" in
     /*) ;;
     *)
-      _cp_out="$_cp_t"
+      _pl_out="$_pl_t"
       return 3
       ;;
   esac
-  _cp_a="$_cp_t"
-  while [ -n "$_cp_a" ] && [ ! -e "$_cp_a" ] && [ ! -L "$_cp_a" ]; do
-    _cp_rest="${_cp_a##*/}${_cp_rest:+/$_cp_rest}"
-    _cp_a="${_cp_a%/*}"
+  _pl_a="$_pl_t"
+  while [ ! -e "$_pl_a" ] && [ ! -L "$_pl_a" ]; do
+    _pl_rest="${_pl_a##*/}${_pl_rest:+/$_pl_rest}"
+    _path_parent _pl_a || break
   done
-  [ -n "$_cp_a" ] || _cp_a=/
-  case "/$_cp_rest/" in
+  case "/$_pl_rest/" in
     */./* | */../*)
-      _cp_out="$_cp_t"
+      _pl_out="$_pl_t"
       return 2
       ;;
   esac
-  if ! physical_dir "$_cp_a" _cp_pa "${3-}"; then
-    _cp_out="$_cp_a"
+  if ! physical_dir "$_pl_a" _pl_pa "${3-}"; then
+    _pl_out="$_pl_a"
     return 1
   fi
-  _cp_out="${_cp_pa%/}${_cp_rest:+/$_cp_rest}"
-  [ -n "$_cp_out" ] || _cp_out=/
+  _pl_out="${_pl_pa%/}${_pl_rest:+/$_pl_rest}"
+  [ -n "$_pl_out" ] || _pl_out=/
 }
 
 # _path_parent <var> -- the directory above the absolute path in <var>, into
@@ -2117,7 +2120,7 @@ build_tree_rebuildable() {
 }
 
 # cargo_tree_same <a> <b> -- true when two build trees are one: the same text,
-# or the same directory where both exist. Compare trees as cargo_place placed
+# or the same directory where both exist. Compare trees as path_place placed
 # them, since cargo does not tidy a `..`. check targetdir's until issue 0164,
 # which put fullcycle's question about the machine's config to it too.
 cargo_tree_same() {
@@ -2200,7 +2203,7 @@ cargo_project_tree() {
   [ -n "$_cpt_x" ] || return 0
   _cpt_f="$_cpt_c" _cpt_v="$_cpt_x"
   case "$_cpt_v" in /*) _cpt_p="${_cpt_v%/}" ;; *) _cpt_p="$PROJECT_ROOT/${_cpt_v%/}" ;; esac
-  cargo_place "$_cpt_p" _cpt_t || _cpt_t="$_cpt_p"
+  path_place "$_cpt_p" _cpt_t || _cpt_t="$_cpt_p"
 }
 
 # cargo_env_carrier -- the name of the environment variable that decides
@@ -2436,7 +2439,7 @@ cargo_build_dirs() {
 }
 
 # cargo_probe_build_dir <tree-var> [<from-dir>] -- where cargo sends a crate's
-# build tree from <from-dir>, placed (cargo_place), into <tree-var>; empty when
+# build tree from <from-dir>, placed (path_place), into <tree-var>; empty when
 # nothing moves it from the crate's own target. A throwaway crate in a scratch
 # directory is asked of cargo run in <from-dir> (cargo_build_dir), which reads
 # the configs found from there, so the answer is what a config there or above
@@ -2446,7 +2449,7 @@ cargo_build_dirs() {
 # reading, cargo_home_build_dir. Statuses as below.
 #
 # cargo_home_build_dir <tree-var> -- where the machine's cargo config alone
-# sends a crate's build tree, placed as it resolves (cargo_place), into
+# sends a crate's build tree, placed as it resolves (path_place), into
 # <tree-var>; empty when it moves nothing (issue 0150). The one reading of the
 # machine's config: check targetdir attributes a fork to it, and fullcycle names
 # its file, by this answer, compared with cargo_tree_same (issue 0164). Asked of
@@ -2502,7 +2505,7 @@ cargo_probe_build_dir() {
   fi
   if [ "$_chb_rc" -eq 0 ] && [ "$_chb_tree" != "$_chb_p/target" ] &&
     [ "$_chb_tree" != "$_chb_root/target" ]; then
-    cargo_place "$_chb_tree" _chb_out || _chb_out="$_chb_tree"
+    path_place "$_chb_tree" _chb_out || _chb_out="$_chb_tree"
   fi
   rm -rf "$_chb_s"
   return "$_chb_rc"
@@ -3918,8 +3921,7 @@ cache_root_problem() {
     return 1
   fi
   until [ -e "$d" ] || [ -L "$d" ]; do
-    d="${d%/*}"
-    [ -n "$d" ] || d=/
+    _path_parent d || break
   done
   if [ ! -e "$d" ]; then
     printf 'cannot be made: %s is a link to nothing' "$d"

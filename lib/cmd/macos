@@ -593,7 +593,7 @@ build_root_why() {
   fi
   for p in "$home" /Applications "${home:+$home/Applications}" /System/Applications /System/Library/CoreServices; do
     [ -n "$p" ] || continue
-    cargo_place "$p" at getcwd || at="$p"
+    path_place "$p" at getcwd || at="$p"
     case "$at/" in
       "$1"/*)
         printf 'holds %s, so the drop would sweep the records of the apps installed there' "$at"
@@ -613,7 +613,7 @@ build_root_why() {
 # (build_root_why), which drops nothing.
 ls_drop_under() {
   local dir found path said why rc=0
-  if [ -z "$1" ] || ! cargo_place "$1" dir getcwd; then
+  if [ -z "$1" ] || ! path_place "$1" dir getcwd; then
     printf 'could not resolve %s as Launch Services lists it, so the records under it were not read\n' "${1:-an empty build root}"
     return 1
   fi
@@ -701,14 +701,14 @@ drop_on_exit() {
 
 # arm_drops <left> -- drop_on_exit on EXIT, and an interrupt made the command's
 # own failure, exit 1, so the drops run on every path out. The staged copy is
-# placed as Launch Services lists it now (cargo_place), so the trap has nothing
+# placed as Launch Services lists it now (path_place), so the trap has nothing
 # to resolve before it holds the signals; when it cannot be, the command stops,
 # saying <left>. Armed before any copy is made. drop_on_exit runs with
 # _DROPPING set for its call, and the interrupt handler does nothing while it
 # is set, so a signal already pending as the trap starts cannot end the shell
 # before its first line holds the signals, with no copy dropped.
 arm_drops() {
-  cargo_place "$(app_dist)" _DIST_TO_DROP getcwd ||
+  path_place "$(app_dist)" _DIST_TO_DROP getcwd ||
     die "macos: the staged copy's path $(app_dist) cannot be resolved as Launch Services lists it, so its record could not be checked$1"
   trap '_DROPPING=yes drop_on_exit' EXIT
   trap '[ "${_DROPPING:-}" = yes ] || exit 1' INT TERM HUP
@@ -799,7 +799,7 @@ app_verify_notarised() {
     printf '  %-21s %s\n' "stapled ticket" "NONE (run: $ME app-notarize)"
     rc=1
   fi
-  if ! t="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-check.XXXXXX")" || ! cargo_place "$t" t getcwd; then
+  if ! t="$(mktemp -d "${TMPDIR:-/tmp}/devbin-macos-check.XXXXXX")" || ! path_place "$t" t getcwd; then
     die "macos: could not make a dir to check $bundle in$2"
   fi
   _CHECK_DIR="$t"
@@ -903,7 +903,7 @@ require_freshness() {
 # (build_root_why), since the drop unregisters every record under it.
 require_build_root() {
   local dir why
-  if [ -z "$APP_BUILD_ROOT" ] || ! cargo_place "$APP_BUILD_ROOT" dir getcwd; then
+  if [ -z "$APP_BUILD_ROOT" ] || ! path_place "$APP_BUILD_ROOT" dir getcwd; then
     die "macos: publish's last Launch Services drop has no root it can resolve (${APP_BUILD_ROOT:-empty}, from macos.build_root, else the directory holding macos.app) -- declare macos.build_root as the directory the build writes its products under; $1"
   fi
   why="$(build_root_why "$dir")" || return 0
@@ -1127,11 +1127,11 @@ say_unread_dirt() {
 # the product's directory: a copy in the build tree is what the stage exists
 # not to be. Asked before the stage is made, so a refusal writes nothing.
 #
-# PLACED BY cargo_place, THE ONE STATEMENT OF WHERE A TREE DEVBIN DID NOT MAKE
+# PLACED BY path_place, THE ONE STATEMENT OF WHERE A TREE DEVBIN DID NOT MAKE
 # LANDS (issue 0267). A copy of its walk here, `resolved`, appended the part
 # that does not exist yet as written, `.` and `..` included, so a stage spelled
 # <state>/nope/../<root> passed as outside and was made inside the project. So
-# the stage is refused for what cargo_place refuses, and the root and the
+# the stage is refused for what path_place refuses, and the root and the
 # products are asked of physical_dir, where each was a `cd && pwd -P` of its
 # own. All three are spelled as the filesystem spells them (getcwd), as
 # macos's other placings are: on a volume that folds case, a stage typed
@@ -1144,7 +1144,7 @@ require_stage_outside() {
     /*) ;;
     *) die "macos: the stage $want is not an absolute path -- XDG_STATE_HOME must be one" ;;
   esac
-  cargo_place "$want" stage getcwd || rc=$?
+  path_place "$want" stage getcwd || rc=$?
   case "$rc" in
     0) ;;
     2) die "macos: the stage $want names . or .. beneath a directory that does not exist yet, so where it lands, in the build tree or outside it, cannot be known -- point XDG_STATE_HOME elsewhere" ;;
@@ -1152,7 +1152,7 @@ require_stage_outside() {
       printf -v shown '%q' "$stage"
       die "macos: the stage $want cannot be placed: $shown cannot be entered, so where it lands cannot be known -- point XDG_STATE_HOME elsewhere"
       ;;
-    *) die "macos: the stage $want cannot be placed: cargo_place answered $rc, a status this does not read" ;;
+    *) die "macos: the stage $want cannot be placed: path_place answered $rc, a status this does not read" ;;
   esac
   physical_dir "$ROOT" root getcwd || die "macos: the project root $ROOT cannot be entered"
   physical_dir "$products" product getcwd || product="$products"
@@ -1351,7 +1351,7 @@ cmd_doctor() {
   local root why
   if [ -z "$APP_BUILD_ROOT" ]; then
     printf '  %-21s %s\n' "build root" "<none until macos.app or macos.build_root is declared>"
-  elif cargo_place "$APP_BUILD_ROOT" root getcwd; then
+  elif path_place "$APP_BUILD_ROOT" root getcwd; then
     if why="$(build_root_why "$root")"; then
       printf '  %-21s REFUSED (%s %s; declare macos.build_root)\n' "build root" "$root" "$why"
       ok=0
@@ -1581,7 +1581,7 @@ cmd_publish() {
   refuse_blockers "macos: $APP_NAME cannot ship with release $APP_TAG -- nothing uploaded" "$(app_ship_blockers "$dist" "$APP_RELEASE_COMMIT" tagged)"
   launcher="$ROOT/bin/devbin"
   [ -x "$launcher" ] || die "macos: no launcher at $launcher -- publish attaches through this project's release command"
-  if ! staging="$(mktemp -d)" || [ -z "$staging" ] || ! cargo_place "$staging" staging getcwd; then
+  if ! staging="$(mktemp -d)" || [ -z "$staging" ] || ! path_place "$staging" staging getcwd; then
     die "macos: could not make a staging dir -- nothing uploaded"
   fi
   _PUBLISH_STAGING="$staging"

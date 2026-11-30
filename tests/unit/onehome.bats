@@ -233,3 +233,8 @@ $hits"
 @test "I70003ef: the name of a gate command's active-options variable is formed in active_options_var alone" {
   assert_one_home lib/builtins:active_options_var 'DEVBIN_ACTIVE_%s'
 }
+
+# bats test_tags=treescan
+@test "Ib2e39e1: where a path that need not exist lands is worked out in path_place alone" {
+  assert_one_home lib/helpers:path_place 'rest="[^"]*[$][{][a-z_]+##[*]/[}]'
+}

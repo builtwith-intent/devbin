@@ -643,7 +643,7 @@ acl_clear() {
 
 @test "a crate config naming the shared tree in another case, where the disk folds case, builds into the shared tree (0164)" {
   # Trees are compared as one directory where both exist, not by text alone:
-  # cargo_place keeps the case a path is written in.
+  # path_place keeps the case a path is written in.
   need_cargo
   local proj; proj="$(rustproj)"
   # A crate at the root makes <root>/target the shared tree clean removes (0167).

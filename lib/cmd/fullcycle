@@ -404,16 +404,25 @@ _fullcycle_path_links() {
 # <root>, the project's physical path. A link that resolves is read through
 # real_path, the one home for where a path resolves (clean's scan asks it
 # too). A dangling link is followed as far as its links go, each step through
-# link_step, and the deepest directory on the way that exists is read
-# physically, so a link already dark before the run is placed by where it
-# would resolve, as a live one is.
+# link_step, and where that lands is placed by path_place, the one home for
+# where a path that need not exist lands, so a link already dark before the
+# run is placed by where it would resolve, as a live one is. A landing that is
+# not absolute, from a PATH entry written relative, is placed from the
+# directory devbin runs in, as that PATH entry is.
+#
+# A LANDING path_place CANNOT PLACE IS NOT WATCHED. One behind a file or a link
+# to nothing: a walk of its own here climbed past both and read the landing as
+# in the tree by its text (issue Ib2e39e1). And one with a . or .. beneath a
+# name that is not there: the kernel reads a .. after that name, which may be a
+# link (0134: t/../../x read as in the tree, and outside it once t existed).
+# Only the report of links already dark before the run reads this.
 #
 # NOT CASE-FOLDED. On a disk that folds case, a link spelled with other
 # letters than the project's directory resolves into it and is not watched:
 # find's -lname matches case, and the physical path keeps the case typed.
 # clean's scan shares it.
 _fullcycle_link_in_tree() {
-  local l="$1" root="$2" e d rest="" pd n=0
+  local l="$1" root="$2" e n=0
   if [ -e "$l" ]; then
     real_path "$l" e
   else
@@ -425,32 +434,8 @@ _fullcycle_link_in_tree() {
         return 1
       fi
     done
-    d="$e"
-    while [ ! -d "$d" ]; do
-      # A `..` BENEATH A NAME THAT IS NOT THERE CANNOT BE READ AS TEXT: the
-      # kernel reads it after the name, which may be a link, so the path is
-      # not placed at all (0134: t/../../x read as in the
-      # tree, and outside it once t existed). Only the report of links already
-      # dark before the run reads this branch.
-      [ "${d##*/}" != .. ] || return 1
-      case "$d" in
-        */*)
-          rest="/${d##*/}$rest"
-          d="${d%/*}"
-          [ -n "$d" ] || d=/
-          ;;
-        *)
-          # A GUARD, NOT A PATH: every path this walk takes keeps the PATH
-          # entry it was found in, an existing directory, as its prefix, so
-          # it stops there first. Without this arm a path with no `/` would
-          # loop for ever, since ${d%/*} would not change it.
-          rest="/$d$rest"
-          d=.
-          ;;
-      esac
-    done
-    physical_dir "$d" pd || return 1
-    if [ "$pd" = / ]; then e="$rest"; else e="$pd$rest"; fi
+    case "$e" in /*) ;; *) e="$PWD/$e" ;; esac
+    path_place "$e" e || return 1
   fi
   case "$e/" in "$root"/*) return 0 ;; esac
   return 1
@@ -889,7 +874,7 @@ _fullcycle_refuse_tree() {
 _fullcycle_refuse_config_tree() {
   local subject placed pcfg pval ptree htree="" hcfg hrc=0 unread=""
   subject="cargo builds $(printf '%q' "$1") into $(printf '%q' "$2")"
-  cargo_place "$2" placed || placed="$2"
+  path_place "$2" placed || placed="$2"
   cargo_project_tree pcfg pval ptree
   if [ -z "$ptree" ] || ! cargo_tree_same "$placed" "$ptree"; then
     cargo_home_build_dir htree || hrc=$?

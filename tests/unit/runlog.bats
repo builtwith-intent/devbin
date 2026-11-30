@@ -3120,3 +3120,26 @@ group_term_run() {
   if grep -qF '.progress"' <<<"$body"; then fail "run_gate names the progress file inline"; fi
   if grep -qF 'ENDED BY SIG' <<<"$body"; then fail "run_gate writes the ENDED line inline"; fi
 }
+
+@test "Ib2e39e1: a log directory behind a file or a link to nothing gets no .gitignore, and gate_out_ignored does not count on one" {
+  # No run can make the directory there, so the writer's rule writes nothing. A
+  # walk of its own climbed past both and named a .gitignore: the writer then
+  # said it could not write one, and the pre-flight read the log as ignored.
+  # Whether git ignores it is git's to say: not ignored, or, beyond the link to
+  # nothing, that it cannot say. Neither is a yes.
+  git -C "$PROJECT_ROOT" init -q
+  mkdir -p "$PROJECT_ROOT/tmp"
+  : >"$PROJECT_ROOT/tmp/afile"
+  ln -s "$PROJECT_ROOT/tmp/nowhere" "$PROJECT_ROOT/tmp/dark"
+  local d
+  for d in tmp/afile/run tmp/dark/run; do
+    run gate_out_ignored "$d"
+    [ "$status" -ne 0 ] || fail "gate_out_ignored $d counted on a .gitignore no run can write"
+    run gate_out_ignore "$PROJECT_ROOT/$d"
+    assert_success
+    [ -z "$output" ] || fail "gate_out_ignore $d said: $output"
+  done
+  # The control: a directory that can be made beside them counts on one.
+  run gate_out_ignored tmp/run
+  assert_success
+}

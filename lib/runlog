@@ -2222,8 +2222,10 @@ gate_out_ignored() {
 
 # _gate_out_ignore_file <dir> -- the .gitignore gate_out_ignore would write for
 # <dir>, on stdout, rc 0; rc 1, having printed nothing, when it writes none.
-# <dir> may not exist yet: the part that does is resolved, and the rest is
-# appended as named, so a dry run gets the answer the run would.
+# <dir> may not exist yet: it is placed as path_place places a path that need
+# not exist, so a dry run gets the answer the run would. One path_place cannot
+# place, behind a file or a link to nothing, gets none, since no run can make
+# it there (issue Ib2e39e1: a walk of its own here climbed past both).
 #
 # ONLY A DIRECTORY STRICTLY INSIDE <root>/tmp/, RESOLVED PHYSICALLY: never tmp/
 # itself, which a project may use for its own files, never at or above the root,
@@ -2232,28 +2234,14 @@ gate_out_ignored() {
 # would hide its next file. And never where a .gitignore is already, which the
 # project made.
 _gate_out_ignore_file() {
-  local dir="${1%/}" root="" up rest="" abs="" tracked="" why
+  local dir="${1%/}" root="" abs="" tracked="" why
   [ -n "${PROJECT_ROOT:-}" ] || return 1
   physical_dir "$PROJECT_ROOT" root || return 1
   case "$dir" in
     /*) ;;
     *) dir="$PROJECT_ROOT/$dir" ;;
   esac
-  up="$dir"
-  while [ ! -d "$up" ]; do
-    case "$up" in
-      */*) ;;
-      *) return 1 ;;
-    esac
-    rest="/${up##*/}$rest"
-    up="${up%/*}"
-    [ -n "$up" ] || return 1
-  done
-  case "$rest" in
-    */. | */./* | */.. | */../*) return 1 ;;
-  esac
-  physical_dir "$up" abs || return 1
-  abs="$abs$rest"
+  path_place "$dir" abs || return 1
   case "$abs" in
     "$root"/tmp/?*) ;;
     *) return 1 ;;

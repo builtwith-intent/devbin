@@ -5421,7 +5421,7 @@ snapshot_build() {
   fi
   # A REPOSITORY INSIDE THE WORKROOM is one `git add -A` away from an embedded
   # repository in it, so the snapshot is made outside the project. Placed as it
-  # resolves (cargo_place) and asked by identity up its ancestors, as
+  # resolves (path_place) and asked by identity up its ancestors, as
   # cargo_tree_outside_why asks, never by comparing text: APFS ignores case, and
   # a leading // or a `..` after a link spells the project's directory another
   # way. What is made from here is the placed path.
@@ -5429,7 +5429,7 @@ snapshot_build() {
     SNAPSHOT_WHY="cannot resolve the project root $PROJECT_ROOT -- nothing written"
     return 1
   fi
-  if ! cargo_place "$dir" placed; then
+  if ! path_place "$dir" placed; then
     SNAPSHOT_WHY="$dir cannot be placed where it resolves, so whether it is inside the project cannot be known -- nothing written"
     return 1
   fi

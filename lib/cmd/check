@@ -825,7 +825,7 @@ builtin_check_targetdir() {
   # (cargo_home_build_dir), is reported, not failed, since it is not this
   # project's to fix; and one neither accounts for, from a config nearer the
   # crate, fails with its cause unknown to this check rather than guessed.
-  # Trees are compared as they are placed (cargo_place), since cargo does not
+  # Trees are compared as they are placed (path_place), since cargo does not
   # tidy a `..`. The machine's config is the file cargo reads in CARGO_HOME
   # (cargo_config_file).
   cargo_project_tree pcfg pval ptree
@@ -846,8 +846,8 @@ builtin_check_targetdir() {
     crate="${crates[i]#"$PROJECT_ROOT"}"
     crate="${crate#/}"
     crate="${crate:-.}"
-    cargo_place "${trees[i]}" tree || tree="${trees[i]}"
-    cargo_place "${roots[i]}/target" root || root="${roots[i]}/target"
+    path_place "${trees[i]}" tree || tree="${trees[i]}"
+    path_place "${roots[i]}/target" root || root="${roots[i]}/target"
     seen=1
     forks[i]=0
     if [ "$tree" = "$root" ]; then

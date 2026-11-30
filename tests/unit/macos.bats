@@ -818,7 +818,7 @@ YAML
   [ "$(calls '^codesign')" -eq 0 ] || fail "$(cat "$DEVBIN_TEST_TMPDIR/apple.calls")"
 }
 
-@test "a stage whose path holds . or .. past the part that exists is refused before it is made, as cargo_place refuses it, and nothing is signed (0267)" {
+@test "a stage whose path holds . or .. past the part that exists is refused before it is made, as path_place refuses it, and nothing is signed (0267)" {
   on_macos
   apple_stubs
   keychain_full

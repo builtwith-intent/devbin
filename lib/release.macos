@@ -217,7 +217,7 @@ release_macos_stop() {
 # either leaves that git does not ignore fails the other's check, blamed on the
 # leg that read it. Asked of a file inside <path>, through git_readonly, as
 # gate_out_ignored asks of a run's log, so a directory-only pattern (`build/`,
-# `*.app/`) reads it before the build has made it; placed as cargo_place
+# `*.app/`) reads it before the build has made it; placed as path_place
 # places a path that need not exist yet, its longest existing part resolved
 # and the rest appended as written.
 release_macos_unignored() {
@@ -227,7 +227,7 @@ release_macos_unignored() {
     printf '%s, and the project root %s cannot be resolved, so whether git ignores it cannot be said\n' "$what" "$1"
     return 1
   fi
-  if ! cargo_place "$path" place; then
+  if ! path_place "$path" place; then
     printf '%s, which cannot be placed, so whether git ignores it cannot be said\n' "$what"
     return 1
   fi

@@ -3435,7 +3435,7 @@ exit 0' >/dev/null
 }
 
 @test "cargo_tree_outside_why calls / the filesystem root, under any number of slashes, as cargo_target_dir_why does (0166)" {
-  # It tidied / to an empty string, cargo_place answered with a 3 nothing read,
+  # It tidied / to an empty string, path_place answered with a 3 nothing read,
   # and the walk up called the root "outside the project". No caller met it,
   # since each asks cargo_target_dir_why first; asked directly, it was wrong.
   local proj why v; proj="$(rustproj_built)"
@@ -3949,11 +3949,11 @@ _machine_fixture() {
   refute_output_contains "ARTEFACT CHECK INCONCLUSIVE"
 }
 
-@test "cargo_place answers a relative path at once, status 3, and does not hang (0150)" {
+@test "path_place answers a relative path at once, status 3, and does not hang (0150)" {
   # The walk up never ends on a path with no leading / (it once spun for 11
   # minutes). Bounded at 10 seconds, so its return is a red arm.
   local proj out; proj="$(rustproj_built)"
-  out="$(fixture_run "$proj" '{ c=0; cargo_place "$1" o || c=$?; printf "rc=%s o=%s" "$c" "$o"; } & p=$!; ( sleep 10; kill "$p" 2>/dev/null ) >/dev/null 2>&1 & w=$!; rc=0; wait "$p" || rc=$?; kill "$w" 2>/dev/null; exit "$rc"' rel/t)" ||
+  out="$(fixture_run "$proj" '{ c=0; path_place "$1" o || c=$?; printf "rc=%s o=%s" "$c" "$o"; } & p=$!; ( sleep 10; kill "$p" 2>/dev/null ) >/dev/null 2>&1 & w=$!; rc=0; wait "$p" || rc=$?; kill "$w" 2>/dev/null; exit "$rc"' rel/t)" ||
     fail "it did not return within 10s: $out"
   [ "$out" = "rc=3 o=rel/t" ] || fail "relative: $out"
 }
@@ -4232,4 +4232,41 @@ exit 0" >/dev/null
   refute_output_contains "cannot list"
   refute_output_contains "cannot search"
   refute_output_contains "ARTEFACT CHECK INCOMPLETE"
+}
+
+@test "Ib2e39e1: a dangling link through a file, or through a link to nothing, is not placed in the tree by its text" {
+  # Neither resolves, and the link to nothing here leads out of the tree. A
+  # walk of its own climbed past both and reported each as already dark in
+  # the tree. The control, a dangling link that names the tree plainly, is
+  # reported.
+  local proj; proj="$(rustproj_built)"
+  local t="$DEVBIN_TEST_TMPDIR"
+  mkdir -p "$t/pathbin"
+  : >"$proj/afile"
+  ln -s "$t/nowhere" "$proj/darkdir"
+  ln -s "$proj/afile/tool" "$t/pathbin/thrufile"
+  ln -s "$proj/darkdir/tool" "$t/pathbin/thrudark"
+  ln -s "$proj/gone/tool" "$t/pathbin/intree"
+  passing_test_cmd "$proj"
+
+  PATH="$t/pathbin:$PATH" run devbin_run "$proj" fullcycle --dry-run
+
+  assert_success
+  assert_output_contains "$t/pathbin/intree -> "
+  refute_output_contains "thrufile"
+  refute_output_contains "thrudark"
+}
+
+@test "Ib2e39e1: a dangling link in a PATH entry written relative is placed from the directory devbin runs in" {
+  # The link's content is relative, so where it lands is relative as well, and
+  # is read from the directory the PATH entry is read from.
+  local proj; proj="$(rustproj_built)"
+  mkdir -p "$proj/relbin"
+  ln -s ../gone/tool "$proj/relbin/reltool"
+  passing_test_cmd "$proj"
+
+  PATH="relbin:$PATH" run devbin_run "$proj" fullcycle --dry-run
+
+  assert_success
+  assert_output_contains "relbin/reltool -> ../gone/tool"
 }
