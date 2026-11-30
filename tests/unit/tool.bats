@@ -1548,3 +1548,21 @@ stamp_family() {
   assert_output_contains "prefix: ~/where/demo/should/live"
   refute_output_contains "--prefix <dir>"
 }
+
+@test "Ie561a03: devbin's overview names the framework surface from the catalogue's Devbin group, so a project with a tool of its own is offered use, and one without is not" {
+  local proj line
+  proj="$(stamp_project)" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" devbin
+  assert_success
+  line="$(grep '^The framework surface here: ' <<<"$output")" || fail "the overview names no framework surface:
+$output"
+  [[ "$line" == *" | use | "* ]] || fail "a project with a tool of its own is offered use, and its overview leaves it out: $line"
+  rm -rf "$proj"
+  proj="$(stamp_project --no-tool)" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" devbin
+  assert_success
+  line="$(grep '^The framework surface here: ' <<<"$output")" || fail "the overview names no framework surface:
+$output"
+  [[ "$line" == *" install | "* ]] || fail "the surface leaves out install: $line"
+  [[ "$line" != *" use "* ]] || fail "a project with no tool is not offered use, and its overview names it: $line"
+}

@@ -17,6 +17,14 @@ set -euo pipefail
 . "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
 # shellcheck source=lib/install
 . "$DEVBIN_LIB/install"
+# shellcheck source=lib/config
+. "$DEVBIN_LIB/config"
+# shellcheck source=lib/builtins
+. "$DEVBIN_LIB/builtins"
+# shellcheck source=lib/runlog
+. "$DEVBIN_LIB/runlog"
+# shellcheck source=lib/resolve
+. "$DEVBIN_LIB/resolve"
 
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
@@ -178,8 +186,26 @@ show_install_overview() {
   show_guides
 }
 
+# _devbin_surface -- devbin's own commands this project offers, joined by " | ",
+# in catalogue order: the catalogue's Devbin group, each one command_active
+# offers here (issue Ie561a03). A list written here by hand left out `use`,
+# which devbin's checkout and a project with a tool of its own are offered.
+# The config is loaded here, since its cache does not cross into a handler.
+_devbin_surface() {
+  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml" cmd out=""
+  cfg_load "$cfg" >/dev/null ||
+    die "could not load $(devbin_dir_shown)/config.yaml (the error above says why)"
+  while IFS= read -r cmd; do
+    [ -n "$cmd" ] || continue
+    [ "$(builtin_command_group "$cmd")" = Devbin ] || continue
+    command_active "$cmd" || continue
+    out="${out:+$out | }$cmd"
+  done <<<"$(builtin_commands)"
+  printf '%s\n' "$out"
+}
+
 show_overview() {
-  local src ver vendored=""
+  local src ver vendored="" surface
   # AN INSTALL IS NO PROJECT, and the overview below describes one: its config,
   # its seam, where its upgrades come from (issue 0251). Whether it is one is
   # is_install_tree's answer, as it is for the dispatcher's guard (issue 0262),
@@ -211,7 +237,8 @@ show_overview() {
     printf "  bin/devbin, %s/                 devbin's source -- this tree; nothing vendored\n" "$(lib_rel)"
   fi
   printf '  config.yaml, cmd/, help/, howto/ yours -- never written by install or upgrade\n\n'
-  printf 'The framework surface here: %s install | upgrade | vendor | doctor | new | shell-init\n' "${DEVBIN_INVOKE:-bin/devbin}"
+  surface="$(_devbin_surface)" || exit 1
+  printf 'The framework surface here: %s %s\n' "${DEVBIN_INVOKE:-bin/devbin}" "$surface"
   printf 'Reference config, every key annotated: %s/config.reference.yaml\n' "$(lib_rel)"
   printf 'Scaffold templates: %s devbin templates\n' "${DEVBIN_INVOKE:-bin/devbin}"
   if [ -n "$vendored" ]; then
