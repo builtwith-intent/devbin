@@ -1,0 +1,15 @@
+{
+  "id": "01M8NRMFJNQ5WJ5KX8R9TXAQ31",
+  "ts": "2026-11-30T08:20:09.946Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7f5602028efafc3f"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Three more lists are matched as a substring, beside _word_in"
+  }
+}

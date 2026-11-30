@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: a3089959-d820-414a-800d-779942f35cb8
-heartbeat_at: 2026-11-29 20:32Z
-status: paused
-focus: "Wrapped for the day: the day-end review is done and my doc unit landed. Next session starts with a pickup."
+session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
+heartbeat_at: 2026-11-30 07:42Z
+status: active
+focus: "Up at 07:42Z by date -u. My plan for the next release cycle is with vc. I hold for vc's go."
 claims: []
 ---
 
