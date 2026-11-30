@@ -277,7 +277,17 @@ tree_dirty_paths() {
   return 0
 }
 
-# publish_install <srcroot> <dstroot> <version> -- write an install tree.
+# publish_install <srcroot> <dstroot> <version> [<managed>] [<kind>] -- write
+# devbin's runtime into an install tree, or with <kind> `project` into a
+# project's bin/.devbin/, as install --into vendors it.
+#
+# ONE WRITER FOR BOTH (issue Ia20e856). install's VENDOR mode copied with a
+# loop of its own, on the ground that it writes a project half an install
+# never gets; but that half is written after the copy, so the two loops
+# differed in two facts only, which <kind> carries: what a re-run may remove,
+# and the manifest's kind. A project offers for removal only what its previous
+# manifest recorded, read before anything is written: a file no manifest ever
+# listed may be the project's own (issue 0129).
 #
 # ONE COPY, called by BOTH `install` (publishing a new one) and
 # `publish_replace` (`install --force`, replacing an existing one). Those two
@@ -318,17 +328,33 @@ tree_dirty_paths() {
 # publish_copied and publish_removed below): a function that both writes files
 # and formats a report is two jobs (IN-AG-THIN-COORD-001).
 publish_install() {
-  local srcroot="$1" dstroot="$2" version="$3" managed="${4:-}" rel src count=0 paths have removed
-  paths="$(vendored_paths "$srcroot")" || return 1
+  local srcroot="$1" dstroot="$2" version="$3" managed="${4:-}" kind="${5:-install}" rel src count=0 paths have="" removed left
+  # What a refusal below leaves, in each kind's words: a project's install
+  # wrote nothing yet, and an install tree is left as it was.
+  if [ "$kind" = project ]; then
+    left="nothing was installed into $dstroot"
+  else
+    left="the install at $dstroot is left as it was"
+  fi
+  # Every caller runs this in a command substitution, so a die ends that
+  # alone, as a return 1 would.
+  paths="$(vendored_paths "$srcroot")" ||
+    die "cannot list what devbin ships from $srcroot (the error above names it), so $left"
   if ! source_readable "$srcroot" "$paths"; then
-    warn "cannot read the file(s) named above in $srcroot, so the install at $dstroot is left as it was"
+    warn "cannot read the file(s) named above in $srcroot, so $left"
     return 1
   fi
   # And the manifest it will rewrite, for the same reason: manifest_write
   # refuses one it cannot read, and that comes after the copies.
   if ! manifest_readable "$dstroot"; then
-    warn "cannot read the manifest at $dstroot (named above), so the install there is left as it was"
+    warn "cannot read the manifest at $(manifest_path "$dstroot") (named above), so $left"
     return 1
+  fi
+  # A project's candidates are what its previous manifest recorded, read
+  # BEFORE anything below rewrites it. Absent on a first install, which has
+  # nothing to retire.
+  if [ "$kind" = project ] && [ -f "$(manifest_path "$dstroot")" ]; then
+    have="$(manifest_entries "$dstroot" | cut -f2)" || return 1
   fi
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
@@ -337,12 +363,20 @@ publish_install() {
     count=$((count + 1))
   done <<<"$paths"
   printf 'copied\t%s\n' "$count"
-  have="$(vendored_dir_files "$dstroot")" || return 1
+  # An install's candidates are every file on disk under its lib/: it has no
+  # author, so nothing there can be anyone else's (issue 0123).
+  if [ "$kind" = install ]; then
+    have="$(vendored_dir_files "$dstroot")" || return 1
+  fi
   removed="$(remove_unshipped "$dstroot" "$paths" "$have")" || return 1
   while IFS= read -r rel; do
     [ -z "$rel" ] || printf 'removed\t%s\n' "$rel"
   done <<<"$removed"
-  manifest_write "$dstroot" "$srcroot" "$version" "" install "$managed" || return 1
+  if [ "$kind" = install ]; then
+    manifest_write "$dstroot" "$srcroot" "$version" "" install "$managed" || return 1
+  else
+    manifest_write "$dstroot" "$srcroot" "$version" || return 1
+  fi
   return 0
 }
 
@@ -439,6 +473,16 @@ remove_unshipped() {
 publish_copied() { awk -F'\t' '$1 == "copied" { print $2 }' <<<"$1"; }
 publish_removed() { awk -F'\t' '$1 == "removed" { print $2 }' <<<"$1"; }
 
+# publish_removed_said <record> -- the line install prints for each file the
+# record says was removed: THE ONE WORDING of it, for a publish, its replace
+# and a project's install (issue Ia20e856).
+publish_removed_said() {
+  local rel
+  while IFS= read -r rel; do
+    [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
+  done <<<"$(publish_removed "$1")"
+}
+
 # publish_replace <srcroot> <dstroot> -- replace the opt install at <dstroot>
 # with this checkout's runtime: `install --force` in devbin's own tree, the one
 # re-publish route (docs/dev-opt-brew.md, T2; issue 0213). It was
@@ -516,9 +560,7 @@ publish_replace() {
   printf '  replaced   %d files (bin/devbin, bin/.devbin/lib/)\n' "$(publish_copied "$record")"
   # What the source stopped shipping leaves the install here, or every project
   # vendoring from it would keep receiving it as devbin's (issue 0123).
-  while IFS= read -r rel; do
-    [ -z "$rel" ] || printf '  removed    %s (devbin no longer ships it)\n' "$rel"
-  done <<<"$(publish_removed "$record")"
+  publish_removed_said "$record"
   printf '  recorded   %s\n' "$(manifest_field "$dstroot" source_commit 2>/dev/null || printf 'unrecorded')"
   return 0
 }

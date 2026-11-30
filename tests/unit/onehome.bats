@@ -609,3 +609,11 @@ $out"
 @test "I20c47e1: a tool's runtime set is read from its declaration in _tool_set_entries alone, which the publish and .devbin-tool both read" {
   assert_one_home lib/tool:_tool_set_entries '"\$\(cfg_tool_files\)"'
 }
+
+# bats test_tags=treescan
+@test "Ia20e856: install's VENDOR mode copies through publish_install, and the line for a file devbin no longer ships is worded in publish_removed_said alone" {
+  assert_one_home lib/install:publish_removed_said 'devbin no longer ships it\)'
+  # upgrade copies file by file, past the edits it keeps, so the roots are
+  # install's own two files.
+  assert_one_home lib/install:publish_install 'copy_vendored ' lib/install lib/cmd/install
+}
