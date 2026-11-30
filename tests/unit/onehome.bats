@@ -173,3 +173,8 @@ $hits"
 @test "I060f617: the tests run a command on a fresh pty through script(1) in run_tty_eof alone" {
   assert_one_home tests/lib/test_helper.bash:run_tty_eof 'script -q' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "Ic289a29: the tests write a fake tool that prints ran:<tool> args=<argv> in fakebin alone" {
+  assert_one_home tests/lib/test_helper.bash:fakebin "\"ran:%s args=(\\\$\\*|%%s)|\"ran:[a-z]+ args=\\\$\\*\"\\\\n' >\"\\\$[a-z]+/fakebin/" tests/lib tests/unit
+}

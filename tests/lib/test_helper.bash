@@ -1949,6 +1949,25 @@ assert_guides_at() {
 # header_of <proj> <key> -- one header value of <proj>'s manifest.
 manifest_of() { printf '%s/bin/.devbin/manifest.sha256\n' "$1"; }
 
+# fakebin <dir> <name> [<body>] -- an executable <dir>/fakebin/<name>, for a
+# test to put first on PATH, so an arm can prove a command runs without the
+# real tool. With no <body> it prints `ran:<name> args=<its words>` and exits
+# 0; with one, <body> is the whole script. Prints the directory to prepend.
+#
+# THE ONE FAKE TOOL OF ITS KIND (issue Ic289a29). buildfmt.bats, data.bats,
+# deps.bats and surfaces.bats each wrote one, and docs.bats a near copy.
+fakebin() {
+  local dir="$1/fakebin" name="$2" body="${3:-}"
+  mkdir -p "$dir" || return 1
+  if [ -n "$body" ]; then
+    printf '%s\n' "$body" >"$dir/$name" || return 1
+  else
+    printf '#!/bin/sh\necho "ran:%s args=$*"\n' "$name" >"$dir/$name" || return 1
+  fi
+  chmod +x "$dir/$name" || return 1
+  printf '%s\n' "$dir"
+}
+
 # require_old_bin_bash <what> -- skip, naming <what> as not checked, unless
 # this host's /bin/bash is below devbin's floor. macOS ships /bin/bash 3.2, so
 # the arms that call it run there.

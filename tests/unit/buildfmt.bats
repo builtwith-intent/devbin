@@ -28,15 +28,6 @@ setup() {
 }
 teardown() { devbin_teardown; }
 
-
-fakebin() {
-  local proj="$1" name="$2"
-  mkdir -p "$proj/fakebin"
-  printf '#!/bin/sh\necho "ran:%s args=$*"\n' "$name" >"$proj/fakebin/$name"
-  chmod +x "$proj/fakebin/$name"
-  echo "$proj/fakebin"
-}
-
 # A PATH with the standard tools but deliberately none of the formatters.
 # It must still carry a bash >= 5: under a bare /usr/bin:/bin, `env bash`
 # resolves to /bin/bash 3.2 and the dispatcher's floor guard (issue 0022)

@@ -28,21 +28,6 @@ setup() {
 }
 teardown() { devbin_teardown; }
 
-
-# Put a fake executable on PATH so a surface can be proven to run without the
-# real toolchain being present. Prints the bin dir to prepend.
-fakebin() {
-  local proj="$1" name="$2" body="${3:-}"
-  mkdir -p "$proj/fakebin"
-  if [ -n "$body" ]; then
-    printf '%s\n' "$body" >"$proj/fakebin/$name"
-  else
-    printf '#!/bin/sh\necho "ran:%s args=$*"\n' "$name" >"$proj/fakebin/$name"
-  fi
-  chmod +x "$proj/fakebin/$name"
-  echo "$proj/fakebin"
-}
-
 # ============================================================================
 # THE COMMAND-LEVEL RIG (AC-14.1, AC-14.4, AC-14.5)
 # ============================================================================

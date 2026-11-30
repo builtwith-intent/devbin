@@ -8,16 +8,6 @@ load "../lib/test_helper"
 setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
-# fake_tool <name> -- a <name> first on PATH that prints the words it was
-# given and exits 0, so an arm reads the exact line the option runs.
-fake_tool() {
-  local dir="$BATS_TEST_TMPDIR/fakebin"
-  mkdir -p "$dir"
-  printf '#!/bin/sh\nprintf "ran:%s args=%%s\\n" "$*"\n' "$1" >"$dir/$1"
-  chmod +x "$dir/$1"
-  printf '%s' "$dir"
-}
-
 @test "0c9eb20d: deps elixir runs mix deps.get --check-locked, as a sealed gate" {
   local proj bin
   proj="$(mkproj demo <<'YAML'
@@ -27,7 +17,7 @@ project:
     - elixir
 YAML
   )"
-  bin="$(fake_tool mix)"
+  bin="$(fakebin "$BATS_TEST_TMPDIR" mix)"
   PATH="$bin:$PATH" run devbin_run "$proj" deps elixir
   assert_success
   assert_output_contains "ran:mix args=deps.get --check-locked"
@@ -44,7 +34,7 @@ project:
 YAML
   )"
   : >"$proj/Cargo.toml"
-  bin="$(fake_tool cargo)"
+  bin="$(fakebin "$BATS_TEST_TMPDIR" cargo)"
   PATH="$bin:$PATH" run devbin_run "$proj" deps rust
   assert_success
   assert_output_contains "ran:cargo args=fetch --locked"

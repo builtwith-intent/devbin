@@ -2284,10 +2284,8 @@ YAML
   # devbin's fmt handler gone, so a declared catalogue option has nothing to run it.
   rm -f "$proj/bin/.devbin/lib/cmd/fmt"
   # A fake iex and a fake bats, so the catalogue's own lines run something harmless.
-  mkdir -p "$proj/fakebin"
-  printf '#!/bin/sh\necho "ran:iex args=$*"\n' >"$proj/fakebin/iex"
-  printf '#!/bin/sh\necho "ran:bats args=$*"\n' >"$proj/fakebin/bats"
-  chmod +x "$proj/fakebin/iex" "$proj/fakebin/bats"
+  fakebin "$proj" iex >/dev/null || return 1
+  fakebin "$proj" bats >/dev/null || return 1
   echo "$proj"
 }
 

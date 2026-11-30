@@ -24,15 +24,6 @@ setup() {
 }
 teardown() { devbin_teardown; }
 
-
-fakebin() {
-  local proj="$1" name="$2"
-  mkdir -p "$proj/fakebin"
-  printf '#!/bin/sh\necho "ran:%s args=$*"\n' "$name" >"$proj/fakebin/$name"
-  chmod +x "$proj/fakebin/$name"
-  echo "$proj/fakebin"
-}
-
 # Write an executable sub-handler at an arbitrary depth beneath cmd/.
 # Usage: mksub "$proj" media.d/covers
 mksub() {

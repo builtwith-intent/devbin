@@ -26,11 +26,8 @@ teardown() { devbin_teardown; }
 # A fake `intent` so these tests do not depend on the real one being installed
 # or on what it would do to the fixture.
 fake_intent() {
-  local proj="$1"
-  mkdir -p "$proj/fakebin"
-  printf '#!/bin/sh\necho "intent $*"\n' >"$proj/fakebin/intent"
-  chmod +x "$proj/fakebin/intent"
-  echo "$proj/fakebin"
+  fakebin "$1" intent '#!/bin/sh
+echo "intent $*"'
 }
 
 # demo_project -- a project with an intent/ directory: docs agents drives
