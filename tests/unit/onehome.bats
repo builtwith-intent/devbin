@@ -462,3 +462,9 @@ $out"
 @test "I819eb96: a SHA256SUMS line is parsed, and its faults worded, in release_sums_lines alone" {
   assert_one_home lib/release.steps:release_sums_lines '\{64\}\)?\\ \\ |is not .<sha256>  <name>.'
 }
+
+# bats test_tags=treescan
+@test "I3088b56: Developer ID signing, and the hardened-runtime check, are written once each in lib/cmd/macos" {
+  assert_one_home lib/cmd/macos:devid_sign '--options runtime'
+  assert_one_home lib/cmd/macos:devid_runtime_check '[*]runtime[*]'
+}

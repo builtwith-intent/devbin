@@ -714,6 +714,35 @@ arm_drops() {
   trap '[ "${_DROPPING:-}" = yes ] || exit 1' INT TERM HUP
 }
 
+# devid_sign <file> [<entitlements>] [<identifier>] -- <file> signed with the
+# Developer ID identity, the hardened runtime and a secure timestamp, which
+# notarisation needs of an app and a binary alike, with its entitlements and
+# its identifier where given. The one signer (issue I3088b56): the app's
+# nested code and its bundle, each binary, and doctor's test-sign call it, so
+# the test-sign proves the flags a release signs with.
+devid_sign() {
+  local -a extra=()
+  [ -z "${3:-}" ] || extra+=(--identifier "$3")
+  [ -z "${2:-}" ] || extra+=(--entitlements "$2")
+  codesign --force --options runtime --timestamp ${extra[@]+"${extra[@]}"} --sign "$IDENTITY" "$1"
+}
+
+# devid_flags <description> -- the flags codesign -d --verbose=2's <description>
+# of a signature gives, its first flags= line.
+devid_flags() {
+  sed -n 's/.*flags=\([^ ]*\).*/\1/p' <<<"$1" | sed -n 1p
+}
+
+# devid_runtime_check <what> <flags> -- dies unless <flags> carry the hardened
+# runtime, naming <what>, since notarisation refuses code without it. The one
+# check (issue I3088b56), which the app's read-back and each binary's ask.
+devid_runtime_check() {
+  case "$2" in
+    *runtime*) ;;
+    *) die "macos: $1 carries no hardened runtime (flags=${2:-<unreadable>}) -- notarisation would refuse it" ;;
+  esac
+}
+
 # app_sign_nested <bundle> -- every Mach-O inside the bundle except its main
 # executable, deepest path first, so a container is signed after what it
 # holds; the main executable is sealed by the bundle signature, last. An app
@@ -722,8 +751,7 @@ arm_drops() {
 # refusing the bundle.
 app_sign_nested() {
   local bundle="$1" main f ftype signed=0
-  local -a found=() files=() ent=()
-  [ -z "$APP_ENTITLEMENTS" ] || ent=(--entitlements "$APP_ENTITLEMENTS")
+  local -a found=() files=()
   main="$(app_executable "$bundle")"
   # Read whole, so a walk that could not read everything is never a short list
   # signed as if it were all.
@@ -738,11 +766,11 @@ app_sign_nested() {
     case "$ftype" in
       *Mach-O*executable*)
         # An entry point: entitlements are not inherited across exec().
-        codesign --force --options runtime --timestamp ${ent[@]+"${ent[@]}"} --sign "$IDENTITY" "$f"
+        devid_sign "$f" "$APP_ENTITLEMENTS"
         signed=$((signed + 1))
         ;;
       *Mach-O*)
-        codesign --force --options runtime --timestamp --sign "$IDENTITY" "$f"
+        devid_sign "$f"
         signed=$((signed + 1))
         ;;
       *)
@@ -767,7 +795,7 @@ app_signature_readback() {
   codesign --verify --strict --deep "$bundle" >/dev/null 2>&1 ||
     die "macos: $bundle does not verify -- its signature is broken or incomplete"
   desc="$(codesign -d --verbose=2 "$bundle" 2>&1)" || true
-  flags="$(sed -n 's/.*flags=\([^ ]*\).*/\1/p' <<<"$desc" | sed -n 1p)"
+  flags="$(devid_flags "$desc")"
   team="$(sed -n 's/^TeamIdentifier=//p' <<<"$desc")"
   ident="$(sed -n 's/^Identifier=//p' <<<"$desc")"
   want_team="$(identity_team)"
@@ -778,10 +806,7 @@ app_signature_readback() {
     die "macos: the bundle is signed as '${ident:-<none>}', not $APP_BUNDLE_ID -- it still carries the build's signature, not a Developer ID one"
   [ "$team" = "$want_team" ] ||
     die "macos: the bundle's team is '${team:-<none>}', not $want_team -- it is not signed with the Developer ID identity"
-  case "$flags" in
-    *runtime*) ;;
-    *) die "macos: the hardened runtime is not set on the bundle (flags=${flags:-<unreadable>}) -- notarisation would refuse it" ;;
-  esac
+  devid_runtime_check "the bundle" "$flags"
 }
 
 # app_verify_notarised <bundle> <left> -- the ticket, checked the way a download
@@ -1257,11 +1282,8 @@ bin_check() {
   # file holding it.
   codesign --verify --strict -R "=$req" "$f" >/dev/null 2>&1 ||
     die "macos: $name does not meet its designated requirement: $req"
-  flags="$({ codesign -d --verbose=2 "$f" 2>&1 || true; } | sed -n 's/.*flags=\([^ ]*\).*/\1/p' | sed -n 1p)"
-  case "$flags" in
-    *runtime*) ;;
-    *) die "macos: $name carries no hardened runtime (flags=${flags:-<unreadable>}) -- notarisation would refuse it" ;;
-  esac
+  flags="$(devid_flags "$({ codesign -d --verbose=2 "$f" 2>&1 || true; })")"
+  devid_runtime_check "$name" "$flags"
   ent="$(bin_entitlements "$label")"
   if [ -n "$ent" ]; then
     keys="$(sed -n 's:.*<key>\(.*\)</key>.*:\1:p' "$ent")" || die "macos: could not read $ent"
@@ -1387,7 +1409,7 @@ cmd_doctor() {
     local tmp
     tmp="$(mktemp -d)"
     if cp /bin/echo "$tmp/probe" 2>/dev/null &&
-      codesign --force --options runtime --timestamp --sign "$IDENTITY" "$tmp/probe" >/dev/null 2>&1 &&
+      devid_sign "$tmp/probe" >/dev/null 2>&1 &&
       codesign --verify --strict "$tmp/probe" >/dev/null 2>&1; then
       printf '  %-21s signs and verifies\n' "test-sign"
     else
@@ -1497,9 +1519,7 @@ cmd_app_sign() {
   refuse_blockers "macos: the staged $APP_NAME cannot ship with release $APP_TAG -- nothing signed" "$(app_ship_blockers "$dist" "$APP_RELEASE_COMMIT" "$APP_RELEASE_STATE")" "$APP_STAGE_DIR"
   step "signing $APP_NAME inside-out (nested code, then the bundle), team $(identity_team)"
   app_sign_nested "$dist"
-  local -a ent=()
-  [ -z "$APP_ENTITLEMENTS" ] || ent=(--entitlements "$APP_ENTITLEMENTS")
-  codesign --force --options runtime --timestamp ${ent[@]+"${ent[@]}"} --sign "$IDENTITY" "$dist" ||
+  devid_sign "$dist" "$APP_ENTITLEMENTS" ||
     die "macos: codesign could not sign $dist"
   step "reading the signature back off the bundle"
   app_signature_readback "$dist"
@@ -1617,7 +1637,6 @@ cmd_publish() {
 # nothing, unless HEAD, in a clean tree, is the release's commit, as app-sign.
 cmd_bin_sign() {
   local label src staged id ent name names=""
-  local -a with_ent
   require_binaries
   load_identity
   require_identity
@@ -1645,12 +1664,10 @@ cmd_bin_sign() {
     name="$(bin_field "$label" path)"
     id="$(bin_field "$label" identifier)"
     ent="$(bin_entitlements "$label")"
-    with_ent=()
-    [ -z "$ent" ] || with_ent=(--entitlements "$ent")
     step "signing $name as $id, team $(identity_team)"
     # --force replaces the ad hoc signature the linker puts on every arm64
     # binary; a .app is signed whole, as the projects signed theirs.
-    codesign --force --options runtime --timestamp --identifier "$id" ${with_ent[@]+"${with_ent[@]}"} --sign "$IDENTITY" "$staged" ||
+    devid_sign "$staged" "$ent" "$id" ||
       die "macos: codesign could not sign $staged"
     names+=", $name"
   done <<<"$(bin_labels)"
