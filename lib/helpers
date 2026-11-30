@@ -2005,8 +2005,7 @@ cargo_tree_outside_why() {
     printf '%s\n' "$why"
     return 0
   fi
-  while [[ "$t" == *//* ]]; do t="${t//\/\//\/}"; done
-  t="${t%/}"
+  path_tidy t
   cargo_place "$t" pa || rc=$?
   # ONLY 0 GOES ON TO THE WALK (issue 0166): a status read by no branch here
   # walked an empty path to "outside", as the root's 3 did. A 3, a path that is
@@ -2817,7 +2816,7 @@ find_walk() {
     _fw_d="${_fw_marks[_fw_k]}" _fw_kind="${_fw_marks[_fw_k + 1]}"
     # Named once, however many start paths or spellings reached it.
     _fw_dn="$_fw_d"
-    _find_walk_tidy _fw_dn
+    path_tidy _fw_dn
     [ -z "${_fw_said[$_fw_dn]:-}" ] || continue
     if [ -n "$_fw_max" ]; then
       # A HOLE WHEN ANY START PATH IT LIES UNDER WOULD HAVE ENTERED IT: under
@@ -2831,7 +2830,7 @@ find_walk() {
       _fw_in=0
       for _fw_p in "${_fw_paths[@]}"; do
         _fw_pn="$_fw_p"
-        _find_walk_tidy _fw_pn
+        path_tidy _fw_pn
         if [ "$_fw_dn" = "$_fw_pn" ]; then
           _fw_rel=""
         else
@@ -2886,19 +2885,19 @@ _find_walk_find() {
     \( "${_fw_expr[@]}" \) 3>&1 >&"$_fw_fd" 2>&"$_fw_efd"
 }
 
-# _find_walk_tidy <var> -- the path in <var> with every run of / as one and a
-# trailing / dropped, / itself kept: how find_walk reads a depth, and the one
-# place its paths are tidied. It is spelling only, by design: real_path and
-# physical_dir resolve a path through the filesystem, need it to exist and
-# follow its links, which a depth count must not; and link_step keeps a link's
-# text untidied on purpose, since the kernel reads a `..` after the name
-# before it.
-_find_walk_tidy() {
-  local -n _fwt_p="$1"
-  while [[ "$_fwt_p" == *//* ]]; do
-    _fwt_p="${_fwt_p//\/\//\/}"
+# path_tidy <var> -- the path in <var> with every run of / as one and a
+# trailing / dropped, / itself kept: how find_walk reads a depth and
+# cargo_tree_outside_why reads a target, and the one place a path's slashes
+# are tidied. It is spelling only, by design: real_path and physical_dir
+# resolve a path through the filesystem, need it to exist and follow its
+# links, which a depth count must not; and link_step keeps a link's text
+# untidied on purpose, since the kernel reads a `..` after the name before it.
+path_tidy() {
+  local -n _pt_p="$1"
+  while [[ "$_pt_p" == *//* ]]; do
+    _pt_p="${_pt_p//\/\//\/}"
   done
-  [ "$_fwt_p" = / ] || _fwt_p="${_fwt_p%/}"
+  [ "$_pt_p" = / ] || _pt_p="${_pt_p%/}"
 }
 
 # nul_read <array> <command> [<arg>...] -- the NUL-terminated records <command>
