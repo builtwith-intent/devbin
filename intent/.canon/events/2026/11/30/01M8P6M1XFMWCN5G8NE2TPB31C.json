@@ -1,0 +1,15 @@
+{
+  "id": "01M8P6M1XFMWCN5G8NE2TPB31C",
+  "ts": "2026-11-30T12:24:36.015Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Part 2 of the Highlander stack: in ~/Devel/scratch/devbin-dc/hl1130/clone branch p2. Next: lint.sh dry run at the tip (check lint was red at SC2154, now fixed, not rerun), shellcheck of the 13 changed test and .github files, rebase onto main, path list to cc (decision 83), one Desk run with the p3run kit, fold the wip commits into units, bank. Tell vc: C01 drops lib/critic's Intent v2 census fallback (directive 12); C07 changes test shell's targeted run to add tests only when no argument is a path; C10 moves WSL's suite packages to after the clone."
+  }
+}
