@@ -83,7 +83,8 @@ tag_release() {
   want="$(bash -c '. "$1/helpers" && . "$1/release.notes" && . "$1/release.steps" && printf "%s\n" "${_RELEASE_STEP_NAMES[*]}"' _ "$DEVBIN_LIB_DIR")" ||
     fail "the release core's step table could not be read"
   [ -n "$want" ] || fail "the release core's step table is empty"
-  [ "$(awk '$0 ~ /^  [^ ]/ && $2 ~ /^(done|already|skipped|not|FAILED|would|pending|UNREADABLE)$/ { print $1 }' <<<"$output" | tr '\n' ' ')" = "$want " ] ||
+  row_states_read
+  [ "$(table_rows | awk '{ print $1 }' | tr '\n' ' ')" = "$want " ] ||
     fail "the table is not a row a step, in order ($want):
 $output"
 }

@@ -694,22 +694,51 @@ with_dated_note() {
   printf '# Changelog\n\n## [1.0.0] - 2026-01-01\n\n- first\n' >"$1/CHANGELOG.md"
 }
 
-# row_of <step> -- the <step> row of the last `run`'s output, whole, the step by
-# its name: the LAST line that is a row as release_row prints it, two blanks,
-# the name, then one of the states a row can be in. The last, because a cut
-# prints its table when it stops, after every step's own output, and a step's
-# own table can name a row the same way (the attach's `object` row). `release status` and a
-# cut's summary share that table. A line of a step's own output that begins
-# with a step's name is not a row, since a state word must follow it. THE ONE
-# HOME OF THAT PREDICATE: state_of reads its state from this line, so an arm
-# that reads a row's state and its detail reads them from the same line.
-row_of() {
+# table_rows -- each line of the last `run`'s output that is a row as
+# release_row prints it: two blanks, a name, then the first word of one of the
+# states a row can be in. A line of a step's own output that begins with a
+# step's name is not a row, since a state word must follow it. THE ONE HOME OF
+# THAT PREDICATE: row_of and the arms that read the whole table call it.
+#
+# THE STATES ARE THE CORE'S OWN, _RELEASE_ROW_STATES, read once a test (issue
+# I8222ed5). Two copies here listed them by hand, so a new state would have
+# given rows that row_of could not see, and state_of would have said `(no row
+# X)`.
+table_rows() {
+  row_states_read || return 1
   # $output is bats's, set by the caller's `run`; this file never assigns it.
   # shellcheck disable=SC2154
-  awk -v n="$1" '
-    $0 ~ /^  [^ ]/ && $1 == n && $2 ~ /^(done|already|skipped|not|FAILED|would|pending|UNREADABLE)$/ { row = $0 }
-    END { if (row != "") print row }
+  W="$_ROW_STATE_WORDS" awk '
+    BEGIN { n = split(ENVIRON["W"], w, "\n"); for (i = 1; i <= n; i++) state[w[i]] = 1 }
+    $0 ~ /^  [^ ]/ && ($2 in state) { print }
   ' <<<"$output"
+}
+
+# row_states_read -- set _ROW_STATE_WORDS to the first word of each of the
+# core's row states, one a line, unless a call in this shell already did. Call
+# it in the test's own shell before a `$(table_rows)`, or the subshell reads
+# the core again at each call.
+row_states_read() {
+  [ -z "${_ROW_STATE_WORDS:-}" ] || return 0
+  # shellcheck disable=SC2016 # the inner bash expands its own arguments
+  _ROW_STATE_WORDS="$(bash -c '. "$1/helpers" && . "$1/release.notes" && . "$1/release.steps" &&
+    for s in "${_RELEASE_ROW_STATES[@]}"; do printf "%s\n" "${s%% *}"; done' _ "$DEVBIN_LIB_DIR")" ||
+    fail "the release core's row states could not be read"
+  [ -n "$_ROW_STATE_WORDS" ] || fail "the release core's row states are empty"
+}
+
+# row_of <step> -- the <step> row of the last `run`'s output, whole, the step by
+# its name: the LAST of table_rows whose name is <step>. The last, because a
+# cut prints its table when it stops, after every step's own output, and a
+# step's own table can name a row the same way (the attach's `object` row).
+# `release status` and a cut's summary share that table. state_of reads its
+# state from this line, so an arm that reads a row's state and its detail
+# reads them from the same line.
+row_of() {
+  local rows
+  row_states_read || return 1
+  rows="$(table_rows)" || return 1
+  awk -v n="$1" '$1 == n { row = $0 } END { if (row != "") print row }' <<<"$rows"
 }
 
 # state_of <step> -- the state column of the <step> row (row_of), `(no row

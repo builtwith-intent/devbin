@@ -163,3 +163,8 @@ $hits"
 @test "Iad38f9d: the tests read /bin/bash's major version against devbin's floor in require_old_bin_bash alone" {
   assert_one_home tests/lib/test_helper.bash:require_old_bin_bash "printf \"?%s\"? \"\\\$\\{BASH_VERSINFO\\[0\\]\\}\"'" tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I8222ed5: the tests read the states a release row can be in from the core, in row_states_read alone" {
+  assert_one_home tests/lib/release_fixtures.bash:row_states_read 'done\|already\|skipped|_RELEASE_ROW_STATES\[@\]' tests/lib tests/unit
+}
