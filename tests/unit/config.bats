@@ -533,6 +533,75 @@ YAML
   assert_output "config: the macos: schema has no key: bump"
 }
 
+# reference_keys <block> -- four fields split by the unit separator (octal
+# 037) for each key that the reference config's <block>: block shows: its path
+# under <block>:, its value without quotes, 1 when the line is live and 0 when
+# it is in a comment, and the comment after the value. A tab would not do:
+# read joins the tabs around an empty value, as IFS white space, and moves the
+# fields. A key in a comment nests where uncommenting it would put it, the `# `
+# dropped, as reference_values in releasecore.bats reads the release: block; a
+# line at the left margin is prose between blocks. The lines under
+# macos.binaries are passed over: the keys of that map are the project's
+# labels, not rows of a table.
+reference_keys() {
+  LC_ALL=C awk -v b="$1" '
+    index($0, b ":") == 1 { f = 1; next }
+    f && /^[a-z]/ { exit }
+    f && /^  / {
+      line = $0
+      live = 1
+      if (match(line, /^ *# /)) { line = substr(line, 1, RLENGTH - 2) substr(line, RLENGTH + 1); live = 0 }
+      if (line !~ /^ +[a-z_]+:/) next
+      match(line, /^ +/)
+      ind = RLENGTH
+      k = line; sub(/^ +/, "", k); sub(/:.*$/, "", k)
+      v = line; sub(/^ +[a-z_]+:[ \t]*/, "", v)
+      c = ""
+      if (match(v, /(^|[ \t])#/)) { c = substr(v, RSTART + RLENGTH); v = substr(v, 1, RSTART - 1) }
+      sub(/[ \t]+$/, "", v); gsub(/"/, "", v)
+      if (ind == 2) { parent = k; path = k } else if (ind == 4) path = parent "." k; else next
+      if (parent == "binaries") next
+      print path "\037" v "\037" live "\037" c
+    }
+  ' "$DEVBIN_LIB_DIR/config.reference.yaml"
+}
+
+@test "I3986c9b: the reference's macos: and formula: blocks show only keys of their tables, a live value at its key's default, and every default" {
+  # THE KEYS AND DEFAULTS COME FROM THE TABLES, as the release block's do in
+  # releasecore.bats. A key that a block shows is a row of its table, or the
+  # map that holds dotted rows, as pack holds pack.name. A live value is the
+  # key's default, as each block's header says. A row with a default shows it:
+  # as the live value, as the value of a commented line, or as `undeclared:
+  # <default>` in the comment of its line. The count the defaults are held to
+  # comes from the table's text in lib/config, read apart from the loop.
+  local table rows keys path v live row want n key def
+  for table in macos formula; do
+    rows="_DEVBIN_${table^^}_SCHEMA"
+    rows="${!rows}"
+    keys="$(reference_keys "$table")"
+    [ -n "$keys" ] || fail "reference_keys reads no key in the reference's $table: block"
+    while IFS=$'\037' read -r path v live _; do
+      if row="$(_cfg_table_row "$table" "$path")"; then
+        [ "$live" = 0 ] || [ "$v" = "${row#*$'\t'}" ] ||
+          fail "$table.$path: the reference shows $v, the table defaults to ${row#*$'\t'}"
+      else
+        LC_ALL=C awk -v p="$path." 'index($2, p) == 1 { f = 1 } END { exit !f }' <<<"$rows" ||
+          fail "the reference shows $table.$path, and the $table table has no row for it"
+      fi
+    done <<<"$keys"
+    want="$(LC_ALL=C awk -v t="_DEVBIN_${table^^}_SCHEMA=\"" 'index($0, t) == 1 { f = 1; next } f && /^"/ { f = 0 } f && NF >= 3 { c++ } END { print c + 0 }' "$DEVBIN_LIB_DIR/config")"
+    [ "$want" -ge 1 ] || fail "the $table table's text shows no default"
+    n=0
+    while read -r _ key def; do
+      [ -n "$def" ] || continue
+      LC_ALL=C awk -v FS='\037' -v k="$key" -v d="$def" '$1 == k && ($2 == d || index($4, "undeclared: " d)) { f = 1 } END { exit !f }' <<<"$keys" ||
+        fail "the reference's $table: block does not show the default of $table.$key, $def"
+      n=$((n + 1))
+    done <<<"$rows"
+    [ "$n" -eq "$want" ] || fail "compared $n defaults of the $table table; its text holds $want"
+  done
+}
+
 @test "validation rejects an unknown key" {
   parse <<'YAML'
 project:

@@ -92,3 +92,40 @@ ${out:-nothing}" ;;
 @test "Ifa79c59: a schema key read in the wrong shape, or one the schema lacks, is refused in _cfg_table_default alone" {
   assert_one_home lib/config:_cfg_table_default 'schema has no '
 }
+
+# bats test_tags=treescan
+@test "I3986c9b: no code line restates a default of the macos or formula table, so each default is stated in its row alone" {
+  # The defaults are read from the tables' text in lib/config. A restatement
+  # is a default after the word `default ` or `default, `, the forms the
+  # messages took, with no word character before the word or after the
+  # default, so a name that ends in `default` is not the word, on a code line
+  # under the search roots; the help pages (.md) and the reference (.yaml) are
+  # docs, which restate defaults. The default is matched as text, never as a
+  # pattern.
+  local defs d out rc hits=""
+  defs="$(LC_ALL=C awk '/^_DEVBIN_(MACOS|FORMULA)_SCHEMA="/ { f = 1; next } f && /^"/ { f = 0 } f && NF >= 3 { $1 = ""; $2 = ""; sub(/^ +/, ""); print }' "$DEVBIN_HOME/lib/config")"
+  [ -n "$defs" ] || fail "lib/config's macos and formula tables show no default"
+  while IFS= read -r d; do
+    rc=0
+    out="$(cd "$DEVBIN_HOME" && LC_ALL=C grep -r -a -H -n -F --exclude='*.md' --exclude='*.yaml' -- "$d" lib bin/devbin bin/.devbin/cmd)" || rc=$?
+    [ "$rc" -le 1 ] || fail "the scan could not read the tree (grep status $rc)"
+    out="$(D="$d" LC_ALL=C awk '
+      BEGIN { split("default |default, ", form, "|") }
+      { l = $0; sub(/^[^:]+:[0-9]+:/, "", l) }
+      l ~ /^[[:space:]]*#/ { next }
+      {
+        for (j = 1; j in form; j++) {
+          s = l
+          w = form[j] ENVIRON["D"]
+          while ((i = index(s, w)) > 0) {
+            if ((i == 1 || substr(s, i - 1, 1) !~ /[A-Za-z0-9_]/) && substr(s, i + length(w), 1) !~ /[A-Za-z0-9_]/) { print; next }
+            s = substr(s, i + 1)
+          }
+        }
+      }' <<<"$out")"
+    hits="$hits${out:+$out
+}"
+  done <<<"$defs"
+  [ -z "$hits" ] || fail "a default of the macos or formula table is restated outside its row:
+$hits"
+}

@@ -393,7 +393,7 @@ _cfg_is_index() {
 
 # _cfg_path_known <path> -- true when the dotted path is a legal schema path.
 _cfg_path_known() {
-  local path="$1" n frow
+  local path="$1" n
   local -a p
   IFS='.' read -ra p <<<"$path"
   n="${#p[@]}"
@@ -495,32 +495,28 @@ _cfg_path_known() {
       # ST0007's release: block. Its keys, shapes and defaults are ONE table,
       # _DEVBIN_RELEASE_SCHEMA below, and this branch reads it rather than
       # listing the keys a second time.
-      [ "$n" -ge 2 ] && _cfg_release_known "${path#release.}" && return 0
+      [ "$n" -ge 2 ] && _cfg_table_known release "${path#release.}" && return 0
       return 1
       ;;
     macos)
       # Issue 0226's macos: block, the built-in macos's settings. Its keys and
-      # defaults are ONE table, _DEVBIN_MACOS_SCHEMA below, which this branch
-      # reads rather than listing the keys a second time. Beside it, issue
-      # 0323's binaries: one map a label, `binaries.<label>.<field>`, its fields
-      # the one list _DEVBIN_MACOS_BINARY_FIELDS holds.
-      [ "$n" -eq 2 ] && _cfg_table_row macos "${p[1]}" >/dev/null && return 0
+      # defaults are ONE table, _DEVBIN_MACOS_SCHEMA below, issue 0329's pack:
+      # keys among them, which this branch reads rather than listing the keys a
+      # second time. Beside it, issue 0323's binaries: one map a label,
+      # `binaries.<label>.<field>`, its fields the one list
+      # _DEVBIN_MACOS_BINARY_FIELDS holds.
+      [ "$n" -ge 2 ] && _cfg_table_known macos "${path#macos.}" && return 0
       [ "$n" -eq 4 ] && [ "${p[1]}" = binaries ] && _cfg_macos_binary_field "${p[3]}" && return 0
-      [ "$n" -eq 4 ] && [ "${p[1]}.${p[2]}" = pack.files ] && _cfg_is_index "${p[3]}" && return 0
-      # Issue 0329's archive name and its one top-level directory.
-      [ "$n" -eq 3 ] && [ "${p[1]}" = pack ] && case "${p[2]}" in name | root) return 0 ;; esac
       return 1
       ;;
     formula)
       # Issue 0227's formula: block, the built-in formula's settings, ONE
       # table, _DEVBIN_FORMULA_SCHEMA below: a scalar at formula.<key>, a list
       # item at formula.<key>.<N>. A path of one segment, a scalar `formula:`,
-      # names no key, and is refused before p[1] is read: under set -u, that
-      # read was bash's own error beside the refusal (issue I222cdcb).
-      [ "$n" -ge 2 ] || return 1
-      frow="$(_cfg_table_row formula "${p[1]}")" || return 1
-      [ "$n" -eq 2 ] && [ "${frow%%$'\t'*}" = scalar ] && return 0
-      [ "$n" -eq 3 ] && [ "${frow%%$'\t'*}" = list ] && _cfg_is_index "${p[2]}" && return 0
+      # names no key, and is refused before the table is read: under set -u, a
+      # read of p[1] there was bash's own error beside the refusal (issue
+      # I222cdcb).
+      [ "$n" -ge 2 ] && _cfg_table_known formula "${path#formula.}" && return 0
       return 1
       ;;
     worktrees)
@@ -715,17 +711,19 @@ _cfg_table_default() {
   printf '%s\n' "${row#*$'\t'}"
 }
 
-# _cfg_release_known <sub> -- true when `release.<sub>` is a legal path: a
-# scalar key exactly, or a list key followed by an index.
-_cfg_release_known() {
-  local sub="$1" row
-  if row="$(_cfg_table_row release "$sub")"; then
+# _cfg_table_known <table> <sub> -- true when `<table>.<sub>` is a legal path
+# in the schema table that <table> names (_cfg_table_row): a scalar key
+# exactly, or a list key followed by an index. The one path check of the
+# release, macos and formula blocks.
+_cfg_table_known() {
+  local table="$1" sub="$2" row
+  if row="$(_cfg_table_row "$table" "$sub")"; then
     [ "${row%%$'\t'*}" = scalar ]
     return
   fi
   case "$sub" in *.*) ;; *) return 1 ;; esac
   _cfg_is_index "${sub##*.}" || return 1
-  row="$(_cfg_table_row release "${sub%.*}")" || return 1
+  row="$(_cfg_table_row "$table" "${sub%.*}")" || return 1
   [ "${row%%$'\t'*}" = list ]
 }
 
@@ -875,8 +873,11 @@ cfg_release_verbs() {
 # --- the macos: block (issue 0226) ------------------------------------------
 #
 # THE ONE STATEMENT OF THE MACOS KEYS, the built-in macos's settings: shape
-# (every one a scalar), the key under `macos.`, and its default. The schema
-# branch above and cfg_macos_get both read it. A key with no default here has
+# (a scalar, or a list whose items are at <key>.<N>), the key under `macos.`,
+# and its default. The schema branch above and cfg_macos_get both read it, and
+# every default a reader takes comes from it. The binaries: map is the one
+# block of keys outside it, since its labels are the project's
+# (_DEVBIN_MACOS_BINARY_FIELDS below). A key with no default here has
 # no sound one: the app and its bundle id are the project's, and the built-in
 # refuses to sign without them. The asset's default, the app's own name with
 # `.zip`, and version_from's (project.version_from) are derived by
@@ -899,6 +900,12 @@ cfg_release_verbs() {
 #   kind_value    the value kind_stamp must carry; read only with kind_stamp
 #   build_root    where publish's last Launch Services drop looks
 #   bin_dir       where the build leaves macos.binaries, from the root (issue 0323)
+#   pack.name     the name bin-publish packs the binaries' archive under, a
+#                 template (issue 0329); its default is the name archives
+#                 were packed under before it could be declared
+#   pack.root     the archive's one top-level directory, a template; none: its
+#                 entries at its root
+#   pack.files    what bin-publish packs beside the binaries, from the root
 _DEVBIN_MACOS_SCHEMA="
 scalar app
 scalar build
@@ -913,6 +920,9 @@ scalar kind_stamp
 scalar kind_value   release
 scalar build_root
 scalar bin_dir      target/release
+scalar pack.name    {project}-{version}-{triple}.tar.gz
+scalar pack.root
+list   pack.files
 "
 
 # cfg_macos_get <key> -- the declared value of a macos key, or its default.
@@ -1000,10 +1010,12 @@ cfg_macos_binary() {
 # cfg_macos_pack_files -- macos.pack.files, what bin-publish packs beside the
 # binaries, a file at the archive's root and a directory's tracked files at
 # their paths (issue 0329), each from the project root, one a line in the order
-# declared; nothing when none is. IFS is pinned, as cfg_release_list
-# pins it, so a caller's IFS cannot join the indices into one.
+# declared; nothing when none is. A list of the macos table
+# (_cfg_table_default). IFS is pinned, as cfg_release_list pins it, so a
+# caller's IFS cannot join the indices into one.
 cfg_macos_pack_files() {
   local i IFS=$' \t\n'
+  _cfg_table_default macos pack.files list >/dev/null || return 1
   for i in $(cfg_list macos.pack.files); do
     cfg_get "macos.pack.files.$i"
   done
@@ -1011,15 +1023,15 @@ cfg_macos_pack_files() {
 
 # cfg_macos_pack_name -- macos.pack.name, the name bin-publish packs the
 # binaries' archive under, as a template whose {project}, {version} and
-# {triple} release_bin_fill fills (issue 0329); where it is not declared,
-# {project}-{version}-{triple}.tar.gz, the name archives were packed under
-# before it could be. THE ONE DEFAULT of the name.
-cfg_macos_pack_name() { cfg_get macos.pack.name '{project}-{version}-{triple}.tar.gz'; }
+# {triple} release_bin_fill fills (issue 0329); where it is not declared, its
+# default in the macos table, the name archives were packed under before it
+# could be declared.
+cfg_macos_pack_name() { cfg_macos_get pack.name; }
 
 # cfg_macos_pack_root -- macos.pack.root, the archive's one top-level directory,
 # a template filled as the name is, or nothing where it is not declared, and
 # the archive's entries are then at its root.
-cfg_macos_pack_root() { cfg_get macos.pack.root ""; }
+cfg_macos_pack_root() { cfg_macos_get pack.root; }
 
 # cfg_macos_app_asset -- the name the app's zip is attached to the release
 # under: macos.asset, or the app's own name with .zip where it is not
@@ -1865,7 +1877,7 @@ _cfg_path_boolean() {
 # told why, not left to look it up.
 _cfg_retired_why() {
   case "$1" in
-    macos.keychain) printf ' -- retired: every notarisation submits under one notarytool keychain profile, macos.notary_profile (default devbin), stored once with bin/devbin macos store-creds; leave it out' ;;
+    macos.keychain) printf ' -- retired: every notarisation submits under one notarytool keychain profile, macos.notary_profile (default %s), stored once with bin/devbin macos store-creds; leave it out' "$(_cfg_table_default macos notary_profile scalar)" ;;
     release.ci.tag) printf ' -- retired: a cut reads CI before the tag, on its candidate ref, so no query is asked about the tag; leave it out' ;;
     release.ci.base) printf ' -- retired: a cut reads CI on its release commit, through its candidate, before the tag, never on the commit it is cut from; leave it out' ;;
     formula.manifest) printf " -- retired: the manifest is the tool's own, install.manifest, read by install and the formula alike; declare it there, or leave it out for .<name>-install" ;;
@@ -2156,7 +2168,7 @@ EOF
     rc=1
   fi
   if cfg_has macos.kind_value && [ -z "$(cfg_get macos.kind_value)" ]; then
-    printf 'config: %s: macos.kind_value is empty, so a bundle with no kind stamp would pass -- leave the key out to take its default, release\n' "$_DEVBIN_CFG_FILE" >&2
+    printf 'config: %s: macos.kind_value is empty, so a bundle with no kind stamp would pass -- leave the key out to take its default, %s\n' "$_DEVBIN_CFG_FILE" "$(_cfg_table_default macos kind_value scalar)" >&2
     rc=1
   fi
   return "$rc"
