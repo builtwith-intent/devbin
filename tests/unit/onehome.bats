@@ -377,3 +377,8 @@ $out"
   # after it. refs/devbin/legs/ is a ref on the host, which the [^n] leaves out.
   assert_one_home lib/release.legs:release_leg_dir '[^n]/legs/(%s|[$])'
 }
+
+# bats test_tags=treescan
+@test "I5aaec85: a run record's time is spelled in runlog_clock alone, the leg host's lines included" {
+  assert_one_home lib/runlog:runlog_clock '%Y-%m-%dT%H:%M:%SZ'
+}

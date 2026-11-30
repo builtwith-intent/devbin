@@ -167,7 +167,9 @@ RELEASE_LEG_SSH_OPTS=(-o BatchMode=yes -o "ConnectTimeout=$RELEASE_LEG_CONNECT_T
   -o "ServerAliveInterval=$RELEASE_LEG_ALIVE_INTERVAL" -o "ServerAliveCountMax=$RELEASE_LEG_ALIVE_COUNT")
 
 # The functions every remote half may call, sent over beside it by
-# release_leg_remote, so a rule is stated once, here: gate_cache_bound, which
+# release_leg_remote, so a rule is stated once, here: runlog_clock, lib/runlog's
+# one spelling of a record's time, which the lock's holder and the leg log's
+# lines are stamped with (issue I5aaec85); gate_cache_bound, which
 # gates_cache_dir (lib/cmd/release) applies to this machine's cache and
 # _release_leg_remote_start to a host's; _release_leg_run_state, the one test
 # of whether a run is going, which the start's bound, its sweep of ended runs
@@ -175,7 +177,7 @@ RELEASE_LEG_SSH_OPTS=(-o BatchMode=yes -o "ConnectTimeout=$RELEASE_LEG_CONNECT_T
 # is given before it goes back; _release_leg_lock_held_by, the one test of
 # whose the host's lock is; and _release_leg_lock_write, the one writer of its
 # holder file.
-RELEASE_LEG_REMOTE_SHARED=(gate_cache_bound _release_leg_run_state _release_leg_gone_note _release_leg_lock_held_by _release_leg_lock_write)
+RELEASE_LEG_REMOTE_SHARED=(runlog_clock gate_cache_bound _release_leg_run_state _release_leg_gone_note _release_leg_lock_held_by _release_leg_lock_write)
 
 # release_leg_dir <root> <host> -- where <host>'s pairs come back to: one
 # directory per host under the release's run logs, so every pair in it names
@@ -296,7 +298,7 @@ _release_leg_lock_held_by() {
 # open and its write finds no token, cannot test the holder, and refuses, so a
 # lock is never broken on a half-written record.
 _release_leg_lock_write() {
-  printf '%s\ntaken=%s\n' "$RELEASE_LEG_DATA" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >"$1/holder"
+  printf '%s\ntaken=%s\n' "$RELEASE_LEG_DATA" "$(runlog_clock)" >"$1/holder"
 }
 
 # _release_leg_remote_lock_break <project> <its token> <token> -- the host's
@@ -473,7 +475,7 @@ _release_leg_gone_note() {
     "--- no exit status, and its runner is gone"*) return 0 ;;
   esac
   printf '\n--- no exit status, and its runner is gone: read at %s by this host'"'"'s clock ---\n' \
-    "$(date -u +%Y-%m-%dT%H:%M:%SZ)" >>"$log" 2>/dev/null || :
+    "$(runlog_clock)" >>"$log" 2>/dev/null || :
 }
 
 # _release_leg_remote_start <project> <sha> <token> <keep> [<bound>] -- a worktree of
@@ -571,7 +573,7 @@ _release_leg_remote_start() {
   elif ! cd "$wt"; then
     why="the worktree $wt could not be entered"
   elif ! {
-    printf 'leg: %s at %s, started %s\n' "$project" "$sha" "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+    printf 'leg: %s at %s, started %s\n' "$project" "$sha" "$(runlog_clock)"
     printf 'PATH: %s\n' "$PATH"
     printf 'TMPDIR: %s\n' "$tmp"
     printf 'DEVBIN_GATE_CACHE: %s\n' "$gcache"
@@ -1464,7 +1466,7 @@ release_leg_read() {
   fi
   rc=0
   scp -p -q "${RELEASE_LEG_SSH_OPTS[@]}" \
-    "$host:work/$project-leg-${sha:0:12}/tmp/release/*.$psuffix.*" "$scratch/pair/" 2>"$scratch/err" || rc=$?
+    "$host:work/$project-leg-${sha:0:12}/$(gate_out_dir release)/*.$psuffix.*" "$scratch/pair/" 2>"$scratch/err" || rc=$?
   if [ "$rc" -ne 0 ]; then
     _release_leg_failed "$host" "$scratch/err" "scp, copying the seal at ${sha:0:12} back,"
     rm -rf "$scratch"
