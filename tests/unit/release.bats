@@ -1660,10 +1660,10 @@ STUB
   assert_output_contains "printed 'released'"
   run notes_paths "$PROJ" 1.0.0
   assert_failure
-  assert_output_contains "absolute path: /etc/passwd"
+  assert_output_contains "printed /etc/passwd, which is absolute -- name a path relative to the project root"
   run notes_views "$PROJ"
   assert_failure
-  assert_output_contains "leaves the project root: docs/../../outside.md"
+  assert_output_contains "printed docs/../../outside.md, which has an empty, . or .. segment"
   run notes_views_check "$PROJ"
   assert_failure
   assert_output_contains "printed 'fresh docs/NOTES.md'"
@@ -1689,7 +1689,7 @@ STUB
   notes_select command bin/worse demo
   run notes_date "$PROJ" 1.0.0 2026-09-17
   assert_failure
-  assert_output_contains "notes.run date printed an absolute path: /etc/hosts"
+  assert_output_contains "notes.run date printed /etc/hosts, which is absolute -- name a path relative to the project root"
   run notes_views "$PROJ"
   assert_failure
   assert_output_contains "notes.run views printed a path with surrounding space: ' docs/NOTES.md'"
@@ -1710,6 +1710,20 @@ STUB
   run notes_state "$PROJ" 1.0.0
   assert_failure
   assert_output_contains "printed 'dated someday'"
+}
+
+@test "I3886dc4: each path notes.run prints is held to relative_path_problem: a . segment, an empty one and the repository's .git are refused" {
+  local p why
+  for p in ./CHANGELOG.md docs//NOTES.md .git/config; do
+    why="$(relative_path_problem "$p" "the project root")" || fail "relative_path_problem takes $p"
+    # shellcheck disable=SC2016 # the stub's own $1, expanded when it runs
+    printf '#!/usr/bin/env bash\ncase "$1" in views) printf '"'"'%%s\\n'"'"' '"'"'%s'"'"' ;; esac\n' "$p" >"$PROJ/bin/odd"
+    chmod +x "$PROJ/bin/odd"
+    notes_select command bin/odd demo
+    run notes_views "$PROJ"
+    assert_failure
+    assert_output_contains "notes.run views printed $p, which $why"
+  done
 }
 
 # AT-2.3

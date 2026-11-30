@@ -73,6 +73,15 @@ ${out:-nothing}" ;;
 }
 
 # bats test_tags=treescan
+@test "I3886dc4: a path below a root is checked in relative_path_problem alone, so notes.run and ci-state --fires write no rule of their own" {
+  # The empty-segment arm of the rule, as a case pattern beside its others.
+  assert_one_home lib/helpers:relative_path_problem '[|] \*//\*'
+  # The notes check kept no case of its own for a .. segment.
+  ! grep -nE '\*/\.\./\*' "$DEVBIN_HOME/lib/release.notes" "$DEVBIN_HOME/lib/cmd/ci-state" ||
+    fail "a .. segment is refused outside relative_path_problem (above)"
+}
+
+# bats test_tags=treescan
 @test "I636dc0f: the sentence for a command line with no words is spelled in lib/helpers alone" {
   assert_one_home lib/helpers 'holds no words, so there is no command to run'
 }

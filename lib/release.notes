@@ -52,8 +52,9 @@
 if ! declare -F warn >/dev/null || ! declare -F is_semver >/dev/null ||
   ! declare -F run_words >/dev/null || ! declare -F has_words >/dev/null ||
   ! declare -F warn_no_words >/dev/null || ! declare -F md_table >/dev/null ||
-  ! declare -F notes_kind_why >/dev/null || ! declare -F notes_run_why >/dev/null; then
-  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words, warn_no_words, md_table, notes_kind_why and notes_run_why there\n' >&2
+  ! declare -F notes_kind_why >/dev/null || ! declare -F notes_run_why >/dev/null ||
+  ! declare -F relative_path_problem >/dev/null; then
+  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words, warn_no_words, md_table, notes_kind_why, notes_run_why and relative_path_problem there\n' >&2
   return 1
 fi
 _DEVBIN_RELEASE_NOTES_LOADED=1
@@ -1032,24 +1033,17 @@ _notes_command_out() {
   printf '%s' "${out%x}"
 }
 
-# _notes_command_paths_ok <verb> <text> -- every non-empty line a path relative
-# to the root: not absolute, no `..` segment, no surrounding space.
+# _notes_command_paths_ok <verb> <text> -- every non-empty line a path below
+# the root, by relative_path_problem's rule (issue I3886dc4), with no
+# surrounding space.
 _notes_command_paths_ok() {
-  local verb="$1" p
+  local verb="$1" p why
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    case "$p" in
-      /*)
-        warn "release notes: notes.run $verb printed an absolute path: $p -- paths are relative to the project root"
-        return 1
-        ;;
-    esac
-    case "/$p/" in
-      */../*)
-        warn "release notes: notes.run $verb printed a path that leaves the project root: $p"
-        return 1
-        ;;
-    esac
+    if why="$(relative_path_problem "$p" "the project root")"; then
+      warn "release notes: notes.run $verb printed $p, which $why"
+      return 1
+    fi
     if [[ "$p" =~ ^[[:space:]] || "$p" =~ [[:space:]]$ ]]; then
       warn "release notes: notes.run $verb printed a path with surrounding space: '$p'"
       return 1

@@ -1007,22 +1007,21 @@ cistate_scratch() {
 # query's runs come from is not known here, and `-`, the opt-out, reads no CI
 # (ST0011 WP-02c).
 cistate_fires_main() {
-  local p q rc=0
+  local p q why rc=0
   if [ "$#" -lt 2 ]; then
     usage >&2
     exit 1
   fi
   for p in "${@:3}"; do
-    # git's own name for a file: relative to the root, no empty, . or .. part,
-    # no leading or trailing slash, one line. GitHub reads the push's changed
-    # files by those names, so another spelling would match its filters apart.
-    case "/$p/" in
-      // | *//* | */./* | */../* | *$'\n'*)
-        printf "%s: ci-state: '%s' is not a file's path as git names it, relative to the root with no empty, . or .. part, which --fires reads against the push's path filters\n" "$DEVBIN_NAME" "$p" >&2
-        usage >&2
-        exit 1
-        ;;
-    esac
+    # git's own name for a file, by relative_path_problem's rule (issue
+    # I3886dc4): relative to the root, no empty, . or .. part, no leading or
+    # trailing slash, one line. GitHub reads the push's changed files by those
+    # names, so another spelling would match its filters apart.
+    if why="$(relative_path_problem "$p" "the repository's root")"; then
+      printf "%s: ci-state: '%s' is not a file's path as git names it, which --fires reads against the push's path filters: it %s\n" "$DEVBIN_NAME" "$p" "$why" >&2
+      usage >&2
+      exit 1
+    fi
   done
   if ! is_commit_sha "$2" full; then
     printf "%s: ci-state: '%s' is not a full commit sha, and --fires reads the workflow as committed there\n" "$DEVBIN_NAME" "$2" >&2

@@ -873,6 +873,19 @@ fires_line() {
   done
 }
 
+@test "I3886dc4: --fires holds each path to relative_path_problem, so a path on two lines and one in the repository's .git are refused with its reason" {
+  local p why
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  sha="$(git -C "$PROJ" rev-parse HEAD)"
+  for p in $'VERSION\nREADME.md' .git/config; do
+    why="$(relative_path_problem "$p" "the repository's root")" || fail "relative_path_problem takes $p"
+    fires candidate/v1.2.3 "$sha" "$p"
+    assert_exit_code 1
+    assert_output_contains "is not a file's path as git names it, which --fires reads against the push's path filters: it $why"
+  done
+}
+
 # ask_runs <sha> <ref> -- `ci-state --runs`, as the cut runs it, from PROJ, with
 # the stub gh first on PATH and <ref> in DEVBIN_RELEASE_TAG, its words on stderr
 # read with its output.

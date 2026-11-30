@@ -4123,11 +4123,17 @@ cache_path_problem() { relative_path_problem "$1" "the project root"; }
 # relative_path_problem <path> <root> -- why <path> cannot be a path below the
 # directory <root> names, in cache_path_problem's terms, or nothing, at status
 # 1, when it can (issue 0326: a tool's file in the dev tree is below the
-# project root, and its place in opt and brew below the tool's tree root).
+# project root, and its place in opt and brew below the tool's tree root). A
+# path is one line, as git names it. THE ONE RULE FOR A PATH BELOW A ROOT
+# (issue I3886dc4): notes.run's paths and ci-state --fires's paths ask it too.
 relative_path_problem() {
   case "${1,,}" in
     '')
       printf 'is empty -- name a path relative to %s' "$2"
+      return 0
+      ;;
+    *$'\n'*)
+      printf 'holds a newline -- name a path on one line, relative to %s' "$2"
       return 0
       ;;
     /*)
