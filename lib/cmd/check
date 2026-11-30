@@ -10,6 +10,8 @@ set -euo pipefail
 
 # shellcheck source=lib/gatecmd
 . "${DEVBIN_LIB:?run me through bin/devbin}/gatecmd"
+# shellcheck source=lib/critic
+. "$DEVBIN_LIB/critic"
 
 # builtin_check_critic -- run the Intent critic for every declared language that
 # actually has a headless critic.
@@ -151,8 +153,14 @@ $lang
     fi
   fi
 
+  # ARMED BEFORE PASSED, for each language (lib/critic, issue I5a59d09): a
+  # language whose rules armed nothing has abstained, and fails the gate.
   for lang in $langs; do
     printf '    %s\n' "$lang"
+    if ! critic_require_armed "$lang" "$@"; then
+      rc=1
+      continue
+    fi
     intent critic "$lang" "$@" || rc=1
   done
   return "$rc"

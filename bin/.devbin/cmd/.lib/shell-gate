@@ -30,6 +30,8 @@ set -euo pipefail
 
 # shellcheck source=lib/helpers
 . "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
+# shellcheck source=lib/critic
+. "$DEVBIN_LIB/critic"
 
 cd "$PROJECT_ROOT"
 
@@ -268,71 +270,9 @@ gate_critic() {
     warn "critic examined NO files -- that is a broken corpus, not a clean tree"
     return 1
   }
-  # THE GATE ASKS WHETHER IT WAS ARMED BEFORE IT ASKS WHETHER IT PASSED.
-  #
-  # The move to Intent 3 once took this tree from `2 of 6 rule(s) ASKED; 2
-  # armed in total` to `0 of 0; 0 armed`, and the verdict line did not change by
-  # one character: both printed `ok: no shell findings ... across 28 file(s)`
-  # and both exited 0. Two commits landed through it. A run that armed nothing
-  # has not passed, it has ABSTAINED, and the two must not share an exit code.
-  #
-  # The count is read from `--format json`, never from the census line in the
-  # text output. Parsing display text is what `.git/hooks/pre-commit.intent`
-  # does to recover INTENT_HOME, and that file carries its own comment about
-  # what a renderer change would cost it; one of those in this repository is
-  # one more than it needs. `armed` is a documented field of a machine format.
-  #
-  # jq is already this framework's dependency (lib/cmd/check:89), so requiring
-  # it here adds nothing a devbin install did not already need.
-  require_tool jq "brew install jq, or apt-get install jq"
-  local census census_err armed census_rc=0 said
-  census_err="$(mktemp)"
-  census="$(intent critic shell "${fargs[@]}" --format json 2>"$census_err")" || census_rc=$?
-  armed="$(printf '%s' "$census" | jq -r 'if type == "object" then (.armed // empty) else empty end' 2>/dev/null || true)"
-
-  # EACH RUNNER HAS ITS OWN JSON CONTRACT, AND ONLY V3'S CARRIES THE COUNT.
-  #
-  #   v3.0.0   {"armed": 2, "asked": 2, "census": [...], "findings": [...]}
-  #   v2.19.0  []                    <- findings only; the census goes to STDERR
-  #
-  # So under v2 there is no machine-readable denominator, and the choice is to
-  # parse its stderr census or to refuse a runner that demonstrably works (v2
-  # arms 2 of 6 here). Refusing a healthy gate is its own outage, so the census
-  # is read -- and the reason that is acceptable HERE and not in the INTENT_HOME
-  # case is the whole argument: **v2 is frozen at 2.19.0 and its renderer can
-  # never change again.** Parsing display text is a bet on a format holding
-  # still; this is the one case where that is not a bet. When the v2 path is
-  # retired, this branch goes with it and nothing else has to move.
-  if [ -z "$armed" ]; then
-    armed="$(sed -n 's/.*; \([0-9][0-9]*\) armed in total.*/\1/p' "$census_err")"
-    armed="${armed%%$'\n'*}"
-  fi
-  said="$(grep -m1 . "$census_err" || true)"
-  rm -f "$census_err"
-
-  # THE ABSENCES ARE KEPT APART, because they have different remedies and
-  # collapsing them is how a diagnosis comes to name the wrong cause.
-  if [ -z "$armed" ] && [ "$census_rc" -ne 0 ]; then
-    # The runner REFUSED the call rather than answering in an unknown shape.
-    # Until 0075 this reached the reader as the sentence below, which sent them
-    # after the toolchain while the runner's own stderr named the argument it
-    # would not take.
-    die "critic: the runner refused this gate's call (exited $census_rc), so no \`armed\` count was produced. It said: ${said:-(nothing on stderr)}"
-  fi
-  if [ -z "$armed" ]; then
-    # The runner answered in no shape this gate understands -- neither v3's
-    # `armed` field nor v2's census line. That is a broken or unknown toolchain,
-    # NOT a clean corpus and NOT an empty library, and it must not be reported
-    # as either.
-    local ver vrc=0
-    ver="$(intent --version 2>&1)" || vrc=$?
-    die "critic: no \`armed\` count from this runner -- neither v3's JSON \`armed\` field nor v2's census line was readable, so this gate cannot tell an armed run from a disarmed one. It is refusing rather than guessing. \`intent --version\` exits $vrc and says: ${ver%%$'\n'*}"
-  fi
-  if [ "$armed" -eq 0 ]; then
-    warn "critic: 0 rules armed -- the rule library answered EMPTY, so this run examined $n file(s) against nothing"
-    printf 'critic: a gate that armed no rules has not passed, it has abstained; refusing rather than sealing ok over an empty denominator\n' >&2
-    return 1
-  fi
+  # ARMED BEFORE PASSED: the census in lib/critic, which every critic gate asks
+  # (issue I5a59d09).
+  critic_require_armed shell "${fargs[@]}" || return 1
 
   intent critic shell "${fargs[@]}" || rc=$?
   # Exit 1 is findings, 2 is a critic error. Neither is swallowed

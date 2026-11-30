@@ -3930,3 +3930,33 @@ YAML
   assert_exit_code 4
   assert_output_contains "not your current project"
 }
+
+@test "I5a59d09: check critic refuses a language whose rules armed nothing, as devbin's own critic gate does, and runs one that armed rules" {
+  # Only devbin's own gate asked the census, so `check critic` passed a run
+  # that armed no rule at every install. Both now ask the census in lib/critic.
+  local proj
+  proj="$(mkproj armed <<'YAML'
+project:
+  name: armed
+YAML
+  )"
+  mkdir -p "$proj/intent/.config" "$proj/fakebin"
+  printf '{"languages": ["shell"]}\n' >"$proj/intent/.config/config.json"
+  cat >"$proj/fakebin/intent" <<'SH'
+#!/usr/bin/env bash
+[ "${1:-}" = critic ] || exit 2
+[ "${2:-}" = --languages ] && { echo shell; exit 0; }
+case " $* " in *" --format json "*) printf '{"armed": %s}\n' "$ARMED"; exit 0 ;; esac
+echo "ok: no shell findings at severity >= warning across 1 file(s)"
+SH
+  chmod +x "$proj/fakebin/intent"
+  ARMED=0 PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files bin/devbin
+  assert_exit_code 1
+  assert_output_contains "0 shell rules armed"
+  assert_output_contains "abstained"
+  refute_output_contains "ok: no shell findings"
+  # The control: a census that armed rules runs the critic, and passes.
+  ARMED=2 PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files bin/devbin
+  assert_success
+  assert_output_contains "ok: no shell findings"
+}

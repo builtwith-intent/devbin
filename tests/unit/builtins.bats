@@ -895,7 +895,9 @@ YAML
 # exists to hold down.
 
 # A project whose critic is a stub, so the only thing varying between the tests
-# is the corpus. `scan` controls whether the stub reports work done.
+# is the corpus. `scan` controls whether the stub reports work done. Its armed
+# census, which lib/critic asks first with --format json, arms one rule, so
+# the gate goes on to the run.
 critic_proj() {
   local proj scan="${1:-none}"
   proj="$(create_test_project criticdemo)"
@@ -912,6 +914,7 @@ YAML
   cat >"$proj/fakebin/intent" <<SH
 #!/bin/sh
 if [ "\$1" = critic ] && [ "\$2" = --languages ]; then printf 'elixir\n'; exit 0; fi
+case " \$* " in *" --format json "*) printf '{"armed": 1}\n'; exit 0 ;; esac
 if [ "\$1" = critic ]; then
   if [ "$scan" = some ]; then printf '1..2\nok 1 a\nok 2 b\n'; else printf 'ok: no staged %s files to scan\n' "\$2"; fi
   exit 0

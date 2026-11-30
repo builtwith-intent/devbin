@@ -132,37 +132,32 @@ run_critic_gate() {
 
 # ---- the v2 shape ---------------------------------------------------------
 #
-# v2.19.0's `--format json` emits the FINDINGS ARRAY alone (`[]`) and puts the
-# census on stderr, so it carries no `armed` field at all. The gate reads its
-# census line instead, and these tests exist because that fallback is a
-# real branch that the v3-shaped stub above never touches. Found by running the
-# fix against the frozen v2 rather than by reading it: the first version of
-# this fix hard-failed a runner that arms 2 of 6 rules perfectly well.
+# v2.19.0's `--format json` emitted the FINDINGS ARRAY alone (`[]`) and put the
+# census on stderr, so it carried no `armed` field at all. The gate once read
+# that stderr line as a fallback. Intent v2 is retired, and
+# the census moved to lib/critic, where every critic gate asks it (issue
+# I5a59d09), so a v2-shaped answer is now refused as an answer with no count.
 
 stub_intent_v2() {
   local armed="$1"
-  cat >"$STUB_BIN/intent" <<EOF
+  cat >"$STUB_BIN/intent" <<EOF2
 #!/usr/bin/env bash
+[ "\${1:-}" = --version ] && { echo "intent 2.19.0"; exit 0; }
 printf 'critic: shell -- $armed of 6 rule(s) ASKED of this run; $armed armed in total.\n' >&2
 for a in "\$@"; do
   if [ "\$a" = "json" ]; then printf '[]\n'; exit 0; fi
 done
 printf 'ok: no shell findings at severity >= warning across 28 file(s)\n'
 exit 0
-EOF
+EOF2
   chmod +x "$STUB_BIN/intent"
 }
 
-@test "gate_critic reads the v2 census when the JSON carries no armed field" {
+@test "I5a59d09: gate_critic refuses a v2-shaped answer, which carries no armed count, whatever its stderr census says" {
   stub_intent_v2 2
   run_critic_gate
-  assert_success
-}
-
-@test "gate_critic REFUSES a disarmed v2 too -- the fallback is not a bypass" {
-  stub_intent_v2 0
-  run_critic_gate
   assert_failure
+  assert_output_contains "refusing rather than guessing"
   refute_output_contains "ok: no shell findings"
 }
 

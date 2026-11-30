@@ -266,3 +266,8 @@ $out"
 @test "I5489492: a run's id and its stamp are minted in lib/runlog alone" {
   assert_one_home lib/runlog "printf '%04x%04x'|date -u \\+%Y%m%d-%H%M"
 }
+
+# bats test_tags=treescan
+@test "I5a59d09: a critic gate's armed census is read in critic_require_armed alone" {
+  assert_one_home lib/critic:critic_require_armed '\.armed // empty|armed in total'
+}
