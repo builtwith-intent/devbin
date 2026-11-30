@@ -1447,3 +1447,15 @@ vendored_later() {
     [ "$body" = "$(LC_ALL=C sort <<<"$body")" ] || fail "the manifest at $root is not in C order by path:\n$body"
   done
 }
+
+@test "I80797cf: a dirty checkout that publishes to a Homebrew keg is refused for the keg, before the dirty gate reads its tree" {
+  local src keg="$DEVBIN_TEST_TMPDIR/keg/libexec"
+  src="$(mkdevsrc)"
+  run devbin_run "$src" install --prefix "$keg" --managed-by brew
+  assert_success
+  dirty_it "$src"
+  run devbin_run "$src" install --force --prefix "$keg"
+  assert_failure
+  assert_output_contains "$keg is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
+  refute_output_contains "the source tree is dirty"
+}

@@ -321,6 +321,15 @@ main() {
     printf 'mode: VENDOR -- installing devbin INTO a project\n\n'
   fi
 
+  # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
+  # neither `upgrade` nor `--force`, the remedies below, may write into one.
+  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
+  # builds, which has no manifest until it does. FIRST MEANS BEFORE THE DIRTY
+  # GATE TOO (issue I80797cf), as publish_replace orders them and the page says:
+  # a dirty checkout publishing to a keg was told about its tree, which no
+  # cleaning would have let it write.
+  install_managed_refusal "$dstroot" "$managed" || return 1
+
   # --- the dirty gate ---------------------------------------------------------
   #
   # DEVBIN'S HALF, the runtime set the install ships (tree_dirty_paths). The
@@ -356,12 +365,6 @@ main() {
        working tree in the search order and every edit to lib/ would stop
        taking effect, with the suite still green against the copy."
   fi
-
-  # A HOMEBREW KEG IS HOMEBREW'S TO REPLACE (issue 0195), and that comes first:
-  # neither `upgrade` nor `--force`, the remedies below, may write into one.
-  # The formula's own publish, --managed-by brew, writes the fresh keg Homebrew
-  # builds, which has no manifest until it does.
-  install_managed_refusal "$dstroot" "$managed" || return 1
 
   # AN EXISTING INSTALL IS REPLACED ONLY WITH --force, in both modes, and in
   # PUBLISH that is the one re-publish route (docs/dev-opt-brew.md, T2; issue
