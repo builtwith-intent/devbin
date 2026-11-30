@@ -49,17 +49,21 @@ teardown() {
 # one cut to its header records none, which `upgrade` refuses unless forced and
 # the sweep names rather than runs (issue 0159).
 mkinstall() {
-  local d="$ROOTS/$1"
-  mkdir -p "$d/bin/.devbin/lib"
-  printf '#!/usr/bin/env bash\necho %s\n' "$1" > "$d/bin/devbin"
-  printf 'lib bytes for %s\n' "$1" > "$d/bin/.devbin/lib/helpers"
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: deadbeefcafe1234\n' \
-    > "$d/bin/.devbin/manifest.sha256"
+  mkinstall_bare "$1" || return 1
   vouch "$1"
 }
 
+# mkinstall_bare <path-under-roots> -- mkinstall with no entry: the manifest
+# is its header alone, so it records no files (issue 0159). The header is
+# stub_install's, with no kind line and the commit deadbeefcafe1234, which
+# the machine install's stub does not hold.
+mkinstall_bare() {
+  stub_install --no-kind "$ROOTS/$1" /nowhere || return 1
+  set_header "$ROOTS/$1" source_commit deadbeefcafe1234
+}
+
 # vouch <path-under-roots> -- record the install's lib file in its manifest,
-# with its real sum, after the header an arm or mkinstall wrote: a manifest of
+# with its real sum, after the header mkinstall_bare wrote: a manifest of
 # header lines alone records no files, which upgrade refuses and the census and
 # the sweep name (issue 0159).
 vouch() {
@@ -139,9 +143,7 @@ _row_of() {
   # A manifest cut to its header vouches for no file, so upgrade refuses it and
   # doctor fails it; the census read it as a healthy row.
   mkinstall alpha
-  mkinstall beta
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: deadbeefcafe1234\n' \
-    >"$ROOTS/beta/bin/.devbin/manifest.sha256"
+  mkinstall_bare beta
   run_fleet audit
   assert_success
   local row
@@ -175,9 +177,7 @@ _row_of() {
 
 @test "doc lists an install whose manifest records no files, and says what NO FILES means (0159)" {
   mkinstall alpha
-  mkinstall beta
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: deadbeefcafe1234\n' \
-    >"$ROOTS/beta/bin/.devbin/manifest.sha256"
+  mkinstall_bare beta
   run_fleet doc
   assert_success
   local doc="$PROJ/intent/docs/devbin-users.md" row
@@ -507,9 +507,7 @@ $output"
 
 @test "an UNRECORDED source commit is reported as such, not as a blank" {
   mkinstall beta
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n' \
-    > "$ROOTS/beta/bin/.devbin/manifest.sha256"
-  vouch beta
+  set_header "$ROOTS/beta" source_commit
   run_fleet audit
   [ "$status" -eq 0 ]
   [[ "$output" == *"UNRECORDED"* ]]
@@ -889,12 +887,8 @@ STUB
 # time. Not an invented format: `source_commit_of` prints exactly this at
 # lib/install:273, and issue 0033 is the reason the marker exists at all.
 mkinstall_dirty() {
-  local d="$ROOTS/$1"
-  mkdir -p "$d/bin/.devbin/lib"
-  printf '#!/usr/bin/env bash\necho %s\n' "$1" > "$d/bin/devbin"
-  printf 'lib bytes for %s\n' "$1" > "$d/bin/.devbin/lib/helpers"
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: deadbeefcafe1234 +dirty -- THESE BYTES MATCH NO COMMIT\n' \
-    > "$d/bin/.devbin/manifest.sha256"  vouch "$1"
+  mkinstall "$1" || return 1
+  set_header "$ROOTS/$1" source_commit "deadbeefcafe1234 +dirty -- THESE BYTES MATCH NO COMMIT"
 }
 
 @test "audit does not render a DIRTY source_commit as a clean commit" {
@@ -967,9 +961,7 @@ committed_field() {
   # ONLY the manifest's source_commit, every file hash unchanged, and it sat
   # uncommitted for three days while the census had no column that could say so.
   mkinstall_committed moved
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: 0123456789abcdef\n' \
-    > "$ROOTS/moved/bin/.devbin/manifest.sha256"
-  vouch moved
+  set_header "$ROOTS/moved" source_commit 0123456789abcdef
   run_fleet audit
   [ "$status" -eq 0 ]
   local field
@@ -1532,9 +1524,7 @@ UNREADABLE" ] || fail "a removed root and a locked one read: $output"
   # and a census that would not publish while a ruled exception exists is one
   # nobody can run.
   mkinstall_committed unsaved
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: 0123456789abcdef\n' \
-    > "$ROOTS/unsaved/bin/.devbin/manifest.sha256"
-  vouch unsaved
+  set_header "$ROOTS/unsaved" source_commit 0123456789abcdef
   mkinstall_committed saved
   run_fleet doc
   [ "$status" -eq 0 ]
@@ -1690,9 +1680,8 @@ run_sweep() {
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  printf '# devbin_version: 0.1.0\n# source: install\n# source_commit: aaaabbbbccccdddd\n' \
-    > "$ROOTS/alpha/bin/.devbin/manifest.sha256"
-  vouch alpha
+  set_header "$ROOTS/alpha" source install
+  set_header "$ROOTS/alpha" source_commit aaaabbbbccccdddd
   run_sweep
   assert_success
   assert_output_contains "0 to upgrade, 0 of those repointed, 1 already level"
@@ -1709,9 +1698,9 @@ run_sweep() {
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  printf '# devbin_version: 0.1.0\n# source: ~/opt/devbin\n# source_commit: aaaabbbbccccdddd\n' \
-    > "$ROOTS/alpha/bin/.devbin/manifest.sha256"
-  vouch alpha
+  # shellcheck disable=SC2088 # the header records the tilde as written
+  set_header "$ROOTS/alpha" source '~/opt/devbin'
+  set_header "$ROOTS/alpha" source_commit aaaabbbbccccdddd
   run_sweep
   assert_success
   assert_output_contains "1 to upgrade, 1 of those repointed, 0 already level"
@@ -1729,9 +1718,8 @@ run_sweep() {
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  printf '# devbin_version: 0.1.0\n# source: %s\n# source_commit: aaaabbbbccccdddd\n' "$prefix" \
-    > "$ROOTS/alpha/bin/.devbin/manifest.sha256"
-  vouch alpha
+  set_header "$ROOTS/alpha" source "$prefix"
+  set_header "$ROOTS/alpha" source_commit aaaabbbbccccdddd
   run_sweep
   assert_success
   assert_output_contains "1 to upgrade, 1 of those repointed, 0 already level"
@@ -1749,9 +1737,8 @@ run_sweep() {
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  printf '# devbin_version: 0.1.0\n# source: %s\n# source_commit: 0000000000000000\n' "$prefix" \
-    > "$ROOTS/alpha/bin/.devbin/manifest.sha256"
-  vouch alpha
+  set_header "$ROOTS/alpha" source "$prefix"
+  set_header "$ROOTS/alpha" source_commit 0000000000000000
   # shellcheck disable=SC2016
   printf '%s\n' \
     '#!/usr/bin/env bash' \
@@ -1944,9 +1931,8 @@ run_sweep() {
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  printf '# devbin_version: 0.1.0\n# source: install\n# source_commit: 0000000000000000\n' \
-    > "$ROOTS/alpha/bin/.devbin/manifest.sha256"
-  vouch alpha
+  set_header "$ROOTS/alpha" source install
+  set_header "$ROOTS/alpha" source_commit 0000000000000000
   export DEVBIN_INSTALL_PREFIX="$prefix/"
   run_sweep
   assert_success
@@ -1957,12 +1943,10 @@ run_sweep() {
 @test "it refuses to sweep from something that is not an install" {
   # A tree can look installable and not be the machine install. Sweeping the
   # estate from an ordinary project would distribute whatever that project had.
+  # Its manifest has no `kind: install` line, which is what makes a tree the
+  # machine install.
   notinstall="$DEVBIN_TEST_TMPDIR/notinstall"
-  mkdir -p "$notinstall/bin/.devbin/lib"
-  printf '#!/usr/bin/env bash\n' > "$notinstall/bin/devbin"
-  printf 'x\n' > "$notinstall/bin/.devbin/lib/helpers"
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: dead\n' \
-    > "$notinstall/bin/.devbin/manifest.sha256"
+  stub_install --no-kind "$notinstall" /nowhere
   export DEVBIN_INSTALL_PREFIX="$notinstall"
   mkproj_cfg "$notinstall"
   mkestate alpha
@@ -2020,9 +2004,8 @@ run_sweep() {
   mkestate beta
   # beta already records the install, in the current form, so only its runtime
   # is behind: a recorded path, even the prefix's, is a repoint (issue 0153).
-  printf '# devbin_version: 0.1.0\n# source: install\n# source_commit: 0000000000000000\n' \
-    > "$ROOTS/beta/bin/.devbin/manifest.sha256"
-  vouch beta
+  set_header "$ROOTS/beta" source install
+  set_header "$ROOTS/beta" source_commit 0000000000000000
   run_sweep
   assert_output_contains "2 to upgrade, 1 of those repointed"
 }
@@ -2879,9 +2862,8 @@ $plan"
   prefix="$(mkinstall_prefix)"
   mkproj_cfg "$prefix"
   mkestate alpha
-  mkestate beta
-  printf '# devbin_version: 0.1.0\n# source: /nowhere\n# source_commit: deadbeefcafe1234\n' \
-    >"$ROOTS/beta/bin/.devbin/manifest.sha256"
+  mkinstall_bare beta
+  chmod +x "$ROOTS/beta/bin/devbin"
   printf '#!/usr/bin/env bash\ntouch "$0.ran"\n' >"$ROOTS/beta/bin/devbin"
   local before
   before="$(sha256_of "$ROOTS/beta/bin/.devbin/manifest.sha256")"

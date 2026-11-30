@@ -1665,11 +1665,11 @@ switch_to() {
   ln -sfn "$1/bin/devbin" "$d/devbin"
 }
 
-# stub_install <root> <source> [<header line>...] -- a machine install at
-# <root> written by hand, whose launcher nothing runs: bin/devbin, one file
-# under bin/.devbin/lib/, and a manifest whose header records devbin 0.1.0,
-# `kind: install`, `source: <source>` and a commit, then each <header line>
-# (eg `managed_by: brew`) as one more `# ` line.
+# stub_install [--no-kind] <root> <source> [<header line>...] -- a machine
+# install at <root> written by hand, whose launcher nothing runs: bin/devbin,
+# one file under bin/.devbin/lib/, and stub_manifest's manifest, which records
+# no file. The launcher and the lib name <root>, so two stub installs never
+# have the same bytes.
 #
 # THE ONE WRITER OF A STUB INSTALL (issue 0288). machinepointer.bats'
 # fake_install, another suite's prefix helper and brew_keg --stub each wrote
@@ -1677,17 +1677,39 @@ switch_to() {
 # install's manifest carries had three places to be made. Every step returns
 # its failure, as brew_keg's do.
 stub_install() {
-  local root="$1" source="$2" line
-  shift 2
+  local root="$1"
+  [ "$1" != --no-kind ] || root="$2"
   mkdir -p "$root/bin/.devbin/lib" || return 1
-  printf '#!/usr/bin/env bash\necho install\n' >"$root/bin/devbin" || return 1
-  printf 'lib bytes\n' >"$root/bin/.devbin/lib/helpers" || return 1
+  printf '#!/usr/bin/env bash\necho %s\n' "$root" >"$root/bin/devbin" || return 1
+  printf 'lib bytes for %s\n' "$root" >"$root/bin/.devbin/lib/helpers" || return 1
+  stub_manifest "$@"
+}
+
+# stub_manifest [--no-kind] <root> <source> [<header line>...] -- a manifest
+# at <root>/bin/.devbin whose header records devbin 0.1.0, `kind: install`,
+# `source: <source>` and a commit, then each <header line> (eg `managed_by:
+# brew`) as one more `# ` line. It records no file. --no-kind leaves the
+# `kind:` line out, as a manifest written before kind was recorded has none.
+# set_header changes a line after it.
+#
+# THE ONE WRITER OF A MANIFEST'S HEADER IN THE TESTS (issue Ic3edacd).
+# fleet.bats, install.bats, machinepointer.bats and updatenotice.bats each
+# wrote one by hand, and fleet.bats' copy had drifted: its dirty install's
+# vouch was an argument to printf, so it never ran.
+stub_manifest() {
+  local kind=yes line
+  [ "$1" != --no-kind ] || { kind=""; shift; }
+  local root="$1" source="$2"
+  shift 2
+  mkdir -p "$root/bin/.devbin" || return 1
   {
-    printf '# devbin_version: 0.1.0\n# kind: install\n# source: %s\n# source_commit: aaaabbbbccccdddd\n' "$source"
+    printf '# devbin_version: 0.1.0\n'
+    [ -z "$kind" ] || printf '# kind: install\n'
+    printf '# source: %s\n# source_commit: aaaabbbbccccdddd\n' "$source"
     for line in "$@"; do
       printf '# %s\n' "$line"
     done
-  } >"$root/bin/.devbin/manifest.sha256" || return 1
+  } >"$(manifest_of "$root")" || return 1
 }
 
 # brew_keg [--formula <name> --link <name>] [--from <src> | --stub | --bare |
@@ -2016,14 +2038,28 @@ consumer_of_install() {
   printf '%s\n' "$consumer_root"
 }
 
-# set_recorded_commit <proj> <value> -- rewrite a manifest's source_commit line.
-# sed to a temporary and back, because `sed -i` differs between BSD and GNU and
-# CI runs both.
-set_recorded_commit() {
-  local m tmp
+# set_header <root> <key> [<value>] -- set the `# <key>: ` line of <root>'s
+# manifest to <value>, or, with no <value>, take the line out. It fails, and
+# says so, when the manifest has no such line, so an arm never tests a header
+# it did not get. awk to a temporary and back, because `sed -i` differs
+# between BSD and GNU and CI runs both. The value goes through ENVIRON, which
+# awk reads as it is, where -v reads its backslashes as escapes.
+#
+# THE ONE REWRITER OF A MANIFEST'S HEADER IN THE TESTS (issue Ic3edacd). It
+# was set_recorded_commit, for source_commit alone, and arms that changed
+# another key, or that ran sed beside it, wrote their own.
+set_header() {
+  local m tmp drop=0
   m="$(manifest_of "$1")"
-  tmp="$(mktemp "$m.XXXXXX")"
-  sed -e "s|^# source_commit: .*|# source_commit: $2|" "$m" >"$tmp" && mv "$tmp" "$m"
+  [ "$#" -ge 3 ] || drop=1
+  grep -q "^# $2: " "$m" || {
+    printf 'set_header: %s has no "# %s: " line\n' "$m" "$2" >&2
+    return 1
+  }
+  tmp="$(mktemp "$m.XXXXXX")" || return 1
+  V="${3:-}" awk -v k="# $2: " -v drop="$drop" '
+    index($0, k) == 1 { if (!drop) print k ENVIRON["V"]; next }
+    { print }' "$m" >"$tmp" && mv "$tmp" "$m"
 }
 
 # devbin_run_under <proj> <interpreter> [args...] -- as devbin_run, but hand the

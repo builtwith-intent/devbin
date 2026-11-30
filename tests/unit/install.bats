@@ -921,9 +921,7 @@ _only_foo() {
 # _manifest_with_source <dir> <value> -- a manifest whose source line reads
 # <value> verbatim, for the reader arms.
 _manifest_with_source() {
-  mkdir -p "$1/bin/.devbin"
-  printf '# devbin_version: 0.1.0\n# source: %s\n# source_commit: abc123\n' "$2" \
-    >"$1/bin/.devbin/manifest.sha256"
+  stub_manifest --no-kind "$1" "$2"
 }
 
 @test "a source under HOME is recorded as its kind, and the home directory appears nowhere in the manifest (0069, 0153)" {
@@ -1595,9 +1593,7 @@ EOF
   devbin_install --into "$target" --name demo
   assert_success
 
-  m="$target/bin/.devbin/manifest.sha256"
-  sed -i.bak 's|^# source_commit: .*|# source_commit: 0000000000000000000000000000000000000000|' "$m"
-  rm -f "$m.bak"
+  set_header "$target" source_commit 0000000000000000000000000000000000000000
 
   run devbin_run "$target" upgrade
   assert_success

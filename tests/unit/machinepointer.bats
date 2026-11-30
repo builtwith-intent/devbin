@@ -36,9 +36,7 @@ fake_install() {
 
 # recording <dir> <source-line> -- a project manifest whose source line is this.
 recording() {
-  mkdir -p "$1/bin/.devbin"
-  printf '# devbin_version: 0.1.0\n# source: %s\n# source_commit: aaaabbbbccccdddd\n' "$2" \
-    >"$1/bin/.devbin/manifest.sha256"
+  stub_manifest --no-kind "$1" "$2"
 }
 
 @test "the suite's link and data directory are the test's own, and no source override leaks in (0153, 0213)" {

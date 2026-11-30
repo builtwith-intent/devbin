@@ -70,14 +70,9 @@ mkahead() {
 # A consumer tree carrying a manifest that names <source> at <commit>.
 mkconsumer() {
   local src="$1" commit="$2" dir="$DEVBIN_TEST_TMPDIR/consumer"
-  mkdir -p "$dir/bin/.devbin"
-  cat >"$dir/bin/.devbin/manifest.sha256" <<EOF
-# devbin manifest -- written by: devbin install.
-# devbin_version: 0.1.0
-# source: $src
-# source_commit: $commit
-deadbeef  bin/devbin
-EOF
+  stub_manifest --no-kind "$dir" "$src" || return 1
+  set_header "$dir" source_commit "$commit" || return 1
+  printf 'deadbeef  bin/devbin\n' >>"$(manifest_of "$dir")" || return 1
   echo "$dir"
 }
 
@@ -306,19 +301,18 @@ notice_on_a_tty() {
 # commit it holds, and the ancestry table a publish writes (issue 0059) placing
 # each earlier commit against that one.
 mkinstall() {
-  local commit="$1" dir="$DEVBIN_TEST_TMPDIR/fakeinstall"
+  local commit="$1" dir="$DEVBIN_TEST_TMPDIR/fakeinstall" m
   shift
-  mkdir -p "$dir/bin/.devbin"
+  m="$(manifest_of "$dir")"
+  stub_manifest "$dir" /somewhere/else || return 1
+  set_header "$dir" source_commit "$commit" || return 1
   {
-    printf '# devbin manifest -- written by: devbin install.\n'
-    printf '# devbin_version: 0.1.0\n# kind: install\n# source: /somewhere/else\n'
-    printf '# source_commit: %s\n' "$commit"
     while [ "$#" -ge 2 ]; do
       printf '# ancestry: %s %s\n' "$1" "$2"
       shift 2
     done
     printf 'deadbeef  bin/devbin\n'
-  } >"$dir/bin/.devbin/manifest.sha256"
+  } >>"$m" || return 1
   printf '%s\n' "$dir"
 }
 
@@ -644,7 +638,7 @@ orphan_of() {
   src="$(manifest_source "$proj")"
   rec="$(orphan_of "$src")" || fail "the orphan commit was not made"
   head="$(git -C "$src" rev-parse HEAD)"
-  set_recorded_commit "$proj" "$rec"
+  set_header "$proj" source_commit "$rec"
   run devbin_source_state "$proj"
   assert_success
   assert_output "matches $rec $head the source is on a different history"
@@ -666,7 +660,7 @@ orphan_of() {
   # record names when the other install is the source.
   rec="$(git -C "$src" hash-object --stdin <<<"another install's commit")"
   head="$(git -C "$src" rev-parse HEAD)"
-  set_recorded_commit "$proj" "$rec"
+  set_header "$proj" source_commit "$rec"
   run devbin_source_state "$proj"
   assert_success
   assert_output "matches $rec $head which way the source moved cannot be told from what is on disk"
@@ -681,7 +675,7 @@ orphan_of() {
   src="$(manifest_source "$proj")"
   commit_outside "$src"
   rec="$(git -C "$src" rev-parse HEAD)"
-  set_recorded_commit "$proj" "$rec"
+  set_header "$proj" source_commit "$rec"
   git -C "$src" reset -q --hard HEAD~1
   head="$(git -C "$src" rev-parse HEAD)"
   run devbin_source_state "$proj"
@@ -699,7 +693,7 @@ orphan_of() {
   rec="$(git -C "$src" hash-object --stdin <<<"another install's commit")"
   commit_seam "$src" "a vendored byte"
   head="$(git -C "$src" rev-parse HEAD)"
-  set_recorded_commit "$proj" "$rec"
+  set_header "$proj" source_commit "$rec"
   run devbin_source_state "$proj"
   assert_success
   assert_output "differs $rec $head which way the source moved cannot be told from what is on disk"
@@ -713,7 +707,7 @@ orphan_of() {
   src="$(manifest_source "$proj")"
   rec="$(git -C "$src" hash-object --stdin <<<"another install's commit")"
   head="$(git -C "$src" rev-parse HEAD)"
-  set_recorded_commit "$proj" "$rec"
+  set_header "$proj" source_commit "$rec"
   make_unreadable "$proj/bin/.devbin/lib/helpers"
   run devbin_source_state "$proj"
   assert_success

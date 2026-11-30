@@ -620,7 +620,8 @@ install_from() {
   printf '\n# moved on\n' >>"$src/lib/helpers"
   git -C "$src" commit -qam "moved on"
   local m="$target/bin/.devbin/manifest.sha256"
-  grep "^#" "$m" | sed 's/^# source_commit: .*/# source_commit: 0123456789abcdef0123456789abcdef01234567/' >"$m.hdr" && mv "$m.hdr" "$m"
+  set_header "$target" source_commit 0123456789abcdef0123456789abcdef01234567
+  grep "^#" "$m" >"$m.hdr" && mv "$m.hdr" "$m"
   run devbin_run "$target" upgrade --force
   assert_success
   assert_output_contains "cannot tell whether this source is ahead of or BEHIND"

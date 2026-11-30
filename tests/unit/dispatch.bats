@@ -1443,8 +1443,7 @@ YAML
   consumer_head="$(git -C "$proj" rev-parse HEAD)"
 
   # A distinctive recorded provenance, so the two can never be confused.
-  sed -i.bak 's|^# source_commit: .*|# source_commit: aaaaaaaabbbbbbbbccccccccdddddddd11112222|' \
-    "$proj/bin/.devbin/manifest.sha256"
+  set_header "$proj" source_commit aaaaaaaabbbbbbbbccccccccdddddddd11112222
 
   run devbin_run "$proj" devbin --version
 
@@ -1463,8 +1462,7 @@ project:
   alias: dm
 YAML
 )"
-  sed -i.bak 's|^# source_commit: .*|# source_commit: deadbeef1234 +dirty -- THESE BYTES MATCH NO COMMIT|' \
-    "$proj/bin/.devbin/manifest.sha256"
+  set_header "$proj" source_commit "deadbeef1234 +dirty -- THESE BYTES MATCH NO COMMIT"
 
   run devbin_run "$proj" devbin --version
 
@@ -1487,7 +1485,7 @@ YAML
   local consumer_head
   consumer_head="$(git -C "$proj" rev-parse HEAD)"
 
-  sed -i.bak '/^# source_commit:/d' "$proj/bin/.devbin/manifest.sha256"
+  set_header "$proj" source_commit
 
   run devbin_run "$proj" devbin --version
 

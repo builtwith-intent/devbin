@@ -1034,7 +1034,7 @@ fakehome() {
   run devbin_run "$src" install --force
   assert_success
   [ -n "$(header_of "$PREFIX" ancestry)" ]
-  set_recorded_commit "$target" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  set_header "$target" source_commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
   run devbin_run "$target" vendor
   assert_output_contains "direction         unknown --"
@@ -1104,7 +1104,7 @@ fakehome() {
   run devbin_run "$src" install
   assert_success
   target="$(consumer_of_install "$src")"
-  set_recorded_commit "$target" "$(header_of "$PREFIX" source_commit) +dirty -- THESE BYTES MATCH NO COMMIT"
+  set_header "$target" source_commit "$(header_of "$PREFIX" source_commit) +dirty -- THESE BYTES MATCH NO COMMIT"
 
   run devbin_run "$target" vendor
   assert_output_contains "direction         unknown --"
@@ -1115,14 +1115,14 @@ fakehome() {
   run devbin_run "$src" install
   assert_success
   target="$(consumer_of_install "$src")"
-  set_recorded_commit "$target" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  set_header "$target" source_commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 
   # Level bytes: nothing to revert, so no line.
   run devbin_run "$target" upgrade
   assert_success
   refute_output_contains "cannot tell"
 
-  set_recorded_commit "$target" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+  set_header "$target" source_commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
   commit_seam "$src" second
   run devbin_run "$src" install --force
   assert_success
@@ -1147,10 +1147,8 @@ versioned_devsrc() {
 # vendored from a later install than this machine's would carry it: a recorded
 # commit the install's table cannot name, and <version>.
 vendored_later() {
-  local m
-  set_recorded_commit "$1" aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
-  m="$(manifest_of "$1")"
-  sed "s/^# devbin_version: .*/# devbin_version: $2/" "$m" >"$m.new" && mv "$m.new" "$m"
+  set_header "$1" source_commit aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa || return 1
+  set_header "$1" devbin_version "$2" || return 1
   [ "$(header_of "$1" devbin_version)" = "$2" ] || fail "the fixture's manifest does not record devbin $2"
 }
 
@@ -1377,7 +1375,7 @@ vendored_later() {
 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef|0123456789ab'
   while IFS="|" read -r rec want; do
     [ -n "$rec" ] || continue
-    set_recorded_commit "$PREFIX" "$rec" </dev/null
+    set_header "$PREFIX" source_commit "$rec" </dev/null
     run devbin_run "$PREFIX" --version </dev/null
     assert_success
     [[ "$output" =~ ^devbin\ [^\ ]+\ \(opt,\ ([^\)]*)\)$ ]] || fail "$rec: --version printed no version line: $output"
@@ -1403,11 +1401,11 @@ vendored_later() {
   src="$(mkdevsrc)"
   run devbin_run "$src" install
   assert_success
-  set_recorded_commit "$PREFIX" "$rec +dirty -- THESE BYTES MATCH NO COMMIT"
+  set_header "$PREFIX" source_commit "$rec +dirty -- THESE BYTES MATCH NO COMMIT"
   run devbin_run "$PREFIX" --version
   assert_success
   [[ "$output" =~ \(opt,\ ${rec:0:12}\+dirty\)$ ]] || fail "an opt install recording a dirty source printed: $output"
-  set_recorded_commit "$PREFIX" "$rec"
+  set_header "$PREFIX" source_commit "$rec"
   run devbin_run "$PREFIX" --version
   assert_success
   [[ "$output" =~ \(opt,\ ${rec:0:12}\)$ ]] || fail "an opt install recording a clean source printed: $output"

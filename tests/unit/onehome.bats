@@ -148,3 +148,13 @@ $hits"
 @test "Icfbf1ab: the tests' one fake gh answers the release core's gh verbs, in release_fixtures alone" {
   assert_one_home tests/lib/release_fixtures.bash '"(run (list|view)|release download)"( \||\))|= "(run (list|view)|release download)"' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "Ic3edacd: the tests write a manifest's header in stub_manifest alone" {
+  assert_one_home tests/lib/test_helper.bash:stub_manifest "printf '# devbin_version: " tests/lib tests/unit
+}
+
+# bats test_tags=treescan
+@test "Ic3edacd: the tests change a line of a manifest's header in set_header alone" {
+  assert_one_home tests/lib/test_helper.bash:set_header '\^# (source_commit|devbin_version|source|kind): \.\*[|/]|\^# (source_commit|devbin_version|source|kind):/d|index\(\$0, k\) == 1' tests/lib tests/unit
+}

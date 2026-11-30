@@ -272,7 +272,7 @@ $output"
 @test "0079: a commit the install never held is not offered" {
   require_pty
   consumer="$(mkbehind_install)"
-  set_recorded_commit "$consumer" 0000000000000000000000000000000000000000
+  set_header "$consumer" source_commit 0000000000000000000000000000000000000000
   run on_a_tty "$consumer"
   refute_output_contains "Upgrade now?"
 }
@@ -297,7 +297,7 @@ $output"
 
 @test "0079: doctor on a record the install never held reports a difference, not an update" {
   consumer="$(mkbehind_install)"
-  set_recorded_commit "$consumer" 0000000000000000000000000000000000000000
+  set_header "$consumer" source_commit 0000000000000000000000000000000000000000
   run devbin_run "$consumer" doctor
   assert_output_contains "source: differs"
   refute_output_contains "has moved on"
