@@ -491,3 +491,12 @@ $out"
   assert_one_home lib/cmd/macos:devid_sign '--options runtime'
   assert_one_home lib/cmd/macos:devid_runtime_check '[*]runtime[*]'
 }
+
+# bats test_tags=treescan
+@test "Ic30218e: macos reads a path key through cfg_macos_path, and words a path it cannot expand in macos_path_stop alone" {
+  # macos_path asks lib/config's reader; the place of a value that is no key,
+  # a binary's field or a list entry's path, stays macos_path_value's.
+  assert_one_home lib/cmd/macos:macos_path 'cfg_macos_path "' lib/cmd/macos
+  assert_one_home lib/cmd/macos:macos_path_value 'cfg_macos_path_of ' lib/cmd/macos
+  assert_one_home lib/cmd/macos:macos_path_stop 'below /, so it cannot be expanded|which opens with [$]' lib/cmd/macos
+}

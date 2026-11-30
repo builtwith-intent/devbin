@@ -971,9 +971,10 @@ cfg_macos_path_of() {
 
 # cfg_macos_path <key> <root> -- macos.<key> as a path, its value read by
 # cfg_macos_get and placed by cfg_macos_path_of, whose answers it gives; rc 1
-# when the key cannot be read, cfg_macos_get's words on stderr. Asked by macos
-# for every path key it reads and by the cut's pre-flight, which refuses a
-# macOS stage whose paths git does not ignore.
+# when the key cannot be read, cfg_macos_get's words on stderr. THE ONE READER
+# OF A macos PATH KEY (issue Ic30218e): macos_path asks it for every path key
+# macos reads, and the cut's pre-flight asks it to refuse a macOS stage whose
+# paths git does not ignore.
 cfg_macos_path() {
   local v
   v="$(cfg_macos_get "$1")" || return 1
