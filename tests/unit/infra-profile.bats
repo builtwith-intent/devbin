@@ -748,10 +748,21 @@ Y
   # `profiles` and `mail` are routed before lib/cmd/infra is reached, so no
   # dispatch test could ever have caught their absence from this list. Only a
   # reader needs it, which is exactly why it went unnoticed.
-  run env DEVBIN_LIB="$DEVBIN_HOME/lib" "$DEVBIN_HOME/lib/cmd/infra" --help
+  #
+  # THE VERBS ARE READ FROM WHERE THEY ARE ROUTED (issue If9e77b5): each file
+  # in lib/cmd/infra.d/, and the case arm that takes show and check. A hand
+  # list here once left init out, so the usage could lose its line.
+  local cmd="$DEVBIN_HOME/lib/cmd/infra" verbs="" f
+  for f in "$cmd.d"/*; do
+    if [ -f "$f" ]; then verbs="$verbs ${f##*/}"; fi
+  done
+  verbs="$verbs $(sed -nE 's/^  ([a-z]+(\|[a-z]+)*)\) ;;$/\1/p' "$cmd" | tr '|' ' ')"
+  [[ " $verbs " == *" show "* && " $verbs " == *" check "* ]] || fail "the case arm for show and check was not found in $cmd: verbs read: $verbs"
+  run env DEVBIN_LIB="$DEVBIN_HOME/lib" "$cmd" --help
   assert_success
-  for verb in show check profiles mail; do
-    assert_output_contains "$verb"
+  for f in $verbs; do
+    grep -qE "^  $f +" <<<"$output" || fail "the usage has no line for $f:
+$output"
   done
 }
 
