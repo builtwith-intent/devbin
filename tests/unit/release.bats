@@ -506,7 +506,7 @@ NOTE
 @test "notes_select refuses an unknown kind, notes.run beside releases or changelog, and command without notes.run" {
   run notes_select markdown "" demo
   assert_failure
-  assert_output_contains "unknown notes.kind: markdown"
+  assert_output_contains 'release.notes.kind: "markdown" must be changelog, releases or command'
   run notes_select releases bin/notes demo
   assert_failure
   assert_output_contains "notes.run is read only under notes.kind: command"
@@ -514,7 +514,7 @@ NOTE
   assert_failure
   run notes_select command "" demo
   assert_failure
-  assert_output_contains "needs notes.run"
+  assert_output_contains "release.notes.run is required under notes.kind: command"
   # Space alone splits into no words, and the verb would run as the command.
   # Declared-with-no-words is a different mistake from undeclared, and says so
   # in run_words's own words, naming the key (issue 0082).

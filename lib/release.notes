@@ -51,8 +51,9 @@
 [ -n "${_DEVBIN_RELEASE_NOTES_LOADED:-}" ] && return 0
 if ! declare -F warn >/dev/null || ! declare -F is_semver >/dev/null ||
   ! declare -F run_words >/dev/null || ! declare -F has_words >/dev/null ||
-  ! declare -F warn_no_words >/dev/null || ! declare -F md_table >/dev/null; then
-  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words, warn_no_words and md_table there\n' >&2
+  ! declare -F warn_no_words >/dev/null || ! declare -F md_table >/dev/null ||
+  ! declare -F notes_kind_why >/dev/null || ! declare -F notes_run_why >/dev/null; then
+  printf 'lib/release.notes: source lib/helpers first -- it reads warn, is_semver, run_words, has_words, warn_no_words, md_table, notes_kind_why and notes_run_why there\n' >&2
   return 1
 fi
 _DEVBIN_RELEASE_NOTES_LOADED=1
@@ -84,50 +85,46 @@ notes_select() {
     warn "notes_select: want <kind> <run> <project>, got $# argument(s)"
     return 1
   fi
-  case "$1" in
-    releases | changelog)
-      if [ -n "$2" ]; then
-        warn "release notes: notes.run is read only under notes.kind: command, and kind is $1"
-        return 1
-      fi
-      ;;
-    command)
-      # Undeclared and declared-with-no-words are different mistakes and read as
-      # different sentences. A notes.run of nothing but space splits into no
-      # words at all, and the verb would then run as the command, so the words
-      # are asked for HERE as well as at the run itself (issue 0082).
-      #
-      # THROUGH has_words, NOT run_words, AND THE REASON IS THIS FILE'S OWN
-      # CONTRACT: every verb here takes the root it reads or writes and depends
-      # on nothing else, and notes_select takes no root. run_words globs, so
-      # asking it here would make this verb READ THE FILESYSTEM to answer a
-      # question about a string -- which is the thing the header forbids, and
-      # which lib/helpers says in capitals about validation. An earlier cut
-      # called run_words here.
-      #
-      # IT WAS HARMLESS AS WRITTEN, AND FOR A SHARPER REASON THAN THE ONE FIRST
-      # WRITTEN HERE. The two readers can disagree only if a value
-      # has_words accepts globs to ZERO words, and measured on bash 5.3 exactly
-      # one thing does that: `nullglob`. A word matching nothing passes through
-      # as written (count 1), and GLOBIGNORE filtering away every match returns
-      # the PATTERN (count 1), so no filter can empty the array. run_words unsets
-      # nullglob for the split, so the equivalence is a CONSEQUENCE OF THAT PIN,
-      # provable rather than merely unobserved -- and it would stop being true
-      # the day nullglob were pinned on, at which point an arm becomes writable.
-      # The caller's directory was never part of it: it changes which files
-      # match, never whether the array is non-empty. So this is a fix for the
-      # behaviour -- a verb that reads no filesystem -- and not for the verdict.
-      if [ -z "$2" ]; then
-        warn "release notes: notes.kind: command needs notes.run -- it is what does the work"
-        return 1
-      fi
-      has_words "$2" || { warn_no_words release.notes.run; return 1; }
-      ;;
-    *)
-      warn "release notes: unknown notes.kind: ${1:-(empty)} -- want releases, changelog or command"
-      return 1
-      ;;
-  esac
+  # The kinds, and notes.run beside them, are lib/helpers' rule, which the
+  # config validator asks too (issue I23456ca).
+  local why run_declared=""
+  if ! why="$(notes_kind_why "$1")"; then
+    warn "release notes: release.notes.kind: \"$1\" $why"
+    return 1
+  fi
+  [ -z "$2" ] || run_declared=yes
+  if ! why="$(notes_run_why "$1" "$run_declared")"; then
+    warn "release notes: $why"
+    return 1
+  fi
+  if [ "$1" = command ]; then
+    # Undeclared and declared-with-no-words are different mistakes and read as
+    # different sentences. A notes.run of nothing but space splits into no
+    # words at all, and the verb would then run as the command, so the words
+    # are asked for HERE as well as at the run itself (issue 0082).
+    #
+    # THROUGH has_words, NOT run_words, AND THE REASON IS THIS FILE'S OWN
+    # CONTRACT: every verb here takes the root it reads or writes and depends
+    # on nothing else, and notes_select takes no root. run_words globs, so
+    # asking it here would make this verb READ THE FILESYSTEM to answer a
+    # question about a string -- which is the thing the header forbids, and
+    # which lib/helpers says in capitals about validation. An earlier cut
+    # called run_words here.
+    #
+    # IT WAS HARMLESS AS WRITTEN, AND FOR A SHARPER REASON THAN THE ONE FIRST
+    # WRITTEN HERE. The two readers can disagree only if a value
+    # has_words accepts globs to ZERO words, and measured on bash 5.3 exactly
+    # one thing does that: `nullglob`. A word matching nothing passes through
+    # as written (count 1), and GLOBIGNORE filtering away every match returns
+    # the PATTERN (count 1), so no filter can empty the array. run_words unsets
+    # nullglob for the split, so the equivalence is a CONSEQUENCE OF THAT PIN,
+    # provable rather than merely unobserved -- and it would stop being true
+    # the day nullglob were pinned on, at which point an arm becomes writable.
+    # The caller's directory was never part of it: it changes which files
+    # match, never whether the array is non-empty. So this is a fix for the
+    # behaviour -- a verb that reads no filesystem -- and not for the verdict.
+    has_words "$2" || { warn_no_words release.notes.run; return 1; }
+  fi
   if [ -z "$3" ]; then
     warn "release notes: no project name given -- the generated changelog names its project"
     return 1

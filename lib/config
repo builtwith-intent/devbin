@@ -1441,8 +1441,10 @@ _cfg_release_value_problem() {
       printf 'filled, is not a name git takes for a tag, so no cut could make it -- and a skip marker such as [skip ci] in it would reach the release commit'"'"'s message'
       ;;
     notes.kind)
-      case "$v" in changelog | releases | command) return 1 ;; esac
-      printf 'must be changelog, releases or command'
+      # The kinds are lib/helpers' notes_kind_why's (issue I23456ca).
+      local kind_why
+      kind_why="$(notes_kind_why "$v")" && return 1
+      printf '%s' "$kind_why"
       ;;
     object)
       case "$v" in local | ci | none) return 1 ;; esac
@@ -1631,12 +1633,11 @@ _cfg_release_problems() {
   fi
   kind="$(cfg_release_get notes.kind)"
   object="$(cfg_release_get object)"
-  if [ "$kind" = command ] && ! cfg_has release.notes.run; then
-    printf 'config: %s: release.notes.run is required under notes.kind: command -- it is what does the work\n' "$_DEVBIN_CFG_FILE" >&2
-    rc=1
-  fi
-  if [ "$kind" != command ] && cfg_has release.notes.run; then
-    printf 'config: %s: release.notes.run is read only under notes.kind: command, and kind is %s\n' "$_DEVBIN_CFG_FILE" "$kind" >&2
+  # notes.run beside notes.kind takes lib/helpers' notes_run_why (issue I23456ca).
+  local run_declared="" run_why
+  cfg_has release.notes.run && run_declared=yes
+  if ! run_why="$(notes_run_why "$kind" "$run_declared")"; then
+    printf 'config: %s: %s\n' "$_DEVBIN_CFG_FILE" "$run_why" >&2
     rc=1
   fi
   # THE KEYS A QUERY READS, READ FROM THE TABLE (ST0011 WP-03, WP-02c), as the
@@ -2062,7 +2063,7 @@ cfg_validate() {
   local k v why _cv_f _cv_list rc=0
   local -a _cv_needs=(is_true_word is_false_word is_platform_word is_cache_tool has_words
     cargo_root_problem cache_path_problem relative_path_problem cache_paths_overlap
-    is_artefact_name is_host_alias is_core_verb) _cv_missing=()
+    is_artefact_name is_host_alias is_core_verb notes_kind_why notes_run_why) _cv_missing=()
   for _cv_f in "${_cv_needs[@]}"; do
     declare -F "$_cv_f" >/dev/null || _cv_missing+=("$_cv_f")
   done

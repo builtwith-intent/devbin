@@ -281,3 +281,9 @@ $out"
 @test "I59564bc: a Markdown table is rendered in md_table alone" {
   assert_one_home lib/helpers:md_table 'k < w\[i\] \+ 2'
 }
+
+# bats test_tags=treescan
+@test "I23456ca: the kinds of release notes, and notes.run beside them, live in lib/helpers alone" {
+  assert_one_home lib/helpers:notes_kind_why 'changelog \| releases \| command\)|changelog, releases or command'
+  assert_one_home lib/helpers:notes_run_why 'under notes\.kind: command'
+}

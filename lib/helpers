@@ -428,6 +428,33 @@ is_true_word() { _word_in "$1" "$_DEVBIN_TRUE_WORDS"; }
 is_false_word() { _word_in "$1" "$_DEVBIN_FALSE_WORDS"; }
 is_no_default() { _word_in "$1" "$_DEVBIN_NO_DEFAULT"; }
 
+# notes_kind_why <kind> -- rc 0 when <kind> is a kind of release notes devbin
+# makes: changelog, releases or command. Otherwise it prints why on stdout, with
+# no prefix, and the rc is 1. notes_run_why <kind> <declared> -- rc 0 when
+# notes.run's presence fits <kind>, <declared> being yes when notes.run is
+# declared: command needs it, and the other kinds do not read it. Otherwise it
+# prints why, and the rc is 1. THE ONE RULE for release.notes.kind and
+# notes.run: lib/config's validator and lib/release.notes's notes_select each
+# ask here and put their own prefix on the sentence (issue I23456ca).
+notes_kind_why() {
+  case "$1" in
+    changelog | releases | command) return 0 ;;
+  esac
+  printf 'must be changelog, releases or command\n'
+  return 1
+}
+
+notes_run_why() {
+  if [ "$1" = command ]; then
+    [ "$2" = yes ] && return 0
+    printf 'release.notes.run is required under notes.kind: command -- it is what does the work\n'
+    return 1
+  fi
+  [ "$2" = yes ] || return 0
+  printf 'release.notes.run is read only under notes.kind: command, and kind is %s\n' "$1"
+  return 1
+}
+
 # dash_to_empty <name>... -- each named variable holding `-`, the placeholder a
 # tab-separated line carries for an empty field, made empty. A tab is IFS
 # whitespace, so `read` would collapse an empty field and shift the rest.
