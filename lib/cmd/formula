@@ -311,6 +311,9 @@ formula_settings() {
   cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null ||
     die "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
   F_MODE="$(cfg_formula_get mode)" || exit 1
+  # lib/config's one list of the modes (issue Ibcc0870); the case below acts
+  # on each.
+  ! k="$(formula_mode_problem "$F_MODE")" || die "formula.mode '$F_MODE' $k"
   F_NAME="$(cfg_formula_name)" || exit 1
   is_ruby_word "$F_NAME" && [[ "$F_NAME" != */* ]] ||
     die "the formula's name '$F_NAME' holds a character a formula's name never does (formula.name, or project.name)"
@@ -364,7 +367,8 @@ formula_settings() {
         fi
       done
       ;;
-    *) die "formula.mode '$F_MODE' is not a mode: use source or assets" ;;
+    # A mode lib/config lists and no arm here acts on, never a word it refused.
+    *) die "formula.mode '$F_MODE' is a mode this formula has no step for" ;;
   esac
 }
 

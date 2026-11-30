@@ -1191,6 +1191,19 @@ list   assets
 scalar bash      false
 "
 
+# _DEVBIN_FORMULA_MODES -- the values of the schema's mode row, the default
+# (source) first. THE ONE LIST (issue Ibcc0870): validation refuses any other
+# value by formula_mode_problem, and the built-in formula refuses by it too.
+_DEVBIN_FORMULA_MODES="source assets"
+
+# formula_mode_problem <value> -- why <value> is no formula.mode, printed, at
+# status 0; status 1, printing nothing, when it is one of _DEVBIN_FORMULA_MODES.
+# Pure.
+formula_mode_problem() {
+  ! _word_in "$1" "$_DEVBIN_FORMULA_MODES" || return 1
+  printf 'is not a formula mode -- use %s\n' "${_DEVBIN_FORMULA_MODES// / or }"
+}
+
 # cfg_formula_get <key> -- the declared value of a formula scalar, or its
 # default. Refuses, naming the key, one the schema lacks or a list
 # (_cfg_table_default), so a misspelt read is never taken for a key left at its
@@ -2118,8 +2131,8 @@ cfg_validate() {
       printf 'config: %s: %s: "%s" is not a platform word -- use one of: %s\n' \
         "$_DEVBIN_CFG_FILE" "$k" "$v" "$_DEVBIN_PLATFORM_WORDS" >&2
       rc=1
-    elif [ "$k" = formula.mode ] && [ "$v" != source ] && [ "$v" != assets ]; then
-      printf 'config: %s: %s: "%s" is not a formula mode -- use source or assets\n' "$_DEVBIN_CFG_FILE" "$k" "$v" >&2
+    elif [ "$k" = formula.mode ] && why="$(formula_mode_problem "$v")"; then
+      printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2
       rc=1
     elif [ "${k%%.*}" = release ] && why="$(_cfg_release_value_problem "$k" "$v")"; then
       printf 'config: %s: %s: "%s" %s\n' "$_DEVBIN_CFG_FILE" "$k" "$v" "$why" >&2

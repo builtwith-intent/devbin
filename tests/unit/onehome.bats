@@ -500,3 +500,10 @@ $out"
   assert_one_home lib/cmd/macos:macos_path_value 'cfg_macos_path_of ' lib/cmd/macos
   assert_one_home lib/cmd/macos:macos_path_stop 'below /, so it cannot be expanded|which opens with [$]' lib/cmd/macos
 }
+
+# bats test_tags=treescan
+@test "Ibcc0870: formula.mode's values are listed in lib/config's _DEVBIN_FORMULA_MODES alone" {
+  # A test of a value against both modes, or a refusal that names them, is a
+  # second list; an arm of the formula's case acts on one mode and is no list.
+  assert_one_home 'lib/config:formula_mode_problem' '!= source|!= assets|use source or assets|is not a formula mode'
+}
