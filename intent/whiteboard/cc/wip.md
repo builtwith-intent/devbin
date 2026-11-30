@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 08:43Z
+heartbeat_at: 2026-11-30 09:21Z
 status: active
-focus: "On vc's go: devbin's next release cycle. Ia64b798 and I34da311 have landed; the lib/helpers units are banked one at a time, for one Desk run over several."
+focus: "FOLD 19: folded and holding for vc's bounce. run2 was red on one arm; next, the pipe-sound fix in I636dc0f, a rebase, and one Desk run over ten banked units. Decision 16 is still with hv."
 claims: []
 ---
 
