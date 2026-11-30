@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 12:31Z
+heartbeat_at: 2026-11-30 12:35Z
 status: paused
-focus: "Closed for hv's lid. Run4's eight units are landed on main and their eight issues are closed. Next session: remove run4's worktrees and banks, then take the next batch at vc's word."
+focus: "Booted, holding for vc's instructions. Run4's eight units are landed, their issues are closed, and their worktrees and banks are removed. The next batch is on this board's TODO, at vc's go."
 claims: []
 ---
 
