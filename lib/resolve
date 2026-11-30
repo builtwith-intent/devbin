@@ -495,6 +495,22 @@ language_absence_reason() {
     "$1" "$(devbin_dir_shown)/config.yaml"
 }
 
+# descend_words <test> <base> [word...] -- THE ONE DESCENT into
+# <base>.d/<word>, word by word, while <test> passes for the path one step
+# down (issue I3713f46). Prints <n> TAB <path>: how many words it took, and the
+# path it reached, which is <base> when it took none. exec_handler descends
+# with is_handler, and help's _help_walk with a test for a page.
+descend_words() {
+  local test="$1" base="$2" n=0
+  shift 2
+  while [ $# -gt 0 ] && "$test" "$base.d/$1"; do
+    base="$base.d/$1"
+    n=$((n + 1))
+    shift
+  done
+  printf '%s\t%s\n' "$n" "$base"
+}
+
 # exec_handler <handler> [args...] -- descend the sub-handler chain and exec.
 #
 # Sub-dispatch is recursive, by the SAME rule at every level. `devbin media
@@ -508,12 +524,10 @@ language_absence_reason() {
 # ARGUMENT. That is what keeps `db sql "select 1"` working: `sql` descends if
 # there is a handler for it, and is passed through if there is not.
 exec_handler() {
-  local handler="$1"
+  local handler="$1" n
   shift
-  while [ $# -gt 0 ] && is_handler "$handler.d/$1"; do
-    handler="$handler.d/$1"
-    shift
-  done
+  IFS=$'\t' read -r n handler <<<"$(descend_words is_handler "$handler" "$@")"
+  shift "$n"
   exec "$handler" "$@"
   die "could not run $handler"
 }

@@ -546,3 +546,8 @@ $out"
 @test "I0a1b656: a command's options and its all row are rendered in _print_options alone, for the listing and for a topic with no page" {
   assert_one_home lib/help:_print_options '[[:punct:]]every option above, one pass|opt_meta "\$cmd" "\$opt" (args|summary)'
 }
+
+# bats test_tags=treescan
+@test "I3713f46: the descent into <base>.d/<word> is made in descend_words alone, for a sub-handler and for a help page" {
+  assert_one_home lib/resolve:descend_words '\$[a-z_]+\.d/\$1'
+}

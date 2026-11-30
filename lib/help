@@ -585,20 +585,20 @@ EOF
 
 # --- authored detail ---------------------------------------------------------
 
+# _help_page_at <path> -- true when a help page sits at <path>.md: the leaf test
+# _help_walk gives descend_words.
+_help_page_at() { [ -f "$1.md" ]; }
+
 # _help_walk <root> <command> [sub...] -- the page for a topic under ONE root,
 # or nothing.
 #
-# Descends `<root>/<cmd>.d/<sub>.md` by the SAME rule exec_handler descends
-# `cmd/<cmd>.d/<sub>`, so `help test mix` finds authored prose for a
-# sub-topic exactly where `test mix` finds its handler. A word with no file
-# behind it stops the descent, and the nearest enclosing topic answers.
+# Descends `<root>/<cmd>.d/<sub>.md` through descend_words, the descent
+# exec_handler makes into `cmd/<cmd>.d/<sub>`, so `help test mix` finds authored
+# prose for a sub-topic exactly where `test mix` finds its handler. A word with
+# no file behind it stops the descent, and the nearest enclosing topic answers.
 _help_walk() {
-  local base="$1/$2"
-  shift 2
-  while [ $# -gt 0 ] && [ -f "$base.d/$1.md" ]; do
-    base="$base.d/$1"
-    shift
-  done
+  local base
+  IFS=$'\t' read -r _ base <<<"$(descend_words _help_page_at "$1/$2" "${@:3}")"
   [ -f "$base.md" ] || return 1
   printf '%s\n' "$base.md"
   return 0
