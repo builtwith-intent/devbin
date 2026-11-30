@@ -433,3 +433,8 @@ $out"
 @test "Ibc8b16d: the release repository's refusal is made bare in release_repo_reason alone, and no caller strips its prefixes" {
   assert_one_home lib/release.steps:release_repo_reason 'release_repo "|#[*]?release: [}]'
 }
+
+# bats test_tags=treescan
+@test "Ic191d24: the binaries' archive's name and root are made and checked in release_bin_plan alone" {
+  assert_one_home lib/release.macos:release_bin_plan 'release_bin_(archive|name_problem|root_problem) "|release_bin_fill "[$]4"|release_bin_fill "[$]root|release_bin_fill "[$]bins_root'
+}

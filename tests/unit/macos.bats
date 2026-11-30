@@ -1921,7 +1921,7 @@ $BIN_APP|$ID_APP"
     name: \"{project}-{os}.tar.gz\"")"
   run macos_in "$proj" bin-publish
   assert_failure
-  assert_output_contains "macos: macos.pack.name makes the archive's name demo-{os}.tar.gz, which holds a placeholder other than {project}, {version} and {triple} -- nothing uploaded"
+  assert_output_contains "macos: macos.pack.name makes the binaries' archive's name demo-{os}.tar.gz, which holds a placeholder other than {project}, {version} and {triple} -- nothing uploaded"
   [ "$(gh_calls '^gh release upload')" -eq 0 ] || fail "$(cat "$DEVBIN_TEST_TMPDIR/gh.calls")"
 }
 
@@ -1934,7 +1934,7 @@ $BIN_APP|$ID_APP"
     root: bin")"
   run macos_in "$proj" bin-publish
   assert_failure
-  assert_output_contains "macos: macos.pack.root makes the archive's top-level directory bin, which is bin, and a formula's install lays out an archive whose one top-level directory is bin as the keg's bin alone"
+  assert_output_contains "macos: macos.pack.root makes the binaries' archive's top-level directory bin, which is bin, and a formula's install lays out an archive whose one top-level directory is bin as the keg's bin alone"
   [ "$(gh_calls '^gh release upload')" -eq 0 ] || fail "$(cat "$DEVBIN_TEST_TMPDIR/gh.calls")"
 }
 

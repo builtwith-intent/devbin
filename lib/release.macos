@@ -13,6 +13,7 @@
 #   release_macos_stop <seconds>                the started run stopped, its whole group, and reaped
 #   release_macos_unignored <root> <what> <path>  a path the stage writes, refused where git does not ignore it in <root>'s tree
 #   release_bin_archive <project> <version> <template>  the binaries' archive's name, macos.pack.name filled (issues 0323, 0329)
+#   release_bin_plan <project> <version> <name> <root>  the archive's name and root, filled and checked, or why not
 #   release_bin_fill <template> <project> <version>  {project}, {version} and {triple}, rustc's host, filled
 #   release_bin_name_problem <name>             why a filled name cannot name the archive
 #   release_bin_root_problem <root>             why a filled root cannot be its one top-level directory
@@ -272,6 +273,40 @@ release_macos_unignored() {
 release_bin_archive() {
   [ -n "${3:-}" ] || return 1
   release_bin_fill "$3" "${1:-}" "${2:-}"
+}
+
+# release_bin_plan <project> <version> <name-template> <root-template> -- the
+# binaries' archive's name and its one top-level directory, from macos.pack.name
+# and macos.pack.root (an empty <root-template> for none), each filled and
+# checked: RELEASE_BIN_ARCHIVE and RELEASE_BIN_ROOT set. Status 1, with
+# RELEASE_BIN_WHY, when either cannot be made, in the words bin-publish and the
+# cut's pre-flight both print. THE ONE CHAIN (issue Ic191d24): bin-publish packs
+# by it, and pre-flight refuses by it before anything is stamped.
+# shellcheck disable=SC2034 # RELEASE_BIN_* are read by the callers: macos bin-publish and the cut's pre-flight
+release_bin_plan() {
+  local why
+  RELEASE_BIN_ARCHIVE="" RELEASE_BIN_ROOT="" RELEASE_BIN_WHY=""
+  if [ -z "$1" ]; then
+    RELEASE_BIN_WHY="project.name is not declared, so the binaries' archive cannot be named"
+    return 1
+  fi
+  if ! RELEASE_BIN_ARCHIVE="$(release_bin_archive "$1" "$2" "$3")"; then
+    RELEASE_BIN_WHY="rustc -vV names no host triple, so the binaries' archive cannot be named"
+    return 1
+  fi
+  if why="$(release_bin_name_problem "$RELEASE_BIN_ARCHIVE")"; then
+    RELEASE_BIN_WHY="macos.pack.name makes the binaries' archive's name $RELEASE_BIN_ARCHIVE, which $why"
+    return 1
+  fi
+  [ -n "$4" ] || return 0
+  if ! RELEASE_BIN_ROOT="$(release_bin_fill "$4" "$1" "$2")"; then
+    RELEASE_BIN_WHY="rustc -vV names no host triple, so macos.pack.root cannot be filled"
+    return 1
+  fi
+  if why="$(release_bin_root_problem "$RELEASE_BIN_ROOT")"; then
+    RELEASE_BIN_WHY="macos.pack.root makes the binaries' archive's top-level directory $RELEASE_BIN_ROOT, which $why"
+    return 1
+  fi
 }
 
 # release_bin_fill <template> <project> <version> -- <template> with {project},

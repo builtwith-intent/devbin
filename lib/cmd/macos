@@ -1760,20 +1760,9 @@ cmd_bin_publish() {
   [ "$APP_RELEASE_STATE" = tagged ] ||
     die "macos: there is no tag $APP_TAG here, the tag the project's version $REL_VERSION is released under -- nothing uploaded; cut the release first (or fetch its tag), then bin-publish"
   project="$(cfg_get project.name)"
-  [ -n "$project" ] || die "macos: project.name is not declared, so the archive cannot be named -- nothing uploaded"
-  archive="$(release_bin_archive "$project" "$REL_VERSION" "$(cfg_macos_pack_name)")" ||
-    die "macos: rustc -vV names no host triple, so the archive cannot be named -- nothing uploaded"
-  if why="$(release_bin_name_problem "$archive")"; then
-    die "macos: macos.pack.name makes the archive's name $archive, which $why -- nothing uploaded"
-  fi
-  root="$(cfg_macos_pack_root)"
-  if [ -n "$root" ]; then
-    root="$(release_bin_fill "$root" "$project" "$REL_VERSION")" ||
-      die "macos: rustc -vV names no host triple, so macos.pack.root cannot be filled -- nothing uploaded"
-    if why="$(release_bin_root_problem "$root")"; then
-      die "macos: macos.pack.root makes the archive's top-level directory $root, which $why -- nothing uploaded"
-    fi
-  fi
+  release_bin_plan "$project" "$REL_VERSION" "$(cfg_macos_pack_name)" "$(cfg_macos_pack_root)" ||
+    die "macos: $RELEASE_BIN_WHY -- nothing uploaded"
+  archive="$RELEASE_BIN_ARCHIVE" root="$RELEASE_BIN_ROOT"
   # Read before any binary is checked, since the checks ask Apple: a finished
   # release, the cut's re-run's included, asks nothing.
   repo="$(release_repo_declared)" ||
