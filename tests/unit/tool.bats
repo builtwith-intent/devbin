@@ -176,6 +176,24 @@ demo_tree() {
   [ -z "$got" ] || fail "devbin's shadow check read demo's link: $got"
 }
 
+@test "Ie9323f7: the shadow check counts a <link> on PATH only when it would run, as path_hit does" {
+  local t="$DEVBIN_TEST_TMPDIR/opt-demo" first="$DEVBIN_TEST_TMPDIR/first" link="$HOME/.local/bin/demo-cli" got
+  demo_tree "$t" || fail "the fixture's tree could not be made"
+  mkdir -p "$first" "$HOME/.local/bin"
+  printf '#!/bin/sh\n' >"$first/demo-cli"
+  chmod 0644 "$first/demo-cli" "$t/bin/demo-cli"
+  ln -s "$t/bin/demo-cli" "$link"
+  # No demo-cli on PATH would run, and the link's directory is not on PATH: a
+  # file that would not run is no shadow, so the link is named as not reached.
+  got="$(PATH="$first:/usr/bin:/bin" tool_link_shadow demo demo-cli)"
+  [ "$got" = "$HOME/.local/bin is not on PATH, so a login shell runs no demo-cli through the link -- put it on PATH ahead of Homebrew's bin" ] ||
+    fail "a link off PATH, with no demo-cli on PATH that would run, reads: $got"
+  # The link's directory is on PATH, and what the link leads to would not run.
+  got="$(PATH="$HOME/.local/bin:$first:/usr/bin:/bin" tool_link_shadow demo demo-cli)"
+  [ "$got" = "the link $link is on PATH, but no demo-cli on PATH would run: what the link leads to is not an executable file -- make it executable, or choose the install again with use" ] ||
+    fail "a link on PATH that leads to a file that would not run reads: $got"
+}
+
 @test "0326-1: a tool's Homebrew answer finds its own keg, and its wording names the formula in brew's commands and the link on PATH" {
   local root="$HOMEBREW_PREFIX/opt/demo/libexec" got
   demo_keg 1.0.0 || fail "the fixture's keg could not be made"

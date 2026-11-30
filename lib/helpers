@@ -6007,9 +6007,12 @@ tool_link_state() {
 # link (link_chain_reaches), eg a ~/bin/devbin made by hand to
 # ../.local/bin/devbin, runs the link's tree, so it passes, as a hit in a
 # directory that resolves to the link's does; doctor failed the switch on it.
-# The search reads the entries path_hit reads (path_absolute_entries): an empty
-# or relative entry answers from wherever a command is typed, so a ./bin
-# holding a devbin was a shadow from one directory and not from another.
+# The search is path_hit's: it reads only absolute entries
+# (path_absolute_entries), since an empty or relative entry answers from
+# wherever a command is typed, so a ./bin holding a devbin was a shadow from
+# one directory and not from another; and a hit counts only when it would run
+# (issue 0249). With no hit that would run, a link whose directory is on PATH
+# leads to no executable file, and a link whose directory is not is not reached.
 #
 # NO LINK MEANS BREW, AND BREW IS CHECKED TOO (issue 0273). T5 reports brew
 # when no link is left and the first devbin on PATH resolves into the keg, so
@@ -6051,10 +6054,14 @@ tool_link_shadow() {
   fi
   first=""
   if [ "${#entries[@]}" -gt 0 ]; then
-    first="$(PATH="$(IFS=:; printf '%s' "${entries[*]}")" type -P "$2" 2>/dev/null || true)"
+    first="$(path_hit "$2")" || first=""
   fi
   if [ -z "$first" ]; then
-    printf '%s is not on PATH, so a login shell runs no %s through the link -- put it on PATH ahead of Homebrew'"'"'s bin\n' "${p%/*}" "$2"
+    if path_searches "${p%/*}"; then
+      printf 'the link %s is on PATH, but no %s on PATH would run: what the link leads to is not an executable file -- make it executable, or choose the install again with use\n' "$p" "$2"
+    else
+      printf '%s is not on PATH, so a login shell runs no %s through the link -- put it on PATH ahead of Homebrew'"'"'s bin\n' "${p%/*}" "$2"
+    fi
     return 0
   fi
   physical_dir "${p%/*}" ld getcwd || ld="${p%/*}"
