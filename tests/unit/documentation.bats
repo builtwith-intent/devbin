@@ -1685,3 +1685,28 @@ doc_joined() {
   [ "$w" = "$_DEVBIN_TRUE_WORDS $_DEVBIN_FALSE_WORDS " ] ||
     fail "the reference's boolean words read [$w], and lib/helpers holds [$_DEVBIN_TRUE_WORDS $_DEVBIN_FALSE_WORDS]"
 }
+
+@test "I6e77787: the configuration page and the reference name the grammars lib/runlog reads, each alias with its grammar, and the grammars devbin counts" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/runlog
+  . "$DEVBIN_LIB_DIR/runlog"
+  local conf="$DEVBIN_HOME/docs/configuration.md" names words counted pair g line w
+  names="$(code_items "$_DEVBIN_GRAMMAR_NAMES")"
+  words="$( { printf '%s\n' "$names"; for pair in $_DEVBIN_GRAMMAR_ALIASES; do printf '%s\n' "${pair%%=*}"; done; } | LC_ALL=C sort -u)"
+  counted="$(for g in $_DEVBIN_GRAMMAR_NAMES; do [ -z "$(count_for "$g")" ] || printf '%s\n' "$g"; done | LC_ALL=C sort -u)"
+  line="$(doc_line "$conf" '`grammar` names one of the shipped extractors')"
+  w="${line#*shipped extractors}"
+  w="${w%%. \`\"-\"\`*}"
+  same_items "configuration.md's grammar paragraph" "$(doc_ticked "$w")" "$words"
+  for pair in $_DEVBIN_GRAMMAR_ALIASES; do
+    [[ "$w" == *"\`${pair%%=*}\` for \`${pair#*=}\`"* ]] ||
+      fail "configuration.md's grammar paragraph does not say \`${pair%%=*}\` for \`${pair#*=}\`"
+  done
+  line="$(doc_line "$conf" 'For the grammars devbin can count (')"
+  w="${line#*For the grammars devbin can count (}"
+  same_items "configuration.md's counted grammars" "$(doc_ticked "${w%%)*}")" "$counted"
+  line="$(doc_line "$DEVBIN_LIB_DIR/config.reference.yaml" '# named extractor: ')"
+  w="${line#*named extractor: }"
+  same_items "the reference's grammar line" "$(sed -E 's/, or an alias: /|/' <<<"$w" | tr '|' '\n' | sed -E 's/^ +//; s/ +$//; /^$/d' | LC_ALL=C sort -u)" "$words"
+}

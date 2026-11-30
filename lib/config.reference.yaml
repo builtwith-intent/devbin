@@ -492,7 +492,7 @@ commands:
       mix:
         summary: ExUnit
         run: mix test
-        grammar: mix        # named extractor: mix|credo|cargo|xcodebuild|lua|shell|bats|critic|generic
+        grammar: mix        # named extractor: mix|credo|cargo|xcodebuild|lua|shell|critic|generic, or an alias: rust|swift|bats
         #
         # The grammar reads failures out of the log AND decides whether an empty
         # run is refused. A tool that exits 0 having executed nothing -- a
