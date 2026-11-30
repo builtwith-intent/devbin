@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 10:50Z
+heartbeat_at: 2026-11-30 11:09Z
 status: active
-focus: "Bounced and working. run3 is landed and twelve of its issues are closed; I7f56020 waits for its ci-state unit. Decision 16 ruled A: cc builds whole fixes, dc reads its files. Next: the Q1-freed units, from I57530a2."
+focus: "FOLD 20: folded and holding for vc's bounce. Four units are banked and not landed, and Ib2e39e1 is half built in scratch. Next: Ie86d576, Ib2e39e1 and I5771f89, then one Desk run of seven."
 claims: []
 ---
 

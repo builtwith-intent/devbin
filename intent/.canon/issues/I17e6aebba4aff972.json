@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I17e6aebba4aff972",
+  "origin": "01M8P29MKR1QWT88FYKM45MGMR",
+  "realised": true,
+  "slug": "the-tool-s-facts-file-names-devbin-s-guide-as-do",
+  "title": "The tool's facts file names devbin's guide as docs/dev-opt-brew.md, under the checkout it is written into",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-11-30",
+  "reporter": "Matthew Sinclair",
+  "body": "## What is broken\n\ntool_facts_text (lib/tool:294-309) writes the header of `.devbin-tool`, and the header's second line names `docs/dev-opt-brew.md`. The file is written into each checkout that declares an install: block, so the path names a file under that checkout, which a project's checkout does not have. Issue Idef09ce gave messages devbin_guide, which words a guide by its place in this machine's install. This header is the one line left that spells the guide's place its own way.\n\n## What fixes it\n\nThe header names the guide without a path, eg \"devbin's guide dev-opt-brew.md, T1 and T3\", since the file is read on other machines and its text must not depend on where devbin is installed. tool_facts_state compares the whole text, so a new header makes each checkout's `.devbin-tool` read as not current once, and the next build or upgrade writes it again; the fix says so. Size XS.\n\nLines are as at main d319296c. Found while fixing issue Idef09ce.\n"
+}
