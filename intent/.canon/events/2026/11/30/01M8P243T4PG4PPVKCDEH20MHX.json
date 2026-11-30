@@ -1,0 +1,15 @@
+{
+  "id": "01M8P243T4PG4PPVKCDEH20MHX",
+  "ts": "2026-11-30T11:05:59.364Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-30 11:05Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' vc's reading: no run is on the Desk, so the fold starts now. vc holds the Desk; each team folds at its next gap with no release, commits its own paths, holds, and replies FOLDED; vc tallies the replies in fold-tally-20.md, folds itself, tells hv, and bounces every team after its own compact."
+  }
+}
