@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic30218eea611ae54",
   "origin": "01M8MED1W4S7J0KG9VWASPH9CK",
-  "realised": true,
   "slug": "macos-composes-its-own-path-reader-beside-cfg-ma",
   "title": "macos composes its own path reader beside cfg_macos_path",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`cfg_macos_path` (lib/config:963-967) reads a macos path key; its comment (:960-962) says macos asks it for every path key. Its only caller is the cut's pre-flight (lib/cmd/release:3354). macos composes `cfg_macos_get` and `cfg_macos_path_of` in its own `macos_path` (lib/cmd/macos:233-237).\n\n## What fixes it\n\n`macos_path` calls `cfg_macos_path`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`cfg_macos_path` (lib/config:963-967) reads a macos path key; its comment (:960-962) says macos asks it for every path key. Its only caller is the cut's pre-flight (lib/cmd/release:3354). macos composes `cfg_macos_get` and `cfg_macos_path_of` in its own `macos_path` (lib/cmd/macos:233-237).\n\n## What fixes it\n\n`macos_path` calls `cfg_macos_path`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed by unit Ic30218e, landed on main as a5967363 by fast-forward from its bank, with dc's six phase B units of the Highlander stack (d0609e98..688f3eb8), after its Desk run, 01M8Q7JZW1P385PEFF5J4E0MP1, was green."
 }

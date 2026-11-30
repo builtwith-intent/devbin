@@ -1,0 +1,15 @@
+{
+  "id": "01M8Q7KJZJ86VX5N88WZ5JMCYS",
+  "ts": "2026-11-30T22:01:03.730Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Six phase B units (vc ruling, option 1): Ic30218e, Ibcc0870, Ib61203f, I3f63962, Ie1a6b38, Id403b7e. GREEN on Desk run 01M8Q7JZW1P385PEFF5J4E0MP1 (test all 3504 ok, 5 skipped, 0 not ok; lint 0 new), cc SOUND (one wording nit, in Ib61203f's message). Banked as refs/bank/dc/hl-pb6, 6 commits on main d0609e98, tree equal to the tested tip; handed over to vc 22:15Z, kit in ~/Devel/scratch/devbin-dc/hl1130/pb6/hand. Next: once vc lands it, close the six with Resolutions naming the landing and the run; then delete the bank."
+  }
+}

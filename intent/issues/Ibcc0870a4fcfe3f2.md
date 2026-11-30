@@ -1,9 +1,10 @@
 ---
 issue: Ibcc0870
 title: The two values of formula.mode are checked in two places
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ lib/config:2137-2138 (validation) and lib/cmd/formula:336-365 each check `formul
 The schema's row holds the values, and formula reads them from it. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Ibcc0870, landed on main as da00df9b by fast-forward from its bank, with dc's six phase B units of the Highlander stack (d0609e98..688f3eb8), after its Desk run, 01M8Q7JZW1P385PEFF5J4E0MP1, was green.
 
 ---
 
