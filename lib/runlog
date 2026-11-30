@@ -1002,6 +1002,28 @@ _DEVBIN_GRAMMAR_GENERIC='
 /^not ok /                                       { print; next }
 '
 
+# THE GRAMMAR NAMES, one list (issue Id6e9c2d): grammar_names prints it, and
+# grammar_for and count_for answer to these names alone, after grammar_canon
+# has read an alias. runlog.bats holds each reader's case to this list.
+_DEVBIN_GRAMMAR_NAMES='mix credo cargo xcodebuild lua shell critic generic'
+
+# The other words a gate may name a grammar by, each <alias>=<name>.
+_DEVBIN_GRAMMAR_ALIASES='rust=cargo swift=xcodebuild bats=shell'
+
+# grammar_canon <name> -- <name>, or the grammar an alias of it names
+# (_DEVBIN_GRAMMAR_ALIASES). A name that is no alias is printed as given, so
+# grammar_for can warn about it.
+grammar_canon() {
+  local pair
+  for pair in $_DEVBIN_GRAMMAR_ALIASES; do
+    if [ "${pair%%=*}" = "$1" ]; then
+      printf '%s' "${pair#*=}"
+      return 0
+    fi
+  done
+  printf '%s' "$1"
+}
+
 # grammar_for <name> -- the named-grammar reader.
 #
 # A case rather than an associative array: bash 3.2 was a hard target (since
@@ -1010,13 +1032,13 @@ _DEVBIN_GRAMMAR_GENERIC='
 # than sealing with an empty extraction, because an empty grammar makes
 # every red run seal its log tail and look identical.
 grammar_for() {
-  case "$1" in
+  case "$(grammar_canon "$1")" in
     mix) printf '%s' "$_DEVBIN_GRAMMAR_MIX" ;;
     credo) printf '%s' "$_DEVBIN_GRAMMAR_CREDO" ;;
-    cargo | rust) printf '%s' "$_DEVBIN_GRAMMAR_CARGO" ;;
-    xcodebuild | swift) printf '%s' "$_DEVBIN_GRAMMAR_XCODEBUILD" ;;
+    cargo) printf '%s' "$_DEVBIN_GRAMMAR_CARGO" ;;
+    xcodebuild) printf '%s' "$_DEVBIN_GRAMMAR_XCODEBUILD" ;;
     lua) printf '%s' "$_DEVBIN_GRAMMAR_LUA" ;;
-    shell | bats) printf '%s' "$_DEVBIN_GRAMMAR_SHELL" ;;
+    shell) printf '%s' "$_DEVBIN_GRAMMAR_SHELL" ;;
     # `critic` differs from `generic` ONLY in having a counter. Its findings are
     # already rendered as blocks the generic extractor reads, so a second
     # extraction grammar would be two implementations of one thing.
@@ -1289,12 +1311,12 @@ END {
 # no generic way to count a test run. An unknown grammar gets no counting, and
 # grammar_for has already warned about the name by the time this is reached.
 count_for() {
-  case "$1" in
+  case "$(grammar_canon "$1")" in
     mix) printf '%s' "$_DEVBIN_COUNT_MIX" ;;
-    cargo | rust) printf '%s' "$_DEVBIN_COUNT_CARGO" ;;
-    xcodebuild | swift) printf '%s' "$_DEVBIN_COUNT_XCODEBUILD" ;;
+    cargo) printf '%s' "$_DEVBIN_COUNT_CARGO" ;;
+    xcodebuild) printf '%s' "$_DEVBIN_COUNT_XCODEBUILD" ;;
     credo) printf '%s' "$_DEVBIN_COUNT_CREDO" ;;
-    shell | bats) printf '%s' "$_DEVBIN_COUNT_SHELL" ;;
+    shell) printf '%s' "$_DEVBIN_COUNT_SHELL" ;;
     critic) printf '%s' "$_DEVBIN_COUNT_CRITIC" ;;
     *) printf '' ;;
   esac
@@ -1311,9 +1333,13 @@ count_examines() {
   esac
 }
 
-# grammar_names -- every grammar devbin ships, for help and doctor.
+# grammar_names -- every grammar devbin ships, one a line
+# (_DEVBIN_GRAMMAR_NAMES).
 grammar_names() {
-  printf '%s\n' mix credo cargo xcodebuild lua shell critic generic
+  local g
+  for g in $_DEVBIN_GRAMMAR_NAMES; do
+    printf '%s\n' "$g"
+  done
 }
 
 # ============================================================================

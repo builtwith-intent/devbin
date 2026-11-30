@@ -444,11 +444,40 @@ gamma"
 # THE EXTRACTION GRAMMARS
 # ============================================================================
 
-@test "grammar_names lists every grammar devbin ships" {
-  run grammar_names
-  assert_success
-  for g in mix credo cargo xcodebuild lua shell generic; do
-    assert_output_contains "$g"
+# case_labels <function> -- the labels of the case arms in <function>'s body in
+# lib/runlog, one a line, less "" and the * fallback.
+case_labels() {
+  awk -v f="$1" '
+    index($0, f "() {") == 1 { s = 1; next }
+    s && /^}/ { exit }
+    s && /^    [^ #(][^)]*\) / {
+      l = $0; sub(/^    /, "", l); sub(/\).*/, "", l)
+      n = split(l, a, / \| /)
+      for (i = 1; i <= n; i++) if (a[i] != "\"\"" && a[i] != "*") print a[i]
+    }' "$DEVBIN_LIB_DIR/runlog"
+}
+
+@test "Id6e9c2d: grammar_for and count_for answer to the names grammar_names prints, and each alias to its name's grammar" {
+  local names labels g pair a t
+  names="$(grammar_names)"
+  [ -n "$names" ] || fail "grammar_names printed nothing"
+  labels="$(case_labels grammar_for)"
+  [ -n "$labels" ] || fail "no case label was read in grammar_for"
+  # Each name has its own arm in grammar_for, and no arm is for a name the
+  # list lacks.
+  for g in $names; do
+    grep -qx -- "$g" <<<"$labels" || fail "grammar_for has no arm for $g, a name grammar_names prints"
+  done
+  for g in $labels $(case_labels count_for); do
+    grep -qx -- "$g" <<<"$names" || fail "an arm answers to $g, which grammar_names does not print"
+  done
+  # An alias names a listed grammar, is no name itself, and reads as its name.
+  for pair in $_DEVBIN_GRAMMAR_ALIASES; do
+    a="${pair%%=*}" t="${pair#*=}"
+    grep -qx -- "$t" <<<"$names" || fail "the alias $a names $t, which grammar_names does not print"
+    ! grep -qx -- "$a" <<<"$names" || fail "the alias $a is also a grammar name"
+    [ "$(grammar_for "$a")" = "$(grammar_for "$t")" ] || fail "grammar_for $a is not grammar_for $t"
+    [ "$(count_for "$a")" = "$(count_for "$t")" ] || fail "count_for $a is not count_for $t"
   done
 }
 
