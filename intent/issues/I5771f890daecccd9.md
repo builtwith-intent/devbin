@@ -1,9 +1,10 @@
 ---
 issue: I5771f89
 title: Whether a path is at or below the project root is asked three ways, one by text
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 One helper in lib/helpers, built on `cargo_place` and the `-ef` loop. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit I5771f89, landed on main as 5e93d0aa from 0bb2fc1e after its Desk run, 01M8P5EDRMZ0R9HAGF1EX9HYAM, was green.
 
 ---
 

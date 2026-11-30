@@ -1,0 +1,15 @@
+{
+  "id": "01M8P716QC9Q3EWFKK1XCK73EZ",
+  "ts": "2026-11-30T12:31:46.924Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I6e77787's grammar arm is held until dc's part 2 (C12, Id6e9c2d: _DEVBIN_GRAMMAR_NAMES, _DEVBIN_GRAMMAR_ALIASES, grammar_canon) is on main; the arm reads both lists."
+  }
+}

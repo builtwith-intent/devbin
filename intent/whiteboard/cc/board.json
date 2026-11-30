@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c",
-    "heartbeat_at": "2026-11-30T11:09:09.551Z",
-    "status": "active",
-    "focus": "FOLD 20: folded and holding for vc's bounce. Four units are banked and not landed, and Ib2e39e1 is half built in scratch. Next: Ie86d576, Ib2e39e1 and I5771f89, then one Desk run of seven.",
+    "heartbeat_at": "2026-11-30T12:31:51.657Z",
+    "status": "paused",
+    "focus": "Closed for hv's lid. Run4's eight units are landed on main and their eight issues are closed. Next session: remove run4's worktrees and banks, then take the next batch at vc's word.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1868,6 +1868,22 @@
       "state": "archived",
       "archived_at": "2026-11-29T19:07:17.003Z",
       "recorded_at": "2026-11-29T17:12:21.636Z"
+    },
+    {
+      "node": "cc",
+      "kind": "todo",
+      "seq": 80,
+      "text": "Next batch, in order, each at vc's go: I6e77787's seven arms that do not meet dc's part 2; I7f56020-2 (cistate_is_passed and the one-home arm over lib and bin); dc's six (A04 I23456ca, A07 I59564bc, A10 Ice78f11, C06 I7ebd0a6 with Id576a62's arm, C08 Icd9f502, then E01 Ic8fe2c2 with its path list to dc first); I17e6aeb; fold I5fcd4a2 into a lib unit. The notes are in cc's scratch 20261130/progress.md.",
+      "state": "live",
+      "recorded_at": "2026-11-30T12:31:46.705Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 44,
+      "text": "I6e77787's grammar arm is held until dc's part 2 (C12, Id6e9c2d: _DEVBIN_GRAMMAR_NAMES, _DEVBIN_GRAMMAR_ALIASES, grammar_canon) is on main; the arm reads both lists.",
+      "state": "live",
+      "recorded_at": "2026-11-30T12:31:46.924Z"
     }
   ],
   "sent": [

@@ -1,9 +1,10 @@
 ---
 issue: Idef09ce
 title: Two messages name devbin's guides under the reader's directory, beside devbin_docs_place
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 Both messages ask `devbin_docs_place`. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Idef09ce, landed on main as ea7f5aa7 from 2049ce81 after its Desk run, 01M8P5EDRMZ0R9HAGF1EX9HYAM, was green.
 
 ---
 

@@ -1,9 +1,10 @@
 ---
 issue: Ib2e39e1
 title: Where a path lands when its tail does not exist yet is worked out four ways
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 `cargo_place` under a neutral name, with `_path_parent` as its step. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Ib2e39e1, landed on main as 6aa3a4b3 from 750bc960 after its Desk run, 01M8P5EDRMZ0R9HAGF1EX9HYAM, was green.
 
 ---
 

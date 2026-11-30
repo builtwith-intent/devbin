@@ -1,9 +1,10 @@
 ---
 issue: Iaf9c996
 title: A remote url is split into host and path twice
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 `url_host_path` drops those slashes itself, and `_release_url_named` asks it once. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed by unit Iaf9c996, landed on main as 1e077448 from 569c881d after its Desk run, 01M8P5EDRMZ0R9HAGF1EX9HYAM, was green.
 
 ---
 

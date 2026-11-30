@@ -1,9 +1,10 @@
 ---
 issue: Iec6abb0
 title: The wrong-tree guard and worktrees' scratch check ask whether a path is at or below a directory by its text
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-30
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -21,6 +22,8 @@ path_at_or_below (lib/helpers, issue I5771f89) asks by identity, so neither text
 Both checks ask path_at_or_below. Each gets an arm that is red at the base: the guard reached by a path in other letters, and a TMPDIR inside a linked worktree added in other letters. Size XS.
 
 Lines are as at main c4a3c709. Found while fixing issue I5771f89.
+
+Resolution: Fixed by unit Iec6abb0, landed on main as a3922108 from 1e893ced after its Desk run, 01M8P5EDRMZ0R9HAGF1EX9HYAM, was green.
 
 ---
 
