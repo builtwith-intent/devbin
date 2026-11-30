@@ -457,3 +457,8 @@ $out"
 @test "I0a71175: whether a release tag is annotated is asked in release_tag_annotated alone" {
   assert_one_home lib/release.steps:release_tag_annotated 'cat-file -t "?(refs/tags/|[$]ltag)'
 }
+
+# bats test_tags=treescan
+@test "I819eb96: a SHA256SUMS line is parsed, and its faults worded, in release_sums_lines alone" {
+  assert_one_home lib/release.steps:release_sums_lines '\{64\}\)?\\ \\ |is not .<sha256>  <name>.'
+}
