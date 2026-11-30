@@ -3223,25 +3223,12 @@ $(sed 's/^/    - /' <<<"$lines")"
   fi
   proj="$(ci_project "$body")"
   cfg="$proj/bin/.devbin/config.yaml"
-  enable_builtin "$proj" formula
-  mkdir -p "$proj/packaging/homebrew"
-  cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$proj/packaging/homebrew/demo.rb"
-  git -C "$proj" add -A
-  git -C "$proj" commit -qm "the formula"
-  git -C "$proj" push -q origin main
+  with_formula "$proj"
   formula_tap
   printf '#!/bin/sh\nenv -u GIT_DIR -u GIT_OBJECT_DIRECTORY -u GIT_ALTERNATE_OBJECT_DIRECTORIES -u GIT_QUARANTINE_PATH \\\n  git --git-dir="%s" rev-parse -q --verify refs/tags/v1.0.1 >"%s/tap.saw" || echo none >"%s/tap.saw"\n' \
     "$DEVBIN_TEST_TMPDIR/remote.git" "$DEVBIN_TEST_TMPDIR" "$DEVBIN_TEST_TMPDIR" >"$TAP/hooks/pre-receive"
   chmod +x "$TAP/hooks/pre-receive"
-  printf '[user]\n\tname = t\n\temail = t@t\n[url "%s"]\n\tinsteadOf = ssh://git@github.com/t/homebrew-demo.git\n' \
-    "$TAP" >"$DEVBIN_TEST_TMPDIR/tap.gitconfig"
-}
-
-# publish_cut <proj> -- the cut of v1.0.1 with --yes, the tap's url sent to
-# $TAP and ssh refused (publish_project), with nobody at a terminal.
-publish_cut() {
-  GIT_CONFIG_GLOBAL="$DEVBIN_TEST_TMPDIR/tap.gitconfig" GIT_SSH_COMMAND=false \
-    release_in "$1" v1.0.1 --yes
+  tap_gitconfig
 }
 
 # publish_cut_answered <proj> <answer> [--yes] -- the cut of v1.0.1 on a pty,
@@ -3327,15 +3314,6 @@ publish_cut_answered() {
   assert_output_contains "  - then, under this yes, after: bin/devbin formula publish"
   if git -C "$proj" rev-parse -q --verify refs/tags/v1.0.1 >/dev/null; then fail "a tag was made"; fi
   [ "$(git -C "$TAP" rev-list --count main)" = 1 ] || fail "the tap's main moved"
-}
-
-# brew_stub <repository> -- a brew first on PATH's stub dir that answers
-# --repository with <repository> and refuses everything else, so no arm asks
-# this machine's own Homebrew anything.
-brew_stub() {
-  mkdir -p "$DEVBIN_TEST_TMPDIR/stubs" "$1"
-  printf '#!/bin/sh\n[ "$1" = --repository ] || { echo "stub brew: $*" >&2; exit 1; }\nprintf "%%s\\n" "%s"\n' "$1" >"$DEVBIN_TEST_TMPDIR/stubs/brew"
-  chmod +x "$DEVBIN_TEST_TMPDIR/stubs/brew"
 }
 
 @test "0323: a cut with release.formula true publishes the formula under its yes once the object step is done, then pulls this machine's clone of the tap, its formula row done before after:" {
@@ -4056,25 +4034,6 @@ SH
   assert_failure
   assert_output_contains "is inside the project"
   [ -z "$(ls -A "$proj/tmp")" ] || fail "a scratch directory was made inside the project: $(ls -A "$proj/tmp")"
-}
-
-# with_formula <proj> [<name>] -- <proj> enables the formula built-in, naming
-# the formula <name> when one is given, with devbin's template as its own at
-# packaging/homebrew/<name, else demo>.rb, committed and pushed so the cut's
-# pre-flight reads a clean tree level with its remote. The template is there
-# because pre-flight checks that the formula renders wherever the built-in is
-# enabled (issue I3ce05fa): a project with the built-in and no template would
-# publish no formula.
-with_formula() {
-  local cfg="$1/bin/.devbin/config.yaml"
-  enable_builtin "$1" formula
-  if [ -n "${2:-}" ]; then
-    printf 'formula:\n  name: %s\n' "$2" >>"$cfg" || fail "the fixture's formula block failed"
-  fi
-  mkdir -p "$1/packaging/homebrew" &&
-    cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$1/packaging/homebrew/${2:-demo}.rb" ||
-    fail "the fixture's formula template could not be written"
-  git -C "$1" add -A && git -C "$1" commit -qm "formula" && git -C "$1" push -q origin main || fail "the fixture's formula commit failed"
 }
 
 @test "a cut that publishes a formula ends on the note back to brew, naming it and the release commit; its dry run does not (0228)" {

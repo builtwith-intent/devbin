@@ -208,3 +208,8 @@ $hits"
 @test "I88f4f36: the tests stub the catalog row run_builtin_gate reads, and the run_gate that reports its source, in test_helper alone" {
   assert_one_home tests/lib/test_helper.bash 'builtin_option_suffix\(\) \{ printf|s="\(no --source passed\)"' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "Ie80d3be: the tests set up a formula publish, its template, tap config and brew stub, in release_fixtures alone" {
+  assert_one_home tests/lib/release_fixtures.bash '\\tinsteadOf = ssh://git@github\.com/|\[ "\$1" = --repository \]|cp "\$DEVBIN_HOME/packaging/homebrew/devbin\.rb" "\$(proj|1)/' tests/lib tests/unit
+}

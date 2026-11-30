@@ -945,20 +945,12 @@ $3}")"
   # The built-in formula enabled, devbin's template as the project's own, and
   # a tap its default url reaches (formula_tap): where the formula step would
   # push, were it reached. No brew but a stub that names an empty repository.
-  enable_builtin "$proj" formula
-  mkdir -p "$proj/packaging/homebrew" "$DEVBIN_TEST_TMPDIR/stubs" "$DEVBIN_TEST_TMPDIR/brew"
-  cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$proj/packaging/homebrew/demo.rb"
-  git -C "$proj" add -A
-  git -C "$proj" commit -qm "the formula"
-  git -C "$proj" push -q origin main
+  with_formula "$proj"
   formula_tap
   before="$(git -C "$TAP" rev-parse main)"
-  printf '[user]\n\tname = t\n\temail = t@t\n[url "%s"]\n\tinsteadOf = ssh://git@github.com/t/homebrew-demo.git\n' \
-    "$TAP" >"$DEVBIN_TEST_TMPDIR/tap.gitconfig"
-  printf '#!/bin/sh\n[ "$1" = --repository ] || exit 1\nprintf "%%s\\n" "%s"\n' "$DEVBIN_TEST_TMPDIR/brew" >"$DEVBIN_TEST_TMPDIR/stubs/brew"
-  chmod +x "$DEVBIN_TEST_TMPDIR/stubs/brew"
-  GIT_CONFIG_GLOBAL="$DEVBIN_TEST_TMPDIR/tap.gitconfig" GIT_SSH_COMMAND=false PATH="$DEVBIN_TEST_TMPDIR/stubs:$PATH" \
-    run release_in "$proj" v1.0.1 --yes
+  tap_gitconfig
+  brew_stub "$DEVBIN_TEST_TMPDIR/brew"
+  run publish_cut "$proj"
   assert_failure
   assert_state object FAILED
   assert_state formula "(no row formula)"

@@ -1213,8 +1213,7 @@ assets_remotes() {
   seed="$(git -C "$TAP" rev-parse main)"
   # The default tap's url is sent to the bare tap by insteadOf; any other url
   # reaches ssh, which GIT_SSH_COMMAND=false refuses at once.
-  printf '[user]\n\tname = t\n\temail = t@t\n[url "%s"]\n\tinsteadOf = ssh://git@github.com/ff/homebrew-tool.git\n' \
-    "$TAP" >"$DEVBIN_TEST_TMPDIR/tap.gitconfig"
+  tap_gitconfig ff/homebrew-tool
   GIT_CONFIG_GLOBAL="$DEVBIN_TEST_TMPDIR/tap.gitconfig" GIT_SSH_COMMAND=false DEVBIN_RELEASE_CONFIRMED=v1.2.4 \
     run formula publish
   assert_success

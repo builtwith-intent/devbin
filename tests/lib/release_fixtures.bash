@@ -689,6 +689,58 @@ formula_tap() {
   git -C "$seed" push -q "$TAP" main
 }
 
+# tap_gitconfig [<owner>/<repo>] -- a git config at
+# $DEVBIN_TEST_TMPDIR/tap.gitconfig that sends the tap's url,
+# ssh://git@github.com/<owner>/<repo>.git (t/homebrew-demo when none is
+# given), to $TAP (formula_tap). An arm puts it in GIT_CONFIG_GLOBAL with
+# GIT_SSH_COMMAND=false, so any other url reaches ssh and is refused at once.
+#
+# THE ONE HOME OF THE FORMULA-PUBLISH SETUP (issue Ie80d3be), with
+# with_formula, brew_stub and publish_cut: releasecut.bats, releaseattach.bats
+# and formula.bats each wrote this file, and the brew stubs differed.
+tap_gitconfig() {
+  printf '[user]\n\tname = t\n\temail = t@t\n[url "%s"]\n\tinsteadOf = ssh://git@github.com/%s.git\n' \
+    "$TAP" "${1:-t/homebrew-demo}" >"$DEVBIN_TEST_TMPDIR/tap.gitconfig" || fail "the tap's git config could not be written"
+}
+
+# with_formula <proj> [<name>] -- <proj> enables the formula built-in, naming
+# the formula <name> when one is given, with devbin's template as its own at
+# packaging/homebrew/<name, else demo>.rb, committed and pushed so the cut's
+# pre-flight reads a clean tree level with its remote. The template is there
+# because pre-flight checks that the formula renders wherever the built-in is
+# enabled (issue I3ce05fa): a project with the built-in and no template would
+# publish no formula.
+with_formula() {
+  local cfg="$1/bin/.devbin/config.yaml"
+  enable_builtin "$1" formula
+  if [ -n "${2:-}" ]; then
+    printf 'formula:\n  name: %s\n' "$2" >>"$cfg" || fail "the fixture's formula block failed"
+  fi
+  mkdir -p "$1/packaging/homebrew" || fail "the fixture's packaging/homebrew could not be made"
+  cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$1/packaging/homebrew/${2:-demo}.rb" ||
+    fail "the fixture's formula template could not be written"
+  { git -C "$1" add -A && git -C "$1" commit -qm "formula" && git -C "$1" push -q origin main; } ||
+    fail "the fixture's formula commit failed"
+}
+
+# brew_stub <repository> -- a brew first on PATH's stub dir that answers
+# --repository with <repository> and refuses everything else, so no arm asks
+# this machine's own Homebrew anything.
+brew_stub() {
+  mkdir -p "$DEVBIN_TEST_TMPDIR/stubs" "$1"
+  # shellcheck disable=SC2016 # the stub's own shell expands $1 and $*
+  printf '#!/bin/sh\n[ "$1" = --repository ] || { echo "stub brew: $*" >&2; exit 1; }\nprintf "%%s\\n" "%s"\n' "$1" >"$DEVBIN_TEST_TMPDIR/stubs/brew"
+  chmod +x "$DEVBIN_TEST_TMPDIR/stubs/brew"
+}
+
+# publish_cut <proj> -- the cut of v1.0.1 with --yes, the tap's url sent to
+# $TAP by tap_gitconfig's file and ssh refused, with nobody at a terminal.
+publish_cut() {
+  GIT_CONFIG_GLOBAL="$DEVBIN_TEST_TMPDIR/tap.gitconfig" GIT_SSH_COMMAND=false \
+    release_in "$1" v1.0.1 --yes
+}
+
+
 # with_dated_note <proj> -- VERSION 1.0.0 and a CHANGELOG.md whose [1.0.0] heading
 # is dated, so the notes half of release check passes under the default kind
 # (changelog) and an arm's exit status answers for its own subject alone.
