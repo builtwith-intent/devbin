@@ -178,3 +178,8 @@ $hits"
 @test "Ic289a29: the tests write a fake tool that prints ran:<tool> args=<argv> in fakebin alone" {
   assert_one_home tests/lib/test_helper.bash:fakebin "\"ran:%s args=(\\\$\\*|%%s)|\"ran:[a-z]+ args=\\\$\\*\"\\\\n' >\"\\\$[a-z]+/fakebin/" tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I1d435f6: the OS name is mapped to the platform word in platform_word_of alone, the tests included" {
+  assert_one_home lib/helpers:platform_word_of "Darwin\\) [a-z_]+=?macos|Linux\\) [a-z_]+=?linux|Darwin\\) printf .macos" lib bin/devbin bin/.devbin/cmd tests/lib tests/unit
+}

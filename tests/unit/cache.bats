@@ -331,11 +331,11 @@ unusable_root() {
 # AT-5.1
 @test "the key is the sha256 of its sorted lines, each input path's object at the commit, the toolchain's version, the platform's word and the CPU architecture, and put records those lines and the tree's cleanliness in the entry's manifest (WP16, AC-5.1)" {
   local word want key entry
-  case "$(uname -s)" in
-    Darwin) word=macos ;;
-    Linux) word=linux ;;
-    *) fail "this suite runs on macOS or Linux, and $(uname -s) is neither" ;;
-  esac
+  # The platform's word is platform_word's, the one map from the OS name to
+  # the words (issue I1d435f6).
+  # shellcheck source=lib/helpers
+  word="$(. "$DEVBIN_LIB_DIR/helpers" && platform_word)" ||
+    fail "this suite runs on macOS or Linux, and $(uname -s) is neither"
   want="$(printf 'src\t%s\ntoolchain\t%s\nplatform\t%s\narch\t%s' "$(git -C "$PROJ" rev-parse HEAD:src)" "$(cargo --version)" "$word" "$(uname -m)")"
   run devbin_run "$PROJ" cache key app
   assert_success
