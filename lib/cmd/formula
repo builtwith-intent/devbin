@@ -273,20 +273,22 @@ formula_revision() {
 # tag_commit <tag> -- the commit the annotated <tag> names in this checkout,
 # read from git. Dies on a tag that does not exist and on a lightweight one.
 tag_commit() {
-  local kind
-  # Asked first, so the rc 1 below means only that no such tag exists: a
-  # repository git refuses to read (safe.directory, issue 0179) would otherwise
-  # read as a missing tag (0195).
-  git_readonly -C "$PROJECT_ROOT" rev-parse --git-dir >/dev/null ||
-    die "cannot read the git repository at $PROJECT_ROOT (above)"
-  git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "refs/tags/$1" >/dev/null ||
-    die "no tag '$1' in $PROJECT_ROOT"
-  kind="$(git_readonly -C "$PROJECT_ROOT" cat-file -t "refs/tags/$1")" ||
-    die "cannot read what kind of tag '$1' is (above)"
-  [ "$kind" = tag ] ||
-    die "'$1' is a lightweight tag, and every release tag is annotated, so it is not a release"
-  git_readonly -C "$PROJECT_ROOT" rev-parse --verify "$1^{commit}" ||
-    die "cannot read the commit '$1' names (above)"
+  local line rc=0
+  # release_commit, the core's one reader of the commit a tag names (issue
+  # I0a71175), asked in this checkout with git's local variables cleared, as
+  # git_readonly asks: it reads the repository first, so a repository git
+  # refuses to read (safe.directory, issue 0179) is never read as a missing tag
+  # (0195), and it names HEAD where no tag exists, which is no release here.
+  line="$(cd "$PROJECT_ROOT" && git_local_env_clear && release_commit "$1")" ||
+    die "cannot read the commit the tag '$1' names (above)"
+  [ "${line#*$'\t'}" = tag ] || die "no tag '$1' in $PROJECT_ROOT"
+  (cd "$PROJECT_ROOT" && git_local_env_clear && release_tag_annotated "$1") || rc=$?
+  case "$rc" in
+    0) ;;
+    1) die "'$1' is a lightweight tag, and every release tag is annotated, so it is not a release" ;;
+    *) die "cannot read what kind of tag '$1' is" ;;
+  esac
+  printf '%s\n' "${line%%$'\t'*}"
 }
 
 # file_text <rel> -- the file at <rel> under the project root, byte for byte,

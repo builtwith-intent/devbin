@@ -452,3 +452,8 @@ $out"
   assert_one_home lib/cmd/release:_cut_asset_left 'reading whether [$]tag carries'
   assert_one_home lib/cmd/release:_cut_asset_attach 'reading back whether [$]tag carries|does not read back as carrying'
 }
+
+# bats test_tags=treescan
+@test "I0a71175: whether a release tag is annotated is asked in release_tag_annotated alone" {
+  assert_one_home lib/release.steps:release_tag_annotated 'cat-file -t "?(refs/tags/|[$]ltag)'
+}

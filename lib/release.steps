@@ -263,6 +263,17 @@ release_resolve() {
   printf '%s\t%s\tnew\n' "$v" "$tag"
 }
 
+# release_tag_annotated <tag> -- status 0 when refs/tags/<tag> names a tag
+# object, an annotated tag, as every tag the core makes is; 1 when it is
+# lightweight; 2 when git cannot say what it names. Read as release_commit
+# reads. The one test (issue I0a71175), which formula's tag_commit and
+# release_tag_reuse_note ask.
+release_tag_annotated() {
+  local kind
+  kind="$(git --no-optional-locks cat-file -t "refs/tags/$1" 2>/dev/null)" || return 2
+  [ "$kind" = tag ]
+}
+
 # release_commit <tag> -- `<sha><TAB>tag` when the tag exists (its commit), else
 # `<sha><TAB>HEAD`. The release commit is HEAD while no tag for the target
 # exists and the tag's commit once it does, so a finished release read after
@@ -1082,9 +1093,8 @@ release_read_tag() {
 # answer is the one that passes, so no caller decides by matching
 # release_read_tag's prose.
 release_tag_reuse_note() {
-  local tag="$1" root="$2" v="$3" kind notes message
-  kind="$(git cat-file -t "refs/tags/$tag" 2>/dev/null)" || kind=unknown
-  if [ "$kind" != tag ]; then
+  local tag="$1" root="$2" v="$3" notes message
+  if ! release_tag_annotated "$tag"; then
     printf '; it is lightweight, and the core makes annotated tags -- reused as found, never rewritten'
   elif [ -z "$root" ]; then
     printf '; its message could not be compared with the notes body, because the release commit could not be materialised (above)'
@@ -1389,7 +1399,7 @@ release_read_remote() {
     return 0
   elif [ "$rtag" != "$ltag" ]; then
     local shape="a different $tag"
-    if [ -z "$rpeel" ] && [ "$(git cat-file -t "$ltag" 2>/dev/null)" = tag ]; then
+    if [ -z "$rpeel" ] && release_tag_annotated "$tag"; then
       shape="a lightweight $tag where this checkout's is annotated"
     fi
     printf 'UNREADABLE\t%s carries %s (%s, here %s), so the push can neither be skipped nor made\n' \
