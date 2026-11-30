@@ -1545,3 +1545,143 @@ EOF
   grep -qF -- "so there a project's own \`macos\`, or its own \`release\`, replaces devbin's as well." "$DEVBIN_HOME/lib/pages/macos.md" ||
     fail "the macOS page does not say a project's own macos or release replaces devbin's in a cut"
 }
+
+# --- I6e77787: each list the docs restate, tied to the code's list ------------
+#
+# Each arm reads the list out of the code and out of each document that states
+# it by hand, and holds them equal, both ways: a word the code adds and a word a
+# document keeps after the code drops it each fail.
+
+# doc_ticked <text> -- each `...` span in <text>, sorted, one a line.
+doc_ticked() { grep -oE '`[^`]+`' <<<"$1" | tr -d '`' | LC_ALL=C sort -u; }
+
+# doc_items <text> -- the items of a list written in prose, "a, b and c" or
+# "a, b or c", sorted, one a line.
+doc_items() { sed -E 's/, | and | or /\n/g' <<<"$1" | sed -E 's/^ +//; s/ +$//; /^$/d' | LC_ALL=C sort -u; }
+
+# code_items <list> [dots] -- a space-separated list of the code's, sorted, one
+# a line; with dots, each catalogue name's dot read as the space a reader types.
+code_items() {
+  if [ "${2:-}" = dots ]; then
+    tr ' ' '\n' <<<"$1" | sed '/^$/d; s/\./ /' | LC_ALL=C sort -u
+  else
+    tr ' ' '\n' <<<"$1" | sed '/^$/d' | LC_ALL=C sort -u
+  fi
+}
+
+# same_items <where> <the document's items> <the code's items> -- fail unless
+# they are equal and not empty, naming both.
+same_items() {
+  [ -n "$3" ] || fail "the code's list read empty, so this proves nothing ($1)"
+  [ "$2" = "$3" ] || fail "$1 names [$(tr '\n' ' ' <<<"$2")], and the code holds [$(tr '\n' ' ' <<<"$3")]"
+}
+
+# doc_line <file> <fixed string> -- the one line of <file> that holds it.
+doc_line() {
+  local out
+  out="$(grep -F -- "$2" "$1")" || fail "${1##*/} has no line holding: $2"
+  [ "$(wc -l <<<"$out")" -eq 1 ] || fail "${1##*/} has more than one line holding: $2"
+  printf '%s\n' "$out"
+}
+
+# doc_joined <file> <from ERE> <to ERE> -- the lines from the first that matches
+# <from> to the next that matches <to>, joined with spaces, comment marks gone.
+doc_joined() {
+  local out
+  out="$(awk -v f="$2" -v t="$3" '!on && $0 ~ f { on = 1 } on { sub(/^[[:space:]]*#[[:space:]]?/, ""); printf "%s ", $0 } on && $0 ~ t { exit }' "$1")"
+  [ -n "$out" ] || fail "${1##*/} has no lines from /$2/ to /$3/"
+  printf '%s\n' "$out"
+}
+
+@test "I6e77787: the configuration page and the reference name the platform words lib/helpers reads" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  local conf="$DEVBIN_HOME/docs/configuration.md" want line w
+  want="$(code_items "$_DEVBIN_PLATFORM_WORDS")"
+  line="$(doc_line "$conf" '| `commands.<cmd>.options.<opt>.platforms`')"
+  same_items "configuration.md's platforms row" "$(doc_ticked "${line##*runs: }")" "$want"
+  line="$(doc_line "$conf" '**`platforms:` says where an option is meant to run.**')"
+  w="${line#*platform words, }"
+  same_items "configuration.md's platforms paragraph" "$(doc_ticked "${w%%, which devbin reads*}")" "$want"
+  w="$(doc_joined "$DEVBIN_LIB_DIR/config.reference.yaml" 'The platform words an option runs on,' 'read from `uname -s`')"
+  w="${w#*runs on,}"
+  same_items "the reference's platforms note" "$(doc_ticked "${w%%read from*}")" "$want"
+}
+
+@test "I6e77787: the configuration page and the reference name the toolchain words lib/helpers reads" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  local want line w
+  want="$(code_items "$_DEVBIN_CACHE_TOOLS")"
+  line="$(doc_line "$DEVBIN_HOME/docs/configuration.md" '| `build.artefacts.<name>.tool`')"
+  w="${line#*toolchain word |}"
+  same_items "configuration.md's tool row" "$(doc_ticked "${w%%; the key names*}")" "$want"
+  line="$(doc_line "$DEVBIN_LIB_DIR/config.reference.yaml" 'a row of the toolchain table: ')"
+  same_items "the reference's tool line" "$(doc_items "${line#*toolchain table: }")" "$want"
+}
+
+@test "I6e77787: the configuration page names the built-in options that take no arguments, as lib/builtins lists them" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/builtins
+  . "$DEVBIN_LIB_DIR/builtins"
+  local line w
+  line="$(doc_line "$DEVBIN_HOME/docs/configuration.md" 'and so do these built-ins: ')"
+  w="${line#*and so do these built-ins: }"
+  same_items "configuration.md's all paragraph" "$(doc_ticked "${w%%. devbin*}")" "$(code_items "$_DEVBIN_BUILTIN_TAKES_NO_ARGS" dots)"
+}
+
+@test "I6e77787: the configuration page names the built-in options outside all, as lib/builtins lists them" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/builtins
+  . "$DEVBIN_LIB_DIR/builtins"
+  local line w
+  line="$(doc_line "$DEVBIN_HOME/docs/configuration.md" '| `commands.<cmd>.options.<opt>.in_all`')"
+  w="${line#*but \`false\` for }"
+  same_items "configuration.md's in_all row" "$(doc_ticked "${w%%|*}")" "$(code_items "$_DEVBIN_BUILTIN_NOT_IN_ALL" dots)"
+}
+
+@test "I6e77787: the configuration page and the reference name the built-in options that need intent/, as lib/builtins lists them" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/builtins
+  . "$DEVBIN_LIB_DIR/builtins"
+  local want line w
+  want="$(code_items "$(awk '$2 == "intent" { printf "%s ", $1 }' <<<"$_DEVBIN_BUILTIN_NEEDS")" dots)"
+  line="$(doc_line "$DEVBIN_HOME/docs/configuration.md" 'unless the tree lacks what it needs: ')"
+  w="${line#*unless the tree lacks what it needs: }"
+  same_items "configuration.md's languages paragraph" "$(doc_ticked "${w%% need an \`intent/\`*}")" "$want"
+  w="$(doc_joined "$DEVBIN_LIB_DIR/config.reference.yaml" 'something the tree lacks [(]' 'directory[)]')"
+  w="${w#*something the tree lacks (}"
+  same_items "the reference's gate scope note" "$(doc_items "${w%% need an intent/*}")" "$want"
+}
+
+@test "I6e77787: the configuration page and the reference name the opt-in built-ins and the languages, as the catalogue's second column holds them" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/builtins
+  . "$DEVBIN_LIB_DIR/builtins"
+  local conf="$DEVBIN_HOME/docs/configuration.md" optin langs line w
+  optin="$(awk 'NF > 1 && $1 !~ /\./ && $2 == "opt-in" { print $1 }' <<<"$_DEVBIN_BUILTIN_CATALOGUE" | LC_ALL=C sort -u)"
+  langs="$(awk 'NF > 1 && $2 != "opt-in" && $2 != "any" { print $2 }' <<<"$_DEVBIN_BUILTIN_CATALOGUE" | LC_ALL=C sort -u)"
+  line="$(doc_line "$conf" 'an opt-in built-in (')"
+  w="${line#*an opt-in built-in (}"
+  same_items "configuration.md's enabled paragraph" "$(doc_ticked "${w%%)*}")" "$optin"
+  w="$(doc_joined "$DEVBIN_LIB_DIR/config.reference.yaml" 'An OPT-IN built-in, switched on[.]' 'are absent until')"
+  w="${w#*switched on. }"
+  same_items "the reference's opt-in note" "$(doc_ticked "${w%% are absent until*}")" "$optin"
+  line="$(doc_line "$conf" 'Recognised languages: ')"
+  same_items "configuration.md's recognised languages" "$(doc_ticked "$line")" "$langs"
+}
+
+@test "I6e77787: the reference names the boolean words lib/helpers reads, in their order" {
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  local w
+  w="$(doc_joined "$DEVBIN_LIB_DIR/config.reference.yaml" 'A BOOLEAN key --' 'and nothing else')"
+  w="${w#*-- takes }"
+  w="$(grep -oE '`[^`]+`' <<<"${w%%, and nothing else*}" | tr -d '`' | tr '\n' ' ')"
+  [ "$w" = "$_DEVBIN_TRUE_WORDS $_DEVBIN_FALSE_WORDS " ] ||
+    fail "the reference's boolean words read [$w], and lib/helpers holds [$_DEVBIN_TRUE_WORDS $_DEVBIN_FALSE_WORDS]"
+}
