@@ -1727,21 +1727,9 @@ command: $c"
   local d="$DEVBIN_TEST_TMPDIR/cat"
   mkdir -p "$d"
   local got
-  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin bash -c '
-    . "$DEVBIN_LIB/gatecmd"
-    builtin_option_run() { printf "%s\n" "echo hi"; }
-    builtin_option_suffix() { printf "PROBE\n"; }
-    builtin_option_grammar() { printf "generic\n"; }
-    run_gate() {
-      local s="(no --source passed)"
-      while [ "$1" != -- ]; do
-        if [ "$1" = --source ]; then s="$2"; fi
-        shift
-      done
-      printf "%s\n" "$s"
-    }
-    run_builtin_gate check probe
-  ')" || fail "run_builtin_gate failed: $got"
+  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin RUN_LINE="echo hi" bash -c "$(gate_row_stub)
+$(run_gate_source_stub)
+run_builtin_gate check probe")" || fail "run_builtin_gate failed: $got"
   case "$got" in
     *catalogue*"check probe"*) : ;;
     *) fail "the catalogue gate's source line is: $got" ;;
@@ -1755,22 +1743,10 @@ command: $c"
   local d="$DEVBIN_TEST_TMPDIR/fn"
   mkdir -p "$d"
   local got
-  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin bash -c '
-    . "$DEVBIN_LIB/gatecmd"
-    builtin_option_run() { printf "@builtin\n"; }
-    builtin_option_suffix() { printf "PROBE\n"; }
-    builtin_option_grammar() { printf "generic\n"; }
-    builtin_check_probe() { :; }
-    run_gate() {
-      local s="(no --source passed)"
-      while [ "$1" != -- ]; do
-        if [ "$1" = --source ]; then s="$2"; fi
-        shift
-      done
-      printf "%s\n" "$s"
-    }
-    run_builtin_gate check probe
-  ')" || fail "run_builtin_gate failed: $got"
+  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin RUN_LINE=@builtin bash -c "$(gate_row_stub)
+$(run_gate_source_stub)
+builtin_check_probe() { :; }
+run_builtin_gate check probe")" || fail "run_builtin_gate failed: $got"
   case "$got" in
     *builtin_check_probe*) : ;;
     *) fail "the @builtin gate's source line is: $got" ;;
@@ -1800,17 +1776,10 @@ gate_source_of() {
   # each catalogue option it would run has its handler (issue 0134), and a
   # shim with no cmd/ reads test.rust as unrunnable and refuses the cycle.
   ln -sfn "$DEVBIN_LIB/cmd" "$shim/cmd"
-  cat >"$shim/runlog" <<EOF
-. "$DEVBIN_LIB/runlog"
-run_gate() {
-  local s="(no --source passed)"
-  while [ "\$1" != -- ]; do
-    if [ "\$1" = --source ]; then s="\$2"; fi
-    shift
-  done
-  printf 'SOURCE=%s\n' "\$s"
-}
-EOF
+  {
+    printf '. "%s/runlog"\n' "$DEVBIN_LIB"
+    run_gate_source_stub
+  } >"$shim/runlog"
   (cd "$root" && DEVBIN_LIB="$shim" PROJECT_ROOT="$root" bash "$DEVBIN_HOME/$site" "$@" </dev/null)
 }
 
@@ -2589,11 +2558,8 @@ gate_probe() {
   # is there to catch (measured) rather than fail it.
   printf '#!/usr/bin/env bash\nIFS= read -r -t 5 a; rc=$?\nif [ "$rc" -eq 0 ]; then echo "tool read: $a"; elif [ "$rc" -gt 128 ]; then echo "tool read TIMEOUT"; else echo "tool read EOF"; fi\n' >"$d/asks"
   chmod +x "$d/asks"
-  cat >"$d/probe.sh" <<'SH'
-. "$DEVBIN_LIB/gatecmd"
-builtin_option_run() { printf "%s\n" "$RUN_LINE"; }
-builtin_option_suffix() { printf "PROBE\n"; }
-builtin_option_grammar() { printf "generic\n"; }
+  gate_row_stub >"$d/probe.sh"
+  cat >>"$d/probe.sh" <<'SH'
 builtin_check_probe() {
   echo "flag=${DEVBIN_GATE_TTY-unset}"
   local a rc=0

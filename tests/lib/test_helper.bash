@@ -1988,6 +1988,40 @@ tree_snapshot() {
     LC_ALL=C sort
 }
 
+# gate_row_stub -- print bash that loads lib/gatecmd and stubs the catalog
+# row run_builtin_gate reads: its run line is $RUN_LINE, its suffix PROBE and
+# its grammar generic. An arm runs it with `bash -c`, or writes it to a file,
+# with RUN_LINE set and its own lines after it.
+#
+# THE ONE STUB OF THE CATALOG ROW (issue I88f4f36). runlog.bats, runwords.bats
+# and dispatch.bats wrote it five times, so a new reader of the row meant five
+# edits.
+gate_row_stub() {
+  cat <<'SH'
+. "$DEVBIN_LIB/gatecmd"
+builtin_option_run() { printf "%s\n" "$RUN_LINE"; }
+builtin_option_suffix() { printf "PROBE\n"; }
+builtin_option_grammar() { printf "generic\n"; }
+SH
+}
+
+# run_gate_source_stub -- print bash that stubs run_gate to run nothing and
+# print `SOURCE=<its --source>`, or `SOURCE=(no --source passed)`, so an arm
+# reads the source line a gate was given. One home with gate_row_stub (issue
+# I88f4f36): runlog.bats wrote it three times.
+run_gate_source_stub() {
+  cat <<'SH'
+run_gate() {
+  local s="(no --source passed)"
+  while [ "$1" != -- ]; do
+    if [ "$1" = --source ]; then s="$2"; fi
+    shift
+  done
+  printf 'SOURCE=%s\n' "$s"
+}
+SH
+}
+
 # fakebin <dir> <name> [<body>] -- an executable <dir>/fakebin/<name>, for a
 # test to put first on PATH, so an arm can prove a command runs without the
 # real tool. With no <body> it prints `ran:<name> args=<its words>` and exits

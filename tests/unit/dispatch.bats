@@ -3168,11 +3168,8 @@ catalogue_gate() {
   touch "$d/tmp/check/20200101-0000.PROBE.out" "$d/tmp/check/20200101-0000.PROBE.errors"
   printf '#!/bin/sh\necho "tool args: $*"\n' >"$d/tool"
   chmod +x "$d/tool"
-  RUNLOG_KEEP_RUNS=1 PROJECT_ROOT="$d" DEVBIN_NAME=devbin RUN_LINE="$run_line" bash -c '
-    . "$DEVBIN_LIB/gatecmd"
-    builtin_option_run() { printf "%s\n" "$RUN_LINE"; }
-    builtin_option_suffix() { printf "PROBE\n"; }
-    builtin_option_grammar() { printf "generic\n"; }
+  # shellcheck disable=SC2016 # the inner bash expands its own words
+  RUNLOG_KEEP_RUNS=1 PROJECT_ROOT="$d" DEVBIN_NAME=devbin RUN_LINE="$run_line" bash -c "$(gate_row_stub)"'
     builtin_check_probe() { echo "tool args: $*"; }
     run_builtin_gate check probe "$@"
   ' _ "$@" 2>&1

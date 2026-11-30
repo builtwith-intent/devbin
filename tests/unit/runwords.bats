@@ -255,12 +255,9 @@ YAML
   : >"$d/alpha.md"
   : >"$d/beta.md"
   local got
-  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin bash -c '
-    . "$DEVBIN_LIB/gatecmd"
-    # A stand-in row, because no catalogue line devbin ships carries a glob.
-    builtin_option_run() { printf "%s\n" "printf [%s] *.md"; }
-    builtin_option_suffix() { printf "PROBE\n"; }
-    builtin_option_grammar() { printf "generic\n"; }
+  # A stand-in row, because no catalogue line devbin ships carries a glob.
+  # shellcheck disable=SC2016 # the inner bash expands its own words
+  got="$(PROJECT_ROOT="$d" DEVBIN_NAME=devbin RUN_LINE="printf [%s] *.md" bash -c "$(gate_row_stub)"'
     run_gate() { while [ "$1" != -- ]; do shift; done; shift; printf "<%s>" "$@"; }
     IFS=$'"'"'\n\t'"'"'
     run_builtin_gate check probe

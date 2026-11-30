@@ -203,3 +203,8 @@ $hits"
 @test "I8e2d2a8: the tests read a planted-control scan's three controls in scan_arm alone" {
   assert_one_home tests/lib/vendored_set.bash:scan_arm 'flagged \$n of the \$want planted lines' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I88f4f36: the tests stub the catalog row run_builtin_gate reads, and the run_gate that reports its source, in test_helper alone" {
+  assert_one_home tests/lib/test_helper.bash 'builtin_option_suffix\(\) \{ printf|s="\(no --source passed\)"' tests/lib tests/unit
+}
