@@ -538,6 +538,12 @@ unusable_root() {
   assert_refused "build.artefacts declares no artefact 'nope'"
 }
 
+@test "Ia64b798: a tool value that holds two rows of the toolchain table is no row, and key refuses it at 7" {
+  TOOL='cargo elixir' use_config
+  run --separate-stderr devbin_run "$PROJ" cache key app
+  assert_refused 'build.artefacts.app.tool: "cargo elixir" is no row of the toolchain table'
+}
+
 @test "each argument the cache cannot read is refused at 7 with its reason and then the usage, a count past the shell's integers among them, a commit it cannot read is refused too, -h or --help wherever it stands is the usage at 0, and a bare cache is the contract's usage error, 1 (WP16)" {
   local unheld spec
   refused_with_usage "get cannot read 'extra'" get app extra

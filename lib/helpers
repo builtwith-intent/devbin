@@ -3842,13 +3842,12 @@ platform_arch() {
 # one: such a command would answer that handler's get with nothing pulled.
 CORE_VERBS=(cache)
 
-# is_core_verb <word> -- true when <word> is one of CORE_VERBS. Pure.
+# is_core_verb <word> -- true when <word> is one of CORE_VERBS, matched whole
+# (_word_in). The local IFS joins the list on a space, whatever the caller's
+# IFS is. Pure.
 is_core_verb() {
-  local v
-  for v in "${CORE_VERBS[@]}"; do
-    [ "$v" != "$1" ] || return 0
-  done
-  return 1
+  local IFS=' '
+  _word_in "$1" "${CORE_VERBS[*]}"
 }
 
 # core_verb <verb> <arg>... -- the built-in <verb>, one of CORE_VERBS, run by
@@ -3997,14 +3996,10 @@ is_artefact_name() {
 # project writes a version anywhere.
 _DEVBIN_CACHE_TOOLS="cargo elixir swift xcodebuild"
 
-# is_cache_tool <word> -- true when <word> is a row of the toolchain table.
-is_cache_tool() {
-  [ -n "$1" ] || return 1
-  case " $_DEVBIN_CACHE_TOOLS " in
-    *" $1 "*) return 0 ;;
-    *) return 1 ;;
-  esac
-}
+# is_cache_tool <word> -- true when <word> is a row of the toolchain table,
+# matched whole as the yes and no words are (_word_in), so a value holding two
+# rows, `cargo elixir`, is no row.
+is_cache_tool() { _word_in "$1" "$_DEVBIN_CACHE_TOOLS"; }
 
 # cache_tool_version <tool> -- the key's toolchain line for <tool>, asked of the
 # tool where its build runs: cargo in cargo_root, since rustup reads a
