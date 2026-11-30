@@ -157,6 +157,19 @@ YAML
   }
 }
 
+@test "I6a89b39: help.groups are read item by item under a caller's IFS=" {
+  # The reader of the groups looped over cfg_list's indices with the caller's
+  # IFS, so under IFS= the indices were one word and no group was read. It
+  # reads through cfg_items now, which pins IFS. The arm sets IFS in a shell of
+  # its own.
+  local conf="$DEVBIN_TEST_TMPDIR/groups.yaml"
+  printf 'project:\n  name: demo\nhelp:\n  groups:\n    - Ship\n    - Build\n' >"$conf"
+  run bash -c '. "$1/helpers" && . "$1/config" && . "$1/help" || exit 9; cfg_load "$2" || exit 8; IFS=; _declared_groups' _ "$DEVBIN_LIB_DIR" "$conf"
+  assert_success
+  assert_output "Ship
+Build"
+}
+
 @test "a declared group with nothing in it gets no heading" {
   proj="$(mkproj demo <<'YAML'
 project:

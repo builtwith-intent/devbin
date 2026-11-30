@@ -140,12 +140,10 @@ _group_name() {
   printf '%s\n' "${1%% (*}"
 }
 
-# _declared_groups -- help.groups in declared order, one entry per line.
+# _declared_groups -- help.groups in declared order, one entry per line
+# (cfg_items).
 _declared_groups() {
-  local i
-  for i in $(cfg_list help.groups); do
-    cfg_get "help.groups.$i"
-  done
+  cfg_items help.groups
   return 0
 }
 
@@ -397,14 +395,13 @@ EOF
 # option that works and is documented nowhere is the same discoverability
 # failure as a command that works and is not listed.
 _print_shared_options() {
-  local name shown="" left values i v summary
+  local name shown="" left values v summary
   for name in $(cfg_list options); do
     [ -n "$name" ] || continue
     values=""
-    for i in $(cfg_list "options.$name.values"); do
-      v="$(cfg_get "options.$name.values.$i")"
+    while IFS= read -r v; do
       values="${values:+$values|}$v"
-    done
+    done < <(cfg_items "options.$name.values")
     if _shared_option_is_flag "$name"; then
       left="--$name"
     else

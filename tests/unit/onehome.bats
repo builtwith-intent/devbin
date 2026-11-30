@@ -129,3 +129,8 @@ ${out:-nothing}" ;;
   [ -z "$hits" ] || fail "a default of the macos or formula table is restated outside its row:
 $hits"
 }
+
+# bats test_tags=treescan
+@test "I6a89b39: a sequence's item is read by its index in cfg_items alone" {
+  assert_one_home lib/config:cfg_items 'cfg_get "[^"]*\.[$][a-z_]*i"'
+}

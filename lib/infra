@@ -387,14 +387,10 @@ infra_effective() {
 
 # infra_domain_senders <handle> -- the sender handles a domain declares.
 #
-# Sequences flatten to `.0`, `.1`, so the list is the child keys of the
-# sequence. Silence is the normal case: `senders: []` is never written, only
-# the non-empty case.
+# Sequences flatten to `.0`, `.1`, and cfg_items reads the items. Silence is
+# the normal case: `senders: []` is never written, only the non-empty case.
 infra_domain_senders() {
-  local handle="$1" i
-  for i in $(cfg_list "domains.$handle.senders" 2>/dev/null || true); do
-    cfg_get "domains.$handle.senders.$i" 2>/dev/null || true
-  done
+  cfg_items "domains.$1.senders" 2>/dev/null || true
 }
 
 # infra_manual_keys <handle> -- every `manual:` entry in force for a domain,

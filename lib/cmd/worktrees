@@ -218,12 +218,7 @@ BREF="refs/heads/$BRANCH"
 BSHA="$(git_readonly -C "$GITC" rev-parse -q --verify "$BREF^{commit}")" ||
   die "worktrees: $BRANCH (worktrees.branch, default main) is no branch of the repository at $GITC -- set worktrees.branch in bin/.devbin/config.yaml to the branch landed work reaches"
 
-BANK_PATTERNS=()
-while IFS= read -r _wt_i; do
-  [ -n "$_wt_i" ] || continue
-  BANK_PATTERNS+=("$(cfg_get "worktrees.banks.$_wt_i")")
-done <<<"$(cfg_list worktrees.banks)"
-unset _wt_i
+mapfile -t BANK_PATTERNS < <(cfg_items worktrees.banks)
 
 # --- the worktree list ----------------------------------------------------
 

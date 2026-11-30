@@ -608,11 +608,7 @@ fi
 # read config. Config names the files; lib/cmd/version holds the recipe for
 # rewriting each kind, which is the name-not-recipe split `read_version`
 # already follows.
-DEVBIN_VERSION_SIDECARS="$(
-  cfg_list project.version_sidecars | while IFS= read -r i; do
-    [ -n "$i" ] && cfg_get "project.version_sidecars.$i"
-  done
-)"
+DEVBIN_VERSION_SIDECARS="$(cfg_items project.version_sidecars)"
 export DEVBIN_VERSION_SIDECARS
 
 # What the project IS, for handlers that must act per declared language. Same

@@ -167,9 +167,7 @@ _builtin_lang() {
 # refinement the other does not, which is the Highlander breach in its quietest
 # form.
 project_languages() {
-  cfg_list project.languages | while IFS= read -r i; do
-    [ -n "$i" ] && cfg_get "project.languages.$i"
-  done
+  cfg_items project.languages
   return 0
 }
 
@@ -1999,7 +1997,7 @@ _framework_option_lang() {
 # Public because both the dispatcher (to refuse) and help (to say what the flag
 # applies to) need the same answer, and two derivations of one fact drift.
 framework_option_consumers() {
-  local pair rest i v c tier
+  local pair rest v c tier
   local -a _consumers
   for pair in $_DEVBIN_FRAMEWORK_OPTIONS; do
     case "$pair" in
@@ -2022,10 +2020,9 @@ framework_option_consumers() {
         ;;
     esac
   done
-  for i in $(cfg_list "options.$1.commands"); do
-    v="$(cfg_get "options.$1.commands.$i")"
+  while IFS= read -r v; do
     [ -n "$v" ] && printf '%s\n' "$v"
-  done
+  done < <(cfg_items "options.$1.commands")
   return 0
 }
 
@@ -2160,7 +2157,7 @@ _shared_option_is_flag() {
 # expected, which is what the corpus's `die "unknown --env '$1' (expected
 # dev|test|prod)"` did. Declaring no `values:` means any value is accepted.
 apply_shared_option() {
-  local name="$1" value="$2" target i v allowed="" matched=1 canonical=""
+  local name="$1" value="$2" target v allowed="" matched=1 canonical=""
   # A framework option always gets devbin's own name, whether or not the
   # project declares one. That is the whole point: a shipped built-in reads the
   # canonical name and never has to ask config what the project called it.
@@ -2179,11 +2176,10 @@ apply_shared_option() {
     value="$(cfg_get "options.$name.value" true)"
   else
     [ -n "$value" ] || die "--$name needs a value"
-    for i in $(cfg_list "options.$name.values"); do
-      v="$(cfg_get "options.$name.values.$i")"
+    while IFS= read -r v; do
       allowed="$allowed $v"
       if [ "$v" = "$value" ]; then matched=0; fi
-    done
+    done < <(cfg_items "options.$name.values")
     if [ -n "$allowed" ] && [ "$matched" -ne 0 ]; then
       die "unknown --$name '$value' (expected:$allowed)"
     fi
