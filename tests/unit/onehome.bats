@@ -395,3 +395,10 @@ $out"
   assert_one_home lib/cmd/release:cut_remotes 'cfg_release_list remotes' lib/cmd bin/devbin bin/.devbin/cmd
   assert_one_home lib/cmd/release:cut_remote_problem 'is declared and does not exist'
 }
+
+# bats test_tags=treescan
+@test "I1e137db: whether a remote names release.publish.url's repository is asked in publish_url_naming alone" {
+  # release_remote_naming is also asked once per remote by the cut's
+  # pre-flight, of one remote it names, which is another question.
+  assert_one_home lib/cmd/release:publish_url_naming 'release_remote_naming "[$]1"|release_remote_naming "[$]url"'
+}

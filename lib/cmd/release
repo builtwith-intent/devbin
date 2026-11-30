@@ -5530,10 +5530,7 @@ snapshot_build() {
   # with git's local variables cleared, so the remotes are this project's.
   if [ "$no_parent" != 1 ] && [ -n "$url" ]; then
     rc=0
-    own="$(
-      git_local_env_clear || exit 3
-      release_remote_naming "$url"
-    )" || rc=$?
+    own="$(publish_url_naming "$url")" || rc=$?
     case "$rc" in
       0)
         SNAPSHOT_WHY="release.publish.url names ${own#*$'\t'}, the repository this project's remote ${own%%$'\t'*} names, so its history is this project's own and a snapshot made on it would publish that history -- a first snapshot is made with --no-parent; nothing written"
@@ -5706,18 +5703,28 @@ snapshot_verb() {
 # workroom's copy, and a push or a fetch through such a remote carries the
 # workroom's whole history there. Exit 1, printing nothing, when no remote
 # names it. THE ONE TEST, which a cut's pre-flight and release status ask
-# before either reads the url.
+# before either reads the url; the snapshot asks publish_url_naming beneath it.
 publish_url_named() {
   local own nrc=0
-  own="$(
-    git_local_env_clear || exit 3
-    release_remote_naming "$1"
-  )" || nrc=$?
+  own="$(publish_url_naming "$1")" || nrc=$?
   case "$nrc" in
     0) printf "this project's remote %s names %s, the repository release.publish.url names, so a push or a fetch through it would carry this workroom's whole history there -- remove that remote, or point it at another repository, then cut the release\n" "${own%%$'\t'*}" "${own#*$'\t'}" ;;
     1) return 1 ;;
     *) printf "whether one of this project's remotes names the repository release.publish.url names cannot be told: %s\n" "$own" ;;
   esac
+}
+
+# publish_url_naming <url> -- release_remote_naming's answer for <url>, asked
+# with git's local variables cleared, so the remotes it reads are this
+# project's: its `<remote><TAB><repository>` line at status 0 when one names
+# the repository <url> names, status 1 when none does, and any other status,
+# with the reason, when it cannot be told. The one ask, which publish_url_named
+# and snapshot_build word for their readers (issue I1e137db).
+publish_url_naming() {
+  (
+    git_local_env_clear || exit 3
+    release_remote_naming "$1"
+  )
 }
 
 # publish_first_read <url> <branch> <candidate> <tag> -- the public refs read
