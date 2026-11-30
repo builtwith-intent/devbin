@@ -1,0 +1,15 @@
+{
+  "id": "01M8N48MJ0DF8KHFAXQ35DMMDV",
+  "ts": "2026-11-30T02:24:10.304Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-11-30 02:22Z by date -u, hv's words: 'ok, go with A for devbin'. hv chose option A of vc's question on devbin's push, and the option text is vc's wording: 'I scan the 17 commits, then push main to local and upstream as a fast-forward. GitHub starts one CI run.' vc's reading: devbin-vc archives decision 421, releases its board and commits it, scans the 18 commits that the remotes do not hold, and pushes main to local and upstream by name. Then it releases the Desk. Cybri's push stays with hv, in cybri-vc's window."
+  }
+}

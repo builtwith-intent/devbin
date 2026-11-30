@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-29 19:06Z
-status: active
-focus: "2026-11-29 18:28Z by date -u: releasing devbin 0.1.37 on hv's go, then brew and the project updates"
+heartbeat_at: 2026-11-30 02:24Z
+status: paused
+focus: "2026-11-30 02:24Z by date -u: wrapped for the day, and nothing runs. This board goes to local and upstream with devbin's main on hv's word (decision 423), and then vc releases the Desk. Next: pick up, take the Desk back on hv's word, then the estate plan."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK: devbin-vc holds control (decision 397). devbin 0.1.37 is released and swept to the 28 estates. The day ends with hv's three tasks, then the wrap and the report on Cybri (decision 421). (edited)
+- THE DESK: devbin-vc releases control at the wrap, after the push of decision 423, and takes it back on hv's word at its next start (decision 153). Nothing runs. The next session starts from the estate plan. (edited)
 
 ## TODO
 
@@ -64,8 +64,8 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-11-29 12:22Z by date -u, after devbin-vc's line that devbin's next release grows to L to XL, which ended 'unless you want this option moved to a later release': 'What I DO NOT WANT is multiple bullshit releases with the full build cycle. What I want is any code change that we need done all together and bundled into a single release cycle. AS I HAVE SAID ABOUT A BAGILLION TIMES.' vc's reading, with directive 13: devbin's next release is the one release cycle for every devbin code change that is open now. It carries the seal line, issues Id4e6fa4 and I18714e5, the XS fix of the seal ledger, Ccusage's gate option, and the six packages of ST7c3a851 (XL in all). This replaces the words of decision 407 that the six packages wait for a later release. devbin-vc asks each running estate's vc now for any other change that it needs from devbin, so that it goes in the same cycle. devbin-vc cuts once, after every change has landed. No plan offers a later release for open work.
 - hv's words in ccusage-vc's window, read by ccusage-vc at 2026-11-29 12:23Z by date -u, relayed to devbin-vc and read by 12:28Z by date -u (Ccusage's hv decision 32): 'Ok, kill it in that case. It just isn't worth the effort. Please close this out as asked and answered: not building. Then close anything that can be closed and then let devbin-vc know when it's done.' ccusage-vc's report: Ccusage's review of the FleetLayer research on Claude Code accounts is closed as asked and answered, not building. Its thread ST232a3efb8f4d7f00 is cancelled with that reason, and nothing is open in Ccusage. Its four seats hold, and none is released. Ccusage's main is ahead of local, and that push is hv's. vc's reading: Ccusage's one item in devbin's next release stays the gate option on release gates (decisions 407 and 408), and devbin-vc tells ccusage-vc when that release is out.
 - hv's three answers by the question dialog in devbin-vc's window, read by 15:41Z by date -u, on hv's words there: 'Give me q's here in the TUI, please?'. Each is hv's choice of vc's recommended option, and the questions and option labels are vc's wording. (1) 'Drop when unparked (Recommended)': Utilz drops its own utilz version and utilz upgrade verbs when hv unparks it, and the contract keeps its rules (line 7, T6), as 415 (2) did for Molt; utilz-vc records it in its parked thread STe8b4aa915bfdd592. (2) 'Stay local (Recommended)': the record-only commits of today in Molt (cd3adc89), Intent (eea6eda9e) and Utilz (8a1337e0) stay local until each project's next real push, so no CI cycle runs for them now. (3) 'Close after records (Recommended)': molt-vc, utilz-vc, intent-vc and gtools-vc each record hv's answers, lean and release their boards, and tell devbin-vc that they are ready to close; devbin-vc gives hv the list of windows.
-- hv in devbin-vc's window, read by 2026-11-29 19:20Z by date -u, hv's words: 'weve done a ron of work today. i want to coordinate three things estate wide (for cybri-* and devbin-* for now): 1: ensure all as-written docs are in sync with as-built code: 2: review as-written code for obvious and subtle Highlander Violations; 3: lean out all project docs including inboxes and whitebaords. once done, and assuming there's nothing more to so, then wrap for the day. omce that's all done, i want a report on how effective Cybri is in time and tokens relative to the null hypothesis. Go.' vc's reading: each devbin and Cybri seat syncs the docs of its remit with the code as built, reviews its code for Highlander violations and files each finding as an issue with no code change today (the fixes go into the next release cycle, vc decision 408), and leans its board, inbox and docs. Doc fixes that need a run go as one Desk run for each project. Then the day wraps. Then devbin-vc gives hv the report on Cybri, from data that cybri-vc sends before Cybri wraps.
 - hv in devbin-vc's window, read by 2026-11-29 19:27Z by date -u, hv's words: 'can you also ask the non-pushed repos to also check in and conmit snd push at their next push'. vc's reading: in each project where the devbin 0.1.37 sweep committed and devbin-vc did not push (Cybri, Gtools, Intent, Molt, Utilz, Pipeliner and Arca/arca_catalog/ex), its vc commits its open work and, at its next push, pushes main with the sweep commit, by the project's own push rules, and tells devbin-vc. cybri-vc is told live. The vcs that do not run read it in part 4 of the estate plan at their next start. Cards has no remote, so hv decides whether it gets one.
+- hv in devbin-vc's window, read by 2026-11-30 02:22Z by date -u, hv's words: 'ok, go with A for devbin'. hv chose option A of vc's question on devbin's push, and the option text is vc's wording: 'I scan the 17 commits, then push main to local and upstream as a fast-forward. GitHub starts one CI run.' vc's reading: devbin-vc archives decision 421, releases its board and commits it, scans the 18 commits that the remotes do not hold, and pushes main to local and upstream by name. Then it releases the Desk. Cybri's push stays with hv, in cybri-vc's window.
 
 ---
 
