@@ -141,13 +141,16 @@ YAML
   # impose one project's release process on the rest.
   # shellcheck source=lib/builtins
   . "$DEVBIN_LIB_DIR/builtins"
-  local cmd
-  for cmd in which precommit publish content; do
-    [ "$(builtin_command_lang "$cmd")" = "opt-in" ] ||
-      fail "$cmd should be opt-in, not $(builtin_command_lang "$cmd")"
+  # Every opt-in command, read off the catalog (issue Idd4877b): a hand list
+  # here once named 4 of its 7.
+  local cmd seen=""
+  for cmd in $(builtin_commands); do
+    [ "$(builtin_command_lang "$cmd")" = opt-in ] || continue
+    seen="$seen $cmd"
     ! builtin_has_default_run "$cmd" ||
       fail "$cmd ships a default command line, which imposes one project's shape"
   done
+  [ -n "$seen" ] || fail "the catalog marks no command opt-in, so this arm checked nothing"
 }
 
 @test "an opt-in whose options are all switched off says so, never that it was not enabled (0136)" {
