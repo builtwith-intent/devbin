@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-30 11:12Z
-status: active
-focus: "2026-11-30 08:13Z by date -u: the Desk again; devbin's next release cycle starts with cc's two live defects, and Cybri's host bank stack runs at the Desk."
+heartbeat_at: 2026-11-30 12:30Z
+status: paused
+focus: "2026-11-30 12:30Z by date -u: closed for hv's lid; the Desk is held (01M8P6E3HNK7JDJF7TDA1FQ0JB). Next session: unhold, sec10 first, then Cybri ic's final run, devbin-dc's part 2 run; devbin main's push waits for hv."
 claims: []
 ---
 
