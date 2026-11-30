@@ -536,3 +536,8 @@ $out"
 @test "If0fdff9: help's own arguments are parsed in help_args alone, for a project's help and an install's" {
   assert_one_home lib/help:help_args 'unknown help option'
 }
+
+# bats test_tags=treescan
+@test "Ifa9b1af: the dispatcher's own words and their summaries are listed in dispatcher_words alone, which the dispatcher and help's Global block both read" {
+  assert_one_home lib/resolve:dispatcher_words 'This help, or detail for one command|Print the project version, its commit'
+}

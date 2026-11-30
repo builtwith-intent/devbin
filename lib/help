@@ -522,7 +522,7 @@ EOF
 
 # print_help [--why] -- the generated global listing.
 print_help() {
-  local why="" cmds table preamble tagline
+  local why="" cmds table preamble tagline shown summary
   [ "${1:-}" = --why ] && why=yes
 
   tagline="$(cfg_get help.tagline 'dev launcher')"
@@ -550,9 +550,12 @@ print_help() {
   _print_grouped "$table" _print_command "$why"
 
   printf '\nGlobal:\n'
-  _print_row '  ' 'help [command]' 'This help, or detail for one command'
-  _print_row '  ' 'help --why' 'The listing, plus what is not here and why'
-  _print_row '  ' '-v, --version' 'Print the project version, its commit and the runtime digest'
+  # The dispatcher's own words, from the table it reads (dispatcher_words).
+  while IFS=$'\t' read -r _ _ shown summary; do
+    _print_row '  ' "$shown" "$summary"
+  done <<EOF
+$(dispatcher_words)
+EOF
 
   _print_shared_options
 

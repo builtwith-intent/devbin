@@ -431,6 +431,36 @@ option_unavailable_reason() {
   return 0
 }
 
+# dispatcher_words -- THE ONE TABLE of the words bin/devbin answers itself,
+# before any command (issue Ifa9b1af). One row a form, as <action> TAB <words>
+# TAB <shown> TAB <summary>. <action> is help or version. <words> are the words
+# that ask for it, space-separated, or `-` for a form that help lists and no
+# word of its own asks for. dispatcher_word reads <words>, and help's Global
+# block prints <shown> and <summary>.
+dispatcher_words() {
+  printf '%s\t%s\t%s\t%s\n' \
+    help '-h --help help' 'help [command]' 'This help, or detail for one command' \
+    help - 'help --why' 'The listing, plus what is not here and why' \
+    version '-v --version' '-v, --version' 'Print the project version, its commit and the runtime digest'
+}
+
+# dispatcher_word <word> -- the action bin/devbin takes for <word> itself, help
+# or version, as dispatcher_words lists it; nothing when <word> is no such word.
+dispatcher_word() {
+  local action words _shown _summary
+  while IFS=$'\t' read -r action words _shown _summary; do
+    dash_to_empty words
+    [ -n "$words" ] || continue
+    if _word_in "$1" "$words"; then
+      printf '%s\n' "$action"
+      return 0
+    fi
+  done <<EOF
+$(dispatcher_words)
+EOF
+  return 0
+}
+
 # devbin_dir_shown -- this project's bin/.devbin as a reader should see it:
 # relative to the project root, which is where every remedy is typed from.
 #

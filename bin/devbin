@@ -271,13 +271,12 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     # lands here: `-v`, `--version` and `version`, alone or behind `devbin`.
     _devbin_vq="${1:-}"
     if [ "$_devbin_vq" = devbin ]; then _devbin_vq="${2:-}"; fi
-    case "$_devbin_vq" in
-      -v | --version | version)
-        # The tree line, T4 of docs/dev-opt-brew.md (issue 0213).
-        devbin_tree_line "$PROJECT_ROOT"
-        exit 0
-        ;;
-    esac
+    # The dispatcher's own version words (dispatcher_words), and the verb.
+    if [ "$_devbin_vq" = version ] || [ "$(dispatcher_word "$_devbin_vq")" = version ]; then
+      # The tree line, T4 of docs/dev-opt-brew.md (issue 0213).
+      devbin_tree_line "$PROJECT_ROOT"
+      exit 0
+    fi
     unset _devbin_vq
 
     # HELP IS AN ANSWER ABOUT DEVBIN TOO, AND THE INSTALL'S OWN (issue 0251). A
@@ -287,13 +286,12 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     # (lib/help) answers from devbin's own pages and catalogue, under a line
     # saying what this tree is, since an install has no project config for a
     # project's help to read.
-    case "${1:-}" in
-      "" | -h | --help | help)
-        [ "${1:-}" != help ] || shift
-        install_help "$@"
-        exit $?
-        ;;
-    esac
+    # A bare devbin, or the dispatcher's own help words (dispatcher_words).
+    if [ -z "${1:-}" ] || [ "$(dispatcher_word "$1")" = help ]; then
+      [ "${1:-}" != help ] || shift
+      install_help "$@"
+      exit $?
+    fi
 
     # `shell-init` is exempt for the same reason the wrong-tree guard exempts it:
     # it emits a shell function to stdout and writes nothing, and from an
@@ -653,12 +651,14 @@ shift
 # the value wrong. `devbin help --env nope` prints help.
 #
 # Its own flags and topics are help's to parse (lib/help), not the dispatcher's.
-case "$command" in
-  -h | --help | help)
+# The words that ask for help or the version are dispatcher_words' (lib/resolve),
+# the table help's Global block is printed from (issue Ifa9b1af).
+case "$(dispatcher_word "$command")" in
+  help)
     help_main "$@"
     exit $?
     ;;
-  -v | --version)
+  version)
     # The PROJECT's version, and the commit of the tree it is standing in.
     # A consumer answers `demo 1.2.3 (<demo's HEAD>)` here -- its own identity,
     # not devbin's. `<name> devbin --version` is the framework's answer and
