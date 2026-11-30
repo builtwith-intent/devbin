@@ -209,7 +209,7 @@ _group_order() {
   while IFS= read -r entry; do
     [ -n "$entry" ] || continue
     name="$(_group_name "$entry")"
-    case "$seen" in *" $name "*) continue ;; esac
+    _word_in "$name" "$seen" && continue
     case "$(printf '%s' "$table")" in
       "$name	"* | *"
 $name	"*)
@@ -224,7 +224,7 @@ EOF
     [ -n "$line" ] || continue
     g="${line%%	*}"
     [ -n "$g" ] || continue
-    case "$seen" in *" $g "*) continue ;; esac
+    _word_in "$g" "$seen" && continue
     seen="$seen$g "
     printf '%s\n' "$g"
   done <<EOF
@@ -450,7 +450,7 @@ _print_unavailable() {
   while IFS= read -r cmd; do
     [ -n "$cmd" ] || continue
     [ -z "$only" ] || [ "$cmd" = "$only" ] || continue
-    case "$seen" in *" $cmd "*) continue ;; esac
+    _word_in "$cmd" "$seen" && continue
     seen="$seen$cmd "
     # `use` outside devbin's own trees is no project command at all, so it is
     # left out here as it is from the listing (devbin_tree_refusal, lib/resolve):

@@ -550,7 +550,7 @@ command_unavailable_reason() {
       local o o_need rest="" any_need="" rest_why="the rest need a language this project does not declare"
       while IFS= read -r o; do
         [ -n "$o" ] || continue
-        case " $off " in *" $o "*) continue ;; esac
+        _word_in "$o" "$off" && continue
         if o_need="$(option_needs_unmet "$cmd" "$o")"; then
           rest="${rest:+$rest, }$o needs $o_need/"
           any_need=1
@@ -627,7 +627,7 @@ command_option_candidates() {
   # sequence its `all` runs in. Built-ins devbin ships follow.
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
-    case " $seen " in *" $opt "*) continue ;; esac
+    _word_in "$opt" "$seen" && continue
     seen="$seen $opt"
     printf '%s\n' "$opt"
   done <<EOF
@@ -845,7 +845,7 @@ EOF
       is_handler "$cmd" || continue
       cmd="${cmd##*/}"
       case "$cmd" in *.yaml) continue ;; esac
-      case " $seen " in *" $cmd "*) continue ;; esac
+      _word_in "$cmd" "$seen" && continue
       # A handler's presence declares the command, but `enabled: false` still
       # wins over it, as it does at dispatch: listing it here offered in help a
       # command the dispatcher refuses.
@@ -856,7 +856,7 @@ EOF
   fi
   while IFS= read -r cmd; do
     [ -n "$cmd" ] || continue
-    case " $seen " in *" $cmd "*) continue ;; esac
+    _word_in "$cmd" "$seen" && continue
     command_active "$cmd" || continue
     seen="$seen $cmd"
     printf '%s\n' "$cmd"
@@ -911,15 +911,13 @@ print_option_count() {
 option_partition_gap() {
   local whole=" $1 " parts="$2 $3 $4" opt missing="" extra="" twice="" seen=" "
   for opt in $1; do
-    case " $parts " in *" $opt "*) ;; *) missing="$missing $opt" ;; esac
+    _word_in "$opt" "$parts" || missing="$missing $opt"
   done
   for opt in $parts; do
-    case "$whole" in *" $opt "*) ;; *) extra="$extra $opt" ;; esac
-    case "$seen" in
-      *" $opt "*)
-        case " $twice " in *" $opt "*) ;; *) twice="$twice $opt" ;; esac
-        ;;
-    esac
+    _word_in "$opt" "$whole" || extra="$extra $opt"
+    if _word_in "$opt" "$seen" && ! _word_in "$opt" "$twice"; then
+      twice="$twice $opt"
+    fi
     seen="$seen$opt "
   done
   [ -z "$missing" ] || printf '  unaccounted for:%s\n' "$missing"

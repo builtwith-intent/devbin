@@ -278,14 +278,12 @@ cmd_dormancy() {
   # its own path, as the clean suite demonstrates, and a verb that ran two cargo
   # builds in a project with no cargo would be a worse answer than a refusal.
   # ONE LANGUAGE A LINE: the dispatcher exports project_languages' output, so a
-  # project declaring rust and another language held `rust<LF>shell`, and this
-  # pattern, spaces round `rust`, refused it as not declaring rust (found by
-  # 0135's arms; older than 0135). The newlines are read as spaces.
+  # project declaring rust and another language held `rust<LF>shell`, and the
+  # test refused it as not declaring rust (found by 0135's arms; older than
+  # 0135). The newlines are read as spaces, since _word_in reads one line.
   local langs="${DEVBIN_LANGUAGES:-}"
-  case " ${langs//$'\n'/ } " in
-    *" rust "*) ;;
-    *) die "dormancy: this project does not declare rust, and --all-features is a cargo idea." ;;
-  esac
+  _word_in rust "${langs//$'\n'/ }" ||
+    die "dormancy: this project does not declare rust, and --all-features is a cargo idea."
 
   _dormancy_declared words src
   declared="${words[*]}"

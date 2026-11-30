@@ -345,9 +345,7 @@ cfg_list() {
     fi
     child="${rest%%.*}"
     [ -n "$child" ] || continue
-    case " $seen_list " in
-      *" $child "*) continue ;;
-    esac
+    _word_in "$child" "$seen_list" && continue
     seen_list="$seen_list $child"
     printf '%s\n' "$child"
   done <<EOF

@@ -478,19 +478,21 @@ builtin_has_default_run() {
 # builtin_option_in_all <command> <option> -- `true` or `false`: whether `all`
 # runs this option when config says nothing about it (issue 0132).
 builtin_option_in_all() {
-  case " $_DEVBIN_BUILTIN_NOT_IN_ALL " in
-    *" $1.$2 "*) printf 'false\n' ;;
-    *) printf 'true\n' ;;
-  esac
+  if _word_in "$1.$2" "$_DEVBIN_BUILTIN_NOT_IN_ALL"; then
+    printf 'false\n'
+  else
+    printf 'true\n'
+  fi
 }
 
 # builtin_option_takes_args <command> <option> -- `true` or `false`: whether
 # the option takes arguments when config says nothing about it (issue If738d64).
 builtin_option_takes_args() {
-  case " $_DEVBIN_BUILTIN_TAKES_NO_ARGS " in
-    *" $1.$2 "*) printf 'false\n' ;;
-    *) printf 'true\n' ;;
-  esac
+  if _word_in "$1.$2" "$_DEVBIN_BUILTIN_TAKES_NO_ARGS"; then
+    printf 'false\n'
+  else
+    printf 'true\n'
+  fi
 }
 
 # builtin_env_refusal <command> -- the command's refusal row as

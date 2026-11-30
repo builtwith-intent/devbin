@@ -917,13 +917,10 @@ assets_check() {
     name="${BASH_REMATCH[1]}"
     ph="${BASH_REMATCH[0]}"
     rest="${rest#*"$ph"}"
-    case " ${F_ASSETS[*]} " in
-      *" $name "*) ;;
-      *)
-        ASSETS_WHY="$what holds $ph, and formula.assets names no asset $name"
-        return 0
-        ;;
-    esac
+    if ! in_list "$name" ${F_ASSETS[@]+"${F_ASSETS[@]}"}; then
+      ASSETS_WHY="$what holds $ph, and formula.assets names no asset $name"
+      return 0
+    fi
     ASSETS_SEEN+=("$name")
   done
 }
@@ -1041,10 +1038,7 @@ source_cask() {
   while [[ "$rest" =~ @@SHA256:([^@[:space:]]+)@@ ]]; do
     name="${BASH_REMATCH[1]}"
     rest="${rest#*"${BASH_REMATCH[0]}"}"
-    case " ${F_ASSETS[*]-} " in
-      *" $name "*) ;;
-      *) F_ASSETS+=("$name") ;;
-    esac
+    in_list "$name" ${F_ASSETS[@]+"${F_ASSETS[@]}"} || F_ASSETS+=("$name")
   done
   [ "${#F_ASSETS[@]}" -gt 0 ] ||
     die "$F_CASK holds no @@SHA256:<name>@@, so nothing in it is pinned to the release's sums"

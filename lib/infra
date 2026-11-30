@@ -409,7 +409,7 @@ infra_manual_keys() {
     seen="$seen $k "
   done
   for k in $(cfg_list defaults.manual 2>/dev/null || true); do
-    case "$seen" in *" $k "*) continue ;; esac
+    _word_in "$k" "$seen" && continue
     v="$(cfg_get "defaults.manual.$k" 2>/dev/null || true)"
     printf '%s\t%s\n' "$k" "$v"
   done
@@ -693,12 +693,10 @@ infra_sender_dkim_shape() {
       unnamed="$unnamed $p.name"
       continue
     fi
-    case "$names" in
-      *" $n "*)
-        printf 'infra: sender `%s` declares the selector `%s` twice. One record per selector.\n' "$s" "$n" >&2
-        rc=1
-        ;;
-    esac
+    if _word_in "$n" "$names"; then
+      printf 'infra: sender `%s` declares the selector `%s` twice. One record per selector.\n' "$s" "$n" >&2
+      rc=1
+    fi
     names="$names$n "
   done
   if [ -n "$unnamed" ]; then

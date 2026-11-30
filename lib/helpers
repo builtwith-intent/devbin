@@ -433,11 +433,23 @@ _DEVBIN_NO_DEFAULT="-"
 # 0065 again, in any project handler that sources lib/helpers under strict mode.
 # The case statements this replaced never read IFS.
 _word_in() {
-  local w IFS=' '
+  local IFS=' '
   local -a words
   read -r -a words <<<"$2"
-  for w in "${words[@]}"; do
-    [ "$1" = "$w" ] && return 0
+  in_list "$1" ${words[@]+"${words[@]}"}
+}
+
+# in_list <value> <element>... -- <value> is exactly one of the elements, the
+# test _word_in makes once it has split its list. For an array, which needs no
+# split: `in_list "$x" ${arr[@]+"${arr[@]}"}`. A list padded with spaces and
+# matched as a substring, `case " $list " in *" $x "*)`, is no such test: a
+# value holding two adjacent words of the list matches it, and onehome.bats
+# refuses the form (issue I7f56020).
+in_list() {
+  local _il_v="$1" _il_e
+  shift
+  for _il_e in "$@"; do
+    [ "$_il_v" = "$_il_e" ] && return 0
   done
   return 1
 }

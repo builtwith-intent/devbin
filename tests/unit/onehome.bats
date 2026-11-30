@@ -321,3 +321,17 @@ $out"
 @test "Icd9f502: the directories every cargo walk prunes are written in lib/helpers alone, and check autotests walks with them" {
   assert_one_home lib/helpers '-name (deps|_build|\.venv|\.worktrees)[ )\\]|\.direnv deps'
 }
+
+# bats test_tags=treescan
+@test "I7f56020: a word is tested against a list in _word_in and in_list alone, never as a substring of a list padded with spaces" {
+  # The refused form has no home: in_list's comment names it, and a comment is
+  # no code line, so the scan finds nothing there (status 3) and must find
+  # nothing anywhere else.
+  local out rc=0
+  out="$(outside_home lib/helpers:in_list '\*" [^" ]+ "\*')" || rc=$?
+  [ "$rc" -eq 3 ] || fail "the scan could not answer, or found the form in in_list itself (status $rc):
+$out"
+  out="$(LC_ALL=C awk '/^lib|^bin/' <<<"$out")"
+  [ -z "$out" ] || fail "a word is tested as a substring of a padded list:
+$out"
+}

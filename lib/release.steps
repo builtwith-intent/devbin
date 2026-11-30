@@ -2573,7 +2573,7 @@ release_wait() {
     elif [ -z "$answer" ]; then
       answer="$(printf '%s\tanswered nothing (exit %s): %s' "$cutoff" "$rc" "$(head -n 1 "$dir/err")")"
     fi
-    case "$keep" in *" ${answer%%$'\t'*} "*) ;; *) break ;; esac
+    _word_in "${answer%%$'\t'*}" "$keep" || break
     left=$((deadline - SECONDS))
     [ "$left" -gt 0 ] || break
     sleep "$((left < RELEASE_POLL_SECONDS ? left : RELEASE_POLL_SECONDS))"

@@ -255,8 +255,7 @@ cistate_rows() {
 
 # cistate_is_passed <id> -- true when CS_PASSED names the run <id>. Pure.
 cistate_is_passed() {
-  case " $CS_PASSED " in *" $1 "*) return 0 ;; esac
-  return 1
+  _word_in "$1" "$CS_PASSED"
 }
 
 # cistate_passed_set <value> -- DEVBIN_RELEASE_PASSED_OVER's run ids, a space

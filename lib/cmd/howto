@@ -307,7 +307,7 @@ if [ -z "$pick" ]; then
   near=()
   for i in "${!T_NAME[@]}"; do
     [ "${T_STAND[i]}" = ignored ] && continue
-    case " ${near[*]} " in *" ${T_NAME[i]} "*) continue ;; esac
+    in_list "${T_NAME[i]}" ${near[@]+"${near[@]}"} && continue
     near+=("${T_NAME[i]}")
   done
   [ "${#near[@]}" -gt 0 ] || die "howto: no topic named '$WORD', and there are no topics at all"

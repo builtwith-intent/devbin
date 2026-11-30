@@ -3820,15 +3820,15 @@ cut_run() {
   else
     for plan in "${push_plan[@]}"; do
       r="${plan%% *}"
-      halves=" ${plan#* } "
-      if [[ "$halves" == *" commit "* ]]; then
+      halves="${plan#* }"
+      if _word_in commit "$halves"; then
         # The release commit, never HEAD: the same declaration as the tag step's. No
         # --force (above).
         cut_call push "pushing the release commit to $r's $branch" \
           release_git_remote push -q "$r" "$commit:refs/heads/$branch"
         CUT_OUTWARD+=", pushed $branch to $r"
       fi
-      if [[ "$halves" == *" tag "* ]]; then
+      if _word_in tag "$halves"; then
         # No --force (above): a tag the remote already has differently is not
         # this run's to replace (a tag is never moved).
         cut_call push "pushing $tag to $r" \
