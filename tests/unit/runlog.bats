@@ -959,6 +959,38 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   ! LC_ALL=C grep -q $'\033' "$(seal_of logs demo)" || fail "an escape byte reached the seal"
 }
 
+@test "I62ff8a7: an executed count that is not a count, with a leading zero, of 16 to 19 digits, or past bash's integers, promotes the run, and the seal's counts are null" {
+  # The stand-in counter prints the split it is given, as a counter that read
+  # a count it should not have would. A count of 1, then one of 15 digits, are
+  # the controls: each is a count, and the run stays green.
+  stand_in="$(count_for shell)"
+  eval "$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')"
+  # shellcheck disable=SC2329 # lib/runlog calls it, out of shellcheck's sight
+  log_awk() {
+    if [ "$1" = "$stand_in" ]; then
+      printf '%s 1 0 0\n' "$FAKE_COUNT"
+      return 0
+    fi
+    real_log_awk "$@"
+  }
+  printf '1..1\nok 1 alpha\n' >tap.log
+  local c n=0
+  for c in 1 123456789012345; do
+    n=$((n + 1))
+    FAKE_COUNT="$c" run run_gate --suffix "good$n" --grammar shell --out-dir logs -- cat tap.log
+    assert_success
+  done
+  for c in 007 1234567890123456 1234567890123456789 99999999999999999999 1e+19; do
+    n=$((n + 1))
+    FAKE_COUNT="$c" run run_gate --suffix "bad$n" --grammar shell --out-dir logs -- cat tap.log
+    [ "$status" -ne 0 ] || fail "a count of $c sealed green: $output"
+    assert_output_contains "is not a count ($c)"
+    assert_output_contains '"counts":{"passed":null,"failed":null,"skipped":null}'
+    FAKE_COUNT="$c" run run_gate --suffix "allow$n" --grammar shell --out-dir logs --allow-empty -- cat tap.log
+    [ "$status" -ne 0 ] || fail "a count of $c sealed green under --allow-empty: $output"
+  done
+}
+
 @test "the promotion reason names escapes every caller can actually reach" {
   # Both routes are real now: gate_split_args carries --allow-empty from any
   # gate's command line, and `grammar: generic` is the per-gate declaration.

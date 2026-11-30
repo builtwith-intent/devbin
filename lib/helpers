@@ -384,6 +384,14 @@ shown_text() {
   printf -v "$1" '%s' "${2//[![:print:]]/?}"
 }
 
+# is_count <word> -- true when <word> is a count as a seal line carries it: 0,
+# or a whole number with no leading zero, of at most 15 digits, so it is exact
+# in every JSON reader. The seal line's counts (_seal_json_count) and
+# run_gate's promotion each ask here (issue I62ff8a7). Pure.
+is_count() {
+  [[ "$1" =~ ^(0|[1-9][0-9]{0,14})$ ]]
+}
+
 # upper_snake <string> -- the environment-variable spelling of a name.
 #
 # `demo` -> DEMO, `my-proj` -> MY_PROJ. Devbin derives variable names

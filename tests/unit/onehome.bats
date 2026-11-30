@@ -311,3 +311,8 @@ $out"
   assert_one_home lib/helpers '/bin/\.devbin/lib"|bin/\.devbin/lib/[?*%]|#bin/\.devbin/lib|!= bin/\.devbin/lib|="bin/\.devbin/lib|\*/bin/\.devbin/|\\/bin\\/\\\.devbin'
   assert_one_home lib/helpers 'bin/\.devbin/manifest\.sha256["'"'"']'
 }
+
+# bats test_tags=treescan
+@test "I62ff8a7: what a count is, as a seal line carries it, lives in is_count alone" {
+  assert_one_home lib/helpers:is_count '\{0,14\}'
+}

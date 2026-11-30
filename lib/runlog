@@ -1969,11 +1969,10 @@ _seal_json_text() {
 # digits, with no sign and no leading zero; null when it is empty or `null`, a
 # field its counter cannot read; null with a warning when it is anything else.
 _seal_json_count() {
-  local count='^(0|[1-9][0-9]{0,14})$'
   case "$2" in
     "" | null) printf 'null' ;;
     *)
-      if [[ $2 =~ $count ]]; then
+      if is_count "$2"; then
         printf '%s' "$2"
       else
         warn "the seal line gives $1 as null: '$2' is not a count of at most 15 digits"
@@ -2702,7 +2701,7 @@ gate_signal_close() {
 run_gate() {
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
   local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0
-  local rc=0 counter="" executed=0 count_rc=0 count_why=""
+  local rc=0 counter="" executed=0 count_rc=0 count_why="" shown_count=""
   local code="" split="" seal="" seal_log="" verdict="" refused=0
   local -a rcs=() seal_v=()
 
@@ -2959,7 +2958,19 @@ run_gate() {
       note_promotion "$log" "${label:-$suffix}" \
         "the executed-test count could not be read (awk exited $count_rc on $log${count_why:+: $count_why}), so nothing says a test ran"
       rc=1
-    elif [ -n "$executed" ] && [ "$executed" -eq 0 ] 2>/dev/null; then
+    elif [ -n "$executed" ] && ! is_count "$executed"; then
+      # A COUNT THAT IS NOT A COUNT IS NO READING (issue I62ff8a7). `-eq 0` failed
+      # with no message on a word that is not a whole number, such as 1e+19, and
+      # on one past bash's integers, and the run sealed green unpromoted. A
+      # leading zero, 007, or more digits than a JSON reader holds exactly, is no
+      # count a counter here prints either. So the run is unverified, as when the
+      # counter fails, and the seal line's counts are null.
+      shown_text shown_count "$executed"
+      note_promotion "$log" "${label:-$suffix}" \
+        "the executed-test count read from $log is not a count ($shown_count), so nothing says a test ran"
+      split='null null null null'
+      rc=1
+    elif [ -n "$executed" ] && [ "$executed" -eq 0 ]; then
       if [ "$allow_empty" = 1 ]; then
         printf '%sno tests ran (--allow-empty)%s\n' "${dim:-}" "${reset:-}"
       else
