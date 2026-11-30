@@ -646,20 +646,15 @@ materialise() {
 # git_head_identity's, which clears it for itself, as the seal's commit lines
 # read it. An inherited GIT_DIR, from a hook or a linked worktree's, would
 # otherwise have a seal name one repository's commit while the cut committed
-# into another. Through git_local_env_clear_named, which names a variable that
-# was set, with the repository used instead, so a run never changes
+# into another. Through lib/helpers' require_git_local_env_cleared, the one
+# clear and its two refusals (issue Id584cc6), which names a variable that was
+# set, with the repository used instead, so a run never changes
 # repositories in silence; a git that cannot list them stops the verb, and so
 # does a clear whose naming line could not be written, each saying which.
 # lib/cmd/macos clears them through the same helper before it reads the
 # release commit (read_release_commit).
 release_one_repository() {
-  local rc=0
-  git_local_env_clear_named "$1" "$PROJECT_ROOT" || rc=$?
-  case "$rc" in
-    0) ;;
-    2) die "$1: git's local variables were cleared and the line naming them could not be written, so the run would change repositories in silence" ;;
-    *) die "$1: git cannot list its local variables (git rev-parse --local-env-vars), so one inherited here could point a read or a write at another repository" ;;
-  esac
+  require_git_local_env_cleared "$1" "$PROJECT_ROOT"
 }
 
 # gates_cache_dir -- the gates' own directory, handed them as DEVBIN_GATE_CACHE

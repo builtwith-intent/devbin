@@ -360,3 +360,8 @@ $out"
   [ -z "$out" ] || fail "a test sets mode 000 and skips by hand, with no CI rule; make_unreadable is the way:
 $out"
 }
+
+# bats test_tags=treescan
+@test "Id584cc6: clearing git's local variables, and its two refusals, are written in require_git_local_env_cleared alone" {
+  assert_one_home lib/helpers:require_git_local_env_cleared 'the line naming them could not be written|cannot list its local variables'
+}
