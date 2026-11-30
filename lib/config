@@ -981,11 +981,9 @@ cfg_macos_path() {
 #                 and macos.team
 _DEVBIN_MACOS_BINARY_FIELDS="path identifier entitlements requirement"
 
-# _cfg_macos_binary_field <field> -- true when <field> is a binary's field.
-_cfg_macos_binary_field() {
-  case " $_DEVBIN_MACOS_BINARY_FIELDS " in *" $1 "*) return 0 ;; esac
-  return 1
-}
+# _cfg_macos_binary_field <field> -- true when <field> is a binary's field,
+# matched whole (_word_in).
+_cfg_macos_binary_field() { _word_in "$1" "$_DEVBIN_MACOS_BINARY_FIELDS"; }
 
 # cfg_macos_binaries -- each declared binary's label, one a line, in document
 # order; nothing when the project declares none.

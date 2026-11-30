@@ -258,6 +258,21 @@ YAML
   assert_output_contains "unknown command: nosuchthing"
 }
 
+@test "I7f56020: a name made of two adjacent built-in commands is an unknown command, with no defect line" {
+  local -a names
+  read -r -a names <<<"$(bash -c '. "$1/helpers" && . "$1/builtins" && printf "%s" "$_DEVBIN_BUILTIN_COMMANDS"' _ "$DEVBIN_LIB_DIR")"
+  [ "${#names[@]}" -gt 1 ] || fail "the catalogue names fewer than two built-in commands"
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  run devbin_run "$proj" "${names[0]} ${names[1]}"
+  assert_exit_code 2
+  assert_output_contains "unknown command: ${names[0]} ${names[1]}"
+  refute_output_contains "devbin defect"
+}
+
 @test "a missing config is refused rather than defaulted" {
   proj="$(create_test_project bare)"
   install_devbin "$proj"

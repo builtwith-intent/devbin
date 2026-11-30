@@ -153,8 +153,9 @@ deps.rust        rust    generic     DEPSRS     -         cargo fetch --locked |
 # means adding ONE row; forgetting the second edit is no longer possible.
 #
 # Computed once at source time into a plain string, so `is_builtin_command`
-# stays a fork-free `case` match. Deriving it on every call instead would put a
-# table scan on the hot path of a launcher that runs on every invocation.
+# stays a fork-free match of one word (_word_in). Deriving it on every call
+# instead would put a table scan on the hot path of a launcher that runs on
+# every invocation.
 _DEVBIN_BUILTIN_COMMANDS=""
 while read -r _bi_name _bi_rest; do
   case "$_bi_name" in '' | *.*) continue ;; esac
@@ -412,13 +413,9 @@ gate_usage_line() {
   printf 'usage: %s %s <%s|all>\n' "${DEVBIN_INVOKE:-bin/devbin}" "$1" "$(usage_options_for "$1")"
 }
 
-# is_builtin_command <name>
-is_builtin_command() {
-  case " $_DEVBIN_BUILTIN_COMMANDS " in
-    *" $1 "*) return 0 ;;
-  esac
-  return 1
-}
+# is_builtin_command <name> -- true when <name> is one of the catalogue's
+# commands, matched whole (_word_in), so a name holding two of them is none.
+is_builtin_command() { _word_in "$1" "$_DEVBIN_BUILTIN_COMMANDS"; }
 
 # builtin_commands -- every built-in command name, one per line.
 builtin_commands() {
