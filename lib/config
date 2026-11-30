@@ -1462,12 +1462,6 @@ _cfg_release_value_problem() {
       case "$v" in local | ci | none) return 1 ;; esac
       printf 'must be local, ci or none'
       ;;
-    formula)
-      # A yes or a no, in the words every boolean of devbin's takes: another
-      # word, read as a no, would switch the cut's formula step off in silence.
-      if is_true_word "$v" || is_false_word "$v"; then return 1; fi
-      printf 'must be true or false'
-      ;;
     ci.wait | object_wait | assets.wait)
       release_seconds "$v" >/dev/null 2>&1 && return 1
       printf 'must be %s, eg 20m' "$_DEVBIN_DURATION_FORM"
@@ -1483,16 +1477,17 @@ _cfg_release_value_problem() {
       # A PRE-FLIGHT COMMAND NEVER RUNS release (issue 0327): a cut runs each one
       # inside its own pre-flight, a dry run's included, so one whose first word
       # is release would start a cut there, which would run it again, without
-      # end. `-` declares none, as leaving the key out does.
+      # end. `-` declares none, as leaving the key out does. Every other value
+      # goes on to the checks below (;;&), as a gate does: an empty one is
+      # refused as every empty release value is, and a blank one by
+      # cfg_validate's command-line check, since release.preflight is a
+      # command-line key (_cfg_path_command_line, issue Ib61203f).
       is_no_default "$v" && return 1
-      if ! has_words "$v"; then
-        printf 'is empty -- leave the key out to run no pre-flight command'
-      elif _cfg_line_runs_release "$v"; then
+      if _cfg_line_runs_release "$v"; then
         printf 'runs release, which would start a cut inside the cut'"'"'s own pre-flight, again without end -- name the check itself'
-      else
-        return 1
+        return 0
       fi
-      ;;
+      ;;&
     gates.*)
       # A GATE NEVER RUNS release (issue 0364), as a pre-flight command never
       # does: a cut runs each gate through the launcher, in place and under
@@ -1870,6 +1865,9 @@ _cfg_path_boolean() {
     5:commands) [ "${p[2]}" = options ] && case "${p[4]}" in enabled | in_all | takes_args) return 0 ;; *) return 1 ;; esac ;;
     3:options) [ "${p[2]}" = flag ] ;;
     2:formula) [ "${p[1]}" = bash ] ;;
+    # The cut's formula step (issue 0323), which release reads once into a
+    # variable; config.bats finds such a reader too (issue Ib61203f).
+    2:release) [ "${p[1]}" = formula ] ;;
     *) return 1 ;;
   esac
 }
@@ -1915,11 +1913,12 @@ _cfg_path_command_line() {
     # The macos built-in's build line (issue 0226), run at the root before app-sign.
     2:macos) [ "${p[1]}" = build ] ;;
     # The release core's command lines (issue 0104): notes.run, ci.query, and
-    # every derived:, after: and gates: item, which are read as `<key>.<n>`.
+    # every derived:, after:, gates: and preflight: item, which are read as
+    # `<key>.<n>` (preflight's since issue Ib61203f: run_words splits each).
     3:release)
       case "${p[1]}.${p[2]}" in
         notes.run | ci.query) return 0 ;;
-        derived.* | after.* | gates.*) [[ "${p[2]}" =~ ^[0-9]+$ ]] ;;
+        derived.* | after.* | gates.* | preflight.*) [[ "${p[2]}" =~ ^[0-9]+$ ]] ;;
         *) return 1 ;;
       esac
       ;;

@@ -4466,6 +4466,28 @@ $(printf '%s\n' "${exp[@]}")"
   [ ! -e "$DEVBIN_TEST_TMPDIR/pf.calls" ] || fail "a pre-flight command ran: $(cat "$DEVBIN_TEST_TMPDIR/pf.calls")"
 }
 
+@test "Ib61203f: a blank release.preflight command is refused as every command-line key with no words is, and nothing runs" {
+  proj="$(pf_project "    - '   '")"
+  run release_in "$proj" v1.0.1 --dry-run
+  assert_failure
+  local nw
+  nw="$(bash -c '. "$1/helpers" && printf %s "$_DEVBIN_NO_WORDS"' _ "$DEVBIN_LIB_DIR")"
+  [ -n "$nw" ] || fail "lib/helpers gave no _DEVBIN_NO_WORDS, so the arm would match any refusal"
+  assert_output_contains "release.preflight.0: \"   \" $nw"
+  [ ! -e "$DEVBIN_TEST_TMPDIR/pf.calls" ] || fail "a pre-flight command ran: $(cat "$DEVBIN_TEST_TMPDIR/pf.calls")"
+}
+
+@test "Ib61203f: a release.formula that is neither a yes nor a no is refused in the words of every boolean key, and nothing runs" {
+  proj="$(cut_project "  formula: maybe")"
+  run release_in "$proj" v1.0.1 --dry-run
+  assert_failure
+  local yes no
+  yes="$(bash -c '. "$1/helpers" && printf %s "$_DEVBIN_TRUE_WORDS"' _ "$DEVBIN_LIB_DIR")"
+  no="$(bash -c '. "$1/helpers" && printf %s "$_DEVBIN_FALSE_WORDS"' _ "$DEVBIN_LIB_DIR")"
+  [ -n "$yes" ] && [ -n "$no" ] || fail "lib/helpers gave no yes or no words, so the arm would match any refusal"
+  assert_output_contains "release.formula: \"maybe\" is not a yes or a no -- use one of: $yes (yes) or $no (no)"
+}
+
 @test "0364-1: a release.gates entry that runs release is refused as config, naming why, and a cut runs nothing" {
   proj="$(cut_project "  gates:
     - probe

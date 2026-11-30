@@ -507,3 +507,10 @@ $out"
   # second list; an arm of the formula's case acts on one mode and is no list.
   assert_one_home 'lib/config:formula_mode_problem' '!= source|!= assets|use source or assets|is not a formula mode'
 }
+
+# bats test_tags=treescan
+@test "Ib61203f: a config value is judged a yes or a no, or a command line with no words, in cfg_validate alone" {
+  # Its classifiers say which keys are such; release's own value check keeps
+  # only the rule that a line must not run release.
+  assert_one_home lib/config:cfg_validate 'is_(true|false)_word "[$]v"|has_words "[$]v"' lib/config
+}

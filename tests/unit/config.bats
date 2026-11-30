@@ -945,6 +945,27 @@ EOF
   readers="$(grep -rhE 'is_(true|false)_word.*cfg_get' "$DEVBIN_LIB_DIR" "$DEVBIN_HOME/bin/devbin" | grep -vE '^[[:space:]]*#')" || true
   unmatched="$(grep -vE 'is_(true|false)_word "\$\(cfg_get "[^"]+"' <<<"$readers")" || true
   [ -z "$unmatched" ] || fail "a boolean reader the extractor does not match:\n$unmatched"
+  # A READER THROUGH A VARIABLE (issue Ib61203f): a value read once into a
+  # variable, `<var>="$(cfg_get "<path>"` or `<var>="$(cfg_release_get <key>)"`,
+  # whose variable a boolean word test reads in the same file, is a boolean
+  # reader of that path too, as release reads release.formula.
+  local file var tested key nvar=0
+  while IFS= read -r file; do
+    tested="$(grep -oE 'is_(true|false)_word "\$\{?[A-Za-z_][A-Za-z0-9_]*\}?"' "$file" | sed -E 's/.*"\$\{?//; s/\}?"$//' | sort -u)"
+    while IFS= read -r var; do
+      [ -n "$var" ] || continue
+      while IFS= read -r key; do
+        [ -n "$key" ] || continue
+        nvar=$((nvar + 1))
+        probe="$(printf '%s' "$key" | sed -E 's/\$\{?[A-Za-z0-9_]+\}?/x/g')"
+        _cfg_path_boolean "$probe" || bad="$bad $key"
+      done <<<"$(grep -oE "(^|[^A-Za-z0-9_])$var=\"\\\$\\((cfg_get \"[^\"]+\"|cfg_release_get [^)\" ]+)" "$file" |
+        sed -E 's/.*cfg_get "//; s/"$//; s/.*cfg_release_get /release./' | sort -u)"
+    done <<<"$tested"
+  done <<<"$(grep -rlE 'is_(true|false)_word "\$\{?[A-Za-z_]' "$DEVBIN_LIB_DIR" "$DEVBIN_HOME/bin/devbin")"
+  # Guard this route too: release reads release.formula so, and a route that
+  # found none would prove nothing.
+  [ "$nvar" -gt 0 ] || fail "found no boolean reader through a variable -- the route would compare nothing"
   [ -z "$bad" ] || {
     echo "read as a boolean, unknown to _cfg_path_boolean:$bad" >&2
     return 1
