@@ -41,6 +41,8 @@
 #   release_text_shown <text> <url>...           text as a message may print it, each url's userinfo left out
 #   release_repo <declared-repo> <declared-remote>
 #                                                the repository gh is told about
+#   release_repo_reason <repo> <remote>          release_repo, its refusal bare
+#   release_repo_declared                        release_repo_reason over release.repo and the first remote
 #   release_repo_named <host-path>               a url's repository as one is written (pure)
 #   release_repo_folded <repo>                   a repository in the one form two of them compare in (pure)
 #   release_repo_split <repo>                    a repository as `<host><TAB><owner/name>`, no host for OWNER/NAME (pure)
@@ -1561,6 +1563,40 @@ release_repo() {
   release_repo_named "$hp"
 }
 
+# release_repo_reason <declared-repo> <declared-remote> -- release_repo's
+# answer, its refusal made bare: the repository on stdout at status 0; why it
+# cannot be named, on one line and without warn's `<name>: release: `, at
+# status 1. Every caller words the reason for its own reader, so none strips
+# the prefixes itself (issue Ibc8b16d).
+release_repo_reason() {
+  local out
+  if out="$(release_repo "$1" "$2" 2>&1)"; then
+    printf '%s\n' "$out"
+    return 0
+  fi
+  out="${out#"$DEVBIN_NAME: "}"
+  out="${out#release: }"
+  printf '%s\n' "${out//$'\n'/ }"
+  return 1
+}
+
+# release_repo_declared -- release_repo_reason over release.repo and the first
+# declared remote (cfg_release_first_remote), the two every verb that names
+# the release repository reads; a read of either that fails is a reason too.
+# The one reading of the pair (issue Ibc8b16d).
+release_repo_declared() {
+  local repo remote
+  repo="$(cfg_release_get repo)" || {
+    printf 'release.repo cannot be read\n'
+    return 1
+  }
+  remote="$(cfg_release_first_remote)" || {
+    printf 'the first declared remote cannot be read\n'
+    return 1
+  }
+  release_repo_reason "$repo" "$remote"
+}
+
 # release_repo_named <host-path> -- _release_url_named's HOST<TAB>OWNER/NAME as
 # a repository is written: OWNER/NAME on github.com, HOST/OWNER/NAME elsewhere.
 # THE ONE SPELLING of a repository read off a url, for release_repo and
@@ -1778,8 +1814,8 @@ release_read_object() {
     printf 'UNREADABLE\tgh is not installed, so whether %s has a release object cannot be read (object: %s)\n' "$tag" "$object"
     return 0
   fi
-  if ! repo="$(release_repo "$3" "$4" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "${repo#release: }"
+  if ! repo="$(release_repo_reason "$3" "$4")"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   out="$(release_gh "$repo" release view "$tag" 2>&1 >/dev/null)" || rc=$?

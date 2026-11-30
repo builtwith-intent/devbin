@@ -2720,14 +2720,6 @@ cut_public_left() {
   [ -z "$1" ] || [ "$2" != yes ]
 }
 
-# declared_remote -- the first declared `remotes` entry, or nothing when none is
-# declared: release_repo's second argument. lib/config's one reader of it
-# (cfg_release_first_remote), which the built-in ci-state reads too, so a cut
-# and the CI it reads name one repository.
-declared_remote() {
-  cfg_release_first_remote
-}
-
 # object_title <tag> <version> -- the release object's title: `title:`, with
 # {tag} and {version} filled in. One home, read by a cut's confirm step and by status.
 # 1 when `title:` cannot be read.
@@ -2768,8 +2760,8 @@ cut_gh_signed_in() {
     printf 'gh is not installed, and object: %s needs it' "$1"
     return 1
   fi
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    one_line "$repo"
+  if ! repo="$(release_repo_declared)"; then
+    printf '%s' "$repo"
     return 1
   fi
   host="$(release_repo_host "$repo")"
@@ -3211,8 +3203,8 @@ cut_run() {
     if [ -n "$publish_url" ]; then
       cand_remote="$publish_url"
       cand_shown="$(release_url_shown "$publish_url")"
-    elif ! cand_repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-      refusals+=("the repository the candidate runs in cannot be named: $(one_line "$cand_repo")")
+    elif ! cand_repo="$(release_repo_declared)"; then
+      refusals+=("the repository the candidate runs in cannot be named: $cand_repo")
     else
       cand_remote="$(release_candidate_remote "$cand_repo" "$remotes")" || crc=$?
       case "$crc" in
@@ -3568,7 +3560,7 @@ cut_run() {
   local object_work="" object_detail="" title repo="" declared_repo drem
   local attach_work=no assets_detail="" bins_work=no bins_detail="" app_work=no app_detail="" heading plan_words
   declared_repo="$(cfg_release_get repo)" || cut_fail confirm "release.repo cannot be read"
-  drem="$(declared_remote)" || cut_fail confirm "the first declared remote cannot be read"
+  drem="$(cfg_release_first_remote)" || cut_fail confirm "the first declared remote cannot be read"
   cut_read_remotes "$push_mode" confirm
   push_plan=("${CUT_PLAN[@]}")
   local plan
@@ -3998,7 +3990,7 @@ cut_push_public() {
 # from HEAD, whose tree the tag step must never take its message from.
 cut_object_left() {
   local answer
-  repo="$(release_repo "$declared_repo" "$drem" 2>&1)" || cut_fail confirm "$(one_line "$repo")"
+  repo="$(release_repo_reason "$declared_repo" "$drem")" || cut_fail confirm "$repo"
   answer="$(release_read_object local "$tag" "$declared_repo" "$drem")" ||
     cut_fail confirm "reading the release object for $tag failed (exit $?)"
   case "${answer%%$'\t'*}" in
@@ -5094,8 +5086,7 @@ attach_verb() {
       esac
     fi
   fi
-  repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)" ||
-    die "release attach: $(one_line "${repo#*release: }")"
+  repo="$(release_repo_declared)" || die "release attach: $repo"
   open_scratch "release attach"
   if [ -n "$from" ]; then
     printf 'release: attach %s: the files under %s, onto %s'"'"'s release object for %s (%s)\n' \
@@ -5886,8 +5877,8 @@ status_object_content() {
     printf 'UNREADABLE\ta release object exists for %s, and the notes body could not be read: %s\n' "$tag" "$(one_line "$(cat "$body_file.err")")"
     return 0
   fi
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "$(one_line "${repo#release: }")"
+  if ! repo="$(release_repo_declared)"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   release_read_object_content "$repo" "$tag" "$(object_title "$tag" "$v")" "$body_file"
@@ -5901,8 +5892,8 @@ status_object_content() {
 # left. An answer that is neither is UNREADABLE, never passed on as a state.
 status_assets() {
   local tag="$1" detail="$2" repo answer
-  if ! repo="$(release_repo "$(cfg_release_get repo)" "$(declared_remote)" 2>&1)"; then
-    printf 'UNREADABLE\t%s\n' "$(one_line "${repo#*release: }")"
+  if ! repo="$(release_repo_declared)"; then
+    printf 'UNREADABLE\t%s\n' "$repo"
     return 0
   fi
   answer="$(release_wait 0 "" UNREADABLE release_read_assets "$repo" "$tag")"
@@ -6019,7 +6010,7 @@ status_report() {
   if [ "$object" = none ]; then
     object_row=$'skipped\tobject: none'
   else
-    object_row="$(release_read_object "$object" "$tag" "$(cfg_release_get repo)" "$(declared_remote)")"
+    object_row="$(release_read_object "$object" "$tag" "$(cfg_release_get repo)" "$(cfg_release_first_remote)")"
   fi
   # UNDER object: local AN OBJECT THAT EXISTS IS READ WHOLE, as a cut's confirm step
   # reads it and through the same reader: `already` only when it

@@ -1776,8 +1776,8 @@ cmd_bin_publish() {
   fi
   # Read before any binary is checked, since the checks ask Apple: a finished
   # release, the cut's re-run's included, asks nothing.
-  repo="$(release_repo "$(cfg_release_get repo)" "$(cfg_release_first_remote)" 2>&1)" ||
-    die "macos: the release's repository cannot be read: ${repo//$'\n'/ } -- nothing uploaded"
+  repo="$(release_repo_declared)" ||
+    die "macos: the release's repository cannot be read: $repo -- nothing uploaded"
   answer="$(release_wait 0 "" UNREADABLE release_bins_read "$repo" "$APP_TAG" "$archive")" ||
     die "macos: whether release $APP_TAG carries $archive could not be read (exit $?) -- nothing uploaded"
   case "${answer%%$'\t'*}" in

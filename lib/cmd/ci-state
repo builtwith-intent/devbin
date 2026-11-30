@@ -934,16 +934,13 @@ cistate_settings() {
 # the reason goes to stderr and the exit is 1. The trigger reads no
 # repository, so --fires never asks for one.
 cistate_repo() {
-  local repo remote why
-  repo="$(cfg_release_get repo)" || exit 1
-  remote="$(cfg_release_first_remote)" || exit 1
-  if ! why="$(release_repo "$repo" "$remote" 2>&1)"; then
-    why="${why#"$DEVBIN_NAME: "}"
+  local why
+  if ! why="$(release_repo_declared)"; then
     if [ "${1:-}" = --runs ]; then
-      printf '%s: ci-state: --runs: %s\n' "$DEVBIN_NAME" "${why#release: }" >&2
+      printf '%s: ci-state: --runs: %s\n' "$DEVBIN_NAME" "$why" >&2
       exit 1
     fi
-    cistate_say unknown "${why#release: }"
+    cistate_say unknown "$why"
     exit 0
   fi
   CS_REPO="$why"

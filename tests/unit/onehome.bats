@@ -428,3 +428,8 @@ $out"
   grep -qx '_NOTES_RELEASES_DIR="RELEASES"' "$DEVBIN_HOME/lib/release.notes" ||
     fail "lib/release.notes holds no _NOTES_RELEASES_DIR, so the arm reads nothing"
 }
+
+# bats test_tags=treescan
+@test "Ibc8b16d: the release repository's refusal is made bare in release_repo_reason alone, and no caller strips its prefixes" {
+  assert_one_home lib/release.steps:release_repo_reason 'release_repo "|#[*]?release: [}]'
+}
