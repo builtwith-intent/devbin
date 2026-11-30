@@ -2953,6 +2953,9 @@ run_gate() {
     if [ "$count_rc" -ne 0 ]; then
       count_why="$(log_awk "$counter" want=split "$log" 2>&1 >/dev/null)" || true
       count_why="${count_why%%$'\n'*}"
+      # awk's line can quote bytes of the log, so it is shown scrubbed (issue
+      # I16254bb).
+      shown_text count_why "$count_why"
       note_promotion "$log" "${label:-$suffix}" \
         "the executed-test count could not be read (awk exited $count_rc on $log${count_why:+: $count_why}), so nothing says a test ran"
       rc=1

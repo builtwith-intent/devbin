@@ -936,6 +936,29 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   assert_output_contains "count could not be read"
 }
 
+@test "I16254bb: awk's line in a count promotion is shown scrubbed, so a control sequence it quotes from the log reaches neither the terminal nor the seal" {
+  # The stand-in counter fails, as in the 0231 arm above, and its stderr line
+  # carries an OSC title sequence, a colour and a carriage return, as an awk
+  # error line quoting a log's bytes can.
+  stand_in="$(count_for shell)"
+  eval "$(declare -f log_awk | sed '1s/^log_awk/real_log_awk/')"
+  # shellcheck disable=SC2329 # lib/runlog calls it, out of shellcheck's sight
+  log_awk() {
+    if [ "$1" = "$stand_in" ]; then
+      printf 'awk: near \033]0;owned\007 \033[31mred\r here\n' >&2
+      return 2
+    fi
+    real_log_awk "$@"
+  }
+  printf '1..1\nok 1 alpha\n' >tap.log
+  run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.log
+  assert_failure
+  assert_output_contains 'awk: near ?]0;owned? ?[31mred? here'
+  [[ "$output" != *$'\033'* ]] || fail "an escape byte reached the output: $(printf '%q' "$output")"
+  assert_file_contains "$(seal_of logs demo)" 'awk: near ?]0;owned? ?[31mred? here'
+  ! LC_ALL=C grep -q $'\033' "$(seal_of logs demo)" || fail "an escape byte reached the seal"
+}
+
 @test "the promotion reason names escapes every caller can actually reach" {
   # Both routes are real now: gate_split_args carries --allow-empty from any
   # gate's command line, and `grammar: generic` is the per-gate declaration.

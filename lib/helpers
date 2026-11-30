@@ -374,6 +374,16 @@ strip_ansi() {
   log_awk -v esc="$(printf '\033')" '{ gsub(esc "\\[[0-9;?]*[A-Za-z]", ""); print }'
 }
 
+# shown_text <var> <text> -- <var> set to <text> with each byte that is not
+# printable ASCII, read in the C locale, written as `?`. For text from outside
+# that devbin prints in a sentence of its own, such as an error line that
+# quotes bytes of a log: a control sequence in it cannot reach a terminal, and
+# a format character cannot make it read as other text (issue I16254bb). Pure.
+shown_text() {
+  local LC_ALL=C
+  printf -v "$1" '%s' "${2//[![:print:]]/?}"
+}
+
 # upper_snake <string> -- the environment-variable spelling of a name.
 #
 # `demo` -> DEMO, `my-proj` -> MY_PROJ. Devbin derives variable names
