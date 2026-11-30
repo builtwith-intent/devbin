@@ -438,9 +438,7 @@ release:
   legs:
     - near
     - far')"
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  macos:\n    enabled: true\n/' \
-    "$proj/bin/.devbin/config.yaml"
-  grep -q '^  macos:$' "$proj/bin/.devbin/config.yaml" || fail "the fixture's config does not enable macos"
+  enable_builtin "$proj" macos
   commit_all "$proj" "the macOS stage"
   run release_in "$proj" status v1.0.0
   assert_success

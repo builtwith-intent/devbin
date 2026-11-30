@@ -2698,11 +2698,9 @@ legs_project() {
   proj="$(cut_project "  gates:
     - probe
   legs:${legs}")"
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  macos:\n    enabled: true\n/' \
-    "$proj/bin/.devbin/config.yaml"
+  enable_builtin "$proj" macos
   printf '%s\n' 'macos:' '  app: out/Demo.app' '  build: ./mkapp' 'build:' '  inputs:' '    - src' '    - VERSION' '  artefacts:' '    app:' \
     '      tool: cargo' '      path: out/Demo.app' >>"$proj/bin/.devbin/config.yaml"
-  grep -q '^  macos:$' "$proj/bin/.devbin/config.yaml" || fail "the fixture's config does not enable macos"
   mkdir -p "$proj/src"
   printf 'fn main() {}\n' >"$proj/src/main.rs"
   printf 'out/\n' >>"$proj/.gitignore"
@@ -3227,9 +3225,7 @@ $(sed 's/^/    - /' <<<"$lines")"
   fi
   proj="$(ci_project "$body")"
   cfg="$proj/bin/.devbin/config.yaml"
-  awk '{ print } /^  release:$/ { r = 1 } r && /^    enabled: true$/ { print "  formula:"; print "    enabled: true"; r = 0 }' \
-    "$cfg" >"$cfg.new" && mv "$cfg.new" "$cfg"
-  grep -qx '  formula:' "$cfg" || fail "the fixture's config does not enable formula: $(cat "$cfg")"
+  enable_builtin "$proj" formula
   mkdir -p "$proj/packaging/homebrew"
   cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$proj/packaging/homebrew/demo.rb"
   git -C "$proj" add -A
@@ -3450,8 +3446,7 @@ cut_bins_project() {
   local cfg clone
   publish_project "  formula: true"
   cfg="$proj/bin/.devbin/config.yaml"
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  macos:\n    enabled: true\n/' "$cfg"
-  grep -q '^  macos:$' "$cfg" || fail "the fixture's config does not enable macos: $(cat "$cfg")"
+  enable_builtin "$proj" macos
   printf '%s\n' 'macos:' '  bin_dir: out/bin' '  binaries:' '    cli:' '      path: demo' '      identifier: com.example.demo.cli' >>"$cfg"
   printf 'out/\n' >>"$proj/.gitignore"
   # shellcheck disable=SC2016 # expanded when the stub runs
@@ -3551,8 +3546,7 @@ cut_app_project() {
   local cfg clone
   publish_project "  formula: true"
   cfg="$proj/bin/.devbin/config.yaml"
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  macos:\n    enabled: true\n/' "$cfg"
-  grep -q '^  macos:$' "$cfg" || fail "the fixture's config does not enable macos: $(cat "$cfg")"
+  enable_builtin "$proj" macos
   printf '%s\n' 'macos:' '  app: out/Demo.app' >>"$cfg"
   printf 'out/\n' >>"$proj/.gitignore"
   # shellcheck disable=SC2016 # expanded when the handler runs
@@ -4075,11 +4069,10 @@ SH
 # publish no formula.
 with_formula() {
   local cfg="$1/bin/.devbin/config.yaml"
-  awk -v name="${2:-}" '
-    { print }
-    /^commands:$/ { print "  formula:"; print "    enabled: true" }
-    END { if (name != "") { print "formula:"; print "  name: " name } }
-  ' "$cfg" >"$cfg.new" && mv "$cfg.new" "$cfg" || fail "the fixture's formula block failed"
+  enable_builtin "$1" formula
+  if [ -n "${2:-}" ]; then
+    printf 'formula:\n  name: %s\n' "$2" >>"$cfg" || fail "the fixture's formula block failed"
+  fi
   mkdir -p "$1/packaging/homebrew" &&
     cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$1/packaging/homebrew/${2:-demo}.rb" ||
     fail "the fixture's formula template could not be written"
@@ -4314,9 +4307,11 @@ STUB
     - test all
   legs:
     - far")"
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  test:\n    options:\n      app:\n        run: "true"\n        platforms:\n          - macos\n/' \
-    "$proj/bin/.devbin/config.yaml"
-  grep -q '^      app:$' "$proj/bin/.devbin/config.yaml" || fail "the fixture's option was not declared"
+  enable_builtin "$proj" test '    options:
+      app:
+        run: "true"
+        platforms:
+          - macos'
   git -C "$proj" commit -qam "an option that runs on macos alone"
   git -C "$proj" push -q origin main
   export UNAME_STUB_OS=Linux

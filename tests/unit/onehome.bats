@@ -193,3 +193,8 @@ $hits"
 @test "Ie54e77f: the tests resolve a gate's LATEST_<SUFFIX> pointer in seal_of alone" {
   assert_one_home tests/lib/test_helper.bash:seal_of 'readlink -f[^)]*LATEST_|readlink -f "\$p"' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "If41974d: the tests add a built-in under a fixture config's commands: in enable_builtin alone" {
+  assert_one_home tests/lib/release_fixtures.bash:enable_builtin 'commands:\\n  release:\\n    enabled: true\\n/|/\^commands:\$/ \{ print|r && /\^    enabled: true\$/' tests/lib tests/unit
+}

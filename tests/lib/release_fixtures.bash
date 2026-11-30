@@ -67,6 +67,22 @@ YAML
   printf '%s\n' "$proj"
 }
 
+# enable_builtin <proj> <name> [<yaml>] -- add the built-in <name> under the
+# fixture config's commands:, with `enabled: true`, or with <yaml>, the lines
+# that go under `  <name>:`, each indented four spaces. It fails, naming the
+# config, unless the config then has a `  <name>:` line.
+#
+# THE ONE EDIT OF A FIXTURE'S commands: (issue If41974d). Eight sites made it
+# with their own perl edit, anchored on cut_project's text, and a perl edit
+# that matches nothing exits 0, so each kept its own guard and one had none.
+enable_builtin() {
+  local cfg="$1/bin/.devbin/config.yaml"
+  B="  $2:"$'\n'"${3:-    enabled: true}" awk '{ print } /^commands:$/ { print ENVIRON["B"] }' \
+    "$cfg" >"$cfg.new" || fail "the fixture's config $cfg could not be read"
+  mv "$cfg.new" "$cfg" || fail "the fixture's config $cfg could not be edited"
+  grep -qx "  $2:" "$cfg" || fail "the fixture's config does not enable $2: $(cat "$cfg")"
+}
+
 # with_preflight_probe <proj> -- <proj> gains `pfprobe`, a project command for
 # release.preflight (issue 0327), committed and pushed so a cut's pre-flight
 # reads a clean tree level with its remote. It records each run in pf.calls,

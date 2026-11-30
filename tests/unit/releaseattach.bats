@@ -945,9 +945,7 @@ $3}")"
   # The built-in formula enabled, devbin's template as the project's own, and
   # a tap its default url reaches (formula_tap): where the formula step would
   # push, were it reached. No brew but a stub that names an empty repository.
-  perl -0pi -e 's/\ncommands:\n  release:\n    enabled: true\n/\ncommands:\n  release:\n    enabled: true\n  formula:\n    enabled: true\n/' \
-    "$proj/bin/.devbin/config.yaml"
-  grep -qx '  formula:' "$proj/bin/.devbin/config.yaml" || fail "the fixture's config does not enable formula"
+  enable_builtin "$proj" formula
   mkdir -p "$proj/packaging/homebrew" "$DEVBIN_TEST_TMPDIR/stubs" "$DEVBIN_TEST_TMPDIR/brew"
   cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$proj/packaging/homebrew/demo.rb"
   git -C "$proj" add -A
