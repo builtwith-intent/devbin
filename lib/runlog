@@ -114,16 +114,30 @@ run_identity() {
   printf '%s' "${DEVBIN_RUN_ID:-pid-$$}"
 }
 
-# run_id_mint -- a fresh run id, in bin/devbin's format: eight hex of the pid
-# and the clock. bin/devbin mints its own, because it runs before lib/ can be
-# found and must parse under bash 3.2; this is the library's one copy, for a
-# witness run started inside a process rather than as a child devbin, which
-# crosses the boundary bin/devbin marks without passing through it (issue
-# 0135). $BASHPID, not $$, so two legs of one process get two ids. The pair is
-# held to one format by contract.bats's mint-pair arm.
+# run_id_mint -- a fresh run id: eight hex of the pid and the clock. THE ONE
+# MINT (issue I5489492): bin/devbin calls it for each invocation, and a witness
+# run started inside a process rather than as a child devbin calls it too,
+# since it crosses the boundary bin/devbin marks without passing through it
+# (issue 0135). $BASHPID, not $$, so two legs of one process get two ids.
+#
+# NO HASH AND NO EXTERNAL TOOL. The pid is unique among live processes and the
+# clock separates reuses of it, so eight hex of the two is an identifier
+# without a dependency.
 run_id_mint() {
-  # shellcheck disable=SC2004 # $BASHPID written as bin/devbin writes $$, so the mint-pair arm holds the two lines to one form
+  # shellcheck disable=SC2004 # $BASHPID in an arithmetic expansion, as written since issue 0135
   printf '%04x%04x' "$(($BASHPID & 0xffff))" "$(($(date +%s) & 0xffff))"
+}
+
+# run_stamp_mint -- the run's stamp, the minute in UTC as YYYYMMDD-HHMM, which
+# starts every kept log's name. THE ONE MINT (issue I5489492): bin/devbin calls
+# it for each invocation, and open_run_log calls it for a gate driven without
+# the dispatcher. UTC, read with `date -u` (issue 0055): this stamp is read
+# side by side with stamps rendered in UTC with a trailing `Z`, and an unmarked
+# local stamp compared with one of those is wrong by the local offset for half
+# the year. Retention and ordering go through mtime, so the zone cannot disturb
+# them.
+run_stamp_mint() {
+  date -u +%Y%m%d-%H%M
 }
 
 # inflight_marker -- the single line `open_run_log` seeds a fresh `.errors` with.
@@ -264,7 +278,7 @@ open_run_log() {
     # prefixes. The ladder below still runs for the FIRST gate, because two
     # invocations really can start in the same minute; once a prefix is
     # resolved, the rest of this run takes it.
-    stamp="${DEVBIN_RUN_STAMP:-$(date -u +%Y%m%d-%H%M)}"
+    stamp="${DEVBIN_RUN_STAMP:-$(run_stamp_mint)}"
     # Collision ladder: minute, then second, then a bounded counter -- each name
     # created ATOMICALLY.
     #

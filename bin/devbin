@@ -475,15 +475,10 @@ unset _devbin_referent_cmd
 # was quoted into issue 0055 as the blocker, and 0055 sat unfixed and escalated
 # on the strength of it. Two comments disagreeing about one function is benign
 # until somebody acts on the wrong one.
-# ONE FORMAT, TWO STATEMENTS, HELD BY A TEST: lib/runlog's run_id_mint mints
-# the same id for a witness run started inside a process (issue 0135), and it
-# cannot be sourced from here, which runs before lib/ is found and must parse
-# under bash 3.2. contract.bats's mint-pair arm holds the two lines to one
-# format, $$ here and $BASHPID there.
-# NO HASH AND NO EXTERNAL TOOL. The pid is unique among live processes and the
-# clock separates reuses of it, so eight hex of the two is an identifier without
-# a dependency -- and this runs before lib/helpers is in scope, where
-# `sha256_stdin` would not be.
+# MINTED BY lib/runlog, loaded above: run_id_mint for the id and
+# run_stamp_mint for the stamp, the one mint of each (issue I5489492). This
+# copied both while it was thought to run before lib/ is found, which it no
+# longer does.
 #
 # INHERITED BY A CHILD, EXCEPT ACROSS A WITNESS BOUNDARY. A
 # child devbin -- fullcycle's clean, build and test -- keeps its parent's id,
@@ -507,19 +502,15 @@ unset _devbin_referent_cmd
 # mint their ids by this rule through lib/runlog's run_id_mint.
 if [ -z "${DEVBIN_RUN_ID:-}" ] ||
   { [ "${RUNLOG_WITNESS_RUN:-}" = 1 ] && [ "${DEVBIN_RUN_WITNESS:-}" != 1 ]; }; then
-  DEVBIN_RUN_ID="$(printf '%04x%04x' "$(($$ & 0xffff))" "$(($(date +%s) & 0xffff))")"
+  DEVBIN_RUN_ID="$(run_id_mint)"
 fi
 if [ "${RUNLOG_WITNESS_RUN:-}" = 1 ]; then
   DEVBIN_RUN_WITNESS=1
 else
   DEVBIN_RUN_WITNESS=0
 fi
-# UTC, read with `date -u` (issue 0055). This stamp is read side by side with
-# stamps rendered in UTC with a trailing `Z`; an unmarked local stamp compared
-# against one of those is wrong by the local offset for half the year and
-# exactly right for the other half, which is the worst available shape. The zone
-# change cannot disturb retention or ordering -- both go through mtime.
-[ -n "${DEVBIN_RUN_STAMP:-}" ] || DEVBIN_RUN_STAMP="$(date -u +%Y%m%d-%H%M)"
+# The stamp, the minute in UTC (run_stamp_mint), inherited by a child devbin.
+[ -n "${DEVBIN_RUN_STAMP:-}" ] || DEVBIN_RUN_STAMP="$(run_stamp_mint)"
 export DEVBIN_RUN_ID DEVBIN_RUN_STAMP DEVBIN_RUN_WITNESS
 
 # Identity comes from config, never from $0. That is what lets a project keep a

@@ -749,23 +749,16 @@ _unchecked_finds() {
   done <<<"$files"
 }
 
-@test "the two statements of a run id's format are one format: bin/devbin's and lib/runlog's run_id_mint (0135)" {
-  # bin/devbin mints before lib/ is found, under bash 3.2, so it cannot call
-  # run_id_mint; the copy is legitimate only while this holds them together,
-  # as the drift test holds CLAUDE.md and AGENTS.md.
-  local dev lib
-  dev="$(grep -E "^[[:space:]]*DEVBIN_RUN_ID=\"\\\$\(printf '%04x%04x'" "$DEVBIN_HOME/bin/devbin" | sed 's/^[[:space:]]*DEVBIN_RUN_ID="\$(//; s/)"[[:space:]]*$//')"
-  lib="$(sed -n '/^run_id_mint() {/,/^}/p' "$DEVBIN_LIB_DIR/runlog" | grep -E "^[[:space:]]*printf '%04x%04x'" | sed 's/^[[:space:]]*//')"
-  [ -n "$dev" ] && [ -n "$lib" ] || fail "could not extract both lines -- the checks below would be vacuous: dev=[$dev] lib=[$lib]"
-  [ "${dev//\$\$/\$BASHPID}" = "$lib" ] || fail "the two mint lines differ beyond \$\$ and \$BASHPID:
-bin/devbin:  $dev
-lib/runlog:  $lib"
-  # And both, run, mint eight lowercase hex digits.
+@test "I5489492: bin/devbin takes its run id and stamp from lib/runlog's run_id_mint and run_stamp_mint, which mint eight hex and a UTC minute" {
   local a b
-  a="$(bash -c "$dev")"
-  b="$(bash -c ". '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'; run_id_mint")"
-  [[ "$a" =~ ^[0-9a-f]{8}$ ]] || fail "bin/devbin's mint gives '$a'"
-  [[ "$b" =~ ^[0-9a-f]{8}$ ]] || fail "run_id_mint gives '$b'"
+  grep -qE '^[[:space:]]*DEVBIN_RUN_ID="\$\(run_id_mint\)"$' "$DEVBIN_HOME/bin/devbin" ||
+    fail "bin/devbin does not take DEVBIN_RUN_ID from run_id_mint"
+  grep -qE 'DEVBIN_RUN_STAMP="\$\(run_stamp_mint\)"$' "$DEVBIN_HOME/bin/devbin" ||
+    fail "bin/devbin does not take DEVBIN_RUN_STAMP from run_stamp_mint"
+  a="$(bash -c ". '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'; run_id_mint")"
+  b="$(bash -c ". '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'; run_stamp_mint")"
+  [[ "$a" =~ ^[0-9a-f]{8}$ ]] || fail "run_id_mint gives '$a'"
+  [[ "$b" =~ ^[0-9]{8}-[0-9]{4}$ ]] || fail "run_stamp_mint gives '$b'"
 }
 
 # _unwalked_finds <dir> -- every plain find command under <dir> with no

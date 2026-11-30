@@ -261,3 +261,8 @@ $out"
 @test "I2043a15: the Swift corpus that fmt swift and check format share, and swift-format's install hint, are written in lib/gatecmd alone" {
   assert_one_home lib/gatecmd '-name Carthage|swift\.org/install'
 }
+
+# bats test_tags=treescan
+@test "I5489492: a run's id and its stamp are minted in lib/runlog alone" {
+  assert_one_home lib/runlog "printf '%04x%04x'|date -u \\+%Y%m%d-%H%M"
+}
