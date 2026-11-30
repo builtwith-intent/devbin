@@ -1222,7 +1222,7 @@ build:
   inputs:
     - src/main.txt')" || fail "the fixture's project could not be made"
   want="$(printf '%s\n' "# The tool's facts, written by devbin from bin/.devbin/config.yaml's install:" \
-    '# block (docs/dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout,' \
+    "# block (devbin's guide dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout," \
     '# bin/devbin build and bin/devbin upgrade write it again.' \
     'manifest: .demo-install' \
     'set: :(literal)share' \
@@ -1231,6 +1231,17 @@ build:
     'input: :(literal)src/main.txt')"
   [ "$(cat "$proj/.devbin-tool")" = "$want" ] || fail "the facts file holds: [$(cat "$proj/.devbin-tool")]"
   [ -z "$(git -C "$proj" status --porcelain -- .devbin-tool)" ] || fail "the fixture's facts file is not committed"
+}
+
+@test "I17e6aeb: .devbin-tool's header names devbin's guide by its name, with no path under the checkout it is written into" {
+  local proj
+  proj="$(dir_project '    share:
+      path: share')" || fail "the fixture's project could not be made"
+  [ ! -e "$proj/docs/dev-opt-brew.md" ] || fail "the fixture's checkout has the guide, so this proves nothing"
+  run grep -n "dev-opt-brew" "$proj/.devbin-tool"
+  assert_success
+  assert_output_contains "devbin's guide dev-opt-brew.md, T1 and T3"
+  refute_output_contains "docs/dev-opt-brew.md"
 }
 
 @test "I6b3b75f: a publish refuses while .devbin-tool is not the block's, naming build, which writes it and says so, and the publish then goes" {

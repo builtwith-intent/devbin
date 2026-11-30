@@ -298,7 +298,7 @@ tool_facts_text() {
   specs="$(tool_set_pathspecs)" || return 1
   inputs="$(cfg_build_input_paths)" || return 1
   printf '%s\n' "# The tool's facts, written by devbin from bin/.devbin/config.yaml's install:" \
-    '# block (docs/dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout,' \
+    "# block (devbin's guide dev-opt-brew.md, T1 and T3). Do not edit it: in a checkout," \
     '# bin/devbin build and bin/devbin upgrade write it again.'
   printf 'manifest: %s\n' "$m"
   while IFS= read -r p; do
