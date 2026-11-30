@@ -813,3 +813,19 @@ checkout_versions() {
   after="$(sed -n "$refuse,$((refuse + 3))p" <<<"$wsl")"
   grep -qxE '[[:space:]]+exit 1' <<<"$after" || fail "the root refusal does not exit"
 }
+
+@test "I7c06538: bats-core's version is pinned in .github/install-bats.sh alone, and every suite job takes bats from it or from brew" {
+  local jobs job block out rc=0
+  jobs="$(suite_jobs)" || fail "the jobs that run the suite could not be read"
+  [ -n "$jobs" ] || fail "no job runs the suite, so this arm checked nothing"
+  while IFS= read -r job; do
+    block="$(job_block "$job")" || fail "the $job job could not be read"
+    grep -qE 'install-bats\.sh|brew install .*bats-core' <<<"$block" ||
+      fail "the $job job runs the suite and takes bats from neither install-bats.sh nor brew"
+  done <<<"$jobs"
+  out="$(cd "$DEVBIN_ORIGINAL_PWD" && grep -rn -E 'bats-core/bats-core/archive|bats-core-[0-9]' .github)" || rc=$?
+  [ "$rc" -le 1 ] || fail "the scan of .github could not read it (grep status $rc)"
+  out="$(grep -v '^\.github/install-bats\.sh:' <<<"$out" || true)"
+  [ -z "$out" ] || fail "bats-core's release is named outside .github/install-bats.sh:
+$out"
+}

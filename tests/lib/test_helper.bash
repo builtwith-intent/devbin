@@ -39,8 +39,9 @@
 # (AC-06.12). Without this declaration bats warns that 127 usually means the
 # test's own command path is wrong, which is true in general and wrong there.
 #
-# Safe to require: CI pins 1.12.0 on Ubuntu and installs current bats-core on
-# macOS (.github/workflows/tests.yml), both above the floor.
+# Safe to require: CI pins one bats-core on Ubuntu and WSL
+# (.github/install-bats.sh) and installs current bats-core on macOS, both above
+# the floor.
 bats_require_minimum_version 1.5.0
 
 # ============================================================================
