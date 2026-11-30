@@ -1532,3 +1532,19 @@ stamp_family() {
   grep -qx A.txt <<<"$listing" || fail "the republish removed the file it shipped as share/A.txt: $listing"
   grep -q '  share/A.txt$' "$opt/.demo-install" || fail "the manifest does not list share/A.txt: $(cat "$opt/.demo-install")"
 }
+
+@test "I560f6d5: a tool's publish and its use opt refuse an unset install.prefix in die_install_prefix_unset's words, naming the tool and the project's config" {
+  local proj
+  proj="$(stamp_project --no-prefix)" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" install
+  assert_failure
+  assert_output_contains "no install prefix is configured for demo, and there is no default"
+  assert_output_contains "set install.prefix in this project's bin/.devbin/config.yaml:"
+  assert_output_contains "prefix: ~/where/demo/should/live"
+  assert_output_contains "or pass --prefix <dir> for a single run"
+  run devbin_run "$proj" use opt
+  assert_failure
+  assert_output_contains "no install prefix is configured for demo, and there is no default"
+  assert_output_contains "prefix: ~/where/demo/should/live"
+  refute_output_contains "--prefix <dir>"
+}

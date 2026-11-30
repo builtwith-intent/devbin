@@ -594,3 +594,8 @@ $out"
 @test "Iac42b66: the files a publish no longer ships are removed in remove_unshipped alone, for devbin's install and a tool's" {
   assert_one_home lib/install:remove_unshipped 'rmdir -- "\$[a-z_]+/\$dir"'
 }
+
+# bats test_tags=treescan
+@test "I560f6d5: the refusal for an unset install.prefix is worded in die_install_prefix_unset alone, for devbin and for a project's tool" {
+  assert_one_home lib/install:die_install_prefix_unset 'no install prefix is configured'
+}

@@ -157,8 +157,9 @@ install_prefix_configured() {
   return 0
 }
 
-# die_install_prefix_unset [flag] -- the ONE refusal for a prefix that is not
-# configured. Never returns.
+# die_install_prefix_unset [flag] [tool] -- the ONE refusal for a prefix that
+# is not configured, for devbin's own install or, with [tool], for a project's
+# tool. Never returns.
 #
 # ONE MESSAGE FOR EVERY CALLER. `install` publishes to the prefix, `install
 # --force` replaces what is there, and `use opt` points its link at it --
@@ -176,8 +177,13 @@ install_prefix_configured() {
 # The flag is a PARAMETER because `--prefix` belongs to install and upgrade, and
 # another caller may have no such option. Naming a flag that does not exist is
 # worse than naming none.
+#
+# The tool is a PARAMETER too (issue I560f6d5): a tool's publish and its `use
+# opt` read the same key from the project's own config, and each wrote its own
+# refusal because this one named devbin's. With [tool] the message names the
+# tool and the project's config.
 die_install_prefix_unset() {
-  local flag="${1:-}" extra=""
+  local flag="${1:-}" tool="${2:-}" extra="" whose="" where="devbin's own" what=devbin
   # An `if`, not `[ -n "$flag" ] && extra=...`: that AND-list is the final
   # command of its own statement, so an empty flag would return 1 and take the
   # whole handler down under `set -e` before the message was ever composed.
@@ -185,11 +191,16 @@ die_install_prefix_unset() {
     extra="
        or pass $flag for a single run"
   fi
-  die "no install prefix is configured, and there is no default
-       set install.prefix in devbin's own bin/.devbin/config.yaml:
+  if [ -n "$tool" ]; then
+    whose=" for $tool"
+    where="this project's"
+    what="$tool"
+  fi
+  die "no install prefix is configured$whose, and there is no default
+       set install.prefix in $where bin/.devbin/config.yaml:
 
          install:
-           prefix: ~/where/devbin/should/live$extra"
+           prefix: ~/where/$what/should/live$extra"
 }
 
 # publish_gate <srcroot> -- the dirty gate: refuse, by die, to publish an

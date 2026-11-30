@@ -771,9 +771,7 @@ _tool_use_point_set() {
   local -a names=() targets=()
   formula="$(cfg_formula_name)" || return 1
   if [ "$word" = opt ]; then
-    prefix="$(install_prefix_configured)" ||
-      die "no install prefix is configured for $formula, so there is no opt tree to point at
-       set install.prefix in this project's bin/.devbin/config.yaml"
+    prefix="$(install_prefix_configured)" || die_install_prefix_unset '' "$formula"
     [ "$(tool_tree_word "$prefix")" = opt ] ||
       die "there is no opt install of $formula at $prefix
        publish one:  bin/devbin install"

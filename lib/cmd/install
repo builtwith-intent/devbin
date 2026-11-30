@@ -269,8 +269,7 @@ main() {
     . "$DEVBIN_LIB/tool"
     if [ -z "$prefix" ]; then
       prefix="$(install_prefix_configured)" ||
-        die "no install prefix is configured for $(cfg_formula_name), and there is no default
-       set install.prefix in this project's bin/.devbin/config.yaml, or pass --prefix <dir> for a single run"
+        die_install_prefix_unset '--prefix <dir>' "$(cfg_formula_name)"
     fi
     printf "mode: PUBLISH -- %s is the checkout of %s, this project's tool\n" "$srcroot" "$(cfg_formula_name)"
     printf '  publishing to: %s\n\n' "$prefix"
