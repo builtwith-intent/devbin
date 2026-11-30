@@ -1514,3 +1514,21 @@ stamp_family() {
   assert_output_contains "$HOME/.local/bin/demo-sh is not a link, so it is no choice bin/devbin use made -- move it aside, then run this again"
   [ ! -L "$HOME/.local/bin/demo-cli" ] || fail "the refused use pointed demo-cli at $(readlink "$HOME/.local/bin/demo-cli"), so the set is split"
 }
+
+@test "Iac42b66: on a disk that folds case, a tool's republish after a case-only rename keeps the file it just copied, and its manifest lists it" {
+  require_case_folding "$DEVBIN_TEST_TMPDIR"
+  local proj opt="$DEVBIN_TEST_TMPDIR/opt-demo" listing
+  proj="$(dir_project '    share:
+      path: share')" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" install
+  assert_success
+  [ -f "$opt/share/a.txt" ] || fail "the first publish did not ship share/a.txt"
+  git -C "$proj" mv share/a.txt share/A.txt || fail "the case-only rename failed"
+  stamp_facts "$proj" || fail "the fixture's facts could not be written"
+  git -C "$proj" -c user.email=t@t -c user.name=t -c maintenance.auto=false commit -qam "rename a.txt to A.txt" || fail "the rename could not be committed"
+  run devbin_run "$proj" install --force
+  assert_success
+  listing="$(ls "$opt/share")" || fail "the opt tree's share/ could not be listed"
+  grep -qx A.txt <<<"$listing" || fail "the republish removed the file it shipped as share/A.txt: $listing"
+  grep -q '  share/A.txt$' "$opt/.demo-install" || fail "the manifest does not list share/A.txt: $(cat "$opt/.demo-install")"
+}

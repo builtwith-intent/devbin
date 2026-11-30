@@ -589,3 +589,8 @@ $out"
 @test "Ied21981: a manifest's body is parsed in _two_space_to_tab alone, which lib/tool reads through tool_manifest_entries" {
   assert_one_home lib/install:_two_space_to_tab "awk '/\\^#/ \\{ next \\}"
 }
+
+# bats test_tags=treescan
+@test "Iac42b66: the files a publish no longer ships are removed in remove_unshipped alone, for devbin's install and a tool's" {
+  assert_one_home lib/install:remove_unshipped 'rmdir -- "\$[a-z_]+/\$dir"'
+}

@@ -465,8 +465,7 @@ _tool_publish_target() {
 # is written. A place is a path below the tree's root, as config validation
 # holds it, so nothing outside <prefix> is written or removed.
 _tool_publish_write() {
-  local p="$1" m="$2" set="$3" place from kind old rel dir now
-  local -A held=()
+  local p="$1" m="$2" set="$3" place from kind old now
   old=""
   if [ -f "$p/$m" ]; then
     # The one parser of a manifest's body (issue Ied21981), which names a
@@ -481,22 +480,10 @@ _tool_publish_write() {
     cp -R "$PROJECT_ROOT/$from" "$p/$place" || return 1
   done <<<"$set"
   now="$(_tool_tree_files "$p" "$set")" || return 1
-  while IFS= read -r rel; do
-    [ -n "$rel" ] && held[$rel]=1
-  done <<<"$now"
-  while IFS=$'\t' read -r _ rel; do
-    [ -n "$rel" ] || continue
-    case "/$rel/" in */../* | //*) continue ;; esac
-    [ -z "${held[$rel]:-}" ] || continue
-    [ -e "$p/$rel" ] || [ -L "$p/$rel" ] || continue
-    rm -f -- "${p:?}/$rel" || return 1
-    printf '%s\n' "$rel"
-    dir="${rel%/*}"
-    while [ "$dir" != "$rel" ] && [ -d "$p/$dir" ] && [ -z "$(ls -A -- "$p/$dir")" ]; do
-      rmdir -- "$p/$dir" || return 1
-      case "$dir" in */*) dir="${dir%/*}" ;; *) break ;; esac
-    done
-  done <<<"$old"
+  # THE ONE REMOVAL (issue Iac42b66), over the tool's whole tree, and with its
+  # case-twin guard: on a disk that folds case, a case-only rename in the set
+  # read the file just copied as retired, and the publish removed it.
+  remove_unshipped "$p" "$now" "$(cut -f2- <<<"$old")" ''
 }
 
 # _tool_tree_files <prefix> <set> -- each file the places of <set> hold under

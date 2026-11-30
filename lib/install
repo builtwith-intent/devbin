@@ -373,46 +373,50 @@ install_managed_refusal() {
   return 1
 }
 
-# remove_unshipped <dstroot> <shipped> <candidates> -- remove each candidate
-# file that <shipped> does not name, and each directory that leaves empty;
-# print every path removed, one per line. Paths are project-relative.
+# remove_unshipped <dstroot> <shipped> <candidates> [<scope>] -- remove each
+# candidate file that <shipped> does not name, and each directory that leaves
+# empty; print every path removed, one per line. Paths are relative to
+# <dstroot>.
 #
-# ONE REMOVAL FOR ITS CALLERS, which differ only in their CANDIDATES (issues 0123
-# and 0129). Publish offers every file on disk under an install's lib/, since
-# an install has no author. `install --force` into a project offers only what
-# the previous manifest recorded: a file no manifest ever listed may be the
-# project's own, which doctor names as unowned and nothing deletes.
+# ONE REMOVAL FOR ITS CALLERS, which differ only in their CANDIDATES and their
+# SCOPE (issues 0123, 0129 and Iac42b66). Publish offers every file on disk
+# under an install's lib/, since an install has no author. `install --force`
+# into a project offers only what the previous manifest recorded: a file no
+# manifest ever listed may be the project's own, which doctor names as unowned
+# and nothing deletes. A tool's publish (lib/tool) offers what its old manifest
+# listed.
 #
-# ONLY bin/.devbin/lib/ IS EVER TOUCHED. A candidate anywhere else, or one
-# carrying `..`, is skipped rather than trusted: the candidate list is read
-# from disk or from a manifest, and neither may point a removal at the
-# project's own half.
+# ONLY <scope> IS EVER TOUCHED: bin/.devbin/lib/ by default, and for a tool's
+# tree, which is the tool's own whole, an empty <scope> takes all of
+# <dstroot>. A candidate outside it, an absolute one, or one carrying `..`, is
+# skipped rather than trusted: the candidate list is read from disk or from a
+# manifest, and neither may point a removal at the project's own half.
 #
-# A directory goes only when a removal here emptied it. Nothing ships a
-# directory, so one that held only retired files is left over by definition,
-# while an empty directory that was already there is not this function's.
+# A directory goes only when a removal here emptied it, and <scope> itself
+# never does. Nothing ships a directory, so one that held only retired files is
+# left over by definition, while an empty directory that was already there is
+# not this function's.
 #
 # AND A CANDIDATE THAT IS A SHIPPED FILE UNDER ANOTHER CASE IS KEPT, renamed to
 # the shipped spelling (keep_case_twin): on a case-insensitive disk it is the
 # file just shipped, and removing it emptied the install or the project of it.
 remove_unshipped() {
-  local dstroot="$1" shipped="$2" candidates="$3" rel dir
+  local dstroot="$1" shipped="$2" candidates="$3" rm_scope="${4-$DEVBIN_LIB_REL}" rel dir
   while IFS= read -r rel; do
     [ -n "$rel" ] || continue
-    case "$rel" in
-      */../* | */..) continue ;;
-      "$DEVBIN_LIB_REL"/?*) ;;
-      *) continue ;;
-    esac
+    case "/$rel/" in */../* | //*) continue ;; esac
+    if [ -n "$rm_scope" ]; then
+      case "$rel" in "$rm_scope"/?*) ;; *) continue ;; esac
+    fi
     list_contains "$shipped" "$rel" && continue
-    [ -f "$dstroot/$rel" ] || continue
+    [ -f "$dstroot/$rel" ] || [ -L "$dstroot/$rel" ] || continue
     keep_case_twin "$shipped" "$dstroot" "$rel" && continue
     rm -f -- "$dstroot/$rel" || return 1
     printf '%s\n' "$rel"
     dir="${rel%/*}"
-    while [ "$dir" != "$DEVBIN_LIB_REL" ] && [ -d "$dstroot/$dir" ] && [ -z "$(ls -A -- "$dstroot/$dir")" ]; do
+    while [ "$dir" != "$rel" ] && [ "$dir" != "$rm_scope" ] && [ -d "$dstroot/$dir" ] && [ -z "$(ls -A -- "$dstroot/$dir")" ]; do
       rmdir -- "$dstroot/$dir" || return 1
-      dir="${dir%/*}"
+      case "$dir" in */*) dir="${dir%/*}" ;; *) break ;; esac
     done
   done <<<"$candidates"
   return 0
