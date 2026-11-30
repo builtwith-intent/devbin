@@ -44,9 +44,22 @@ fi
 # command-level `run:` shadows the same way since issue 0128 (builtin_options),
 # so the displacement asks project_owns_command, not this.
 has_project_handler() {
-  is_handler "$DEVBIN_DIR/cmd/$1" && return 0
-  [ -n "$(cfg_get "commands.$1.handler")" ] && return 0
-  return 1
+  [ "$(project_handler_tier "$1")" != none ]
+}
+
+# project_handler_tier <command> -- which project handler supplies <command>,
+# as one word: handler (a file at bin/.devbin/cmd/<command>), mapped (a
+# `commands.<command>.handler`), or none. THE ONE PLACE THE PROJECT'S HANDLERS
+# ARE TESTED, file before mapping (issue I09aeb97): has_project_handler,
+# project_tier and resolve_handler each ask it.
+project_handler_tier() {
+  if is_handler "$DEVBIN_DIR/cmd/$1"; then
+    printf 'handler\n'
+  elif [ -n "$(cfg_get "commands.$1.handler")" ]; then
+    printf 'mapped\n'
+  else
+    printf 'none\n'
+  fi
 }
 
 # command_env_refusal <command> -- print the refusal this environment earns the
@@ -111,13 +124,16 @@ devbin_tree_refusal() {
 # or none.
 #
 # THE TIERS ARE DECIDED ABOVE AND ONLY NAMED HERE (issue 0128). Whether the
-# project owns the command is project_owns_command's answer and whether a handler
-# supplies it is has_project_handler's, so a stricter handler test moves this
-# with it. Until 0128 help's command_origin spelled the same three tiers out by
-# hand, in the same order, and nothing kept the copies in step.
+# project owns the command is project_owns_command's answer and which handler
+# supplies it is project_handler_tier's, so a stricter handler test moves this,
+# and resolve_handler, with it. Until 0128 help's command_origin spelled the
+# same three tiers out by hand, in the same order, and nothing kept the copies
+# in step.
 project_tier() {
-  if has_project_handler "$1"; then
-    if is_handler "$DEVBIN_DIR/cmd/$1"; then printf 'handler\n'; else printf 'mapped\n'; fi
+  local t
+  t="$(project_handler_tier "$1")"
+  if [ "$t" != none ]; then
+    printf '%s\n' "$t"
   elif project_owns_command "$1"; then
     printf 'run\n'
   else
@@ -793,26 +809,30 @@ command_active() {
 # resolve_handler <command> -- print the executable path for a command, or
 # return non-zero when it does not resolve: the file of command_tier's handler
 # tiers. A config run: sits between the mapping and lib/cmd, and this function
-# does not see it.
+# does not see it. Which project handler answers is project_handler_tier's
+# (issue I09aeb97); this function maps its word to a path.
 resolve_handler() {
   local cmd="$1" mapped
-  # 1. project handler, auto-discovered -- shadows a built-in of the same name
-  if is_handler "$DEVBIN_DIR/cmd/$cmd"; then
-    printf '%s\n' "$DEVBIN_DIR/cmd/$cmd"
-    return 0
-  fi
-  # 2. config mapping: a differently-named file serving this command
-  mapped="$(cfg_get "commands.$cmd.handler")"
-  if [ -n "$mapped" ]; then
-    case "$mapped" in
-      /*) ;;
-      *) mapped="$DEVBIN_DIR/cmd/$mapped" ;;
-    esac
-    is_handler "$mapped" || die "handler for '$cmd' is not executable: $mapped"
-    printf '%s\n' "$mapped"
-    return 0
-  fi
-  # 3. built-in library
+  case "$(project_handler_tier "$cmd")" in
+    handler)
+      # A project handler, auto-discovered: it shadows a built-in of the
+      # same name.
+      printf '%s\n' "$DEVBIN_DIR/cmd/$cmd"
+      return 0
+      ;;
+    mapped)
+      # A config mapping: a differently-named file serving this command.
+      mapped="$(cfg_get "commands.$cmd.handler")"
+      case "$mapped" in
+        /*) ;;
+        *) mapped="$DEVBIN_DIR/cmd/$mapped" ;;
+      esac
+      is_handler "$mapped" || die "handler for '$cmd' is not executable: $mapped"
+      printf '%s\n' "$mapped"
+      return 0
+      ;;
+  esac
+  # The built-in library.
   if is_handler "$DEVBIN_LIB/cmd/$cmd"; then
     printf '%s\n' "$DEVBIN_LIB/cmd/$cmd"
     return 0

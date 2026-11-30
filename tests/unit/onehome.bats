@@ -520,3 +520,9 @@ $out"
   assert_one_home lib/runlog:seal_cache_keys '[$]1 == head|~ /cache[$]/|[$]\(NF - 2\)'
   assert_one_home lib/runlog:note_cache_key 'note_line "?(cache|[$]_DEVBIN_SEAL_CACHE_WORD)"?[$]'
 }
+
+# bats test_tags=treescan
+@test "I09aeb97: the project's handlers are tested in project_handler_tier alone, which resolve_handler and project_tier both ask" {
+  assert_one_home lib/resolve:project_handler_tier 'is_handler "\$DEVBIN_DIR/cmd/\$'
+  assert_one_home lib/resolve:project_handler_tier '\[ -n "\$\(cfg_get "commands\.\$[a-z0-9_]+\.handler"\)" \]'
+}
