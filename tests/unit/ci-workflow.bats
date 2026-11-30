@@ -40,11 +40,11 @@ check_options_here() {
   command_options check
 }
 
-# job_gates <linux|macos> -- the options that job's gate loop names, one per
-# line, read from the line after its ci-<job>-gates marker.
-job_gates() {
+# ci_gates -- the options CI's gate loop names, one per line, read from the
+# line after the ci-gates marker in .github/run-gates.sh, the one list.
+ci_gates() {
   local line
-  line="$(sed -n "/# ci-$1-gates:/{n;p;}" "$WORKFLOW")"
+  line="$(sed -n "/# ci-gates:/{n;p;}" "$DEVBIN_ORIGINAL_PWD/.github/run-gates.sh")"
   case "$line" in
     *"for opt in "*"; do") ;;
     *) return 1 ;;
@@ -138,9 +138,10 @@ run_summary() {
   # agree, and this arm would hold a list of nothing equal to nothing.
   [ -n "$want" ] || fail "command_options check answered nothing -- the resolver, not the workflow, is broken"
   grep -qx lint <<<"$want" || fail "lint is not one of check's options here, so this arm cannot hold the lists to lint"
+  got="$(ci_gates | sort)" || fail "no 'for opt in ...; do' line after the ci-gates marker in .github/run-gates.sh"
+  [ "$want" = "$got" ] || fail "CI runs [$(tr '\n' ' ' <<<"$got")] but check offers [$(tr '\n' ' ' <<<"$want")] besides critic"
   for job in linux macos; do
-    got="$(job_gates "$job" | sort)" || fail "no 'for opt in ...; do' line after the ci-$job-gates marker in $WORKFLOW"
-    [ "$want" = "$got" ] || fail "the $job job runs [$(tr '\n' ' ' <<<"$got")] but check offers [$(tr '\n' ' ' <<<"$want")] besides critic"
+    [ -n "$(step_holding "test-$job" "run: bash .github/run-gates.sh")" ] || fail "the test-$job job does not run .github/run-gates.sh"
   done
 }
 
@@ -220,8 +221,8 @@ $lines"
 @test "0357-3: the gates, and macOS's proof that the floor refuses bash 3.2, run on the first shard alone" {
   local job lines
   for job in linux macos; do
-    lines="$(step_holding "test-$job" "# ci-$job-gates:")"
-    [ -n "$lines" ] || fail "no step of test-$job holds the ci-$job-gates marker"
+    lines="$(step_holding "test-$job" "run: bash .github/run-gates.sh")"
+    [ -n "$lines" ] || fail "no step of test-$job runs .github/run-gates.sh"
     grep -qxF '        if: ${{ matrix.shard == 1 }}' <<<"$lines" || fail "the test-$job gates run on every shard:
 $lines"
   done
@@ -849,4 +850,13 @@ $out"
   for p in $suite; do
     [[ " $extra " != *" $p "* ]] || fail "setup-wsl's additional-packages lists $p, a suite package: $extra"
   done
+}
+
+@test "Ie8fa52f: CI's gate loop is written in .github/run-gates.sh alone, and no workflow runs a check gate by its own loop" {
+  local out rc=0
+  [ -n "$(ci_gates)" ] || fail "run-gates.sh holds no gate list after its ci-gates marker"
+  out="$(cd "$DEVBIN_ORIGINAL_PWD" && grep -rn -E 'bin/devbin check "\$[A-Za-z_]+"|# ci-[a-z]+-gates:' .github/workflows)" || rc=$?
+  [ "$rc" -le 1 ] || fail "the scan of .github/workflows could not read it (grep status $rc)"
+  [ -z "$out" ] || fail "a workflow runs check gates by a loop of its own:
+$out"
 }

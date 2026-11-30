@@ -124,38 +124,13 @@ jobs:
           DEVBIN_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: bin/devbin test all
 
-      # EVERY `check` GATE BUT `critic`, ON THE FIRST SHARD ALONE. critic runs
-      # Intent, and this runner installs no Intent (the note above), so it
-      # refuses here (issue 0293); the commit gate runs the critic on every
-      # commit before it is pushed. lint is here: the suite no longer lints the
-      # whole tree (contract.bats keeps only the planted breach that proves the
-      # gate bites, issue 0357), so this list is where this job lints, and it
-      # fails rather than skips when shellcheck is missing, as `check lint`
-      # does. The gates read the tree, not a shard of the suite, so one leg runs
-      # them.
-      #
-      # The gates are LISTED because `check all` would run critic and refuse. A
-      # list is how a gate added later goes missing from a runner without
-      # anyone noticing, so the marker line below, and the macOS job's, are
-      # read by tests/unit/ci-workflow.bats, which holds each equal to check's
-      # active options minus critic. Keep the list on the line after the
-      # marker.
-      #
-      # It does not stop at the first failure, for the same reason `all` does
-      # not: one pass that surfaces every breach.
+      # EVERY `check` GATE BUT `critic`, ON THE FIRST SHARD ALONE: one leg runs
+      # them, since the gates read the tree, not a shard of the suite. The list,
+      # its loop and why critic is left out are in .github/run-gates.sh, which
+      # the macOS job runs too.
       - name: Run gates (all but critic -- critic needs Intent, which this runner lacks)
         if: ${{ matrix.shard == 1 }}
-        run: |
-          set -euo pipefail
-          failed=""
-          # ci-linux-gates:
-          for opt in syntax format toolchain lint; do
-            bin/devbin check "$opt" || failed="$failed $opt"
-          done
-          if [ -n "$failed" ]; then
-            printf 'FAILED:%s\n' "$failed"
-            exit 1
-          fi
+        run: bash .github/run-gates.sh
 
   test-macos:
     name: Test on macOS (bash >= 5 floor), shard ${{ matrix.shard }} of ${{ strategy.job-total }}
@@ -264,25 +239,11 @@ jobs:
           DEVBIN_TEST_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
         run: bin/devbin test all
 
-      # THE UBUNTU JOB'S GATES, BY NAME, AND NOT `check all` (issue 0293), on
-      # the first shard alone. critic runs Intent, and this runner installs no
-      # Intent, so `check all` refused here at critic after a green suite. lint
-      # is in the list, as on Ubuntu. The marker line is read by
-      # tests/unit/ci-workflow.bats, which holds it equal to the Ubuntu list's
-      # population: check's active options minus critic.
+      # THE macOS JOB'S GATES, BY NAME, AND NOT `check all` (issue 0293), on
+      # the first shard alone: .github/run-gates.sh, the one list and loop.
       - name: Run gates (all but critic -- critic needs Intent, which this runner lacks)
         if: ${{ matrix.shard == 1 }}
-        run: |
-          set -euo pipefail
-          failed=""
-          # ci-macos-gates:
-          for opt in syntax format toolchain lint; do
-            bin/devbin check "$opt" || failed="$failed $opt"
-          done
-          if [ -n "$failed" ]; then
-            printf 'FAILED:%s\n' "$failed"
-            exit 1
-          fi
+        run: bash .github/run-gates.sh
 
   shellcheck:
     name: Shell Script Analysis
