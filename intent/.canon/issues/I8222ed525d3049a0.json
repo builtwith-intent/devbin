@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I8222ed525d3049a0",
   "origin": "01M8MDFM4WTHEST2WRSDXFBFPS",
-  "realised": true,
   "slug": "the-states-a-release-row-can-be-in-are-restated",
   "title": "The states a release row can be in are restated as a pattern in two test places, beside _RELEASE_ROW_STATES",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/release.steps:134 (`_RELEASE_ROW_STATES`) holds the eight states. tests/lib/release_fixtures.bash:676 (`row_of`) and tests/unit/releasestatus.bats:86 each match `(done|already|skipped|not|FAILED|would|pending|UNREADABLE)`, the first words of those states. A new state gives rows that `row_of` cannot see, so `state_of` says \"(no row X)\". `row_of` calls itself the one home of that predicate.\n\n## One home\n\nOne row predicate in tests/lib/release_fixtures.bash, built from `_RELEASE_ROW_STATES`, as releasestatus.bats:83 already reads `_RELEASE_STEP_NAMES`. `row_of` and releasestatus.bats:86 use it.\n\n## Size\n\nXS. See also I3d992c2, which a stricter `row_of` would catch. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/release.steps:134 (`_RELEASE_ROW_STATES`) holds the eight states. tests/lib/release_fixtures.bash:676 (`row_of`) and tests/unit/releasestatus.bats:86 each match `(done|already|skipped|not|FAILED|would|pending|UNREADABLE)`, the first words of those states. A new state gives rows that `row_of` cannot see, so `state_of` says \"(no row X)\". `row_of` calls itself the one home of that predicate.\n\n## One home\n\nOne row predicate in tests/lib/release_fixtures.bash, built from `_RELEASE_ROW_STATES`, as releasestatus.bats:83 already reads `_RELEASE_STEP_NAMES`. `row_of` and releasestatus.bats:86 use it.\n\n## Size\n\nXS. See also I3d992c2, which a stricter `row_of` would catch. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I8222ed5, landed on main as f8e9ffff from 548fcedc after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

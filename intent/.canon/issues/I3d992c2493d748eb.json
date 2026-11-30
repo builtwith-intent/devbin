@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I3d992c2493d748eb",
   "origin": "01M8MDB87SZ8Q4PRGY1CXKGYZR",
-  "realised": true,
   "slug": "a-release-dry-run-arm-checks-a-step-named-gates",
   "title": "A release dry-run arm checks a step named gates, which is no step, so a third of its loop checks nothing",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/unit/releasecut.bats:688 runs `for n in confirm gates tag` and requires that row `n` does not name HEAD's sha. lib/release.steps:130 (`_RELEASE_STEP_NAMES`) holds the steps, and `gates` is not among them. `row_of` (tests/lib/release_fixtures.bash) prints nothing for a name with no row, so `[[ \"\" != *\"${head:0:12}\"* ]]` passes for `gates` whatever the dry run prints.\n\n## One home\n\n`_RELEASE_STEP_NAMES`. The arm names only real steps (`legs` is checked at 686), and `row_of` refuses a name that `release_step_known` rejects. tests/unit/releasestatus.bats:83 already reads the list from lib.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/unit/releasecut.bats:688 runs `for n in confirm gates tag` and requires that row `n` does not name HEAD's sha. lib/release.steps:130 (`_RELEASE_STEP_NAMES`) holds the steps, and `gates` is not among them. `row_of` (tests/lib/release_fixtures.bash) prints nothing for a name with no row, so `[[ \"\" != *\"${head:0:12}\"* ]]` passes for `gates` whatever the dry run prints.\n\n## One home\n\n`_RELEASE_STEP_NAMES`. The arm names only real steps (`legs` is checked at 686), and `row_of` refuses a name that `release_step_known` rejects. tests/unit/releasestatus.bats:83 already reads the list from lib.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I3d992c2, landed on main as 808b3b84 from 75b8580a after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I060f617febb5ce9c",
   "origin": "01M8MDFMHW4XXACJJSFSWFG1N7",
-  "realised": true,
   "slug": "running-a-command-on-a-fresh-pty-through-script",
   "title": "Running a command on a fresh pty through script(1) is written twice, with two tests for its BSD or util-linux form",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/lib/test_helper.bash:1380 (`run_tty_eof`) and tests/unit/heartbeat.bats:45 (`under_pty`) each run a command under script(1), in its BSD or util-linux form. `run_tty_eof` takes util-linux when `script --version` exits 0 (1381); `under_pty` takes it when its output says util-linux (75). heartbeat.bats records that this split once failed CI (issue 0052).\n\n## One home\n\n`run_tty_eof`. `under_pty` writes its driver and calls `run_tty_eof bash \"$f\" 2>&1`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/lib/test_helper.bash:1380 (`run_tty_eof`) and tests/unit/heartbeat.bats:45 (`under_pty`) each run a command under script(1), in its BSD or util-linux form. `run_tty_eof` takes util-linux when `script --version` exits 0 (1381); `under_pty` takes it when its output says util-linux (75). heartbeat.bats records that this split once failed CI (issue 0052).\n\n## One home\n\n`run_tty_eof`. `under_pty` writes its driver and calls `run_tty_eof bash \"$f\" 2>&1`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I060f617, landed on main as 0648e353 from d78bee54 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

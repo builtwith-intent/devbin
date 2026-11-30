@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I88f4f36290b0bb7b",
   "origin": "01M8MDB8N5805V96YP1DEPB8H4",
-  "realised": true,
   "slug": "the-stub-for-the-catalog-readers-that-run-builti",
   "title": "The stub for the catalog readers that run_builtin_gate calls is written five times in three test files",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\n`builtin_option_suffix() { printf \"PROBE\\n\"; }` and `builtin_option_grammar() { printf \"generic\\n\"; }` are written at tests/unit/runlog.bats:1732, 1760, 1805 (a shim) and 2594 (`gate_probe`), tests/unit/runwords.bats:261 and tests/unit/dispatch.bats:3166 (`catalogue_gate`). The `(no --source passed)` `run_gate` stub is in runlog.bats three times. It is one concern, the catalog row that `run_builtin_gate` reads, so one new reader means five edits.\n\n## One home\n\nOne tests/lib helper that writes the stub for a `$RUN_LINE`, with an optional `run_gate` stub. `gate_probe` and `catalogue_gate` already key on `$RUN_LINE`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\n`builtin_option_suffix() { printf \"PROBE\\n\"; }` and `builtin_option_grammar() { printf \"generic\\n\"; }` are written at tests/unit/runlog.bats:1732, 1760, 1805 (a shim) and 2594 (`gate_probe`), tests/unit/runwords.bats:261 and tests/unit/dispatch.bats:3166 (`catalogue_gate`). The `(no --source passed)` `run_gate` stub is in runlog.bats three times. It is one concern, the catalog row that `run_builtin_gate` reads, so one new reader means five edits.\n\n## One home\n\nOne tests/lib helper that writes the stub for a `$RUN_LINE`, with an optional `run_gate` stub. `gate_probe` and `catalogue_gate` already key on `$RUN_LINE`.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I88f4f36, landed on main as 8c466b4f from f6177628 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

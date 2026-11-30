@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Idd4877b92bc8c11d",
   "origin": "01M8MDB98SHVVWPD5WW7A1QM26",
-  "realised": true,
   "slug": "the-opt-in-arm-names-4-of-the-7-opt-in-commands",
   "title": "The opt-in arm names 4 of the 7 opt-in commands in the catalog",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/unit/optin.bats:145 (\"devbin ships no command line for any opt-in command\") loops over `which precommit publish content`. lib/builtins:94-105 also marks release, macos and formula opt-in. Those three pass today because `@builtin` counts as no command line, but the arm does not check a new opt-in row.\n\n## One home\n\nThe catalog. The arm loops over `builtin_commands` and keeps each command whose `builtin_command_lang` is opt-in.\n\n## Size\n\nXS. Medium confidence. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/unit/optin.bats:145 (\"devbin ships no command line for any opt-in command\") loops over `which precommit publish content`. lib/builtins:94-105 also marks release, macos and formula opt-in. Those three pass today because `@builtin` counts as no command line, but the arm does not check a new opt-in row.\n\n## One home\n\nThe catalog. The arm loops over `builtin_commands` and keeps each command whose `builtin_command_lang` is opt-in.\n\n## Size\n\nXS. Medium confidence. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Idd4877b, landed on main as 7a1048cd from ddc6881f after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

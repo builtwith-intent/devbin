@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic3edacd4a97b00a0",
   "origin": "01M8MDFKGN5AFN54P4VQA78S81",
-  "realised": true,
   "slug": "fleet-bats-writes-a-stub-install-s-manifest-head",
   "title": "fleet.bats writes a stub install's manifest header by hand beside the shared writers, and mkinstall_dirty's vouch never runs",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/lib/test_helper.bash:1679 (`stub_install`) and 2022 (`set_recorded_commit`) write a stub install's manifest. tests/unit/fleet.bats:51 (`mkinstall`) writes the header by hand, 891 (`mkinstall_dirty`) copies `mkinstall`, and 12 arms rewrite its whole header (eg 970, 1693, 2023). tests/unit/install.bats:923 (`_manifest_with_source`) and tests/unit/machinepointer.bats:38 differ only in the commit value. The copy has drifted: at fleet.bats:897, `vouch \"$1\"` follows the redirect on the printf's line, so it is an argument to printf and never runs, and `mkinstall_dirty`'s manifest records no file, unlike `mkinstall`'s.\n\n## One home\n\n`stub_install`, with an option for no `kind:` line, and `set_recorded_commit` made to set any header key.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/lib/test_helper.bash:1679 (`stub_install`) and 2022 (`set_recorded_commit`) write a stub install's manifest. tests/unit/fleet.bats:51 (`mkinstall`) writes the header by hand, 891 (`mkinstall_dirty`) copies `mkinstall`, and 12 arms rewrite its whole header (eg 970, 1693, 2023). tests/unit/install.bats:923 (`_manifest_with_source`) and tests/unit/machinepointer.bats:38 differ only in the commit value. The copy has drifted: at fleet.bats:897, `vouch \"$1\"` follows the redirect on the printf's line, so it is an argument to printf and never runs, and `mkinstall_dirty`'s manifest records no file, unlike `mkinstall`'s.\n\n## One home\n\n`stub_install`, with an option for no `kind:` line, and `set_recorded_commit` made to set any header key.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Ic3edacd, landed on main as 0cf37fd5 from f2999d8a after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

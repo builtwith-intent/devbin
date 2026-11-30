@@ -1,9 +1,10 @@
 ---
 issue: Ic3edacd
 title: fleet.bats writes a stub install's manifest header by hand beside the shared writers, and mkinstall_dirty's vouch never runs
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ tests/lib/test_helper.bash:1679 (`stub_install`) and 2022 (`set_recorded_commit`
 ## Size
 
 M. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Ic3edacd, landed on main as 0cf37fd5 from f2999d8a after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green.
 
 ---
 

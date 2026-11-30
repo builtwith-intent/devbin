@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I8e2d2a8b5dd4de5c",
   "origin": "01M8MDB819XM7XYK8XN6W8D9WJ",
-  "realised": true,
   "slug": "the-planted-control-scan-arm-is-written-three-ti",
   "title": "The planted-control scan arm is written three times, and two copies pass with an empty control",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/unit/neutral.bats:241 and 251 (`_neutral_plant`, `_neutral_arm`), tests/unit/workroom.bats:162 and 172 (`_workroom_plant`, `_workroom_arm`) and tests/unit/installhints.bats:78 each plant a file, require every planted line flagged and no innocent line flagged, then scan the tree. The two `_plant` bodies are byte for byte the same, and the two `_arm` bodies differ only in the hits function and the lister. They have drifted: only installhints.bats:90 refuses an empty control (`[ \"$want\" -gt 0 ]`), so the neutral and workroom arms pass with 0 of 0 lines flagged.\n\n## One home\n\ntests/lib/vendored_set.bash, which all three files load: one plant function and one arm function that take the hits function and the lister.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/unit/neutral.bats:241 and 251 (`_neutral_plant`, `_neutral_arm`), tests/unit/workroom.bats:162 and 172 (`_workroom_plant`, `_workroom_arm`) and tests/unit/installhints.bats:78 each plant a file, require every planted line flagged and no innocent line flagged, then scan the tree. The two `_plant` bodies are byte for byte the same, and the two `_arm` bodies differ only in the hits function and the lister. They have drifted: only installhints.bats:90 refuses an empty control (`[ \"$want\" -gt 0 ]`), so the neutral and workroom arms pass with 0 of 0 lines flagged.\n\n## One home\n\ntests/lib/vendored_set.bash, which all three files load: one plant function and one arm function that take the hits function and the lister.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I8e2d2a8, landed on main as 32e1cbcd from 9fdf3933 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

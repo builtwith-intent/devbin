@@ -1,9 +1,10 @@
 ---
 issue: I8e2d2a8
 title: The planted-control scan arm is written three times, and two copies pass with an empty control
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ tests/lib/vendored_set.bash, which all three files load: one plant function and 
 ## Size
 
 S. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit I8e2d2a8, landed on main as 32e1cbcd from 9fdf3933 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green.
 
 ---
 

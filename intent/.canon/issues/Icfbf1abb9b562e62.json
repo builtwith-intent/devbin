@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Icfbf1abb9b562e62",
   "origin": "01M8MDFK9WQFNXS7STJ97P94BS",
-  "realised": true,
   "slug": "three-fake-gh-programs-emulate-the-same-gh-verbs",
   "title": "Three fake gh programs emulate the same gh verbs for the release core's readers",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\ntests/lib/release_fixtures.bash:161 (`git_project`'s gh) and 284 (`gh_stub_more`), tests/unit/ci-state.bats:104 (`stub_gh`: run list, run view) and tests/unit/formula.bats:196 (`gh_sums_stub`: release download) each fake gh for the release code. `gh_stub_more` runs each `--jq` program through jq and refuses a release download with no `--pattern` (449). `stub_gh` prints what the program would print, and matches the text `.headBranch // \"-\"` (ci-state.bats:150) of `release_runs_list`'s program (lib/release.steps:1897), so it restates the core's jq. `gh_sums_stub` ignores `--pattern`. tests/lib/infra_fakes.bash:5-9 states the rule against two stubs of one tool.\n\n## One home\n\nOne gh writer in tests/lib/release_fixtures.bash, split out of `git_project`, with a fail switch for run list and run view. ci-state.bats and formula.bats load it and write its state files.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\ntests/lib/release_fixtures.bash:161 (`git_project`'s gh) and 284 (`gh_stub_more`), tests/unit/ci-state.bats:104 (`stub_gh`: run list, run view) and tests/unit/formula.bats:196 (`gh_sums_stub`: release download) each fake gh for the release code. `gh_stub_more` runs each `--jq` program through jq and refuses a release download with no `--pattern` (449). `stub_gh` prints what the program would print, and matches the text `.headBranch // \"-\"` (ci-state.bats:150) of `release_runs_list`'s program (lib/release.steps:1897), so it restates the core's jq. `gh_sums_stub` ignores `--pattern`. tests/lib/infra_fakes.bash:5-9 states the rule against two stubs of one tool.\n\n## One home\n\nOne gh writer in tests/lib/release_fixtures.bash, split out of `git_project`, with a fail switch for run list and run view. ci-state.bats and formula.bats load it and write its state files.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Icfbf1ab, landed on main as 93d67f68 from c557afb4 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green."
 }

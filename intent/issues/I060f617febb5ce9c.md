@@ -1,9 +1,10 @@
 ---
 issue: I060f617
 title: Running a command on a fresh pty through script(1) is written twice, with two tests for its BSD or util-linux form
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ tests/lib/test_helper.bash:1380 (`run_tty_eof`) and tests/unit/heartbeat.bats:45
 ## Size
 
 S. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit I060f617, landed on main as 0648e353 from d78bee54 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green.
 
 ---
 

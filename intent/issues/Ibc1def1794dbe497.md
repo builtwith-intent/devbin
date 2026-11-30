@@ -1,9 +1,10 @@
 ---
 issue: Ibc1def1
 title: The witness that nothing was written under a tree has three forms, and only one sees a new directory or link
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One tree snapshot helper in tests/lib/test_helper.bash, in clean.bats's form, wi
 ## Size
 
 S. Medium confidence: clean's tmp/clean prune is its own. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Ibc1def1, landed on main as ea0f3b6c from d765b6fa after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green.
 
 ---
 

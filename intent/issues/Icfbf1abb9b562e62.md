@@ -1,9 +1,10 @@
 ---
 issue: Icfbf1ab
 title: Three fake gh programs emulate the same gh verbs for the release core's readers
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One gh writer in tests/lib/release_fixtures.bash, split out of `git_project`, wi
 ## Size
 
 M. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Icfbf1ab, landed on main as 93d67f68 from c557afb4 after its Desk run, 01M8P39CQ2ZGWYNEQ2MH0G3HS0, was green.
 
 ---
 
