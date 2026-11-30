@@ -860,3 +860,13 @@ $out"
   [ -z "$out" ] || fail "a workflow runs check gates by a loop of its own:
 $out"
 }
+
+@test "I273307a: the ShellCheck job lints through check lint, and no workflow holds a corpus rule or a shellcheck run of its own" {
+  local lines out rc=0
+  lines="$(step_holding shellcheck "run: bin/devbin check lint")"
+  [ -n "$lines" ] || fail "the shellcheck job has no step that runs bin/devbin check lint"
+  out="$(cd "$DEVBIN_ORIGINAL_PWD" && grep -rn -E 'shellcheck -x|find bin lib tests' .github/workflows)" || rc=$?
+  [ "$rc" -le 1 ] || fail "the scan of .github/workflows could not read it (grep status $rc)"
+  [ -z "$out" ] || fail "a workflow lints by a corpus rule of its own:
+$out"
+}

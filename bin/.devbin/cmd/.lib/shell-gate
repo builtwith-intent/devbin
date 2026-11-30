@@ -70,8 +70,9 @@ shell_files() {
       continue
     fi
     # pipe-sound: head -n1 writes one line and grep decides only on a whole
-    # line, so grep decides at or after head's last byte -- 0031 measured this
-    # shape at its twin in .github/workflows/tests.yml.
+    # line, so grep decides at or after head's last byte and leaves no unread
+    # remainder to strand. 0031 measured this shape under load, 6000 runs
+    # against a positive control that lost 1 in the same run: 0 dropped.
     if head -n1 "$f" | grep -qE '^#!.*(bash|sh)\b'; then
       printf '%s\n' "$f"
     fi

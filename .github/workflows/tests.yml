@@ -254,60 +254,13 @@ jobs:
       - name: Install the pinned ShellCheck
         run: bash .github/install-shellcheck.sh
 
+      # devbin's own lint gate, `check lint`: one corpus rule and one verdict,
+      # shell-gate's, which also fails on a file it cannot read (issue 0139).
+      # This job held a copy of both, and the copy dropped such a file and
+      # stayed green (issue I273307a). It stays a job of its own because it
+      # runs on every push, where the Ubuntu job skips a release commit.
       - name: Run ShellCheck
-        run: |
-          set -euo pipefail
-          # Collect every shell file: Devbin's scripts carry no extension
-          # (bin/devbin, lib/config), so discovery is by shebang, with *.bash
-          # included for sourced libraries that have none. .bats files are
-          # excluded -- `@test "x" { }` is not bash and shellcheck would report
-          # syntax errors on valid tests.
-          #
-          # Test helpers are deliberately NOT excluded. Utilz's workflow skips
-          # */test/* and its own comment records the cost: fifteen findings
-          # accumulated unseen in the file every utility sources. An exclusion
-          # that hides one warning hides all the others too.
-          #
-          # THE LISTING IS WRITTEN TO A FILE AND THEN READ, SO find's STATUS
-          # COUNTS. It was read from a process
-          # substitution, whose status nothing reads, with find's errors sent
-          # to /dev/null, so a directory find could not read left the corpus
-          # short and the job green: the walk issue 0139 fixed in shell-gate.
-          # Under pipefail a failed find now fails this step, and its own error
-          # names the directory.
-          find bin lib tests -type f | sort >"$RUNNER_TEMP/files"
-          FILES=()
-          while IFS= read -r s; do
-            case "$s" in
-              *.bats) continue ;;
-              *.bash) FILES+=("$s") ;;
-              # pipe-sound: head -n1 writes one line and grep decides only on a
-              # whole line, so grep decides at or after head's last byte.
-              # SOUND, and measured to be, because `head -n1` writes exactly ONE
-              # line and `grep` is line-oriented: grep cannot decide until it has
-              # a COMPLETE line, so its decision point is at or after head's last
-              # byte and there is no unread remainder to strand. That is what
-              # separates this from the pipefail/SIGPIPE class in issue 0031 --
-              # the rule is "the reader decides before consuming everything the
-              # writer will write", not "the reader can exit early". Measured
-              # under load, 6000 iterations, against a positive control that lost
-              # 1 in the same run: 0 dropped. Do not "fix" this.
-              *) if head -n1 "$s" | grep -qE '^#!.*(bash|sh)\b'; then FILES+=("$s"); fi ;;
-            esac
-          done <"$RUNNER_TEMP/files"
-
-          if [ ${#FILES[@]} -eq 0 ]; then
-            echo "No shell scripts found -- the collector is broken, failing loudly."
-            exit 1
-          fi
-
-          echo "Running ShellCheck on ${#FILES[@]} file(s):"
-          printf '  %s\n' "${FILES[@]}"
-
-          # BLOCKING. No `|| true`, no "(non-blocking)" tail: a lint job that
-          # cannot fail the build is a lint job nobody reads.
-          shellcheck -x "${FILES[@]}"
-          echo "ShellCheck clean."
+        run: bin/devbin check lint
 
   test-wsl:
     # THE SUITE AND THE SMOKE LIST INSIDE WSL, ON A WINDOWS RUNNER (ST0008).
