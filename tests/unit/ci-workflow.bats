@@ -381,7 +381,7 @@ $(grep -E '^    tags' <<<"$on_block")"
   # shellcheck source=lib/config
   . "$DEVBIN_LIB_DIR/config"
   local tpl prefix on_block job cond
-  tpl="$(_cfg_release_default publish.candidate)" || fail "the release schema has no publish.candidate"
+  tpl="$(_cfg_table_default release publish.candidate scalar)" || fail "the release schema has no scalar publish.candidate"
   prefix="${tpl%%"{tag}"*}"
   [ -n "$prefix" ] && [ "$prefix" != "$tpl" ] || fail "publish.candidate's default [$tpl] opens with no fixed prefix before {tag}"
   on_block="$(top_block on)"

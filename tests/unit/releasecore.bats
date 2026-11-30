@@ -892,7 +892,7 @@ reference_values() {
   done <<<"$_DEVBIN_RELEASE_SCHEMA"
   [ "$n" -eq "$want" ] || fail "compared $n scalar defaults; the table's text has $want"
   v="$(cfg_release_list gates)"
-  [ "$v" = "$(_cfg_release_default gates | tr '|' '\n')" ]
+  [ "$v" = "$(_cfg_table_default release gates list | tr '|' '\n')" ]
   [ -n "$(cfg_list release.gates)" ]
 }
 

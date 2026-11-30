@@ -504,7 +504,7 @@ _cfg_path_known() {
       # reads rather than listing the keys a second time. Beside it, issue
       # 0323's binaries: one map a label, `binaries.<label>.<field>`, its fields
       # the one list _DEVBIN_MACOS_BINARY_FIELDS holds.
-      [ "$n" -eq 2 ] && _cfg_macos_row "${p[1]}" >/dev/null && return 0
+      [ "$n" -eq 2 ] && _cfg_table_row macos "${p[1]}" >/dev/null && return 0
       [ "$n" -eq 4 ] && [ "${p[1]}" = binaries ] && _cfg_macos_binary_field "${p[3]}" && return 0
       [ "$n" -eq 4 ] && [ "${p[1]}.${p[2]}" = pack.files ] && _cfg_is_index "${p[3]}" && return 0
       # Issue 0329's archive name and its one top-level directory.
@@ -518,7 +518,7 @@ _cfg_path_known() {
       # names no key, and is refused before p[1] is read: under set -u, that
       # read was bash's own error beside the refusal (issue I222cdcb).
       [ "$n" -ge 2 ] || return 1
-      frow="$(_cfg_formula_row "${p[1]}")" || return 1
+      frow="$(_cfg_table_row formula "${p[1]}")" || return 1
       [ "$n" -eq 2 ] && [ "${frow%%$'\t'*}" = scalar ] && return 0
       [ "$n" -eq 3 ] && [ "${frow%%$'\t'*}" = list ] && _cfg_is_index "${p[2]}" && return 0
       return 1
@@ -665,54 +665,68 @@ scalar publish.branch  cut,status,snapshot
 scalar publish.candidate cut,status,target            candidate/{tag}
 "
 
-# _cfg_release_row <key> -- `<shape><TAB><default>` for a release key, or
-# non-zero when the schema has no such key.
-_cfg_release_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key _ def; do
+# _cfg_table_row <table> <key> -- `<shape><TAB><default>` for <key> in the
+# schema table that <table> names: release (the table above), macos
+# (_DEVBIN_MACOS_SCHEMA) or formula (_DEVBIN_FORMULA_SCHEMA); non-zero when the
+# table has no such key. THE ONE READER of a schema row by its key (issue
+# Ifa79c59). A release row names the verbs that read its key between the key
+# and the default, and the reader steps over them; a macos or formula row names
+# none.
+_cfg_table_row() {
+  local table="$1" want="$2" rows shape key def IFS=$' \t\n'
+  case "$table" in
+    release) rows="$_DEVBIN_RELEASE_SCHEMA" ;;
+    macos) rows="$_DEVBIN_MACOS_SCHEMA" ;;
+    formula) rows="$_DEVBIN_FORMULA_SCHEMA" ;;
+    *)
+      printf 'config: no schema table is named %s\n' "$table" >&2
+      return 2
+      ;;
+  esac
+  while read -r shape key def; do
     [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\t%s\n' "$shape" "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_RELEASE_SCHEMA"
+    [ "$key" = "$want" ] || continue
+    [ "$table" != release ] || read -r _ def <<<"$def"
+    printf '%s\t%s\n' "$shape" "$def"
+    return 0
+  done <<<"$rows"
   return 1
+}
+
+# _cfg_table_default <table> <key> <shape> -- the default of <key> in the
+# schema table that <table> names (_cfg_table_row), a list's items joined by
+# `|`. THE ONE SHAPE CHECK of a schema key (issue Ifa79c59): it refuses, naming
+# the key, a key the table lacks or one of another shape than <shape>. A reader
+# asking for `bump` would otherwise get an empty default and read it as
+# "declared nothing". A <table> that names no table gets the refusal and the
+# status 2 of _cfg_table_row alone.
+_cfg_table_default() {
+  local row rc=0
+  row="$(_cfg_table_row "$1" "$2")" || rc=$?
+  if [ "$rc" -eq 1 ]; then
+    printf 'config: the %s: schema has no key: %s\n' "$1" "$2" >&2
+    return 1
+  fi
+  [ "$rc" -eq 0 ] || return "$rc"
+  if [ "${row%%$'\t'*}" != "$3" ]; then
+    printf 'config: %s.%s is a %s, not a %s\n' "$1" "$2" "${row%%$'\t'*}" "$3" >&2
+    return 1
+  fi
+  printf '%s\n' "${row#*$'\t'}"
 }
 
 # _cfg_release_known <sub> -- true when `release.<sub>` is a legal path: a
 # scalar key exactly, or a list key followed by an index.
 _cfg_release_known() {
   local sub="$1" row
-  if row="$(_cfg_release_row "$sub")"; then
+  if row="$(_cfg_table_row release "$sub")"; then
     [ "${row%%$'\t'*}" = scalar ]
     return
   fi
   case "$sub" in *.*) ;; *) return 1 ;; esac
   _cfg_is_index "${sub##*.}" || return 1
-  row="$(_cfg_release_row "${sub%.*}")" || return 1
+  row="$(_cfg_table_row release "${sub%.*}")" || return 1
   [ "${row%%$'\t'*}" = list ]
-}
-
-# _cfg_release_default <key> -- the default, a list's items joined by `|`.
-_cfg_release_default() {
-  local row
-  row="$(_cfg_release_row "$1")" || return 1
-  printf '%s\n' "${row#*$'\t'}"
-}
-
-# _cfg_release_shape_is <key> <shape> -- refuse, naming the key, a key the
-# schema lacks or one read in the wrong shape. A reader asking for `bump`
-# would otherwise get an empty default and read it as "declared nothing".
-_cfg_release_shape_is() {
-  local row
-  if ! row="$(_cfg_release_row "$1")"; then
-    printf 'config: the release: schema has no key: %s\n' "$1" >&2
-    return 1
-  fi
-  if [ "${row%%$'\t'*}" != "$2" ]; then
-    printf 'config: release.%s is a %s, not a %s\n' "$1" "${row%%$'\t'*}" "$2" >&2
-    return 1
-  fi
 }
 
 # cfg_release_declared <key> -- true when the project declared `release.<key>`:
@@ -721,7 +735,7 @@ _cfg_release_shape_is() {
 # default": both readers below and `release check` ask it.
 cfg_release_declared() {
   local row
-  row="$(_cfg_release_row "$1")" || return 1
+  row="$(_cfg_table_row release "$1")" || return 1
   case "${row%%$'\t'*}" in
     scalar) cfg_has "release.$1" ;;
     list) [ -n "$(cfg_list "release.$1")" ] ;;
@@ -731,11 +745,12 @@ cfg_release_declared() {
 
 # cfg_release_get <key> -- the declared value of a release scalar, or its default.
 cfg_release_get() {
-  _cfg_release_shape_is "$1" scalar || return 1
+  local def
+  def="$(_cfg_table_default release "$1" scalar)" || return 1
   if cfg_release_declared "$1"; then
     cfg_get "release.$1"
   else
-    _cfg_release_default "$1"
+    printf '%s\n' "$def"
   fi
 }
 
@@ -747,7 +762,7 @@ cfg_release_get() {
 # _word_in in lib/helpers had until issue 0066's review pinned it there.
 cfg_release_list() {
   local key="$1" i items="" def IFS=$' \t\n'
-  _cfg_release_shape_is "$key" list || return 1
+  def="$(_cfg_table_default release "$key" list)" || return 1
   for i in $(cfg_list "release.$key"); do
     items="${items:+$items
 }$(cfg_get "release.$key.$i")"
@@ -756,7 +771,6 @@ cfg_release_list() {
     is_no_default "$items" || printf '%s\n' "$items"
     return 0
   fi
-  def="$(_cfg_release_default "$key")"
   [ -z "$def" ] || printf '%s\n' "${def//|/$'\n'}"
   return 0
 }
@@ -854,7 +868,7 @@ cfg_ci_skip_marker() {
 # column's arm and the handler's argument loop and usage read them here.
 cfg_release_verbs() {
   local def
-  def="$(_cfg_release_default verbs)" || return 1
+  def="$(_cfg_table_default release verbs list)" || return 1
   printf '%s\n' "${def//|/$'\n'}"
 }
 
@@ -901,29 +915,12 @@ scalar build_root
 scalar bin_dir      target/release
 "
 
-# _cfg_macos_row <key> -- the default of a macos key (empty when it has none),
-# or non-zero when the schema has no such key.
-_cfg_macos_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key def; do
-    [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\n' "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_MACOS_SCHEMA"
-  return 1
-}
-
 # cfg_macos_get <key> -- the declared value of a macos key, or its default.
-# Refuses, naming the key, one the schema lacks, so a misspelt read is never
-# taken for a key left at its default.
+# Refuses, naming the key, one the schema lacks (_cfg_table_default), so a
+# misspelt read is never taken for a key left at its default.
 cfg_macos_get() {
   local def
-  if ! def="$(_cfg_macos_row "$1")"; then
-    printf 'config: the macos: schema has no key: %s\n' "$1" >&2
-    return 1
-  fi
+  def="$(_cfg_table_default macos "$1" scalar)" || return 1
   cfg_get "macos.$1" "$def"
 }
 
@@ -1181,40 +1178,22 @@ list   assets
 scalar bash      false
 "
 
-# _cfg_formula_row <key> -- the shape of a formula key, then a tab and its
-# default, or non-zero when the schema has no such key.
-_cfg_formula_row() {
-  local want="$1" shape key def IFS=$' \t\n'
-  while read -r shape key def; do
-    [ -n "$shape" ] || continue
-    if [ "$key" = "$want" ]; then
-      printf '%s\t%s\n' "$shape" "$def"
-      return 0
-    fi
-  done <<<"$_DEVBIN_FORMULA_SCHEMA"
-  return 1
-}
-
 # cfg_formula_get <key> -- the declared value of a formula scalar, or its
-# default. Refuses, naming the key, one the schema lacks or a list, so a
-# misspelt read is never taken for a key left at its default.
+# default. Refuses, naming the key, one the schema lacks or a list
+# (_cfg_table_default), so a misspelt read is never taken for a key left at its
+# default.
 cfg_formula_get() {
-  local row
-  if ! row="$(_cfg_formula_row "$1")" || [ "${row%%$'\t'*}" != scalar ]; then
-    printf 'config: the formula: schema has no scalar key: %s\n' "$1" >&2
-    return 1
-  fi
-  cfg_get "formula.$1" "${row#*$'\t'}"
+  local def
+  def="$(_cfg_table_default formula "$1" scalar)" || return 1
+  cfg_get "formula.$1" "$def"
 }
 
 # cfg_formula_list <key> -- a formula list's items, one per line, nothing when
-# it is not declared. Refuses a key the schema has no list for.
+# it is not declared. Refuses, naming the key, one the schema lacks or a scalar
+# (_cfg_table_default).
 cfg_formula_list() {
-  local row i
-  if ! row="$(_cfg_formula_row "$1")" || [ "${row%%$'\t'*}" != list ]; then
-    printf 'config: the formula: schema has no list key: %s\n' "$1" >&2
-    return 1
-  fi
+  local i
+  _cfg_table_default formula "$1" list >/dev/null || return 1
   cfg_list "formula.$1" | while IFS= read -r i; do
     [ -n "$i" ] && cfg_get "formula.$1.$i"
   done

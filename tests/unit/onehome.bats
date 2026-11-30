@@ -82,3 +82,13 @@ ${out:-nothing}" ;;
 @test "I2175c77: the usage line of a command that takes an option is formed in options_usage_line alone" {
   assert_one_home lib/builtins:options_usage_line 'usage: %s %s <%s\|all>'
 }
+
+# bats test_tags=treescan
+@test "Ifa79c59: a row of the release, macos or formula schema is found by its key in _cfg_table_row alone" {
+  assert_one_home lib/config:_cfg_table_row '\[ "[$]key" = "[$]want" \]'
+}
+
+# bats test_tags=treescan
+@test "Ifa79c59: a schema key read in the wrong shape, or one the schema lacks, is refused in _cfg_table_default alone" {
+  assert_one_home lib/config:_cfg_table_default 'schema has no '
+}

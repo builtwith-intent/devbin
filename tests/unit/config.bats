@@ -511,6 +511,28 @@ YAML
   refute_output_contains "is_core_verb"
 }
 
+@test "Ifa79c59: a formula or macos key the schema lacks, and a formula key read in the wrong shape, are refused in the words a release key's are, naming the key" {
+  # One shape check serves the three schema tables, so a formula: read says
+  # which shape its key has, as a release: read does (AT-1.1 in
+  # releasecore.bats).
+  parse <<'YAML'
+project:
+  name: demo
+YAML
+  run cfg_formula_get bump
+  assert_failure
+  assert_output "config: the formula: schema has no key: bump"
+  run cfg_formula_get assets
+  assert_failure
+  assert_output "config: formula.assets is a list, not a scalar"
+  run cfg_formula_list tap
+  assert_failure
+  assert_output "config: formula.tap is a scalar, not a list"
+  run cfg_macos_get bump
+  assert_failure
+  assert_output "config: the macos: schema has no key: bump"
+}
+
 @test "validation rejects an unknown key" {
   parse <<'YAML'
 project:
