@@ -117,7 +117,7 @@ snapshot_of_head() {
   assert_success
   local s rel
   for s in snapshot candidate publish; do
-    [ "$(state_of "$s")" = "(no row $s)" ] || fail "a cut still prints a $s row: $(row_of "$s")"
+    refute_row "$s"
   done
   assert_state push done
   assert_state object done
@@ -136,11 +136,11 @@ snapshot_of_head() {
   assert_state push would
   [[ "$(row_of push)" == *"local commit tag; $PUB: fast-forward main to the snapshot of the release commit the commit step makes, and tag v1.0.1 at it, lightweight"* ]] ||
     fail "the push row does not plan local and the public repository: $(row_of push)"
-  [[ "$(row_of push)" != *origin* ]] || fail "the push row plans a push to origin, which release.remotes leaves out: $(row_of push)"
+  refute_row_contains push origin "the push row plans a push to origin, which release.remotes leaves out"
   [[ "$(row_of confirm)" == *"push the snapshot of the release commit the commit step makes to candidate/v1.0.1 at $PUB, for CI"* ]] ||
     fail "the confirm row does not name the candidate's push: $(row_of confirm)"
   [[ "$(row_of confirm)" == *"make the snapshot public at $PUB"* ]] || fail "the confirm row does not name the public side: $(row_of confirm)"
-  [[ "$(row_of confirm)" != *origin* ]] || fail "the confirm row plans a push to origin: $(row_of confirm)"
+  refute_row_contains confirm origin "the confirm row plans a push to origin"
   [ "$(pub_fingerprint)" = "$before" ] || fail "a dry run wrote to the public repository"
   [ ! -e "$DEVBIN_TEST_TMPDIR/ci.calls" ] || fail "a dry run with no release commit asked the query"
 }
@@ -527,7 +527,7 @@ SH
   assert_success
   local s
   for s in snapshot candidate publish; do
-    [ "$(state_of "$s")" = "(no row $s)" ] || fail "status prints a $s row: $(row_of "$s")"
+    refute_row "$s"
   done
 }
 
@@ -548,7 +548,7 @@ SH
   [[ "$(row_of push)" == *"$PUB has main and v1.0.1 at"* ]] || fail "the push row does not name the public repository: $(row_of push)"
   local s
   for s in snapshot candidate publish; do
-    [ "$(state_of "$s")" = "(no row $s)" ] || fail "status prints a $s row: $(row_of "$s")"
+    refute_row "$s"
   done
 }
 
@@ -683,8 +683,8 @@ builtin_publish_project() {
   # 0s, so the cut stops at the legs step for want of a verdict, never at the
   # check. Asked with no files, a paths: filter answers unknown, which is
   # refused, so the pass says the snapshot's files were passed and read.
-  [[ "$(row_of legs)" != *"the snapshot's push, read at the release commit"* ]] ||
-    fail "the check refused a snapshot whose push starts the workflow: $(row_of legs)"
+  refute_row_contains legs "the snapshot's push, read at the release commit" \
+    "the check refused a snapshot whose push starts the workflow"
   assert_output_contains "pushed the candidate candidate/v1.0.1"
 }
 

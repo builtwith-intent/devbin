@@ -76,7 +76,7 @@ tag_release() {
   assert_state push pending
   assert_state object pending
   assert_state after skipped
-  assert_state ci "(no row ci)"
+  refute_row ci
   # A row a step of the core's sequence, in order, and nothing else claiming to
   # be one: the steps are read from the core's own table, not counted here.
   local want
@@ -393,7 +393,7 @@ release:
   assert_success
   assert_state object skipped
   assert_state after skipped
-  assert_state ci "(no row ci)"
+  refute_row ci
 
   # A second project in the first one's place: its directory and its remote
   # are cleared first, since git_project refuses a remote that is already there.

@@ -677,7 +677,7 @@ $output"
 }
 
 # AT-4.6, AT-2.1
-@test "with the commit step at would, a dry run's confirm, gates and tag rows name the commit the commit step makes, never HEAD (0181, ST0011 WP02)" {
+@test "with the commit step at would, a dry run's confirm and tag rows name the commit the commit step makes, never HEAD (0181, ST0011 WP02)" {
   proj="$(cut_project)"
   head="$(git -C "$proj" rev-parse HEAD)"
   run release_in "$proj" v1.0.1 --dry-run
@@ -685,9 +685,8 @@ $output"
   assert_state commit would
   [[ "$(row_of legs)" == *"would"*"on the release commit the commit step makes"* ]] || fail "the legs row does not say they would run on the commit the commit step makes:
 $output"
-  for n in confirm gates tag; do
-    [[ "$(row_of "$n")" != *"${head:0:12}"* ]] || fail "row $n names HEAD's sha:
-$output"
+  for n in confirm tag; do
+    refute_row_contains "$n" "${head:0:12}" "row $n names HEAD's sha"
   done
   [[ "$(row_of confirm)" == *"ask before: tag v1.0.1 at the release commit the commit step makes;"* ]] ||
     fail "the confirm row does not ask about the commit the commit step makes:
@@ -759,8 +758,7 @@ $output"
   [[ "$(row_of legs)" == *"start candidate local together on the release commit the commit step makes"* ]] ||
     fail "the legs row does not name the commit the commit step makes:
 $output"
-  [[ "$(row_of legs)" != *"${head:0:12}"* ]] || fail "the legs row names HEAD's sha:
-$output"
+  refute_row_contains legs "${head:0:12}" "the legs row names HEAD's sha"
   # THE CONTROL: a cut stopped at its tag, after its legs, has made the release
   # commit at HEAD, and its stop deleted the candidate.
   cut_to_tag_stop --candidate "$proj" v1.0.1
@@ -2960,7 +2958,7 @@ $output"; fi
   DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" v1.0.1 --yes
   assert_stopped_at pre-flight
   [[ "$(row_of pre-flight)" == *"this host is linux"* ]] || fail "pre-flight does not refuse the stage on linux: $(row_of pre-flight)"
-  [[ "$(row_of pre-flight)" != *"macos doctor"* ]] || fail "pre-flight asked doctor on a host that is not macOS: $(row_of pre-flight)"
+  refute_row_contains pre-flight "macos doctor" "pre-flight asked doctor on a host that is not macOS"
 }
 
 @test "0313: release_macos_unignored passes a path in the tree that git ignores, through its directory or a directory-only pattern before the bundle exists, and one outside the tree, and refuses one git does not ignore and the project root itself" {
@@ -4296,8 +4294,7 @@ STUB
   assert_stopped_at pre-flight
   [[ "$(row_of pre-flight)" == *"the paths this release owns cannot be listed (above)"* ]] ||
     fail "the pre-flight row does not name the list it could not read: $(row_of pre-flight)"
-  [[ "$(row_of pre-flight)" != *"ci-state --fires"* ]] ||
-    fail "the trigger was asked without the list: $(row_of pre-flight)"
+  refute_row_contains pre-flight "ci-state --fires" "the trigger was asked without the list"
 }
 
 # AT-6.3

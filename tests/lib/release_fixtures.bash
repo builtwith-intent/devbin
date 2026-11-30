@@ -718,16 +718,21 @@ table_rows() {
 }
 
 # row_states_read -- set _ROW_STATE_WORDS to the first word of each of the
-# core's row states, one a line, unless a call in this shell already did. Call
-# it in the test's own shell before a `$(table_rows)`, or the subshell reads
-# the core again at each call.
+# core's row states, and _ROW_STEP_NAMES to its steps, each one a line, unless
+# a call in this shell already did. Call it in the test's own shell before a
+# `$(table_rows)`, or the subshell reads the core again at each call.
 row_states_read() {
+  local both
   [ -z "${_ROW_STATE_WORDS:-}" ] || return 0
   # shellcheck disable=SC2016 # the inner bash expands its own arguments
-  _ROW_STATE_WORDS="$(bash -c '. "$1/helpers" && . "$1/release.notes" && . "$1/release.steps" &&
-    for s in "${_RELEASE_ROW_STATES[@]}"; do printf "%s\n" "${s%% *}"; done' _ "$DEVBIN_LIB_DIR")" ||
-    fail "the release core's row states could not be read"
-  [ -n "$_ROW_STATE_WORDS" ] || fail "the release core's row states are empty"
+  both="$(bash -c '. "$1/helpers" && . "$1/release.notes" && . "$1/release.steps" &&
+    for s in "${_RELEASE_ROW_STATES[@]}"; do printf "%s\n" "${s%% *}"; done && printf -- "--\n" &&
+    printf "%s\n" "${_RELEASE_STEP_NAMES[@]}"' _ "$DEVBIN_LIB_DIR")" ||
+    fail "the release core's row states and steps could not be read"
+  _ROW_STATE_WORDS="${both%%$'\n'--$'\n'*}"
+  _ROW_STEP_NAMES="${both#*$'\n'--$'\n'}"
+  [ -n "$_ROW_STATE_WORDS" ] && [ "$_ROW_STATE_WORDS" != "$both" ] && [ -n "$_ROW_STEP_NAMES" ] ||
+    fail "the release core's row states or steps are empty"
 }
 
 # row_of <step> -- the <step> row of the last `run`'s output, whole, the step by
@@ -737,11 +742,51 @@ row_states_read() {
 # `release status` and a cut's summary share that table. state_of reads its
 # state from this line, so an arm that reads a row's state and its detail
 # reads them from the same line.
+#
+# <step> MUST BE A STEP OF THE CORE (_RELEASE_STEP_NAMES), or row_of fails,
+# naming the steps (issue I3d992c2): a name with no row prints nothing, and an
+# arm that requires a row's text to lack something passes on nothing. An arm
+# that requires a row to be absent calls refute_row.
 row_of() {
   local rows
   row_states_read || return 1
+  if ! grep -qxF -- "$1" <<<"$_ROW_STEP_NAMES"; then
+    fail "row_of: $1 is no step of the release core, whose steps are: $(tr '\n' ' ' <<<"$_ROW_STEP_NAMES")"
+    return 1
+  fi
   rows="$(table_rows)" || return 1
   awk -v n="$1" '$1 == n { row = $0 } END { if (row != "") print row }' <<<"$rows"
+}
+
+# refute_row <name> -- fail, naming the row, if the last `run`'s table has a
+# row named <name>, a step of the core or not.
+refute_row() {
+  local rows
+  row_states_read || return 1
+  rows="$(table_rows)" || return 1
+  ! awk -v n="$1" '$1 == n { found = 1; print } END { exit !found }' <<<"$rows" >&2 ||
+    fail "the table has a $1 row, which it should not have:
+$output"
+}
+
+# refute_row_contains <step> <text> [<why>] -- fail unless the last `run`'s
+# table has a <step> row and that row does not hold <text>. <why> opens the
+# failure. A `[[ "$(row_of x)" != *t* ]]` passes when row_of refuses x or
+# finds no row, since the refusal is lost in the substitution and an empty
+# row holds nothing (issue I3d992c2), so a check that a row lacks something
+# is made here.
+refute_row_contains() {
+  local row
+  row_states_read || return 1
+  row="$(row_of "$1")" || return 1
+  if [ -z "$row" ]; then
+    fail "there is no $1 row to read for '$2':
+$output"
+    return 1
+  fi
+  local why="${3:-}"
+  [ -n "$why" ] || why="the $1 row holds \"$2\""
+  [[ "$row" != *"$2"* ]] || fail "$why: $row"
 }
 
 # state_of <step> -- the state column of the <step> row (row_of), `(no row
@@ -761,6 +806,7 @@ state_of() {
 # the table.
 assert_state() {
   local got
+  row_states_read || return 1
   got="$(state_of "$1")"
   [ "$got" = "$2" ] || fail "the $1 row is '$got', want '$2':
 $output"
