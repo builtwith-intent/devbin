@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 12:35Z
-status: paused
-focus: "Booted, holding for vc's instructions. Run4's eight units are landed, their issues are closed, and their worktrees and banks are removed. The next batch is on this board's TODO, at vc's go."
+heartbeat_at: 2026-11-30 16:26Z
+status: active
+focus: "Folded for hv's compact. Thirteen units are banked on main, step 1 and step 2. dc's read of E01 is pending. Next: one Desk run at vc's go."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- Next batch, in order, each at vc's go: I6e77787's seven arms that do not meet dc's part 2; I7f56020-2 (cistate_is_passed and the one-home arm over lib and bin); dc's six (A04 I23456ca, A07 I59564bc, A10 Ice78f11, C06 I7ebd0a6 with Id576a62's arm, C08 Icd9f502, then E01 Ic8fe2c2 with its path list to dc first); I17e6aeb; fold I5fcd4a2 into a lib unit. The notes are in cc's scratch 20261130/progress.md.
+- Batch of 13 units on main 5e322a94, all banked (refs/bank/cc/*): ask vc for ONE Desk run (bats, heavy; guards, added, reds, test all, check all) after hv's compact. Before the ask: dc's read of E01 (Ic8fe2c2, test_helper.bash and releasecore hunks) is pending; build the run kit (units.tsv, red trees; I6e77787's first unit is proved by mutants, not reds). Notes: cc's scratch 20261130/progress.md. (edited)
 
 ## Holds
 
-- I6e77787's grammar arm is held until dc's part 2 (C12, Id6e9c2d: _DEVBIN_GRAMMAR_NAMES, _DEVBIN_GRAMMAR_ALIASES, grammar_canon) is on main; the arm reads both lists.
+_(none)_
 
 ## Watch-outs
 
