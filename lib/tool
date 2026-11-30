@@ -469,7 +469,9 @@ _tool_publish_write() {
   local -A held=()
   old=""
   if [ -f "$p/$m" ]; then
-    old="$(awk '/^#/ { next } { line = $0; sub(/^[^ ]+  /, "", line); print line }' "$p/$m")" || return 1
+    # The one parser of a manifest's body (issue Ied21981), which names a
+    # manifest it cannot read.
+    old="$(tool_manifest_entries "$p" "$m")" || return 1
   fi
   mkdir -p "$p" || return 1
   while IFS=$'\t' read -r place from kind; do
@@ -482,7 +484,7 @@ _tool_publish_write() {
   while IFS= read -r rel; do
     [ -n "$rel" ] && held[$rel]=1
   done <<<"$now"
-  while IFS= read -r rel; do
+  while IFS=$'\t' read -r _ rel; do
     [ -n "$rel" ] || continue
     case "/$rel/" in */../* | //*) continue ;; esac
     [ -z "${held[$rel]:-}" ] || continue

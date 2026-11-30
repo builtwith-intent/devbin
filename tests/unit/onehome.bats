@@ -584,3 +584,8 @@ $out"
 @test "Ie1666ab: howto's forms are described on its page alone, and its usage points there" {
   assert_one_home lib/pages/howto.md '[Ll]ist every topic:|[Rr]ead devbin.s own topics alone'
 }
+
+# bats test_tags=treescan
+@test "Ied21981: a manifest's body is parsed in _two_space_to_tab alone, which lib/tool reads through tool_manifest_entries" {
+  assert_one_home lib/install:_two_space_to_tab "awk '/\\^#/ \\{ next \\}"
+}

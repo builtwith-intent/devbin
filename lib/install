@@ -1178,10 +1178,12 @@ manifest_unvouched_said() {
 # comments dropped.
 #
 # One implementation, because both the manifest FILE and the raw output of
-# sha256_files carry the same shape and both get read the same way. A path
-# containing spaces is rejoined rather than truncated at the first one.
+# sha256_files carry the same shape and both get read the same way. The path
+# is every byte after the first two spaces, as written: rejoined from awk's
+# fields, a name holding two spaces in a row came back with one (issue
+# Ied21981), and lib/tool kept its own parser that read it right.
 _two_space_to_tab() {
-  awk '/^#/ { next } NF >= 2 { p = $2; for (i = 3; i <= NF; i++) p = p " " $i; printf "%s\t%s\n", $1, p }'
+  awk '/^#/ { next } { i = index($0, "  "); if (i > 1 && length($0) > i + 1) printf "%s\t%s\n", substr($0, 1, i - 1), substr($0, i + 2) }'
 }
 
 # manifest_write <dstroot> <srcroot> <version> [preserve] [kind] -- checksum every

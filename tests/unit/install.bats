@@ -2140,3 +2140,14 @@ _refused_whole() {
   run grep -nE '^\s*cp -R .*DEVBIN_LIB_DIR' "$DEVBIN_HOME/tests/lib/test_helper.bash"
   assert_failure
 }
+
+@test "Ied21981: a manifest's path is every byte after the first two spaces, so a name holding two spaces in a row reads as written" {
+  local root
+  root="$(mkempty)"
+  printf '# a comment\n%064d  a  b.txt\n%064d  plain\n' 0 1 >"$root/.demo-install"
+  _in_lib "tool_manifest_entries '$root' .demo-install"
+  assert_success
+  assert_output_contains "$(printf '%064d\ta  b.txt' 0)"
+  assert_output_contains "$(printf '%064d\tplain' 1)"
+  refute_output_contains "a comment"
+}
