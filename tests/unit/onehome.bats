@@ -541,3 +541,8 @@ $out"
 @test "Ifa9b1af: the dispatcher's own words and their summaries are listed in dispatcher_words alone, which the dispatcher and help's Global block both read" {
   assert_one_home lib/resolve:dispatcher_words 'This help, or detail for one command|Print the project version, its commit'
 }
+
+# bats test_tags=treescan
+@test "I0a1b656: a command's options and its all row are rendered in _print_options alone, for the listing and for a topic with no page" {
+  assert_one_home lib/help:_print_options '[[:punct:]]every option above, one pass|opt_meta "\$cmd" "\$opt" (args|summary)'
+}

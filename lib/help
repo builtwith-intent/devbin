@@ -368,15 +368,27 @@ _print_command_row() {
 
 # _print_command <command> <why> -- one command and its active options.
 _print_command() {
-  local cmd="$1" why="$2" opt args count=0
+  local cmd="$1" why="$2"
   _print_command_row "$cmd"
   [ -n "$why" ] && _print_row '  ' '' "from: $(command_origin "$cmd")"
+  _print_options "$cmd" '    ' "$why" ''
+}
+
+# _print_options <command> <indent> <why> <heading> -- each active option of
+# <command>, with its arguments and summary, then its `all` row: the one place
+# help renders them, for the listing and for a topic with no page (issue
+# I0a1b656). With <why> set, each option's origin follows it. <heading> is
+# printed once, before the first option, and nothing is printed for a command
+# with no option.
+_print_options() {
+  local cmd="$1" indent="$2" why="$3" heading="$4" opt args count=0
   while IFS= read -r opt; do
     [ -n "$opt" ] || continue
+    [ "$count" -eq 0 ] && printf '%s' "$heading"
     count=$((count + 1))
     args="$(opt_meta "$cmd" "$opt" args)"
-    _print_row '    ' "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
-    [ -n "$why" ] && _print_row '    ' '' "from: $(option_origin "$cmd" "$opt")"
+    _print_row "$indent" "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
+    [ -n "$why" ] && _print_row "$indent" '' "from: $(option_origin "$cmd" "$opt")"
   done <<EOF
 $(command_options "$cmd")
 EOF
@@ -384,7 +396,7 @@ EOF
   # declares it. Listed whenever the command has options, including when it
   # has exactly one: `all` works either way, and a working command that help
   # does not mention is worse than one redundant line.
-  [ "$count" -ge 1 ] && _print_row '    ' 'all' 'every option above, one pass'
+  [ "$count" -ge 1 ] && _print_row "$indent" 'all' 'every option above, one pass'
   return 0
 }
 
@@ -655,7 +667,7 @@ unoffered_page() {
 
 # print_topic <command> [sub...] -- authored long-form, or a generated answer.
 print_topic() {
-  local cmd="$1" file reason opt count=0 args why=0
+  local cmd="$1" file reason args why=0
   if ! is_command "$cmd"; then
     # Inactive is not unknown, and saying so is language scoping's whole point
     # one more time. `devbin help iex` in a shell project should explain
@@ -706,16 +718,7 @@ print_topic() {
   printf '%s %s%s\n' "$DEVBIN_INVOKE" "$cmd" "${args:+ $args}"
   printf '\n%s\n' "$(cmd_meta "$cmd" summary)"
   printf '\nResolves from: %s\n' "$(command_origin "$cmd")"
-  while IFS= read -r opt; do
-    [ -n "$opt" ] || continue
-    [ "$count" -eq 0 ] && printf '\nOptions:\n'
-    count=$((count + 1))
-    args="$(opt_meta "$cmd" "$opt" args)"
-    _print_row '  ' "$opt${args:+ $args}" "$(opt_meta "$cmd" "$opt" summary)"
-  done <<EOF
-$(command_options "$cmd")
-EOF
-  [ "$count" -ge 1 ] && _print_row '  ' 'all' 'every option above, one pass'
+  _print_options "$cmd" '  ' '' $'\nOptions:\n'
   # A BUILT-IN DEVBIN RUNS AND SHIPS NO PAGE FOR is not the project's to
   # document, and until 0113 this line told every project to write devbin's page
   # for it. Devbin's pages for those are issue 0115. A command the project owns,
