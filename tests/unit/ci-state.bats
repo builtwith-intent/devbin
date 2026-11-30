@@ -13,16 +13,17 @@
 #
 # Each arm stands in a fixture project with devbin installed, a release: block
 # naming the repository acme/demo and the built-in as its query, and a git
-# history holding the workflow with a paths-ignore. A `gh` first on PATH parses
-# each call as the command makes it, refuses any other, and answers from
-# $DEVBIN_TEST_TMPDIR/runs.
+# history holding the workflow with a paths-ignore. The release core's one gh
+# stub (gh_stub, tests/lib/release_fixtures.bash) is first on PATH: it answers
+# from the runs and jobs run_on writes, and runs the core's own --jq programs
+# through jq, as gh does.
 #
 # WHAT THIS DOES NOT CATCH, declared so a green is never read as covering it:
-#   - gh's own reading of the --json fields and the --jq programs: the stub
-#     answers in the lines those programs print, so a program gh would read
-#     differently is held only by a run against GitHub.
+#   - what GitHub itself answers: the stub holds the runs an arm gives it, so a
+#     field GitHub fills differently is held only by a run against GitHub.
 
 load "../lib/test_helper"
+load "../lib/release_fixtures"
 
 setup() {
   devbin_setup
@@ -33,7 +34,8 @@ setup() {
   git -C "$PROJ" config user.email t@t
   write_workflow tests.yml
   commit_path lib/x >/dev/null
-  stub_gh
+  CI_WORKFLOW=tests.yml RUN_N=0
+  gh_stub
 }
 
 teardown() { devbin_teardown; }
@@ -75,102 +77,20 @@ commit_path() {
 }
 
 # run_on <sha> <headBranch> <status> <conclusion> <id> [<summary-status>
-# <summary-conclusion>] -- a run gh lists, its Test Summary job at the run's
-# own status and conclusion unless given, and none when given as `absent`; a
-# conclusion of - is none yet.
+# <summary-conclusion>] -- a run of $CI_WORKFLOW that gh lists (gh_run), each
+# made after the one before it, and its jobs (gh_jobs): "Test on Ubuntu" at
+# $UBUNTU, default failure, then the Test Summary job at the run's own status
+# and conclusion unless given, and none when given as `absent`. A conclusion of
+# - is none yet, and a head of `null` is one GitHub holds as null.
 run_on() {
-  printf '%s %s %s %s %s %s %s\n' "$1" "$2" "$3" "$4" "$5" "${6:-$3}" "${7:-$4}" >>"$DEVBIN_TEST_TMPDIR/runs"
+  RUN_N=$((RUN_N + 1))
+  gh_run "$5" "$1" "$2" "$3" "$4" "$(printf '2026-01-01T00:%02d:00Z' "$RUN_N")" "$CI_WORKFLOW"
+  gh_jobs "$5" "Test on Ubuntu" completed "${UBUNTU:-failure}"
+  [ "${6:-}" = absent ] || gh_jobs "$5" "Test Summary" "${6:-$3}" "${7:-$4}"
 }
 
-# stub_gh -- a gh that takes `run list` with exactly --repo, --workflow,
-# --commit, --limit, --json and --jq, and `run view <id>` with exactly --repo,
-# --json jobs and --jq, each flag once and in any order, the id anywhere among
-# them as gh takes it, and refuses anything else with exit 2. The workflow must be
-# $WANT_WORKFLOW, default tests.yml. It prints as the command's --jq programs
-# print: for a list each run on the sha, id, headSha, headBranch, status,
-# createdAt and conclusion, as the one run lister asks for them (0312), one
-# createdAt for every run, since ci-state sorts nothing by it; for a view each
-# job's name, status and conclusion, a job named
-# "Test on Ubuntu" at failure first and then the Test Summary job, which a run
-# given `absent` lacks; tab-separated, a conclusion of - given as the empty one
-# gh gives a job still going. A run given the head `null` stands for a run
-# whose head branch GitHub holds as null, and is listed as gh's @tsv writes it:
-# as `-` when the --jq program maps a null head to "-", and as an empty field
-# when it does not. It records each call in gh.calls. GH_FAIL makes a list fail
-# as gh does, and GH_VIEW_FAIL a view, words on stderr; FULL_PAGE makes a list
-# answer with as many green runs as --limit asks for; NO_JOBS, a run's id, makes
-# a view of that run list no job at all, and JOBS_GREEN, a run's id, lists that
-# run's "Test on Ubuntu" at success.
-stub_gh() {
-  mkdir -p "$DEVBIN_TEST_TMPDIR/stubs"
-  {
-    printf '#!/usr/bin/env bash\n'
-    printf 'runs=%q\ncalls=%q\n' "$DEVBIN_TEST_TMPDIR/runs" "$DEVBIN_TEST_TMPDIR/gh.calls"
-    cat <<'SH'
-printf '%s\n' "$*" >>"$calls"
-verb="${1:-} ${2:-}"
-case "$verb" in
-  "run list") [ -z "${GH_FAIL:-}" ] || { echo "$GH_FAIL" >&2; exit 1; } ;;
-  "run view") [ -z "${GH_VIEW_FAIL:-}" ] || { echo "$GH_VIEW_FAIL" >&2; exit 1; } ;;
-  *) echo "stub gh: not run list or run view: $*" >&2; exit 2 ;;
-esac
-shift 2
-view="" repo="" wf="" sha="" json="" jq="" limit="" created=2026-01-01T00:00:00Z
-while [ "$#" -gt 0 ]; do
-  case "$1" in
-    --repo) [ -z "$repo" ] && [ -n "${2:-}" ] || exit 2; repo="$2"; shift 2 ;;
-    --workflow) [ -z "$wf" ] && [ -n "${2:-}" ] || exit 2; wf="$2"; shift 2 ;;
-    --commit) [ -z "$sha" ] && [ -n "${2:-}" ] || exit 2; sha="$2"; shift 2 ;;
-    --limit) [ -z "$limit" ] && [[ "${2:-}" =~ ^[1-9][0-9]*$ ]] || exit 2; limit="$2"; shift 2 ;;
-    --json) [ -z "$json" ] && [ -n "${2:-}" ] || exit 2; json="$2"; shift 2 ;;
-    --jq) [ -z "$jq" ] && [ -n "${2:-}" ] || exit 2; jq="$2"; shift 2 ;;
-    -*) echo "stub gh: unknown flag $1" >&2; exit 2 ;;
-    *)
-      [ "$verb" = "run view" ] && [ -z "$view" ] || { echo "stub gh: unexpected argument $1" >&2; exit 2; }
-      view="$1"
-      shift
-      ;;
-  esac
-done
-[ -n "$repo" ] && [ -n "$json" ] && [ -n "$jq" ] || { echo "stub gh: a flag is missing" >&2; exit 2; }
-if [ "$verb" = "run view" ]; then
-  [ -n "$view" ] && [ "$json" = jobs ] && [ -z "$wf" ] && [ -z "$sha" ] && [ -z "$limit" ] || { echo "stub gh: not a run view" >&2; exit 2; }
-else
-  [ "$wf" = "${WANT_WORKFLOW:-tests.yml}" ] && [ -n "$sha" ] && [ -n "$limit" ] || { echo "stub gh: asked about workflow '$wf', or with no limit" >&2; exit 2; }
-  if [ -n "${FULL_PAGE:-}" ]; then
-    i=0
-    while [ "$i" -lt "$limit" ]; do
-      i=$((i + 1))
-      printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$((900000 + i))" "$sha" main completed "$created" success
-    done
-    exit 0
-  fi
-fi
-case "$jq" in
-  *'.headBranch // "-"'*) nullhead=- ;;
-  *) nullhead="" ;;
-esac
-[ -f "$runs" ] || exit 0
-while read -r s ref st con id sst scon; do
-  [ "$ref" != null ] || ref="$nullhead"
-  [ "$con" != - ] || con=""
-  [ "$scon" != - ] || scon=""
-  if [ -n "$view" ]; then
-    if [ "$id" = "$view" ] && [ "${NO_JOBS:-}" != "$id" ]; then
-      ub=failure
-      [ "${JOBS_GREEN:-}" != "$id" ] || ub=success
-      printf '%s\t%s\t%s\n' "Test on Ubuntu" completed "$ub"
-      [ "$sst" = absent ] || printf '%s\t%s\t%s\n' "Test Summary" "$sst" "$scon"
-    fi
-  else
-    [ "$s" = "$sha" ] && printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$id" "$s" "$ref" "$st" "$created" "$con"
-  fi
-done <"$runs"
-exit 0
-SH
-  } >"$DEVBIN_TEST_TMPDIR/stubs/gh"
-  chmod +x "$DEVBIN_TEST_TMPDIR/stubs/gh"
-}
+# no_runs -- gh lists no run, and holds no job, as before the first run_on.
+no_runs() { rm -f "$DEVBIN_TEST_TMPDIR"/gh.runs.json "$DEVBIN_TEST_TMPDIR"/gh.jobs.*.json; }
 
 # ask <sha> [<ref>] -- the built-in, as the core runs it, from PROJ, with the
 # stub gh first on PATH and <ref> in DEVBIN_RELEASE_TAG.
@@ -209,7 +129,7 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   ask "$sha"
   assert_success
   [ "$output" = "$(printf 'pending\trun 104 (Test Summary: in_progress)')" ] || fail "answered: $output"
-  rm "$DEVBIN_TEST_TMPDIR/runs"
+  no_runs
   run_on "$sha" main completed cancelled 105
   ask "$sha"
   [ "$output" = "$(printf 'failed\trun 105 (Test Summary: cancelled; failed jobs: Test on Ubuntu, Test Summary)')" ] || fail "answered: $output"
@@ -224,7 +144,7 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   assert_success
   [ "$output" = "$(printf 'green\trun 112')" ] || fail "answered: $output"
   # The control for the arm below that holds no view is made: here one is.
-  grep -q '^run view' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "the summary's job list was never asked for: $(calls)"
+  grep -q '^gh run view' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "the summary's job list was never asked for: $(calls)"
 }
 
 @test "with release.ci.summary, a finished run with no such job is failed, and a job list gh cannot give is unknown (WP03)" {
@@ -232,7 +152,8 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   run_on "$sha" main completed success 113 absent
   ask "$sha"
   [ "$output" = "$(printf 'failed\trun 113 (no Test Summary job; failed jobs: Test on Ubuntu)')" ] || fail "answered: $output"
-  GH_VIEW_FAIL="HTTP 404: Not Found" ask "$sha"
+  gh_fails "run view" "HTTP 404: Not Found"
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'unknown\tgh run view failed for %s: HTTP 404: Not Found' "${sha:0:12}")" ] || fail "answered: $output"
 }
@@ -249,7 +170,7 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   run_on "$sha" main completed success 114 completed skipped
   ask "$sha"
   [ "$output" = "$(printf 'failed\trun 114 (Test Summary: skipped; failed jobs: Test on Ubuntu)')" ] || fail "answered: $output"
-  rm "$DEVBIN_TEST_TMPDIR/runs"
+  no_runs
   run_on "$sha" main in_progress - 115 queued -
   ask "$sha"
   [ "$output" = "$(printf 'pending\trun 115 (Test Summary: queued)')" ] || fail "answered: $output"
@@ -261,29 +182,31 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   run_on "$sha" main completed success 117 completed failure
   ask "$sha"
   [ "$output" = "$(printf 'green\trun 117')" ] || fail "answered: $output"
-  rm "$DEVBIN_TEST_TMPDIR/runs"
+  no_runs
   run_on "$sha" main in_progress - 118
   ask "$sha"
   [ "$output" = "$(printf 'pending\trun 118 (in_progress)')" ] || fail "answered: $output"
-  ! grep -q '^run view' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "a green or pending run's jobs were asked for with no summary declared: $(calls)"
-  rm "$DEVBIN_TEST_TMPDIR/runs"
+  ! grep -q '^gh run view' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "a green or pending run's jobs were asked for with no summary declared: $(calls)"
+  no_runs
   # The summary in the runs is green and the run red: the run decides, and its
   # red job is named.
   run_on "$sha" main completed failure 116 completed success
   ask "$sha"
   assert_success
   [ "$output" = "$(printf 'failed\trun 116 (failure; failed jobs: Test on Ubuntu)')" ] || fail "answered: $output"
-  grep -qE '^run view( .*)? 116( |$)' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "the failed run's jobs were never asked for: $(calls)"
+  grep -qE '^gh run view( .*)? 116( |$)' "$DEVBIN_TEST_TMPDIR/gh.calls" || fail "the failed run's jobs were never asked for: $(calls)"
 }
 
 @test "a failed run whose jobs list none says no job ran, and one whose jobs gh cannot give stays failed, saying so (WP03, AC-3.1)" {
   use_config
   sha="$(git -C "$PROJ" rev-parse HEAD)"
   run_on "$sha" main completed failure 120
-  NO_JOBS=120 ask "$sha"
+  rm "$DEVBIN_TEST_TMPDIR/gh.jobs.120.json"
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'failed\trun 120 (failure; no job ran)')" ] || fail "answered: $output"
-  GH_VIEW_FAIL="HTTP 502: Bad Gateway" ask "$sha"
+  gh_fails "run view" "HTTP 502: Bad Gateway"
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'failed\trun 120 (failure; its jobs could not be read: HTTP 502: Bad Gateway)')" ] || fail "answered: $output"
 }
@@ -293,9 +216,11 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
   rm "$PROJ/.github/workflows/tests.yml"
   write_workflow ci.yml
   code="$(commit_path lib/y)"
+  # shellcheck disable=SC2030 # this test's run_on reads it in the same subshell
+  CI_WORKFLOW=ci.yml
   run_on "$code" main completed success 119
   sha="$(commit_path intent/whiteboard/node/board.json)"
-  WANT_WORKFLOW=ci.yml ask "$sha"
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'green\trun 119, on %s: the commits after it to %s change only intent/whiteboard/, intent/.canon/, which ci.yml ignores' "${code:0:12}" "${sha:0:12}")" ] ||
     fail "answered: $output -- calls: $(calls)"
@@ -382,7 +307,8 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
 @test "a gh that fails is unknown, carrying gh's words as the one run lister words a failed list, and with no gh at all it is unknown, saying so (WP03, 0312)" {
   local nogh
   sha="$(git -C "$PROJ" rev-parse HEAD)"
-  GH_FAIL="HTTP 401: Bad credentials" ask "$sha"
+  gh_fails "run list" "HTTP 401: Bad credentials"
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'unknown\tgh run list --workflow tests.yml --commit %s failed: HTTP 401: Bad credentials' "$sha")" ] || fail "answered: $output"
   nogh="$(path_without gh)" || fail "path_without could not hide gh, as its line above says"
@@ -440,9 +366,17 @@ calls() { cat "$DEVBIN_TEST_TMPDIR/gh.calls" 2>/dev/null || printf '(no call)'; 
 }
 
 @test "a list of runs as long as the limit gh was asked for is unknown, naming the count, since the worst could be one left out (WP03)" {
-  local n
+  local n lim
   sha="$(git -C "$PROJ" rev-parse HEAD)"
-  FULL_PAGE=1 ask "$sha"
+  # As many green runs as the core asks gh for, read off its own limit.
+  lim="$(sed -n 's/^RELEASE_RUNS_LIMIT=\([0-9][0-9]*\)$/\1/p' "$DEVBIN_LIB_DIR/release.steps")"
+  [ -n "$lim" ] || fail "lib/release.steps sets no RELEASE_RUNS_LIMIT"
+  # shellcheck disable=SC2031 # setup and the test set it in the test's own subshell
+  # shellcheck disable=SC2031 # setup or the test sets it in the test's own subshell
+  jq -n --arg sha "$sha" --argjson n "$lim" --arg wf "$CI_WORKFLOW" \
+    '[range($n) | {databaseId: (900001 + .), headSha: $sha, headBranch: "main", status: "completed", conclusion: "success", createdAt: "2026-01-01T00:00:00Z", workflow: $wf}]' \
+    >"$DEVBIN_TEST_TMPDIR/gh.runs.json"
+  ask "$sha"
   assert_success
   n="$(sed -n 's/.*--limit \([0-9][0-9]*\).*/\1/p' "$DEVBIN_TEST_TMPDIR/gh.calls")"
   [ -n "$n" ] || fail "gh was asked with no --limit: $(calls)"
@@ -857,17 +791,18 @@ fires_line() {
 @test "a failed run whose jobs ran and none failed says so, and with a summary declared each run's jobs are read once (WP03, AC-3.1)" {
   use_config
   sha="$(git -C "$PROJ" rev-parse HEAD)"
-  run_on "$sha" main completed failure 121 completed success
-  JOBS_GREEN=121 ask "$sha"
+  UBUNTU=success run_on "$sha" main completed failure 121 completed success
+  ask "$sha"
   assert_success
   [ "$output" = "$(printf 'failed\trun 121 (failure; no job failed)')" ] || fail "answered: $output"
   use_config 'summary: Test Summary'
-  rm "$DEVBIN_TEST_TMPDIR/runs" "$DEVBIN_TEST_TMPDIR/gh.calls"
+  no_runs
+  rm "$DEVBIN_TEST_TMPDIR/gh.calls"
   run_on "$sha" main completed failure 122 completed failure
   ask "$sha"
   [ "$output" = "$(printf 'failed\trun 122 (Test Summary: failure; failed jobs: Test on Ubuntu, Test Summary)')" ] || fail "answered: $output"
-  views="$(grep -c '^run view' "$DEVBIN_TEST_TMPDIR/gh.calls")" || views=0
-  runs="$(grep -c . "$DEVBIN_TEST_TMPDIR/runs")"
+  views="$(grep -c '^gh run view' "$DEVBIN_TEST_TMPDIR/gh.calls")" || views=0
+  runs="$(jq length "$DEVBIN_TEST_TMPDIR/gh.runs.json")"
   [ "$views" = "$runs" ] || fail "$views job lists were asked for $runs runs: $(calls)"
 }
 
@@ -958,7 +893,7 @@ ask_runs() {
   DEVBIN_RELEASE_PASSED_OVER=105 ask "$sha" candidate/v9.9.9
   assert_success
   [ "$output" = "$(printf 'pending\trun 106 (Test Summary: in_progress); passed over run 105 (cancelled), from before this push')" ] || fail "answered: $output"
-  rm "$DEVBIN_TEST_TMPDIR/runs"
+  no_runs
   run_on "$sha" candidate/v9.9.9 completed cancelled 105
   run_on "$sha" candidate/v9.9.9 completed success 106
   DEVBIN_RELEASE_PASSED_OVER=105 ask "$sha" candidate/v9.9.9
@@ -989,8 +924,10 @@ ask_runs() {
   run_on "$sha" candidate/v9.9.9 in_progress - 122
   ask_runs "$sha" candidate/v9.9.9
   assert_success
-  [ "$output" = "$(printf '121\n122')" ] || fail "listed: $output"
-  GH_FAIL="HTTP 502: bad gateway" ask_runs "$sha" candidate/v9.9.9
+  # In the order gh lists them, newest first.
+  [ "$output" = "$(printf '122\n121')" ] || fail "listed: $output"
+  gh_fails "run list" "HTTP 502: bad gateway"
+  ask_runs "$sha" candidate/v9.9.9
   assert_failure
   assert_output_contains "--runs: gh run list --workflow tests.yml --commit $sha failed: HTTP 502: bad gateway"
   ask_runs "$sha" ""

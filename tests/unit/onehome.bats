@@ -3,15 +3,21 @@
 # other file spells it. One arm a concern: it is red while a copy stands, and
 # green once the copy uses the home. The search roots are the ones the 0066
 # and 0079 arms read: lib/, bin/devbin and bin/.devbin/cmd. A comment line is
-# not code, so a comment may name the concern.
+# not code, so a comment may name the concern. An arm whose concern lives in
+# the tests names its own roots, eg tests/lib and tests/unit.
 
+# Each arm gives its ERE in single quotes, so that a $ in it is the ERE's.
+# shellcheck disable=SC2016
 load "../lib/test_helper"
 
 setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
-# outside_home <home> <ERE> -- each code line under the search roots that
-# matches <ERE> and is not in <home>, as path:line:text. <home> is a file, a
+# outside_home <home> <ERE> [<root>...] -- each code line under the roots that
+# matches <ERE> and is not in <home>, as path:line:text. A root is a path from
+# the tree's root; with none given they are lib, bin/devbin and bin/.devbin/cmd.
+# This file is never searched: each arm's ERE is written in it, and an ERE can
+# match its own text. <home> is a file, a
 # path from the tree's root, or one function in it, as <path>:<function>: the
 # lines from the function's `<function>() {` to its closing `}` at the start of
 # a line, or its one line. Status 2 when a root is missing or grep cannot read,
@@ -21,6 +27,7 @@ teardown() { devbin_teardown; }
 outside_home() {
   local home="$1" pat="$2" file fn="" span="" root out rc=0
   local -a roots=(lib bin/devbin bin/.devbin/cmd)
+  [ "$#" -le 2 ] || roots=("${@:3}")
   file="${home%%:*}"
   [ "$file" = "$home" ] || fn="${home#*:}"
   for root in "${roots[@]}"; do
@@ -39,6 +46,7 @@ outside_home() {
   printf '%s\n' "$out" | LC_ALL=C awk -v h="$file:" -v fn="$fn" -v span="$span" '
     BEGIN { lo = 1; hi = 0; if (span != "") { split(span, s, " "); lo = s[1] + 0; hi = s[2] + 0 } }
     NF == 0 { next }
+    index($0, "tests/unit/onehome.bats:") == 1 { next }
     { l = $0; sub(/^[^:]+:[0-9]+:/, "", l) }
     l ~ /^[[:space:]]*#/ { next }
     index($0, h) == 1 {
@@ -49,11 +57,12 @@ outside_home() {
     END { if (!home) exit 3 }'
 }
 
-# assert_one_home <home> <ERE> -- fail unless <ERE> matches a code line in
-# <home> and no code line outside it (outside_home), naming each line found.
+# assert_one_home <home> <ERE> [<root>...] -- fail unless <ERE> matches a code
+# line in <home> and no code line outside it under the roots (outside_home),
+# naming each line found.
 assert_one_home() {
   local out rc=0
-  out="$(outside_home "$1" "$2")" || rc=$?
+  out="$(outside_home "$@")" || rc=$?
   case "$rc" in
     0) [ -z "$out" ] || fail "spelled outside $1:
 $out" ;;
@@ -133,4 +142,9 @@ $hits"
 # bats test_tags=treescan
 @test "I6a89b39: a sequence's item is read by its index in cfg_items alone" {
   assert_one_home lib/config:cfg_items 'cfg_get "[^"]*\.[$][a-z_]*i"'
+}
+
+# bats test_tags=treescan
+@test "Icfbf1ab: the tests' one fake gh answers the release core's gh verbs, in release_fixtures alone" {
+  assert_one_home tests/lib/release_fixtures.bash '"(run (list|view)|release download)"( \||\))|= "(run (list|view)|release download)"' tests/lib tests/unit
 }

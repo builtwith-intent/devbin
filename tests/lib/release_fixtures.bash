@@ -114,9 +114,8 @@ write_tests_workflow() {
 }
 
 # git_project <proj> -- a committed repository with its own identity, a bare
-# remote holding main, and a `gh` stub in $DEVBIN_TEST_TMPDIR/stubs, which
-# release_in and macos_in put on PATH, recording every call outside the
-# project.
+# remote holding main, and the `gh` stub (gh_stub), which release_in and
+# macos_in put on PATH.
 #
 # THE IDENTITY IS IN THE PROJECT'S CONFIG, so every commit and tag made in it
 # reads the same on every host, the release commit the cut makes as much as the
@@ -124,18 +123,6 @@ write_tests_workflow() {
 # which a host without a domain refuses (issue 0300), and the harness's global
 # config stops that guess on every host (issue 0302), so a commit made with no
 # identity fails wherever it runs.
-#
-# AN OBJECT MADE BY A WORKFLOW (`object: ci`) is $DEVBIN_TEST_TMPDIR/gh.appear,
-# "<tag> <n>": the tag joins the list on the nth `release view` of it, so an
-# arm can make the object appear while a cut waits for it, or never.
-#
-# THE STUB ANSWERS `gh release view <tag>` FROM A LIST, because the release
-# object is one of the facts `release status` reads. A tag named in
-# $DEVBIN_TEST_TMPDIR/gh.releases has a release object; any other tag answers
-# the way gh does, `release not found` on stderr and exit 1. `release create
-# <tag>` adds <tag> to that list, as gh would make the object. Every call is
-# recorded; a create or edit whose write fails exits 1, as gh does when it has
-# not made the change, and every other call exits 0.
 #
 # EVERY STEP RETURNS ITS FAILURE (issue 0301), as test_helper.bash asks of a
 # fixture's steps: a builder runs as proj="$(builder)", where bash turns
@@ -157,6 +144,27 @@ git_project() {
   git -C "$proj" config url."$DEVBIN_TEST_TMPDIR/remote.git".insteadOf https://github.com/t/demo.git || return 1
   git -C "$proj" remote add origin https://github.com/t/demo.git || return 1
   git -C "$proj" push -q origin main || return 1
+  gh_stub
+}
+
+# gh_stub -- the one `gh` stub for the release core's readers and writers, at
+# $DEVBIN_TEST_TMPDIR/stubs/gh, beside gh_stub_more's half, recording every
+# call in $DEVBIN_TEST_TMPDIR/gh.calls as `gh <args>`. An arm puts that
+# directory first on PATH, and writes the state files below and gh_stub_more's
+# to say what gh holds.
+#
+# AN OBJECT MADE BY A WORKFLOW (`object: ci`) is $DEVBIN_TEST_TMPDIR/gh.appear,
+# "<tag> <n>": the tag joins the list on the nth `release view` of it, so an
+# arm can make the object appear while a cut waits for it, or never.
+#
+# THE STUB ANSWERS `gh release view <tag>` FROM A LIST, because the release
+# object is one of the facts `release status` reads. A tag named in
+# $DEVBIN_TEST_TMPDIR/gh.releases has a release object; any other tag answers
+# the way gh does, `release not found` on stderr and exit 1. `release create
+# <tag>` adds <tag> to that list, as gh would make the object. Every call is
+# recorded; a create or edit whose write fails exits 1, as gh does when it has
+# not made the change, and every other call exits 0.
+gh_stub() {
   mkdir -p "$DEVBIN_TEST_TMPDIR/stubs" || return 1
   cat >"$DEVBIN_TEST_TMPDIR/stubs/gh" <<SH || return 1
 #!/bin/sh
@@ -270,6 +278,9 @@ SH
 #   gh.fail.upload          every `release upload` fails, as a 502 does;
 #                           gh.fail.upload.<name> fails that name's alone
 #   gh.fail.assets          every `release view --json assets` fails so too
+#   gh.fail.run.list        `run list` fails, as gh does on a bad credential or a
+#                           502, with this file's words on stderr;
+#                           gh.fail.run.view fails `run view` so
 #
 # IT REFUSES WHAT gh REFUSES, so a call gh would refuse cannot pass here: an
 # unknown --json field; a flag the verb does not take, from each verb's own list
@@ -345,6 +356,10 @@ if [ "$cmd" = api ]; then
 else
   [ -n "$repo" ] || die "stub: gh $cmd without --repo would let gh choose the repository"
 fi
+# A run list or view that fails, after its flags are read, as gh reads them first.
+case "$cmd" in
+  "run list" | "run view") [ ! -e "$T/gh.fail.${cmd/ /.}" ] || die "$(cat "$T/gh.fail.${cmd/ /.}")" ;;
+esac
 # fields <allowed>... -- refuse a requested --json field gh does not have.
 fields() {
   local allowed=" $* " f
@@ -505,14 +520,33 @@ gh_calls() {
 }
 
 # gh_run <id> <sha> <branch> <status> <conclusion> <created> [workflow] -- a run
-# of <workflow> (default linux-release.yml) joins gh.runs.json.
+# of <workflow> (default linux-release.yml) joins gh.runs.json. A <branch> of
+# `null` is a head branch GitHub holds as null, and a <conclusion> of - is the
+# empty one gh gives a run still going.
 gh_run() {
   local runs="$DEVBIN_TEST_TMPDIR/gh.runs.json"
   [ -f "$runs" ] || printf '[]\n' >"$runs"
   jq --argjson id "$1" --arg sha "$2" --arg b "$3" --arg s "$4" --arg c "$5" --arg t "$6" --arg wf "${7:-linux-release.yml}" \
-    '. + [{databaseId: $id, headSha: $sha, headBranch: $b, status: $s, conclusion: $c, createdAt: $t, event: "push", attempt: 1, workflow: $wf}]' \
+    '. + [{databaseId: $id, headSha: $sha, headBranch: (if $b == "null" then null else $b end), status: $s, conclusion: (if $c == "-" then "" else $c end), createdAt: $t, event: "push", attempt: 1, workflow: $wf}]' \
     "$runs" >"$runs.new"
   mv "$runs.new" "$runs"
+}
+
+# gh_jobs <id> <name> <status> <conclusion> -- a job of run <id> joins
+# gh.jobs.<id>.json, which `run view <id> --json jobs` answers; a <conclusion> of
+# - is the empty one gh gives a job still going.
+gh_jobs() {
+  local jobs="$DEVBIN_TEST_TMPDIR/gh.jobs.$1.json"
+  [ -f "$jobs" ] || printf '{"jobs": []}\n' >"$jobs"
+  jq --arg n "$2" --arg s "$3" --arg c "$4" \
+    '.jobs += [{name: $n, status: $s, conclusion: (if $c == "-" then "" else $c end)}]' "$jobs" >"$jobs.new"
+  mv "$jobs.new" "$jobs"
+}
+
+# gh_fails <verb> <words> -- every `gh <verb>` from now on fails, <words> on stderr,
+# where <verb> is `run list` or `run view` (gh.fail.run.list, gh.fail.run.view).
+gh_fails() {
+  printf '%s\n' "$2" >"$DEVBIN_TEST_TMPDIR/gh.fail.${1/ /.}"
 }
 
 # gh_artifact <id> <artifact> <file> <bytes> -- <file>, holding <bytes>, inside

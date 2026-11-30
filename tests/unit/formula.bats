@@ -64,7 +64,7 @@ formula_env() {
     GIT_AUTHOR_NAME=t GIT_AUTHOR_EMAIL=t@t GIT_COMMITTER_NAME=t GIT_COMMITTER_EMAIL=t@t \
     "DEVBIN_LIB=$DEVBIN_LIB_DIR" "PROJECT_ROOT=$FX" "DEVBIN_DIR=$FX/bin/.devbin" \
     "DEVBIN_NAME=$(awk '/^  name: / { sub(/^  name: /, ""); print; exit }' "$FX/bin/.devbin/config.yaml")" DEVBIN_INVOKE=bin/devbin \
-    "PATH=$DEVBIN_TEST_TMPDIR/ghstub:$PATH"
+    "PATH=$DEVBIN_TEST_TMPDIR/stubs:$PATH"
 }
 
 # formula <arg>... -- the built-in, run in $FX as the dispatcher runs it, with
@@ -119,8 +119,8 @@ SHA_DECOY=4444444444444444444444444444444444444444444444444444444444444444
 # cask template, three assets (two named with {version}), the tool's one link,
 # tool, its install.links left out, an install that is @@INSTALL@@ alone, and
 # tags v1.2.3 then v1.2.4; and the release's SHA256SUMS for v1.2.4 at $SUMS,
-# holding each asset and two decoys whose names are near theirs. The gh stub
-# serves $SUMS for `release download` and records every call in gh.calls. Both
+# holding each asset and two decoys whose names are near theirs, which the gh
+# stub serves (serve_sums) and records every call in gh.calls. Both
 # templates' own lines are within brew style, so an arm running brew style over
 # a render reads only what the render adds (issue 0322).
 assets_checkout() {
@@ -187,26 +187,16 @@ RUBY
   printf '%s  %s\n' "$SHA_DECOY" Tool-1.2.4.pkg.zip "$SHA_MAC" tool-aarch64-apple-darwin \
     "$SHA_DECOY" tool-aarch64-apple-darwin.tar.gz "$SHA_LIN" tool-1.2.4-aarch64-linux.tar.gz \
     "$SHA_PKG" Tool-1.2.4.pkg >"$SUMS"
-  gh_sums_stub
+  serve_sums v1.2.4
 }
 
-# gh_sums_stub -- the gh stub, first on PATH under formula_env: it serves $SUMS
-# for `release download` as SHA256SUMS, records every call in gh.calls, and
-# fails any other call.
-gh_sums_stub() {
-  mkdir -p "$DEVBIN_TEST_TMPDIR/ghstub"
-  cat >"$DEVBIN_TEST_TMPDIR/ghstub/gh" <<SH
-#!/bin/sh
-echo "gh \$*" >>"$DEVBIN_TEST_TMPDIR/gh.calls"
-[ "\$1 \$2" = "release download" ] || exit 1
-dir=""
-while [ \$# -gt 0 ]; do
-  [ "\$1" = --dir ] && dir="\$2"
-  shift
-done
-cp "$SUMS" "\$dir/SHA256SUMS"
-SH
-  chmod +x "$DEVBIN_TEST_TMPDIR/ghstub/gh"
+# serve_sums <tag> -- the release core's gh stub (gh_stub), first on PATH under
+# formula_env, holding a release object for <tag> whose one asset is $SUMS, as
+# SHA256SUMS; it records every call in gh.calls.
+serve_sums() {
+  gh_stub
+  gh_object "$1" "$1" ""
+  gh_asset "$1" SHA256SUMS "$(cat "$SUMS")"$'\n'
 }
 
 # source_cask_checkout -- $FX as formula_checkout makes it, still in source
@@ -236,7 +226,7 @@ RUBY
   git -C "$FX" -c user.name=t -c user.email=t@t commit -q -m cask
   SUMS="$DEVBIN_TEST_TMPDIR/SHA256SUMS"
   printf '%s  %s\n' "$SHA_DECOY" Devbin-0.0.10.zip.sig "$SHA_PKG" Devbin-0.0.10.zip >"$SUMS"
-  gh_sums_stub
+  serve_sums v0.0.10
 }
 
 # ruby_keg <formula> [<layout> [<keg>]] -- run <formula>'s install under plain
