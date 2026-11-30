@@ -1,9 +1,10 @@
 ---
 issue: Icd8ca2e
 title: release's binaries archive and its app zip each go through a copy of one asset flow, and the copies already differ
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -20,6 +21,8 @@ One function per step that takes the asset, the macos verb and the words. Both a
 ## Size
 
 M. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Icd8ca2e, landed on main as bbe7674e by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green.
 
 ---
 

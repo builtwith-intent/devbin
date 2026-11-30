@@ -1,9 +1,10 @@
 ---
 issue: Ida1ed53
 title: The repository brew fetches from is typed into devbin's formula template, apart from the config that says where render reads the tag
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ The config. render fills the url from `release.publish.url`, else from the relea
 ## Size
 
 S. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Ida1ed53, landed on main as ff90547b by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green.
 
 ---
 

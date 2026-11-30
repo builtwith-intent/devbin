@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ie35e206110cba8d6",
   "origin": "01M8MD4VT36RA9CJCSF8E99E6B",
-  "realised": true,
   "slug": "the-match-for-a-formula-template-s-def-install-l",
   "title": "The match for a formula template's def install line is written three times, and one copy lacks the CR that the others allow",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/formula:471 (`bash_build_fill`) and 786 (`post_install_fill`) match `def install` with a pattern that ends in `(#.*)?$'\\r'?$`. The awk at 811 (`install_before`) ends in `(#.*)?$`, with no `\\r`. `fill_block` supports CRLF templates (issue 0257). On such a template `install_before` finds no install, so `install_refusal` does not check the lines before `@@INSTALL@@`.\n\n## One home\n\nOne predicate in lib/cmd/formula that all three call.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/formula:471 (`bash_build_fill`) and 786 (`post_install_fill`) match `def install` with a pattern that ends in `(#.*)?$'\\r'?$`. The awk at 811 (`install_before`) ends in `(#.*)?$`, with no `\\r`. `fill_block` supports CRLF templates (issue 0257). On such a template `install_before` finds no install, so `install_refusal` does not check the lines before `@@INSTALL@@`.\n\n## One home\n\nOne predicate in lib/cmd/formula that all three call.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Ie35e206, landed on main as 0c95680a by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

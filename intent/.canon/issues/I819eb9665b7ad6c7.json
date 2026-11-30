@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I819eb9665b7ad6c7",
   "origin": "01M8MD4SXMNSM5S1P2YYKAMBC8",
-  "realised": true,
   "slug": "the-release-s-sha256sums-lines-are-parsed-and-ch",
   "title": "The release's SHA256SUMS lines are parsed and checked twice, in formula and in release_sums_agree",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/formula:533-560 (`sums_problem`, `sums_of`) and lib/release.steps:2102-2117 (`release_sums_agree`) each match a line with `^[0-9a-f]{64}\\ \\ (.+)$` and refuse with \"a line of it is not '<sha256>  <name>'\" (formula:538, release.steps:2108). It is one file: `formula.sums` defaults to SHA256SUMS (lib/config:1176), the name the attach writes, and each path downloads it (formula:964, release.steps:2181).\n\n## One home\n\nOne line parser in lib/release.steps beside `release_sums_text`, the writer. formula and `release_sums_agree` call it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/formula:533-560 (`sums_problem`, `sums_of`) and lib/release.steps:2102-2117 (`release_sums_agree`) each match a line with `^[0-9a-f]{64}\\ \\ (.+)$` and refuse with \"a line of it is not '<sha256>  <name>'\" (formula:538, release.steps:2108). It is one file: `formula.sums` defaults to SHA256SUMS (lib/config:1176), the name the attach writes, and each path downloads it (formula:964, release.steps:2181).\n\n## One home\n\nOne line parser in lib/release.steps beside `release_sums_text`, the writer. formula and `release_sums_agree` call it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I819eb96, landed on main as 1fa894a1 by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

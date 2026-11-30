@@ -1,9 +1,10 @@
 ---
 issue: I8a36ebc
 title: A cut's background leg (start, run, reap, wait, read, stop) is written twice, for the local gates and for the macOS stage
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One leg tracker in lib/release.steps beside `release_group_start`, keyed by the 
 ## Size
 
 M. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit I8a36ebc, landed on main as 8753a75a by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green.
 
 ---
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I0a71175f7878def5",
   "origin": "01M8MD4TRP70ZFG29M389QXNFH",
-  "realised": true,
   "slug": "formula-reads-the-commit-a-release-tag-names-and",
   "title": "formula reads the commit a release tag names, and whether the tag is annotated, with its own git calls",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/formula:275-290 (`tag_commit`) and lib/release.steps:290-314 (`release_commit`) each read the commit a tag names. `release_commit`'s comment (270-274) says it reads in the order that formula's `tag_commit` asks. Both test `cat-file -t refs/tags/<tag>` for an annotated tag (formula:284, release.steps:1085). They use different git wrappers, `git_readonly` and plain `git`, so an inherited GIT_DIR is read differently.\n\n## One home\n\nlib/release.steps. `tag_commit` calls `release_commit` and refuses `HEAD`. One annotated-tag test serves both.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/formula:275-290 (`tag_commit`) and lib/release.steps:290-314 (`release_commit`) each read the commit a tag names. `release_commit`'s comment (270-274) says it reads in the order that formula's `tag_commit` asks. Both test `cat-file -t refs/tags/<tag>` for an annotated tag (formula:284, release.steps:1085). They use different git wrappers, `git_readonly` and plain `git`, so an inherited GIT_DIR is read differently.\n\n## One home\n\nlib/release.steps. `tag_commit` calls `release_commit` and refuses `HEAD`. One annotated-tag test serves both.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit I0a71175, landed on main as bb892d04 by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

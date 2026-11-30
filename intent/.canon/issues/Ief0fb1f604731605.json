@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ief0fb1f604731605",
   "origin": "01M8MD1WDV102GSJNHNH7N3HKW",
-  "realised": true,
   "slug": "the-releases-layout-s-paths-are-literals-in-the",
   "title": "The releases layout's paths are literals in the renderers and in release.yml, beside their constants",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/release.notes:60-62 name the layout once: `_NOTES_RELEASES_DIR`, `_NOTES_CHANGELOG` and `_NOTES_INDEX`. The renderers write the paths as literals (605, 630, 641-642, 660), eg `[RELEASES/%s.md](RELEASES/%s.md)`. .github/workflows/release.yml:44 writes `RELEASES/${version}.md` too, and line 49 copies `_notes_releases_body`'s awk program. tests/unit/release.bats (AT-2.1) holds that program equal to the code's, but not the workflow's empty-body check, which is looser than lib/release.notes:796.\n\n## One home\n\nThe constants, in the renderers. The workflow asks bin/devbin, which it already runs, for the note's path and its body.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/release.notes:60-62 name the layout once: `_NOTES_RELEASES_DIR`, `_NOTES_CHANGELOG` and `_NOTES_INDEX`. The renderers write the paths as literals (605, 630, 641-642, 660), eg `[RELEASES/%s.md](RELEASES/%s.md)`. .github/workflows/release.yml:44 writes `RELEASES/${version}.md` too, and line 49 copies `_notes_releases_body`'s awk program. tests/unit/release.bats (AT-2.1) holds that program equal to the code's, but not the workflow's empty-body check, which is looser than lib/release.notes:796.\n\n## One home\n\nThe constants, in the renderers. The workflow asks bin/devbin, which it already runs, for the note's path and its body.\n\n## Size\n\nXS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Ief0fb1f, landed on main as 0297d611 by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

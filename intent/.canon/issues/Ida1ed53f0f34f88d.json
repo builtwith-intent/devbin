@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ida1ed53f0f34f88d",
   "origin": "01M8MD4VKHJ3FKTWABR71BVBY8",
-  "realised": true,
   "slug": "the-repository-brew-fetches-from-is-typed-into-d",
   "title": "The repository brew fetches from is typed into devbin's formula template, apart from the config that says where render reads the tag",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\npackaging/homebrew/devbin.rb:15 and 20 (`homepage`, `url`) name the repository as literals. bin/.devbin/config.yaml:101 names it as `release.repo`, and lib/cmd/formula:256-271 (`formula_revision`) reads the tag's commit from `release.publish.url`, else from this checkout. formula:57-60 assumes that brew fetches the public repository under `release.publish.url`, and nothing compares that with the template's url. A project that adds `publish.url`, or moves its repository, and does not edit the template, gets a revision brew cannot match.\n\n## One home\n\nThe config. render fills the url from `release.publish.url`, else from the release repository, as it fills `@@TAG@@`. Or `formula check` refuses a url that names another repository.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\npackaging/homebrew/devbin.rb:15 and 20 (`homepage`, `url`) name the repository as literals. bin/.devbin/config.yaml:101 names it as `release.repo`, and lib/cmd/formula:256-271 (`formula_revision`) reads the tag's commit from `release.publish.url`, else from this checkout. formula:57-60 assumes that brew fetches the public repository under `release.publish.url`, and nothing compares that with the template's url. A project that adds `publish.url`, or moves its repository, and does not edit the template, gets a revision brew cannot match.\n\n## One home\n\nThe config. render fills the url from `release.publish.url`, else from the release repository, as it fills `@@TAG@@`. Or `formula check` refuses a url that names another repository.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Ida1ed53, landed on main as ff90547b by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ibda348f2b3690bc4",
   "origin": "01M8MD1VSJ1QJYVHK1P6WMKREY",
-  "realised": true,
   "slug": "two-functions-in-release-read-release-snapshot-l",
   "title": "Two functions in release read release.snapshot.list at a commit, with the same two refusals",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/release:5256-5264 (`snapshot_selects`) and 5474-5482 (`snapshot_build`) each run `cat-file blob \"$commit:$list\"` and `pathlist_specs`, and each refuses with \"holds no such file to read\" and \"names no path\". They differ only in the return code and a \"nothing written\" suffix. `_snapshot_history` (5336-5343) has a third variant.\n\n## One home\n\nOne reader that sets the specs, or `SNAPSHOT_WHY` and a status. The three call it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/release:5256-5264 (`snapshot_selects`) and 5474-5482 (`snapshot_build`) each run `cat-file blob \"$commit:$list\"` and `pathlist_specs`, and each refuses with \"holds no such file to read\" and \"names no path\". They differ only in the return code and a \"nothing written\" suffix. `_snapshot_history` (5336-5343) has a third variant.\n\n## One home\n\nOne reader that sets the specs, or `SNAPSHOT_WHY` and a status. The three call it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Ibda348f, landed on main as 3b432f77 by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Icd8ca2e4dc2a7380",
   "origin": "01M8MD1TGDDBEMWH1VBS15WR8M",
-  "realised": true,
   "slug": "release-s-binaries-archive-and-its-app-zip-each",
   "title": "release's binaries archive and its app zip each go through a copy of one asset flow, and the copies already differ",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nEach step that handles release assets has one block for the binaries' archive and a second, parallel block for the app's zip: lib/cmd/release:4034-4051 and 4057-4074 (cut_object_left), 4318-4345 and 4351-4374 (cut_tail), and 3372-3392 and 3400-3409 (cut_run's pre-flight). Each pair has the same `release_bins_read` cases, `gate_exec \"$launcher\" macos <verb>`, the same read-back and the same refusals.\n\nThe copies differ: in cut_tail the archive's row reads `published:` from the verb's output before it says done (4340), and the app's row says done without that read (4373).\n\n## One home\n\nOne function per step that takes the asset, the macos verb and the words. Both assets call it.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nEach step that handles release assets has one block for the binaries' archive and a second, parallel block for the app's zip: lib/cmd/release:4034-4051 and 4057-4074 (cut_object_left), 4318-4345 and 4351-4374 (cut_tail), and 3372-3392 and 3400-3409 (cut_run's pre-flight). Each pair has the same `release_bins_read` cases, `gate_exec \"$launcher\" macos <verb>`, the same read-back and the same refusals.\n\nThe copies differ: in cut_tail the archive's row reads `published:` from the verb's output before it says done (4340), and the app's row says done without that read (4373).\n\n## One home\n\nOne function per step that takes the asset, the macos verb and the words. Both assets call it.\n\n## Size\n\nM. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit Icd8ca2e, landed on main as bbe7674e by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }

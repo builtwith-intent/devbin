@@ -1,9 +1,10 @@
 ---
 issue: Ibdea0b1
 title: The "published: " line that tells a cut an attach happened is printed by macos and matched by release, as two literals
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-11-30
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ One word in lib/release.macos, which both handlers load. macos prints it, releas
 ## Size
 
 S. See also Icd8ca2e, the asset flow's two copies. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).
+
+Resolution: Fixed by unit Ibdea0b1, landed on main as 147dbf9f by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green.
 
 ---
 

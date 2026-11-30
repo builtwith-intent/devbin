@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "If9b70cd0e0e790b1",
   "origin": "01M8MD1VBGRZG60HCBV3HQJY3C",
-  "realised": true,
   "slug": "legs-rehearsal-problem-reads-a-run-record-s-comm",
   "title": "legs_rehearsal_problem reads a run record's commit line with its own pattern, beside lib/runlog's reader",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-11-30",
   "reporter": "Matthew Sinclair",
-  "body": "## What is in two places\n\nlib/cmd/release:1217 (`legs_rehearsal_problem`) reads the commit from a rehearsal's `.out` with `awk '/^devbin\\|   commit: [0-9a-f]+$/ ...'`. That writes lib/runlog's record tag (`_DEVBIN_INVOKE_TAG`, lib/runlog:71) as a literal, and takes the first match anywhere in the log. lib/runlog:624 (`seal_verdict`) reads the record, and only inside its invocation block.\n\n## One home\n\nA reader in lib/runlog, built on `seal_verdict`'s program, that prints a seal's commit. legs_rehearsal_problem calls it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n"
+  "body": "## What is in two places\n\nlib/cmd/release:1217 (`legs_rehearsal_problem`) reads the commit from a rehearsal's `.out` with `awk '/^devbin\\|   commit: [0-9a-f]+$/ ...'`. That writes lib/runlog's record tag (`_DEVBIN_INVOKE_TAG`, lib/runlog:71) as a literal, and takes the first match anywhere in the log. lib/runlog:624 (`seal_verdict`) reads the record, and only inside its invocation block.\n\n## One home\n\nA reader in lib/runlog, built on `seal_verdict`'s program, that prints a seal's commit. legs_rehearsal_problem calls it.\n\n## Size\n\nS. Found by hv's Highlander review of 2026-11-29 (devbin-dc's part).\n\nResolution: Fixed by unit If9b70cd, landed on main as ff80fa60 by fast-forward from its bank, with part 1 of dc's Highlander stack (5a3aa3a7..b2e99ccc), after its Desk run, 01M8PXWV6ETRJQTVFYNFTAF68A, was green."
 }
