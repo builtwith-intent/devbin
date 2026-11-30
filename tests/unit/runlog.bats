@@ -3061,7 +3061,7 @@ probe_started() {
 GROUP_TERM_PROBE='printf "started\n"; sleep 10'
 
 group_term_run() {
-  local d="$1" how="$2"
+  local d="$1" how="$2" runner="${3:-run_gate}"
   mkdir -p "$d"
   mkfifo "$d/fifo"
   # shellcheck disable=SC2016 # the run's own expansions, made when it runs
@@ -3071,8 +3071,9 @@ group_term_run() {
     'rec="$1/rec"' \
     'export DEVBIN_LIB="$2" PROJECT_ROOT="$1" DEVBIN_SEAL_LEDGER="$1/ledger"' \
     '. "$2/helpers"; . "$2/runlog"' \
+    "$([ "$runner" = run_gate ] || declare -f "$runner")" \
     'trap '"'"'echo "the caller'"'"'"'"'"'"'"'"'s TERM handler ran" >>"$rec"'"'"' TERM' \
-    "run_gate --label probe --suffix PROBE --out-dir logs -- bash -c $(printf '%q' "$GROUP_TERM_PROBE")" \
+    "$runner --label probe --suffix PROBE --out-dir logs -- bash -c $(printf '%q' "$GROUP_TERM_PROBE")" \
     'echo "the caller went on" >>"$rec"' >"$d/run.sh"
   # shellcheck disable=SC2016 # the driver's own expansions, made when it runs
   bash -c '
@@ -3150,6 +3151,51 @@ group_term_run() {
 }
 
 # ============================================================================
+# A RUNNER THAT DECLINES run_gate (issue Id403b7e)
+# ============================================================================
+# declined_gate [<option>...] -- <command>... -- a project's runner that
+# declines run_gate, in the shape lib/runlog's comment on the gated run's
+# three steps gives: a pipeline of its own, here one that hands the command
+# no input itself rather than through gate_exec, between run_gate_open and
+# run_gate_seal, and no copy of either.
+declined_gate() {
+  local -A gate=()
+  local -a rcs=()
+  local s=0
+  run_gate_open gate "$@"
+  [ "${gate[done]:-}" != 1 ] || return 0
+  shift "${gate[shift]}"
+  { trap - PIPE; "$@" </dev/null; } 2>&1 | { trap - PIPE; tee -a "${gate[run_log]}"; }
+  rcs=("${PIPESTATUS[@]}")
+  run_gate_seal gate "${rcs[0]}" "${rcs[1]:-0}" || s=$?
+  return "$s"
+}
+
+@test "Id403b7e: a runner that declines run_gate seals a green run empty and a red one with the command's exit, as run_gate does, and --purge-only runs nothing" {
+  declare -F run_gate_open run_gate_seal >/dev/null || fail "lib/runlog has no run_gate_open and run_gate_seal for a runner to call"
+  declined_gate --suffix own --out-dir logs -- true
+  assert_file_empty "$(seal_of logs own)"
+  run declined_gate --suffix own --out-dir logs -- bash -c 'printf "from the command\n"; exit 3'
+  [ "$status" = 3 ] || fail "the run ended $status, not the command's 3"
+  assert_file_contains "$(seal_of logs own)" "run FAILED (exit 3)"
+  assert_file_contains "$(seal_of logs own out)" "from the command"
+  run declined_gate --suffix own --out-dir logs --purge-only
+  assert_success
+  # It purges, and says which logs it keeps, and runs no command to seal.
+  refute_output_contains "$(seal_prefix)"
+}
+
+@test "Id403b7e: a TERM to the whole group of a declined runner's run still seals it red at 143, writes its ledger row, puts back the caller's handler and sends the signal on" {
+  declare -F run_gate_open run_gate_seal >/dev/null || fail "lib/runlog has no run_gate_open and run_gate_seal for a runner to call"
+  local d="$DEVBIN_TEST_TMPDIR/declined" st
+  st="$(group_term_run "$d" out declined_gate)" || fail "$st"
+  [ "$st" = 143 ] || fail "the run ended $st, not 143: $(cat "$d/rec" 2>&1) / $(cat "$d/stderr" 2>&1)"
+  grep -q $'^143\tprobe\t' "$d/ledger" || fail "no ledger row for the run: [$(cat "$d/ledger" 2>&1)]"
+  grep -qs 'ENDED BY SIGTERM' "$d"/logs/*.PROBE.errors || fail "the seal does not name the signal: $(cat "$d"/logs/*.PROBE.errors 2>&1)"
+  grep -qx "the caller's TERM handler ran" "$d/rec" || fail "the caller's handler was not put back and sent the signal: $(cat "$d/rec" 2>&1)"
+}
+
+# ============================================================================
 # THE SIGNAL HANDLING AS FUNCTIONS (issue 0359)
 # ============================================================================
 # The arm, the progress file's name and the close are functions run_gate
@@ -3198,8 +3244,13 @@ group_term_run() {
 
 @test "0359: run_gate calls the arm, the progress file's name and the close, and holds no copy of them inline" {
   local body f
-  body="$(awk '/^run_gate\(\) \{$/,/^}$/' "$DEVBIN_LIB_DIR/runlog")"
-  [ -n "$body" ] || fail "run_gate's body was not found in lib/runlog"
+  # Its three steps, run_gate_open, run_gate and run_gate_seal, read as one
+  # (issue Id403b7e): the arm is the open's, and the close is the seal's.
+  body="$(awk '/^run_gate(_open|_seal)?\(\) \{$/,/^}$/' "$DEVBIN_LIB_DIR/runlog")"
+  [ -n "$body" ] || fail "run_gate's steps were not found in lib/runlog"
+  for f in run_gate_open run_gate run_gate_seal; do
+    grep -qE "^$f\(\) \{$" <<<"$body" || fail "$f was not read with run_gate's steps"
+  done
   for f in gate_signals_arm gate_progress_file gate_signal_close; do
     grep -q -- "$f" <<<"$body" || fail "run_gate does not call $f"
   done
