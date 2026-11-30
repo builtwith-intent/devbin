@@ -64,7 +64,7 @@ rustproj_crate() {
   # reads it on the way. One reached only through a link -- which the count
   # follows (-H) and the walk never does -- is the count's own to refuse, and
   # before 0139 v2 it counted 0 at status 0.
-  local proj readable=0 elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj_crate)"
+  local proj elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj_crate)"
   rmdir "$proj/crate/tests"
   mkdir -p "$elsewhere"
   : >"$elsewhere/alpha.rs"
@@ -74,11 +74,9 @@ rustproj_crate() {
   run devbin_run "$proj" check autotests
   assert_failure
   assert_output_contains "2 auto-discovered test targets"
-  chmod 000 "$elsewhere"
-  [ ! -r "$elsewhere" ] || readable=1
+  make_unreadable "$elsewhere"
   run devbin_run "$proj" check autotests
   chmod 755 "$elsewhere"
-  [ "$readable" = 0 ] || skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
   assert_failure
   assert_output_contains "could not read $proj/crate/tests"
   assert_find_denied "crate/tests"

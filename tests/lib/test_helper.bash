@@ -515,8 +515,11 @@ devbin_teardown() {
   esac
 }
 
-# make_unreadable <file>... -- each file to mode 000, restored by devbin_teardown
-# whatever the test's outcome (issue 0144).
+# make_unreadable <path>... -- each file or directory to mode 000, restored by
+# devbin_teardown whatever the test's outcome (issue 0144). THE ONE WAY A TEST
+# MAKES A PATH UNREADABLE (issue Ic8fe2c2): lock calls it, and each arm that set
+# mode 000 by hand, and skipped where it stayed readable with no CI rule, calls
+# it in place of its copy.
 #
 # RESTORED IN TEARDOWN, NOT IN THE TEST BODY, because a body stops at its first
 # failed assertion and a restore written after it never runs. A mode-000 file
@@ -565,11 +568,19 @@ _restore_immutable() {
 }
 
 # _restore_unreadable -- give back the owner's read and write on every file
-# make_unreadable took them from in this test.
+# make_unreadable took them from in this test, and read, write and search on
+# every directory. Last made first, so a path inside a directory made
+# unreadable after it is reached once that directory is given back.
 _restore_unreadable() {
-  local f
-  for f in "${_DEVBIN_UNREADABLE[@]+"${_DEVBIN_UNREADABLE[@]}"}"; do
-    if [ -e "$f" ]; then chmod u+rw "$f"; fi
+  local i f
+  [ -n "${_DEVBIN_UNREADABLE+x}" ] || return 0
+  for ((i = ${#_DEVBIN_UNREADABLE[@]} - 1; i >= 0; i--)); do
+    f="${_DEVBIN_UNREADABLE[i]}"
+    if [ -d "$f" ]; then
+      chmod u+rwx "$f"
+    elif [ -e "$f" ]; then
+      chmod u+rw "$f"
+    fi
   done
   _DEVBIN_UNREADABLE=()
 }
@@ -916,17 +927,13 @@ refute_output_matches() {
   fi
 }
 
-# lock <path> -- mode 000, or skip on a runner that reads it anyway, as root.
+# lock <path> -- mode 000, as make_unreadable makes it, with its CI rule.
 #
 # Here, not in one suite: clean.bats and fullcycle.bats both lock a path, and
 # fullcycle.bats had grown two inline copies of this beside clean.bats's own
 # (issue 0131), each with its own skip message.
 lock() {
-  chmod 000 "$1"
-  if [ -r "$1" ]; then
-    chmod 755 "$1"
-    skip "running with permissions that read a mode-000 path"
-  fi
+  make_unreadable "$1"
 }
 
 # require_git_refusal <dir> -- skip unless git refuses the repository at <dir>

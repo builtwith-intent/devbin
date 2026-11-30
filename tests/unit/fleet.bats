@@ -1402,11 +1402,7 @@ UNREADABLE" ] || fail "a removed root and a locked one read: $output"
 @test "an unreadable manifest reads UNREADABLE and fails the scan, never UNRECORDED" {
   mkinstall locked
   local m="$ROOTS/locked/bin/.devbin/manifest.sha256"
-  chmod 000 "$m"
-  if [ -r "$m" ]; then
-    chmod 644 "$m"
-    skip "running with permissions that read a mode-000 file"
-  fi
+  make_unreadable "$m"
   run_fleet audit
   chmod 644 "$m"
   [ "$status" -ne 0 ] || fail "a scan over an unreadable manifest exited 0: $output"
@@ -1447,11 +1443,7 @@ UNREADABLE" ] || fail "a removed root and a locked one read: $output"
   # vanishing directory inside it failed a scan that had nothing to find there.
   mkinstall_committed building
   mkdir -p "$ROOTS/building/_build/locked"
-  chmod 000 "$ROOTS/building/_build/locked"
-  if [ -r "$ROOTS/building/_build/locked" ]; then
-    chmod 755 "$ROOTS/building/_build/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$ROOTS/building/_build/locked"
   run_fleet audit
   chmod 755 "$ROOTS/building/_build/locked"
   [ "$status" -eq 0 ] || fail "an unreadable directory under a pruned name failed the scan: $output"
@@ -1483,11 +1475,7 @@ UNREADABLE" ] || fail "a removed root and a locked one read: $output"
   mkdir -p "$r1/locked/inner" "$r2"
   ROOTS="$r1" mkinstall first
   ROOTS="$r2" mkinstall second
-  chmod 000 "$r1/locked"
-  if [ -r "$r1/locked" ]; then
-    chmod 755 "$r1/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$r1/locked"
   run env DEVBIN_FLEET_ROOTS="$r1 $r2" PROJECT_ROOT="$PROJ" DEVBIN_LIB="$DEVBIN_LIB_DIR" bash "$FLEET" audit
   chmod 755 "$r1/locked"
   [ "$status" -ne 0 ] || fail "an incomplete scan exited 0: $output"
@@ -1507,11 +1495,7 @@ UNREADABLE" ] || fail "a removed root and a locked one read: $output"
   local r1="$DEVBIN_TEST_TMPDIR/rootone"
   mkdir -p "$r1/locked"
   ROOTS="$r1" mkinstall first
-  chmod 000 "$r1/locked"
-  if [ -r "$r1/locked" ]; then
-    chmod 755 "$r1/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$r1/locked"
   printf 'previous document\n' > "$PROJ/intent/docs/devbin-users.md"
   run env DEVBIN_FLEET_ROOTS="$r1" PROJECT_ROOT="$PROJ" DEVBIN_LIB="$DEVBIN_LIB_DIR" bash "$FLEET" doc
   chmod 755 "$r1/locked"
@@ -1634,11 +1618,7 @@ run_sweep() {
   mkproj_cfg "$prefix"
   mkestate alpha
   mkdir -p "$ROOTS/locked"
-  chmod 000 "$ROOTS/locked"
-  if [ -r "$ROOTS/locked" ]; then
-    chmod 755 "$ROOTS/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$ROOTS/locked"
   run_sweep
   chmod 755 "$ROOTS/locked"
   assert_failure
@@ -2887,11 +2867,7 @@ $plan"
   mkestate beta
   printf '#!/usr/bin/env bash\ntouch "$0.ran"\n' >"$ROOTS/beta/bin/devbin"
   local m="$ROOTS/beta/bin/.devbin/manifest.sha256"
-  chmod 000 "$m"
-  if [ -r "$m" ]; then
-    chmod 644 "$m"
-    skip "running with permissions that read a mode-000 file"
-  fi
+  make_unreadable "$m"
   run_sweep
   local dry_status="$status" dry_output="$output"
   run_sweep --apply
@@ -2948,11 +2924,7 @@ $plan"
   # A list with a hole in it is not "none outside".
   mkinstall alpha
   mkdir -p "$DEVBIN_FLEET_HOME/locked"
-  chmod 000 "$DEVBIN_FLEET_HOME/locked"
-  if [ -r "$DEVBIN_FLEET_HOME/locked" ]; then
-    chmod 755 "$DEVBIN_FLEET_HOME/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$DEVBIN_FLEET_HOME/locked"
   run_fleet audit
   local audit_status="$status" audit_output="$output"
   run_fleet doc
@@ -3029,11 +3001,7 @@ $plan"
   assert_success
   refute_output_contains "NOT KNOWN"
   mkdir -p "$DEVBIN_FLEET_HOME/locked"
-  chmod 000 "$DEVBIN_FLEET_HOME/locked"
-  if [ -r "$DEVBIN_FLEET_HOME/locked" ]; then
-    chmod 755 "$DEVBIN_FLEET_HOME/locked"
-    skip "running with permissions that read a mode-000 directory"
-  fi
+  make_unreadable "$DEVBIN_FLEET_HOME/locked"
   run_sweep
   chmod 755 "$DEVBIN_FLEET_HOME/locked"
   assert_success

@@ -682,11 +682,7 @@ YAML
   PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
   assert_success
   refute_output_contains "COARSE"
-  chmod 000 "$proj/fakeroot/releases"
-  if [ -r "$proj/fakeroot/releases" ]; then
-    chmod 755 "$proj/fakeroot/releases"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$proj/fakeroot/releases"
   PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
   chmod 755 "$proj/fakeroot/releases"
   assert_output_contains "COARSE"
@@ -877,11 +873,7 @@ YAML
   PATH="$bin:$PATH" TMPDIR="$tmpd" run devbin_run "$proj" check format
   assert_success
   assert_output_contains "${#made[@]} file(s)"
-  chmod 000 "$proj/locked"
-  if [ -r "$proj/locked" ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   PATH="$bin:$PATH" TMPDIR="$tmpd" run devbin_run "$proj" check format
   chmod 755 "$proj/locked"
   assert_failure
@@ -931,11 +923,7 @@ YAML
   PATH="$bin:$PATH" run devbin_run "$proj" check format
   assert_success
   assert_output_contains "1 file(s)"
-  for d in build .build Carthage; do chmod 000 "$proj/$d/locked"; done
-  if [ -r "$proj/.build/locked" ]; then
-    for d in build .build Carthage; do chmod 755 "$proj/$d/locked"; done
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$proj/build/locked" "$proj/.build/locked" "$proj/Carthage/locked"
   PATH="$bin:$PATH" run devbin_run "$proj" check format
   local cst="$status" cout="$output"
   PATH="$bin:$PATH" run devbin_run "$proj" fmt swift

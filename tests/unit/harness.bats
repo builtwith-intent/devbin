@@ -64,11 +64,7 @@ teardown() { devbin_teardown; }
   [ -n "$gnu" ] || skip "no GNU find on this runner: its UTF-8 error was NOT produced"
   loc="$(utf8_locale)" || skip "no UTF-8 locale on this runner: GNU's UTF-8 error was NOT produced"
   mkdir -p "$d/locked"
-  chmod 000 "$d/locked"
-  if [ -r "$d/locked" ]; then
-    chmod 755 "$d/locked"
-    skip "running with permissions that read a mode-000 directory: the error was NOT produced"
-  fi
+  make_unreadable "$d/locked"
   if output="$(LC_ALL="$loc" "$gnu" "$d" 2>&1 >/dev/null)"; then
     chmod 755 "$d/locked"
     fail "GNU find exited 0 over a mode-000 directory: $output"

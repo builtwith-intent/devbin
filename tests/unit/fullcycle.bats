@@ -522,11 +522,7 @@ $output"
   assert_success
   assert_output_line "dirty: 1 file(s)"
   refute_output_contains "could not open directory"
-  chmod 000 "$proj/locked"
-  if [ -r "$proj/locked" ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   LC_ALL=C run devbin_run "$proj" fullcycle --dry-run
   chmod 755 "$proj/locked"
   assert_output_line "dirty: 0 file(s)"
@@ -3229,7 +3225,7 @@ exit 0' >/dev/null
   # --refuse-partial, a stale release under locked/ at mode 000, and a build
   # that opens locked/ and makes only debug/: the post-clean walk's status was
   # dropped, and the check compared the stale release at rc 0.
-  local proj readable=0; proj="$(rustproj_built)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/locked/target/debug"
   : >"$proj/locked/Cargo.toml"
   cargo_tag "$proj/locked/target"
@@ -3242,12 +3238,7 @@ chmod 755 "$PWD/locked"
 printf "#!/bin/sh\nexit 0\n" > "$PWD/locked/target/debug/demo"
 chmod +x "$PWD/locked/target/debug/demo"
 exit 0' >/dev/null
-  chmod 000 "$proj/locked"
-  [ ! -r "$proj/locked" ] || readable=1
-  if [ "$readable" = 1 ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   run devbin_run "$proj" fullcycle --force
   chmod 755 "$proj/locked"
   [ "$status" -eq 1 ] || fail "want 1, got $status: $output"
@@ -3258,7 +3249,7 @@ exit 0' >/dev/null
 @test "a hole the walk after the clean met, with nothing compared, is INCOMPLETE and never INCONCLUSIVE too (0148)" {
   # Dropping kept_partial from the INCONCLUSIVE
   # conditions printed both verdicts, and no arm went red.
-  local proj readable=0; proj="$(rustproj_built)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$proj/locked"
   : >"$proj/crate/Cargo.toml"
   noop_clean "$proj"
@@ -3267,12 +3258,7 @@ exit 0' >/dev/null
 case "${1:-}" in --help) exit 0 ;; esac
 chmod 755 "$PWD/locked"
 exit 0' >/dev/null
-  chmod 000 "$proj/locked"
-  [ ! -r "$proj/locked" ] || readable=1
-  if [ "$readable" = 1 ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   run devbin_run "$proj" fullcycle --force
   chmod 755 "$proj/locked"
   [ "$status" -eq 1 ] || fail "want 1, got $status: $output"
@@ -3345,19 +3331,14 @@ exit 0' >/dev/null
 @test "over a directory it cannot read, devbin's own clean refuses before removing anything, so the cycle stops with every tree in place (0148, 0150)" {
   # What makes a partial walk for crates safe to proceed over (0150): the
   # clean, run with --refuse-partial, decides at its scan.
-  local proj readable=0; proj="$(rustproj_built)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug" "$proj/locked/t"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
   stale_release "$proj/crate/target"
   releaseprofile_build "$proj"
   passing_test_cmd "$proj"
-  chmod 000 "$proj/locked"
-  [ ! -r "$proj/locked" ] || readable=1
-  if [ "$readable" = 1 ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   run devbin_run "$proj" fullcycle --force
   chmod 755 "$proj/locked"
   [ "$status" -ne 0 ] || fail "the cycle passed over a directory the clean could not read: $output"

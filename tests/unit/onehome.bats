@@ -335,3 +335,28 @@ $out"
   [ -z "$out" ] || fail "a word is tested as a substring of a padded list:
 $out"
 }
+
+# bats test_tags=treescan
+@test "Ic8fe2c2: a test sets a path to mode 000 and skips where it stays readable in make_unreadable alone, so each such arm has the CI rule" {
+  # The copy is two lines and more, so a line scan cannot see it: a chmod 000
+  # of a path, then at once an `if [ -r <path> ]` that skips. An arm whose path
+  # goes mode 000 inside the run it drives reads it after the run, and is no
+  # copy; nor is one that runs half of its case where the path stays readable.
+  local out files
+  files="$(cd "$DEVBIN_HOME" && printf '%s\n' tests/unit/*.bats | wc -l)"
+  [ "$files" -gt 1 ] || fail "no test files to scan, so this proves nothing"
+  out="$(cd "$DEVBIN_HOME" && LC_ALL=C awk '
+    FNR == 1 { p = ""; want = 0 }
+    p != "" && index($0, "if [ -r " p " ]") {
+      hit = FILENAME ":" FNR
+      if ($0 ~ /skip /) { print hit; p = ""; next }
+      want = 1; p = ""; next
+    }
+    want && /^[[:space:]]*skip / { print hit; want = 0 }
+    want && /^[[:space:]]*fi$/ { want = 0 }
+    { p = "" }
+    /^[[:space:]]*chmod 000 "[^"]+"$/ { p = $0; sub(/^[[:space:]]*chmod 000 /, "", p) }
+  ' tests/unit/*.bats)"
+  [ -z "$out" ] || fail "a test sets mode 000 and skips by hand, with no CI rule; make_unreadable is the way:
+$out"
+}

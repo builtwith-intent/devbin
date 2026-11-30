@@ -561,13 +561,9 @@ runprofiles() {
   runprofiles "$PROFILE_DIR/estate"
   assert_failure
   assert_output_contains "claimed by ${#claimers[@]} profiles"
-  chmod 000 "$PROFILE_DIR/estate/locked"
   # The mode is probed, as the other arms do, not the uid: what matters is
   # whether this runner can read a mode-000 directory.
-  if [ -r "$PROFILE_DIR/estate/locked" ]; then
-    chmod 755 "$PROFILE_DIR/estate/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$PROFILE_DIR/estate/locked"
   runprofiles "$PROFILE_DIR/estate"
   chmod 755 "$PROFILE_DIR/estate/locked"
   assert_failure

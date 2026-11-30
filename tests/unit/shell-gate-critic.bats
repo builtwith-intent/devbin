@@ -228,11 +228,7 @@ run_gate_in() {
   run_gate_in "$root" syntax
   assert_failure
   assert_output_contains "syntax: $(find "$root" -type f | grep -c .) file(s), 1 breach(es)"
-  chmod 000 "$root/lib/locked"
-  if [ -r "$root/lib/locked" ]; then
-    chmod 755 "$root/lib/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$root/lib/locked"
   for g in syntax lint critic; do
     run_gate_in "$root" "$g"
     st+=("$status")

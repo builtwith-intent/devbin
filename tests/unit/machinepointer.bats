@@ -505,11 +505,7 @@ UNTIL_NAMED="so this project's next upgrade will ask for --from until one is nam
   run devbin_run "$src" use opt
   assert_success
   m="$PREFIX/bin/.devbin/manifest.sha256"
-  chmod 000 "$m"
-  if [ -r "$m" ]; then
-    chmod 644 "$m"
-    skip "running with permissions that read a mode-000 file"
-  fi
+  make_unreadable "$m"
   run manifest_source_token "$PREFIX"
   token_status="$status"
   token_output="$output"

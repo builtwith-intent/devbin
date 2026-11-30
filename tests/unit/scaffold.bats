@@ -143,11 +143,7 @@ $(grep -n "$proj" "$proj/$f")"
   assert_success
   assert_file_exists "$proj/tests/unit/hello.bats"
   refute_output_contains "could not search all of"
-  chmod 000 "$proj/locked"
-  if [ -r "$proj/locked" ]; then
-    chmod 755 "$proj/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$proj/locked"
   run devbin_run "$proj" new greet --summary "Say hello"
   chmod 755 "$proj/locked"
   assert_success

@@ -405,11 +405,7 @@ XML
   TMPDIR="$BATS_TEST_TMPDIR/tmpd" run "$PARSE" parse "$BATS_TEST_TMPDIR/d6"
   assert_success
   assert_output_contains "2 parsed, 0 not a report, 0 failed"
-  chmod 000 "$BATS_TEST_TMPDIR/d6/locked"
-  if [ -r "$BATS_TEST_TMPDIR/d6/locked" ]; then
-    chmod 755 "$BATS_TEST_TMPDIR/d6/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$BATS_TEST_TMPDIR/d6/locked"
   TMPDIR="$BATS_TEST_TMPDIR/tmpd" run "$PARSE" parse "$BATS_TEST_TMPDIR/d6"
   chmod 755 "$BATS_TEST_TMPDIR/d6/locked"
   assert_failure

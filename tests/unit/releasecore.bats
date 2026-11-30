@@ -994,11 +994,7 @@ YML
   proj="$(enabled_project)"
   mkdir -p "$proj/.github/workflows"
   printf 'on:\n  push:\n    tags: ["v*"]\n' >"$proj/.github/workflows/release.yml"
-  chmod 000 "$proj/.github/workflows/release.yml"
-  if [ -r "$proj/.github/workflows/release.yml" ]; then
-    chmod 644 "$proj/.github/workflows/release.yml"
-    skip "this user can read a mode-000 file, so grep cannot fail to read one here"
-  fi
+  make_unreadable "$proj/.github/workflows/release.yml"
   # A version and its note, so the notes half passes and the status is the
   # declaration's: an unread workflow is a WARNING, reported rather than failed.
   with_dated_note "$proj"
@@ -1369,11 +1365,7 @@ workflow_files() {
   mkdir -p "$w"
   printf '%s\n' 'on: push' 'jobs:' '  t:' '    steps:' '      - run: bin/devbin test all' >"$w/tests.yml"
   printf 'on:\n  push:\n    tags: ["v*"]\n' >"$w/release.yml"
-  chmod 000 "$w/release.yml"
-  if [ -r "$w/release.yml" ]; then
-    chmod 644 "$w/release.yml"
-    skip "this user can read a mode-000 file, so awk cannot fail to read one here"
-  fi
+  make_unreadable "$w/release.yml"
   run devbin_run "$proj" release check
   chmod 644 "$w/release.yml"
   assert_success

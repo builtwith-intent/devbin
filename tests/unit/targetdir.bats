@@ -283,11 +283,9 @@ teardown() { devbin_teardown; }
 @test "a directory the walk for crates cannot read is reported, not failed, with no cargo config anywhere (0150)" {
   # The docker-volume shape: a directory another uid owns. No carrier is in
   # play, so failing would be a refusal this check never made before 0150.
-  local proj readable=0; proj="$(rustproj)"
+  local proj; proj="$(rustproj)"
   mkdir -p "$proj/data/mysql"
-  chmod 000 "$proj/data/mysql"
-  [ ! -r "$proj/data/mysql" ] || readable=1
-  if [ "$readable" = 1 ]; then chmod 755 "$proj/data/mysql"; skip "running with permissions that read a mode-000 directory: NOT checked"; fi
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -309,7 +307,7 @@ teardown() { devbin_teardown; }
   fork="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/machine-wide-fork"
   mkdir -p "$proj/data/mysql" "$home"
   printf '[build]\ntarget-dir = "%s"\n' "$fork" >"$home/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
 
@@ -330,7 +328,7 @@ teardown() { devbin_teardown; }
   home="$BATS_TEST_TMPDIR/fakecargo6"
   mkdir -p "$proj/data/mysql" "$home"
   printf 'include = []\n' >"$home/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
 
@@ -354,12 +352,6 @@ need_cargo_include() {
   printf 'include = []\n' >"$d/.cargo/config.toml"
   (cd "$d" && CARGO_HOME="$d/home" cargo metadata --offline --no-deps --format-version 1 >/dev/null 2>&1) ||
     skip "cargo could not read a config naming include: NOT checked"
-}
-
-# hole_arm <dir> -- mode 000, or skip where this runner reads it anyway.
-hole_arm() {
-  chmod 000 "$1"
-  if [ -r "$1" ]; then chmod 755 "$1"; skip "running with permissions that read a mode-000 directory: NOT checked"; fi
 }
 
 # acl_hole <dir> -- an ACL denying the running user a listing its mode bits
@@ -396,7 +388,7 @@ acl_clear() {
   mkdir -p "$proj/native/.cargo" "$proj/native/locked/cli"
   printf '[build]\ntarget-dir = "/tmp/native-fork"\n' >"$proj/native/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 
@@ -415,7 +407,7 @@ acl_clear() {
   real_crate "$proj/native/cli"
   mkdir -p "$proj/native/cli/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "../../target"\n' >"$proj/native/cli/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -431,7 +423,7 @@ acl_clear() {
   real_crate "$proj/native/cli"
   mkdir -p "$proj/native/cli/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "/tmp/cli-fork"\n' >"$proj/native/cli/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -446,7 +438,7 @@ acl_clear() {
   real_crate "$proj"
   mkdir -p "$proj/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "/tmp/root-fork"\n' >"$proj/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -463,7 +455,7 @@ acl_clear() {
   real_crate "$proj"
   mkdir -p "$DEVBIN_TEST_TMPDIR/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "%s/target"\n' "$proj" >"$DEVBIN_TEST_TMPDIR/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -479,7 +471,7 @@ acl_clear() {
   home="$BATS_TEST_TMPDIR/fakecargo4"
   mkdir -p "$home" "$proj/data/mysql"
   printf 'include = []\n' >"$home/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
 
@@ -499,7 +491,7 @@ acl_clear() {
   home="$BATS_TEST_TMPDIR/fakecargo5"
   mkdir -p "$home" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "/tmp/mwf"\n' >"$home/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
 
@@ -531,7 +523,7 @@ acl_clear() {
   printf '[build]\ntarget-dir = "/tmp/symfork"\n' >"$proj/forkcfg.toml"
   ln -s ../../forkcfg.toml "$proj/native/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 
@@ -586,7 +578,7 @@ acl_clear() {
   fork="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/mw-unread"
   mkdir -p "$proj/data/mysql" "$home"
   printf 'build.target-dir = "%s" # one cache\n' "$fork" >"$home/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
   chmod 755 "$proj/data/mysql"
   assert_success
@@ -594,7 +586,7 @@ acl_clear() {
 
   printf 'include = ["fork.toml"]\n' >"$home/config.toml"
   printf '[build]\ntarget-dir = "%s"\n' "$fork" >"$home/fork.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
   chmod 755 "$proj/data/mysql"
   if [[ "$output" == *"cargo cannot say where"* ]]; then skip "this cargo does not read include: NOT checked"; fi
@@ -689,8 +681,7 @@ acl_clear() {
   [ -z "$output" ] || fail "nothing to compare: $output"
   rm "$d/config"
   printf '# unreadable\n' >"$d/config"
-  chmod 000 "$d/config"
-  if [ -r "$d/config" ]; then chmod 644 "$d/config"; skip "running with permissions that read a mode-000 file: NOT checked"; fi
+  make_unreadable "$d/config"
   [ "$(fixture_ask "$proj" cargo_config_file "$d")" = "$d/config.toml" ] || { chmod 644 "$d/config"; fail "an unreadable config is passed over"; }
   rm -f "$d/config"
   # An unreadable config.toml alone is still the file cargo reads, and fails on.
@@ -830,9 +821,9 @@ acl_clear() {
   real_crate "$proj/native/cli"
   mkdir -p "$proj/native/cli/.cargo" "$proj/data/mysql" "$proj/native/cli-db"
   printf '[build]\ntarget-dir = "target"\n' >"$proj/native/cli/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
   # A sibling whose name begins with the config's directory is not beneath it.
-  hole_arm "$proj/native/cli-db"
+  make_unreadable "$proj/native/cli-db"
 
   run devbin_run "$proj" check targetdir
 
@@ -850,7 +841,7 @@ acl_clear() {
   mkdir -p "$proj/native/.cargo" "$proj/native/locked/cli"
   printf 'include = []\n' >"$proj/native/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 
@@ -893,7 +884,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   mkdir -p "$proj/native/.cargo" "$proj/native/locked/cli"
   printf '[build]\ntarget-dir = \n' >"$proj/native/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 
@@ -916,7 +907,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   mkdir -p "$home" "$proj/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "%s/mw-hole"\n' "$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)" >"$home/config.toml"
   printf 'include = []\n' >"$proj/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" run devbin_run "$proj" check targetdir
 
@@ -934,7 +925,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   mkdir -p "$DEVBIN_TEST_TMPDIR/.cargo" "$proj/native/locked/cli"
   printf '[build]\ntarget-dir = "%s/above-fork"\n' "$DEVBIN_TEST_TMPDIR" >"$DEVBIN_TEST_TMPDIR/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 
@@ -954,7 +945,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   mkdir -p "$DEVBIN_TEST_TMPDIR/.cargo" "$proj/.cargo" "$proj/pgdata"
   printf '[build]\ntarget-dir = "%s/above-fork"\n' "$DEVBIN_TEST_TMPDIR" >"$DEVBIN_TEST_TMPDIR/.cargo/config.toml"
   printf '[build]\ntarget-dir = "target"\n' >"$proj/.cargo/config.toml"
-  hole_arm "$proj/pgdata"
+  make_unreadable "$proj/pgdata"
 
   run devbin_run "$proj" check targetdir
 
@@ -974,7 +965,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   real_crate "$proj/native/cli"
   mkdir -p "$proj/native/cli/.cargo" "$proj/native/cli/data/pg"
   printf '[build]\ntarget-dir = "target"\n' >"$proj/native/cli/.cargo/config.toml"
-  hole_arm "$proj/native/cli/data/pg"
+  make_unreadable "$proj/native/cli/data/pg"
 
   run devbin_run "$proj" check targetdir
 
@@ -994,7 +985,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   mkdir -p "$home" "$proj/.cargo" "$proj/data/mysql" "$proj/tmp"
   printf '[build]\ntarget-dir = "%s/mw-unread"\n' "$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)" >"$home/config.toml"
   printf 'include = []\n' >"$proj/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   CARGO_HOME="$home" TMPDIR="$proj/tmp" run devbin_run "$proj" check targetdir
 
@@ -1049,9 +1040,10 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   real_crate "$proj/native/locked/cli"
   mkdir -p "$proj/native/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "%s/acl-fork"\n' "$DEVBIN_TEST_TMPDIR" >"$proj/native/.cargo/config.toml"
+  # Made unreadable before the hole, so a runner that reads it anyway skips
+  # with no ACL to clear.
+  make_unreadable "$proj/data/mysql"
   acl_hole "$proj/native/locked"
-  chmod 000 "$proj/data/mysql"
-  if [ -r "$proj/data/mysql" ]; then chmod 755 "$proj/data/mysql"; acl_clear "$proj/native/locked"; skip "running with permissions that read a mode-000 directory: NOT checked"; fi
 
   run devbin_run "$proj" check targetdir
 
@@ -1076,7 +1068,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   f="$BATS_TEST_TMPDIR/inherited.holes"
   : >"$f"
   mkdir -p "$proj/sealed"
-  hole_arm "$proj/sealed"
+  make_unreadable "$proj/sealed"
   export FIND_WALK_HOLES="$f"
   # shellcheck disable=SC2016 # the script is fixture_run's, expanded there
   out="$(fixture_run "$proj" 'rc=0; find_walk . -print >/dev/null 2>&1 || rc=$?; printf "rc=%s" "$rc"' 2>&1)" || true
@@ -1097,7 +1089,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   real_crate "$proj/native/cli"
   mkdir -p "$proj/native/cli/.cargo" "$proj/data/mysql"
   printf '[build]\ntarget-dir = "%s/cli-fork"\n' "$DEVBIN_TEST_TMPDIR" >"$proj/native/cli/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   run devbin_run "$proj" check targetdir
 
@@ -1118,7 +1110,7 @@ $proj/searchonly" ] || { chmod 755 "$proj/listed" "$proj/sealed" "$proj/searchon
   printf '[workspace]\nmembers = ["a"]\nresolver = "2"\n' >"$proj/Cargo.toml"
   mkdir -p "$proj/.cargo" "$proj/data/mysql" "$proj/tmp"
   printf 'include = []\n' >"$proj/.cargo/config.toml"
-  hole_arm "$proj/data/mysql"
+  make_unreadable "$proj/data/mysql"
 
   TMPDIR="$proj/tmp" run devbin_run "$proj" check targetdir
 
@@ -1173,7 +1165,7 @@ slash" ] || fail "$output"
   mkdir -p "$proj/native/.cargo" "$proj/native/locked/cli"
   printf '[build]\ntarget-dir = "../target"\n' >"$proj/native/.cargo/config.toml"
   : >"$proj/native/locked/cli/Cargo.toml"
-  hole_arm "$proj/native/locked"
+  make_unreadable "$proj/native/locked"
 
   run devbin_run "$proj" check targetdir
 

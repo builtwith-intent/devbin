@@ -1654,11 +1654,7 @@ $got"
   [ "${#got[@]}" -eq "${#made[@]}" ] || fail "expected ${#made[@]} paths, got ${#got[@]}: ${got[*]}"
   [ "${got[2]}" = "$d/two"$'\n'"lines" ] || fail "the name holding a newline was not read whole: ${got[*]}"
   : >"$d/locked/c"
-  chmod 000 "$d/locked"
-  if [ -r "$d/locked" ]; then
-    chmod 755 "$d/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$d/locked"
   run find_list got "$d" -type f -print0
   local rst="$status" rout="$output"
   # What it could list is still listed, for a caller that acts on it.
@@ -2075,8 +2071,7 @@ _fw_holes() {
   # dropped (one 000 directory hid an ACL's hole).
   local d="$DEVBIN_TEST_TMPDIR/fwh" f="$DEVBIN_TEST_TMPDIR/fwh.holes" pre got
   mkdir -p "$d/sealed"
-  chmod 000 "$d/sealed"
-  if [ -r "$d/sealed" ]; then chmod 755 "$d/sealed"; skip "running with permissions that read a mode-000 directory: NOT checked"; fi
+  make_unreadable "$d/sealed"
   while IFS= read -r pre; do
     : >"$f"
     PATH="${pre:+$pre:}$PATH" FIND_WALK_HOLES="$f" run find_walk "$d/nope" -print

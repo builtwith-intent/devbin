@@ -1618,11 +1618,7 @@ YAML
   run devbin_run "$src" --version
   assert_success
   assert_output_contains "runtime $d"
-  chmod 000 "$src/lib/locked"
-  if [ -r "$src/lib/locked" ]; then
-    chmod 755 "$src/lib/locked"
-    skip "running with permissions that read a mode-000 directory: the unreadable case was NOT checked"
-  fi
+  make_unreadable "$src/lib/locked"
   run runtime_digest "$src/bin/devbin" "$src/lib"
   dstatus="$status"
   doutput="$output"
