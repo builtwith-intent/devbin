@@ -260,6 +260,39 @@ EOF
   assert_output "$sha_a"
 }
 
+@test "I57530a2: the source head, the way HEAD moved from a commit, and the ancestors read the named checkout, not one an inherited GIT_DIR names" {
+  # Each ran a plain `git -C`, which an inherited GIT_DIR outranks; each reads
+  # through git_readonly now, as git_head_identity does. b is made with a file
+  # and a message of its own, not by mkrepo, whose first commit can be a's own
+  # object within one second, so b holds none of a's commits and an answer from
+  # b cannot pass.
+  local a b first second
+  a="$(mkrepo a)"
+  printf 'two\n' >"$a/file.txt"
+  commit_fixture "$a" -am second
+  first="$(git -C "$a" rev-parse HEAD^)"
+  second="$(git -C "$a" rev-parse HEAD)"
+  b="$DEVBIN_TEST_TMPDIR/b"
+  mkdir -p "$b"
+  git -C "$b" init -q
+  printf 'b\n' >"$b/other.txt"
+  git -C "$b" add -A
+  commit_fixture "$b" -m "b's own"
+  git -C "$b" cat-file -e "$first^{commit}" 2>/dev/null && fail "control: b holds a's first commit, so the arm proves nothing"
+
+  GIT_DIR="$b/.git" run _devbin_source_head "$a"
+  assert_success
+  assert_output "$second"
+
+  GIT_DIR="$b/.git" run commit_direction "$a" "$first"
+  assert_success
+  assert_output forward
+
+  GIT_DIR="$b/.git" run commit_ancestors "$a"
+  assert_success
+  assert_output "$first"
+}
+
 # release WRITES under whatever git environment it inherited -- `git add`, the
 # commit, the tag -- so its dirt check must read under the same one. Clearing
 # GIT_DIR for the read alone would check one repository and commit into another.

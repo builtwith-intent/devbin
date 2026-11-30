@@ -6462,7 +6462,9 @@ _devbin_source_head() {
   if is_install_tree "$src"; then
     sha="$(manifest_field "$src" source_commit 2>/dev/null || true)"
   else
-    sha="$(git -C "$src" rev-parse HEAD 2>/dev/null)" || return 2
+    # Through git_head_sha, which reads through git_readonly, so an inherited
+    # GIT_DIR cannot answer for <src> (issue I57530a2); its `unknown` is no sha.
+    sha="$(git_head_sha "$src" full)"
   fi
 
   # Same normalisation as the recorded side, and for the same reason: the field
@@ -6646,22 +6648,26 @@ is_commit_sha() {
 # `unknown` FOR A CHECKOUT GIT CANNOT READ, whether no repository or one git will
 # not read: no direction can be read either way, so this does not ask
 # git_repo_absent which (issue 0185).
+#
+# EVERY READ THROUGH git_readonly (issue I57530a2): an inherited GIT_DIR
+# outranks `-C`, so a plain `git -C` read the repository it names, and no
+# caller has to clear git's variables first.
 commit_direction() {
   local srcroot="$1" rec="$2" head
-  git -C "$srcroot" rev-parse --git-dir >/dev/null 2>&1 ||
+  git_readonly -C "$srcroot" rev-parse --git-dir >/dev/null 2>&1 ||
     { printf 'unknown\n'; return 0; }
-  head="$(git -C "$srcroot" rev-parse -q --verify "${3:-HEAD}^{commit}" 2>/dev/null)" || head=""
+  head="$(git_readonly -C "$srcroot" rev-parse -q --verify "${3:-HEAD}^{commit}" 2>/dev/null)" || head=""
   [ -n "$head" ] || { printf 'unknown\n'; return 0; }
   # ASKED BEFORE THE ANCESTRY TESTS, because `merge-base --is-ancestor` returns
   # 1 both for "not an ancestor" and for a commit this repository has never
   # heard of, and those are `unrelated` and `unknown` respectively.
-  git -C "$srcroot" cat-file -e "$rec^{commit}" 2>/dev/null ||
+  git_readonly -C "$srcroot" cat-file -e "$rec^{commit}" 2>/dev/null ||
     { printf 'unknown\n'; return 0; }
 
   case "$head" in "$rec"*) printf 'same\n'; return 0 ;; esac
-  if git -C "$srcroot" merge-base --is-ancestor "$rec" "$head" 2>/dev/null; then
+  if git_readonly -C "$srcroot" merge-base --is-ancestor "$rec" "$head" 2>/dev/null; then
     printf 'forward\n'
-  elif git -C "$srcroot" merge-base --is-ancestor "$head" "$rec" 2>/dev/null; then
+  elif git_readonly -C "$srcroot" merge-base --is-ancestor "$head" "$rec" 2>/dev/null; then
     printf 'backward\n'
   else
     printf 'unrelated\n'
@@ -6677,10 +6683,10 @@ commit_direction() {
 # places a whole history this way, where asking per commit would run git three
 # times for each of them. Nothing for a checkout git cannot read, as
 # commit_direction answers `unknown` there, and nothing for a shallow one that
-# holds HEAD alone.
+# holds HEAD alone. Through git_readonly, as commit_direction reads.
 commit_ancestors() {
   local all
-  all="$(git -C "$1" rev-list HEAD 2>/dev/null)" || return 0
+  all="$(git_readonly -C "$1" rev-list HEAD 2>/dev/null)" || return 0
   printf '%s\n' "$all" | awk 'NR > 1'
 }
 

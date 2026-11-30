@@ -1236,9 +1236,9 @@ _check_tool_dev_copy() {
       ;;
   esac
   # Which way HEAD has moved from the build is commit_direction's to say, the
-  # one place ancestry is asked, with git's local variables cleared first, so it
-  # reads this checkout's repository whatever a hook exported.
-  case "$(git_local_env_clear && commit_direction "$PROJECT_ROOT" "$sha")" in
+  # one place ancestry is asked, which reads through git_readonly, so it reads
+  # this checkout's repository whatever a hook exported.
+  case "$(commit_direction "$PROJECT_ROOT" "$sha")" in
     forward | same)
       _note "$formula dev: HEAD has moved past the build: $from prints $got, and a build now carries $want"
       _detail "build it again: bin/devbin build"
