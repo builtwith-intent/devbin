@@ -1566,3 +1566,20 @@ $output"
   [[ "$line" == *" install | "* ]] || fail "the surface leaves out install: $line"
   [[ "$line" != *" use "* ]] || fail "a project with no tool is not offered use, and its overview names it: $line"
 }
+
+@test "I20c47e1: a file entry that lists excludes is refused by the build's .devbin-tool as by the publish, since both read the one walk of the declaration" {
+  local proj opt="$DEVBIN_TEST_TMPDIR/opt-demo" want
+  want="install.files.one lists excludes, and its from, share/a.txt, is no directory git tracks files below"
+  proj="$(dir_project '    one:
+      path: share/a.txt
+      excludes:
+        - "x"')" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" install
+  assert_failure
+  assert_output_contains "$want"
+  # The build writes .devbin-tool from the pathspecs, which read the same
+  # declaration, and took the entry.
+  run devbin_run "$proj" build
+  assert_failure
+  assert_output_contains "$want"
+}

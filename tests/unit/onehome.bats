@@ -604,3 +604,8 @@ $out"
 @test "I0602041: upgrade and vendor find and check a project's vendored source in vendored_source_root alone" {
   assert_one_home lib/install:vendored_source_root 'not a devbin source: |there is no vendored runtime at'
 }
+
+# bats test_tags=treescan
+@test "I20c47e1: a tool's runtime set is read from its declaration in _tool_set_entries alone, which the publish and .devbin-tool both read" {
+  assert_one_home lib/tool:_tool_set_entries '"\$\(cfg_tool_files\)"'
+}
