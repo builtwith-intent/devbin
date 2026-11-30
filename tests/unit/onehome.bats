@@ -158,3 +158,8 @@ $hits"
 @test "Ic3edacd: the tests change a line of a manifest's header in set_header alone" {
   assert_one_home tests/lib/test_helper.bash:set_header '\^# (source_commit|devbin_version|source|kind): \.\*[|/]|\^# (source_commit|devbin_version|source|kind):/d|index\(\$0, k\) == 1' tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "Iad38f9d: the tests read /bin/bash's major version against devbin's floor in require_old_bin_bash alone" {
+  assert_one_home tests/lib/test_helper.bash:require_old_bin_bash "printf \"?%s\"? \"\\\$\\{BASH_VERSINFO\\[0\\]\\}\"'" tests/lib tests/unit
+}

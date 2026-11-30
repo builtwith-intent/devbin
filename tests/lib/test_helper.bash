@@ -1933,6 +1933,25 @@ assert_guides_at() {
 # header_of <proj> <key> -- one header value of <proj>'s manifest.
 manifest_of() { printf '%s/bin/.devbin/manifest.sha256\n' "$1"; }
 
+# require_old_bin_bash <what> -- skip, naming <what> as not checked, unless
+# this host's /bin/bash is below devbin's floor. macOS ships /bin/bash 3.2, so
+# the arms that call it run there.
+#
+# THE FLOOR IS bash_meets_floor's, read from lib/helpers (issue Iad38f9d).
+# Four arms asked `[ "$v" -lt 5 ]` beside it, so a raised floor would have
+# made them skip on a /bin/bash between the two, and nothing would fail.
+require_old_bin_bash() {
+  local v
+  [ -x /bin/bash ] || skip "no /bin/bash on this platform: $1 was NOT checked"
+  # shellcheck disable=SC2016 # /bin/bash expands its own BASH_VERSINFO
+  v="$(/bin/bash -c 'printf %s "${BASH_VERSINFO[0]}"' 2>/dev/null)" || v=""
+  # shellcheck source=lib/helpers
+  _DEVBIN_FLOOR_ONLY=1 . "$DEVBIN_LIB_DIR/helpers"
+  if bash_meets_floor "$v"; then
+    skip "this host's /bin/bash is bash $v, at devbin's floor, so there is no older bash here: $1 was NOT checked"
+  fi
+}
+
 # require_case_folding <dir> -- skip, naming what was not checked, unless the
 # filesystem under <dir> folds case: a file created as CaseProbe is then found
 # as caseprobe. macOS's APFS folds case as it is formatted; CI's Ubuntu leg

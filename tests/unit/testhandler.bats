@@ -404,20 +404,6 @@ lanes_default() {
 
 # --- I5a905ad: an older-shell gate runs the suite through the runner ---------
 
-# require_old_bin_bash -- skip, naming what was not checked, where this host's
-# /bin/bash meets devbin's floor: no gate can run a suite under an older bash
-# here. macOS ships /bin/bash 3.2, so these arms run there.
-require_old_bin_bash() {
-  local v
-  # shellcheck disable=SC2016 # /bin/bash expands its own BASH_VERSINFO
-  v="$(/bin/bash -c 'printf %s "${BASH_VERSINFO[0]}"' 2>/dev/null)" || v=""
-  # shellcheck source=lib/helpers
-  _DEVBIN_FLOOR_ONLY=1 . "$DEVBIN_LIB/helpers"
-  if bash_meets_floor "$v"; then
-    skip "this host's /bin/bash is bash $v, at devbin's floor, so no older-shell gate can be run here: the runner's re-run under a floor bash was NOT checked"
-  fi
-}
-
 # gate_fixture -- a fixture suite as lanes_fixture's, each test of which
 # appends the BASH_VERSION it runs under to <root>/shells and takes a moment,
 # so each file's time is more than nothing; print its root.
@@ -456,7 +442,7 @@ gate_run() {
 
 @test "I5a905ad: from a gate that puts /bin first on PATH, the runner runs under a bash at the floor and the suite in two lanes under /bin/bash, each test once" {
   require_command parallel "no GNU parallel on this runner"
-  require_old_bin_bash
+  require_old_bin_bash "the runner's re-run under a floor bash"
   local root all serial tally old jobs=2
   root="$(gate_fixture)"
   tally="$(lanes_tally "$root")" || fail "the fixture's tests could not be counted"
@@ -474,7 +460,7 @@ gate_run() {
 
 @test "I5a905ad: under the gate, the recorder times every file of the parallel lane, each time more than nothing" {
   require_command parallel "no GNU parallel on this runner"
-  require_old_bin_bash
+  require_old_bin_bash "the runner's re-run under a floor bash"
   local root f block t
   root="$(gate_fixture)"
   run gate_run "$root" HOMEBREW_PREFIX="$(floor_prefix)" DEVBIN_TEST_JOBS=2
@@ -489,7 +475,7 @@ gate_run() {
 }
 
 @test "I5a905ad: under the gate with no bash at the floor to be found, the runner refuses, naming where it looked and the one-lane fallback" {
-  require_old_bin_bash
+  require_old_bin_bash "the runner's re-run under a floor bash"
   local root none="$DEVBIN_TEST_TMPDIR/nobrew"
   root="$(gate_fixture)"
   mkdir -p "$none/bin"
@@ -502,7 +488,7 @@ gate_run() {
 }
 
 @test "I5a905ad: a bash the search finds that then runs the runner below the floor is refused by name, and the runner runs itself again at most once" {
-  require_old_bin_bash
+  require_old_bin_bash "the runner's re-run under a floor bash"
   local root fake="$DEVBIN_TEST_TMPDIR/fakebrew"
   root="$(gate_fixture)"
   mkdir -p "$fake/bin"

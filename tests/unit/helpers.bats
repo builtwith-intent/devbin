@@ -495,9 +495,7 @@ YAML
 }
 
 @test "lib/helpers refuses to load on a bash below the floor, so a handler run directly on 3.2 stops" {
-  [ -x /bin/bash ] || skip "no /bin/bash on this platform"
-  v="$(/bin/bash -c 'printf "%s" "${BASH_VERSINFO[0]}"')"
-  [ "$v" -lt 5 ] || skip "/bin/bash is major $v; no old bash to prove the refusal against"
+  require_old_bin_bash "the refusal under an old bash"
   run /bin/bash -c ". '$DEVBIN_LIB_DIR/helpers'; printf 'loaded on %s\n' \"\$BASH_VERSION\""
   assert_failure
   assert_output_contains "bash >= 5"

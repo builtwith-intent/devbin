@@ -1606,9 +1606,7 @@ YAML
   # permanently, which makes it the one real old bash a Mac always carries --
   # the refusal is proven against it rather than simulated. On a platform whose
   # /bin/bash is already >= 5 there is no old bash to prove against.
-  [ -x /bin/bash ] || skip "no /bin/bash on this platform"
-  v="$(/bin/bash -c 'printf "%s" "${BASH_VERSINFO[0]}"')"
-  [ "$v" -lt 5 ] || skip "/bin/bash is major $v; no old bash to prove the refusal against"
+  require_old_bin_bash "the refusal under an old bash"
   proj="$(mkproj demo <<'YAML'
 project:
   name: demo
@@ -1728,9 +1726,7 @@ printf "handler bash: %s\n" "$BASH_VERSION"' >/dev/null
 }
 
 @test "issue 0076's measured case: a bash-5 dispatcher under a PATH finding macOS's 3.2 refuses" {
-  [ -x /bin/bash ] || skip "no /bin/bash on this platform"
-  v="$(/bin/bash -c 'printf "%s" "${BASH_VERSINFO[0]}"')"
-  [ "$v" -lt 5 ] || skip "/bin/bash is major $v; no old bash to prove the refusal against"
+  require_old_bin_bash "the refusal under an old bash"
   proj="$(probe_proj)"
 
   run bash -c "cd '$proj' && env PATH=/usr/bin:/bin '$BASH' ./bin/devbin probe </dev/null"
@@ -3641,10 +3637,8 @@ YAML
 }
 
 @test "955b5c45: devbin bash answers under /bin/bash 3.2, which the floor's check refuses" {
-  [ -x /bin/bash ] || skip "no /bin/bash on this platform"
-  local v want
-  v="$(/bin/bash -c 'printf "%s" "${BASH_VERSINFO[0]}"')"
-  [ "$v" -lt 5 ] || skip "/bin/bash is major $v; no old bash to prove the answer under"
+  local want
+  require_old_bin_bash "the answer under an old bash"
   proj="$(mkproj demo <<'YAML'
 project:
   name: demo
