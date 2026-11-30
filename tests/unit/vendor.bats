@@ -260,7 +260,7 @@ install_from() {
   run devbin_run "$target" vendor --from "$src"
   assert_failure
   assert_output_contains "cannot read the manifest $target/bin/.devbin/manifest.sha256"
-  assert_output_contains "so this tree cannot be compared"
+  assert_output_contains ", and this tree cannot be compared"
   refute_output_contains "Level with"
   run devbin_run "$target" vendor
   assert_failure

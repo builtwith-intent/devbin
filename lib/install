@@ -1189,6 +1189,83 @@ manifest_unvouched_said() {
   esac
 }
 
+# vendored_source_root <verb> <from> <force> -- the devbin source a project's
+# vendored runtime is read against, for upgrade and vendor alike: <from> when
+# given, or the source its manifest records. Prints the source's root, or
+# refuses on stderr and fails, at the first of four shapes (issue I0602041):
+# devbin is not installed here, its manifest cannot be read, its manifest is
+# missing or records no files (refused unless <force>), or the source is not
+# a devbin source. <verb> names the command in each remedy, and says what the
+# refusal costs: upgrade wrote nothing, and vendor cannot compare the tree.
+#
+# Both verbs wrote these four refusals out in full, and they had drifted:
+# upgrade kept a branch for devbin's own checkout that could not run, since
+# upgrade refuses that tree before it asks.
+vendored_source_root() {
+  local verb="$1" from="$2" force="$3" dstroot="${PROJECT_ROOT:?}" cost srcroot unvouched
+  case "$verb" in
+    upgrade) cost="; nothing was written" ;;
+    *) cost=", and this tree cannot be compared" ;;
+  esac
+  is_devbin_installed "$dstroot" || {
+    # The devbin source checkout runs its own lib/ in place, so there is no
+    # vendored copy, and pointing it at `install --into` would name the
+    # command install refuses.
+    if is_devbin_source "$dstroot"; then
+      warn "devbin is not installed here -- this is the devbin source checkout, which runs lib/ in place"
+      warn "  there is nothing vendored to $verb; a project installed from it runs its own $DEVBIN_INVOKE $verb"
+    else
+      warn "devbin is not installed here -- there is no vendored runtime at $dstroot/$DEVBIN_LIB_REL"
+      warn "  to install it:  <path-to-devbin>/bin/devbin install --into $dstroot"
+    fi
+    return 1
+  }
+  # A MANIFEST IT CANNOT READ IS REFUSED, FIRST (issue 0144). It read as none:
+  # every file's state was `new`, and with no --from the recorded source read
+  # as unrecorded.
+  if ! manifest_readable "$dstroot"; then
+    warn "cannot read $DEVBIN_MANIFEST_REL (named above), so what it records -- the source, and which files were edited -- is unknown$cost. Make it readable, eg chmod u+r $DEVBIN_MANIFEST_REL"
+    return 1
+  fi
+  # AND ONE THAT IS NOT THERE, OR RECORDS NO FILES, IS REFUSED TOO, unless
+  # --force accepts the loss (issues 0146 and 0159). Every file read as new, so
+  # an edit was overwritten at exit 0, or compared as behind. Asked before the
+  # source is looked for, so a run with no --from does not say its source
+  # cannot be placed and send it to --from.
+  if unvouched="$(manifest_unvouched "$dstroot")" && [ -z "$force" ]; then
+    warn "$(manifest_unvouched_said "$unvouched"), so which vendored files were edited here cannot be told$cost"
+    warn "  an upgrade would replace every vendored file unchecked, an edit included"
+    warn "  to accept that:  $DEVBIN_INVOKE upgrade --from <dir> --force"
+    warn "  or re-install:   <path-to-devbin>/bin/devbin install --into $dstroot --force"
+    return 1
+  fi
+  if [ -n "$from" ]; then
+    # Read by logical_dir, from the current directory alone (issue 0267): a
+    # bare cd found a relative name through CDPATH and read `-` as $OLDPWD,
+    # and its printed line went into the source.
+    if ! logical_dir "$from" srcroot 2>/dev/null; then
+      warn "no such directory: $from"
+      return 1
+    fi
+  else
+    srcroot="$(manifest_source "$dstroot" 2>/dev/null || true)"
+    if [ -z "$srcroot" ]; then
+      warn "$(source_unplaced_why "$dstroot") -- $(source_unplaced_fix "$dstroot" "$PROJECT_ROOT")"
+      return 1
+    fi
+  fi
+  # Validated BEFORE anything is written or compared (AC-09.9). Half a runtime
+  # is a project that will not start at all.
+  is_devbin_source "$srcroot" || {
+    warn "not a devbin source: $srcroot"
+    warn "  (looked for bin/devbin and a lib/ beside it)"
+    source_override_note "$dstroot" "$from"
+    warn "  name a different one with:  $DEVBIN_INVOKE $verb --from <dir>"
+    return 1
+  }
+  printf '%s\n' "$srcroot"
+}
+
 # _two_space_to_tab -- filter: `<sum>  <path>` lines to `<sum><TAB><path>`,
 # comments dropped.
 #

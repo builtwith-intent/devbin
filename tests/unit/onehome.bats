@@ -599,3 +599,8 @@ $out"
 @test "I560f6d5: the refusal for an unset install.prefix is worded in die_install_prefix_unset alone, for devbin and for a project's tool" {
   assert_one_home lib/install:die_install_prefix_unset 'no install prefix is configured'
 }
+
+# bats test_tags=treescan
+@test "I0602041: upgrade and vendor find and check a project's vendored source in vendored_source_root alone" {
+  assert_one_home lib/install:vendored_source_root 'not a devbin source: |there is no vendored runtime at'
+}
