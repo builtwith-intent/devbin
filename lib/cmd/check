@@ -598,7 +598,8 @@ _autotests_targets() {
 builtin_check_autotests() {
   local rc=0 crates=0 breaches=0 manifest dir n rel walk walkrc=0
   local -a targets=()
-  local pruned="target .git .worktrees deps node_modules"
+  local pruned
+  local -a own=(target .worktrees) prune=()
   [ $# -eq 0 ] ||
     die "check autotests takes no arguments (got: $*)
        It reads every crate in the project, whole-project."
@@ -619,9 +620,13 @@ builtin_check_autotests() {
   # COMPLIANT PROJECT. So find's status is checked rather than discarded: this
   # is the one failure this gate could have that would look like success, and
   # `2>/dev/null` on the walk is what would have hidden it.
-  walk="$(find_walk "$PROJECT_ROOT" \
-    \( -name target -o -name .git -o -name .worktrees -o -name deps -o -name node_modules \) -prune -o \
-    -name Cargo.toml -type f -print)" || walkrc=$?
+  #
+  # The walk is cargo_walk, with every cargo walk's prunes (lib/helpers'
+  # _DEVBIN_CARGO_PRUNES), and target/ and .worktrees/ for the reasons above
+  # (issue Icd9f502). The frame printed is built from the same two lists.
+  pruned="${own[*]} $_DEVBIN_CARGO_PRUNES"
+  prune_clause prune "${own[@]}"
+  walk="$(cargo_walk "${prune[@]}" -name Cargo.toml -type f -print)" || walkrc=$?
   [ "$walkrc" -eq 0 ] ||
     die "check autotests: the crate walk FAILED (exit $walkrc; the error above names it).
        Refusing to report a verdict: a walk that errored finds no crates, and

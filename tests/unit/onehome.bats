@@ -316,3 +316,8 @@ $out"
 @test "I62ff8a7: what a count is, as a seal line carries it, lives in is_count alone" {
   assert_one_home lib/helpers:is_count '\{0,14\}'
 }
+
+# bats test_tags=treescan
+@test "Icd9f502: the directories every cargo walk prunes are written in lib/helpers alone, and check autotests walks with them" {
+  assert_one_home lib/helpers '-name (deps|_build|\.venv|\.worktrees)[ )\\]|\.direnv deps'
+}

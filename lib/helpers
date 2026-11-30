@@ -2340,15 +2340,35 @@ cargo_env_carrier() {
   fi
 }
 
+# _DEVBIN_CARGO_PRUNES -- the directories every cargo walk prunes: somebody
+# else's crates and trees, never this project's. cargo_walk prunes them, and
+# check autotests prints them as the frame it looked at (issue Icd9f502).
+_DEVBIN_CARGO_PRUNES=".git node_modules .direnv deps _build .venv"
+
+# prune_clause <array> <name>... -- <array> set to find's words that prune each
+# directory named <name>: `( -name <a> -o -name <b> ... ) -prune -o`. Pure.
+prune_clause() {
+  local -n _pc_out="$1"
+  local _pc_n
+  shift
+  _pc_out=('(')
+  for _pc_n in "$@"; do
+    [ "${#_pc_out[@]}" -eq 1 ] || _pc_out+=(-o)
+    _pc_out+=(-name "$_pc_n")
+  done
+  _pc_out+=(')' -prune -o)
+}
+
 # cargo_walk <find expression> -- find_walk over this project with the prunes
 # every cargo walk shares: somebody else's crates and trees, never this
 # project's (issue 0150; cargo_target_dirs' walk until then). find_walk's
 # status.
 cargo_walk() {
+  local -a _cw_names _cw_prune
+  read -r -a _cw_names <<<"$_DEVBIN_CARGO_PRUNES"
+  prune_clause _cw_prune "${_cw_names[@]}"
   # find-status: returned to the caller, and each caller reads it.
-  find_walk "${PROJECT_ROOT:-.}" -ignore_readdir_race \
-    \( -name .git -o -name node_modules -o -name .direnv \
-       -o -name deps -o -name _build -o -name .venv \) -prune -o "$@"
+  find_walk "${PROJECT_ROOT:-.}" -ignore_readdir_race "${_cw_prune[@]}" "$@"
 }
 
 # cargo_carrier_present <dir> -- 0 when a cargo config that could move the
