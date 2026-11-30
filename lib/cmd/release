@@ -1910,8 +1910,9 @@ legs_lines() {
 
 # legs_cache_lines -- once every leg is green, the RELEASE seal's
 # `cache<TAB><artefact><TAB><key>` line for each artefact the build: block
-# declares, through note_line, and one line of the cut's output naming it
-# (ST0011 WP-06; every artefact, issue 0338): the lines cache gc reads to keep
+# declares, through lib/runlog's note_cache_key (issue Ie1a6b38), and one
+# line of the cut's output naming it (ST0011 WP-06; every artefact, issue
+# 0338): the lines cache gc reads, by seal_cache_keys, to keep
 # every key a release names, the macOS stage's app's and every other build's
 # alike. Each key at R is the cache's own answer (cache key --commit), the one
 # derivation of a key, asked by its path (core_verb), and one that cannot be
@@ -1939,7 +1940,7 @@ legs_cache_lines() {
   for art in $(cfg_list build.artefacts); do
     # The verb holds a key to its form before it prints one (lib/cmd/cache).
     if key="$(core_verb cache key "$art" --commit "$LEG_SHA" 2>"$err")" && [ -n "$key" ]; then
-      note_line "cache"$'\t'"$art"$'\t'"$key"
+      note_cache_key "$art" "$key"
       if [ "$art" = "$mac" ]; then
         printf 'release: cache: %s %s, the macOS stage'"'"'s app at %s\n' "$art" "$key" "${LEG_SHA:0:12}"
       else

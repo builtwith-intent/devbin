@@ -573,6 +573,26 @@ note_line() {
   printf '%s%s\n' "$_DEVBIN_INVOKE_TAG" "$1"
 }
 
+# THE RELEASE SEAL'S CACHE LINE (issue Ie1a6b38): `cache<TAB><artefact><TAB><key>`
+# behind the tag, one for each key a cut's build: artefacts name at the release
+# commit, which cache gc keeps. Written by note_cache_key and read by
+# seal_cache_keys, side by side here, so the reader takes the line the writer
+# makes, the tag included, and no other line that happens to end a field in
+# "cache". _DEVBIN_SEAL_CACHE_WORD is the word that opens it.
+_DEVBIN_SEAL_CACHE_WORD=cache
+
+# note_cache_key <artefact> <key> -- the line, on stdout, through note_line.
+note_cache_key() {
+  note_line "$_DEVBIN_SEAL_CACHE_WORD"$'\t'"$1"$'\t'"$2"
+}
+
+# seal_cache_keys <out> -- each key the run record <out> names on a line
+# note_cache_key writes, one a line; nothing where it names none. Status
+# non-zero, awk's words on stderr, when <out> cannot be read.
+seal_cache_keys() {
+  log_awk -F '\t' -v head="$_DEVBIN_INVOKE_TAG$_DEVBIN_SEAL_CACHE_WORD" 'NF == 3 && $1 == head { print $3 }' "$1"
+}
+
 # _DEVBIN_SEAL_FIELDS_AWK -- the awk program that reads a run record's fields,
 # run with -v t="$_DEVBIN_INVOKE_TAG" and -v us=<separator>: the commit the
 # run opened on and its platform, read inside the first invocation block

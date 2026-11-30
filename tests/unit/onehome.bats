@@ -514,3 +514,9 @@ $out"
   # only the rule that a line must not run release.
   assert_one_home lib/config:cfg_validate 'is_(true|false)_word "[$]v"|has_words "[$]v"' lib/config
 }
+
+# bats test_tags=treescan
+@test "Ie1a6b38: the release seal's cache line is written and read in lib/runlog alone" {
+  assert_one_home lib/runlog:seal_cache_keys '[$]1 == head|~ /cache[$]/|[$]\(NF - 2\)'
+  assert_one_home lib/runlog:note_cache_key 'note_line "?(cache|[$]_DEVBIN_SEAL_CACHE_WORD)"?[$]'
+}

@@ -481,9 +481,10 @@ cmd_rm() {
 }
 
 # cache_seal_keys -- set CS_SEALED to every key the newest release seal names,
-# one a line, from its `cache<TAB><artefact><TAB><key>` lines (the line a cut
-# writes for each artefact the build: block declares, through note_line, so it may carry the log's
-# tag before it). The newest is the one newest_run_stems names, by its time, as
+# one a line, from its `cache<TAB><artefact><TAB><key>` lines, read by lib/runlog's
+# seal_cache_keys beside note_cache_key, which a cut writes each with, one for
+# each artefact the build: block declares (issue Ie1a6b38). The newest is the
+# one newest_run_stems names, by its time, as
 # every reader of a kept run reads it. Status 1, CS_SEALED empty, when no seal
 # names a key, nothing at all at the directory the release's runs are kept in
 # among them; refuses when the newest seal cannot be read, or that directory
@@ -501,7 +502,7 @@ cache_seal_keys() {
   fi
   stem="$(newest_run_stems "$dir" RELEASE 1)"
   [ -n "$stem" ] || return 1
-  named="$(awk -F '\t' 'NF >= 3 && $(NF - 2) ~ /cache$/ { print $NF }' "$stem.out")" ||
+  named="$(seal_cache_keys "$stem.out")" ||
     refuse "the newest release seal $stem.out cannot be read (above), so gc cannot say which keys it keeps, and removes nothing"
   while IFS= read -r k; do
     if is_cache_key "$k"; then CS_SEALED+="$k"$'\n'; fi

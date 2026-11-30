@@ -969,6 +969,26 @@ macos_config() {
   [ "$(entries)" -eq "$((keep + 1))" ] || fail "gc left $(entries) entries, where the newest $keep and the sealed one make $((keep + 1))"
 }
 
+@test "Ie1a6b38: gc keeps a key only from the seal's own tagged cache line, and passes over a line of the same shape that a gate printed itself" {
+  local keep dir seal
+  keep="$(cache_const CACHE_GC_KEEP)"
+  put_generations "$((keep + 2))"
+  dir="$PROJ/$(lib_say gate_out_dir release)"
+  mkdir -p "$dir"
+  seal="$dir/20260101-0001.RELEASE.out"
+  # A gate's own output in the run's log, untagged, and the cut's line.
+  {
+    printf 'cache\tapp\t%s\n' "${KEYS[0]}"
+    # The cut's line, by the tag note_cache_key writes it behind.
+    lib_say note_line "$(printf 'cache\tapp\t%s' "${KEYS[1]}")"
+  } >"$seal"
+  run devbin_run "$PROJ" cache gc
+  assert_success
+  assert_output_contains "removed app ${KEYS[0]}"
+  refute_output_contains "removed app ${KEYS[1]}"
+  assert_directory_exists "$DEVBIN_CACHE_HOME/demo/app/${KEYS[1]}"
+}
+
 @test "gc refuses, removing nothing, when the newest release seal cannot be read, or the directory the release's runs are kept in cannot be listed, a link to nothing among them (WP16)" {
   local keep rel dir seal held
   keep="$(cache_const CACHE_GC_KEEP)"
