@@ -77,6 +77,17 @@ in_helpers() {
     fail "statuses:\n$output"
 }
 
+@test "Iaf9c996: url_host_path drops the slashes a path opens with: git's scp form host:/owner/name, and a doubled slash after a url's host" {
+  # The release read these again for itself, after url_host_path refused them,
+  # so a project's own command and the release read one url two ways.
+  in_helpers 'for u in "$@"; do url_host_path "$u" || printf "FAILED %s\n" "$u"; done' \
+    "git@github.com:/owner/name.git" \
+    "https://host.example//owner/name"
+  assert_success
+  [ "$output" = $'github.com\towner/name\nhost.example\towner/name' ] ||
+    fail "read as:\n$output"
+}
+
 @test "text_shown drops the userinfo of every url in free text, https and ssh, a password holding a raw @ whole" {
   in_helpers 'text_shown "$1"' \
     "fatal: unable to access 'https://user:t@k@host.example/o/n.git/': 403 and user:tok@host.example: Permission denied (publickey)"

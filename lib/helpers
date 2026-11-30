@@ -3421,9 +3421,11 @@ git_remote() {
   fi
 }
 
-# url_host_path <url> -- a remote url read as HOST<TAB>OWNER/NAME, a trailing
-# `/` and `.git` dropped, for a project's own command that needs whose a remote
-# is; release_repo reads its remote through it. The userinfo is dropped to its
+# url_host_path <url> -- a remote url read as HOST<TAB>OWNER/NAME, the `/`s its
+# path opens with and a trailing `/` and `.git` dropped, for a project's own
+# command that needs whose a remote is; release_repo reads its remote through
+# it. git's scp form `host:/owner/name` and a doubled slash after a url's host
+# each open the path with a `/` (issue Iaf9c996). The userinfo is dropped to its
 # FIRST @, as git reads one. A url with a scheme has its host in its authority,
 # after `://` and before the first `/`, its userinfo and port dropped, so an @
 # in the path is the path's. One with no scheme is git's scp-like form whenever no
@@ -3462,6 +3464,7 @@ url_host_path() {
     "") return 2 ;;
     *@*) return 3 ;;
   esac
+  path="${path#"${path%%[!/]*}"}"
   path="${path%/}"
   path="${path%.git}"
   [[ "$path" =~ ^[^/[:space:]]+/[^/[:space:]]+$ ]] || return 4

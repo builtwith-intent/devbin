@@ -1154,38 +1154,16 @@ release_remote_urls() {
   return 0
 }
 
-# _release_url_named <url> -- <url> read as HOST<TAB>OWNER/NAME through
-# url_host_path, and read again with the `/`s its path opens with dropped where
-# that finds no OWNER/NAME, since git's scp form (`host:/owner/name`) and a
-# doubled slash after the host both carry one. Fails, with nothing printed, at
-# url_host_path's status where it cannot be read so: 2 for a url naming no
-# host, 3 for a host still holding an @, 4 for a path that is not OWNER/NAME.
-# Pure. THE ONE READING of a url as a repository: _release_repo_key,
+# _release_url_named <url> -- <url> read as HOST<TAB>OWNER/NAME by
+# url_host_path, which drops the `/`s a path opens with, as git's scp form
+# (`host:/owner/name`) and a doubled slash after the host both carry one (issue
+# Iaf9c996). Fails, with nothing printed, at url_host_path's status: 2 for a
+# url naming no host, 3 for a host still holding an @, 4 for a path that is not
+# OWNER/NAME. Pure. THE ONE READING of a url as a repository: _release_repo_key,
 # release_repo and release_candidate_pick each ask it, so a url one of them
 # reads as naming a repository the others read the same.
 _release_url_named() {
-  local url="$1" hp rc=0 rest host path
-  hp="$(url_host_path "$url")" || rc=$?
-  if [ "$rc" -eq 4 ]; then
-    # The path, its leading slashes dropped, read again.
-    case "$url" in
-      *://*)
-        rest="${url#*://}"
-        host="${rest%%/*}"
-        path="${rest#"$host"}"
-        url="${url%%://*}://$host/${path#"${path%%[!/]*}"}"
-        ;;
-      *:*)
-        host="${url%%:*}"
-        path="${url#*:}"
-        url="$host:${path#"${path%%[!/]*}"}"
-        ;;
-    esac
-    rc=0
-    hp="$(url_host_path "$url")" || rc=$?
-  fi
-  [ "$rc" -eq 0 ] || return "$rc"
-  printf '%s\n' "$hp"
+  url_host_path "$1"
 }
 
 # _release_repo_key <url> -- the repository <url> names, as one line:
@@ -1560,11 +1538,11 @@ release_repo() {
     warn "release: release.repo is not declared and remote $(release_url_shown "$remote") has no url -- declare release.repo: OWNER/NAME"
     return 1
   fi
-  # THE PARSE IS _release_url_named's, url_host_path's (lib/helpers) with git's
-  # leading-slash forms read again, each refusal named here. A host holding an
-  # @ is refused (issue 0188): read at the first @, the rest of a password
-  # became the host, and reached gh's arguments and pre-flight's message as
-  # one, while release_url_shown reads at the last.
+  # THE PARSE IS _release_url_named's, url_host_path's (lib/helpers), which
+  # reads git's leading-slash forms too, each refusal named here. A host
+  # holding an @ is refused (issue 0188): read at the first @, the rest of a
+  # password became the host, and reached gh's arguments and pre-flight's
+  # message as one, while release_url_shown reads at the last.
   hp="$(_release_url_named "$url")" || rc=$?
   case "$rc" in
     0) ;;
