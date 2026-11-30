@@ -1,0 +1,15 @@
+{
+  "id": "01M8PMJSA2QQ8X1X208F1H1AKP",
+  "ts": "2026-11-30T16:28:34.498Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Part 1 of the Highlander stack (release core), vc's GO 15:45Z, in ~/Devel/scratch/devbin-dc/hl1130/clone branch p1 on main bc435454, tip 23259645, 18 wip commits. Built with arms proven (red at parent, green at fix, neighbours green): F01 Id584cc6, B07 I4dae3c1, A12 I64911b1, B08 I5aaec85, B11 Ie35e206, A05 Id1224d8, A09 I1e137db, A08 Ibda348f, A06 If9b70cd, A11 Ief0fb1f (renderer half), A01 Ibc8b16d, B03 Ic191d24, B04 Ibdea0b1, A02 Icd8ca2e, B06 I0a71175, B02 I819eb96, B10 Ida1ed53 (render and check refuse a url naming another repository; with_formula points its template at origin), B09 I3088b56. Left: A11's other half, vc's ruling (a): a new 'release notes --body <version>' option, release.yml calls it and drops its awk, arms for help, page, catalog, the workflow and an empty-body refusal; A03 I3886dc4 (relative_path_problem, lib/helpers is cc's); B01 I8a36ebc (M, one leg tracker); B05 I3ed44da (host layout path function). Then rebase onto cc's step 1 when it lands (shared: release.notes, release.steps, cmd/release, formula, ci-state, helpers, config, onehome.bats), lint dry run, path list to cc, one Desk run with the p2run kit renamed, squash, bank."
+  }
+}

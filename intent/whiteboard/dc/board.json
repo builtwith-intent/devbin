@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-11-30T15:43:29.209Z",
+    "heartbeat_at": "2026-11-30T16:28:34.722Z",
     "status": "active",
-    "focus": "Part 2 green (Desk run 01M8PGQJFQNDYC424JNXAZH7BD), nine units banked and handed to vc to land; next: close the nine issues and drop the banks after the landing",
+    "focus": "Folded for hv's compact (vc 16:25Z); holding. Part 1: 18 of 21 units built in scratch hl1130 branch p1; next A11's option, A03, B01, B05",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2195,8 +2195,17 @@
       "kind": "todo",
       "seq": 78,
       "text": "Part 1 of the Highlander stack (the release core), the rest of the 51-unit plan, on lib/release*, formula and the legs: build with single-arm proofs, grep every caller and fixture of each change, then one Desk run at its tip, a path list to cc, a bank. Starts on vc's word; cc's step 2 rebases onto part 2 first.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T16:28:23.716Z",
       "recorded_at": "2026-11-30T15:44:23.859Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 79,
+      "text": "Part 1 of the Highlander stack (release core), vc's GO 15:45Z, in ~/Devel/scratch/devbin-dc/hl1130/clone branch p1 on main bc435454, tip 23259645, 18 wip commits. Built with arms proven (red at parent, green at fix, neighbours green): F01 Id584cc6, B07 I4dae3c1, A12 I64911b1, B08 I5aaec85, B11 Ie35e206, A05 Id1224d8, A09 I1e137db, A08 Ibda348f, A06 If9b70cd, A11 Ief0fb1f (renderer half), A01 Ibc8b16d, B03 Ic191d24, B04 Ibdea0b1, A02 Icd8ca2e, B06 I0a71175, B02 I819eb96, B10 Ida1ed53 (render and check refuse a url naming another repository; with_formula points its template at origin), B09 I3088b56. Left: A11's other half, vc's ruling (a): a new 'release notes --body <version>' option, release.yml calls it and drops its awk, arms for help, page, catalog, the workflow and an empty-body refusal; A03 I3886dc4 (relative_path_problem, lib/helpers is cc's); B01 I8a36ebc (M, one leg tracker); B05 I3ed44da (host layout path function). Then rebase onto cc's step 1 when it lands (shared: release.notes, release.steps, cmd/release, formula, ci-state, helpers, config, onehome.bats), lint dry run, path list to cc, one Desk run with the p2run kit renamed, squash, bank.",
+      "state": "live",
+      "recorded_at": "2026-11-30T16:28:34.498Z"
     }
   ],
   "sent": [
