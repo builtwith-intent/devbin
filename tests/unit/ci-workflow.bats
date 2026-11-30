@@ -829,3 +829,24 @@ checkout_versions() {
   [ -z "$out" ] || fail "bats-core's release is named outside .github/install-bats.sh:
 $out"
 }
+
+@test "Ie130e96: the suite's apt packages are listed in .github/install-apt-packages.sh alone, and every suite job not on brew installs them from it" {
+  local script="$DEVBIN_ORIGINAL_PWD/.github/install-apt-packages.sh" suite jobs job block p extra
+  suite="$(sed -n 's/^SUITE_PACKAGES="\(.*\)"$/\1/p' "$script")"
+  [ -n "$suite" ] || fail "no SUITE_PACKAGES line was read in $script"
+  jobs="$(suite_jobs)" || fail "the jobs that run the suite could not be read"
+  [ -n "$jobs" ] || fail "no job runs the suite, so this arm checked nothing"
+  while IFS= read -r job; do
+    block="$(job_block "$job")" || fail "the $job job could not be read"
+    grep -q 'brew install' <<<"$block" && continue
+    grep -q 'install-apt-packages\.sh' <<<"$block" ||
+      fail "the $job job runs the suite on apt and does not run install-apt-packages.sh"
+  done <<<"$jobs"
+  # No other apt list: no apt-get install in the workflow, and setup-wsl's
+  # packages hold none of the suite's.
+  ! grep -n 'apt-get install' "$WORKFLOW" || fail "the workflow installs apt packages outside install-apt-packages.sh"
+  extra="$(sed -n 's/^ *additional-packages: //p' "$WORKFLOW")"
+  for p in $suite; do
+    [[ " $extra " != *" $p "* ]] || fail "setup-wsl's additional-packages lists $p, a suite package: $extra"
+  done
+}

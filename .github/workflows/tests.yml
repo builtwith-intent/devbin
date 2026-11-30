@@ -97,30 +97,8 @@ jobs:
       - name: Install dependencies
         run: |
           set -euo pipefail
-          sudo apt-get update
-          # zsh and xmllint: NOT optional, and the suite now says so.
-          # This runner ships neither, macOS ships both, so the DMARC `parse`
-          # arms needing xmllint and the `dvb` arms needing zsh had never run
-          # on Linux at all. They surfaced as a red run that was FIRST
-          # EXPOSURE rather than regression: the files landed while nothing
-          # was being pushed, so CI had never seen them.
-          #
-          # Installing them rather than skipping them is the rule. A skip on
-          # a runner the project provisions converts a coverage hole into a
-          # passing run -- and `require_command` FAILS instead of skipping when
-          # CI is set, so deleting either package below turns CI red naming the
-          # tool rather than quietly shrinking the population.
-          #
-          # jq is deliberately absent from this line: it is already present on
-          # the runner, proven by the `report:` arms that passed on the same
-          # red run through `require_tool jq`.
-          #
-          # parallel is GNU parallel, which `test all` runs its parallel lane
-          # under (issue 0190). The image ships it today, but unlike jq it
-          # decides how the whole suite runs, so it is provisioned here rather
-          # than left to the image: without it the suite would run one test at
-          # a time, and the lane arms in testhandler.bats fail under CI.
-          sudo apt-get install -y zsh libxml2-utils zip unzip parallel
+          # The suite's apt packages, one list, which the WSL leg installs too.
+          bash .github/install-apt-packages.sh
           bash .github/install-shellcheck.sh
 
       # NO INTENT ON THIS RUNNER, AND THE GATES STEP BELOW SAYS SO (issue 0077).
@@ -403,8 +381,10 @@ jobs:
       - uses: actions/checkout@v7
 
       # Ubuntu 26.04 because a new WSL install reaches it, and it carries
-      # uutils as its coreutils. The packages are the Ubuntu leg's, plus
-      # what that leg's image already has and this distribution does not.
+      # uutils as its coreutils. The packages here are the ones the clone and
+      # sudo need before the repository is in WSL; the suite's own are
+      # installed after the clone, from the Ubuntu leg's one list
+      # (.github/install-apt-packages.sh wsl).
       #
       # THE EXACT TAG, NOT @v7: setup-wsl's v7 is a BRANCH, not a tag, so it
       # moves under a workflow that names it, and a run read against it proves
@@ -423,7 +403,7 @@ jobs:
           distribution: Ubuntu-26.04
           wsl-version: ${{ matrix.wsl }}
           wsl-shell-user: dev
-          additional-packages: git jq zsh libxml2-utils zip unzip parallel curl wget xz-utils sudo ca-certificates
+          additional-packages: git sudo ca-certificates
 
       # The one step that runs as root: `dev` may sudo without a password, for
       # the bats install and Intent's /opt/intent below.
@@ -471,10 +451,11 @@ jobs:
           git -C "$HOME/devbin" checkout -q --detach "$GITHUB_SHA"
           git -C "$HOME/devbin" log -1 --format='%H %s'
 
-      - name: Install bats-core and ShellCheck
+      - name: Install the suite's packages, bats-core and ShellCheck
         shell: wsl-bash {0}
         run: |
           set -euo pipefail
+          bash "$HOME/devbin/.github/install-apt-packages.sh" wsl
           bash "$HOME/devbin/.github/install-bats.sh"
           bash "$HOME/devbin/.github/install-shellcheck.sh"
 
