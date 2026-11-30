@@ -412,3 +412,19 @@ $out"
 @test "If9b70cd: a run record's commit line is written and read in lib/runlog alone" {
   assert_one_home lib/runlog '  commit: '
 }
+
+# bats test_tags=treescan
+@test "Ief0fb1f: the releases layout's paths are written in lib/release.notes' three constants alone" {
+  # _NOTES_RELEASES_DIR, _NOTES_CHANGELOG and _NOTES_INDEX are the home: each
+  # code line of the file that names a path of the layout, and is not one of
+  # them, is a copy.
+  local out
+  out="$(LC_ALL=C awk '
+    /^[ \t]*#/ || /^_NOTES_(RELEASES_DIR|CHANGELOG|INDEX)=/ { next }
+    /(^|[^_A-Z])RELEASES(\/|\.md)|CHANGELOG\.md/ { print FILENAME ":" FNR ":" $0 }
+  ' "$DEVBIN_HOME/lib/release.notes")" || fail "awk could not read lib/release.notes"
+  [ -z "$out" ] || fail "a path of the layout is written outside its constant:
+$out"
+  grep -qx '_NOTES_RELEASES_DIR="RELEASES"' "$DEVBIN_HOME/lib/release.notes" ||
+    fail "lib/release.notes holds no _NOTES_RELEASES_DIR, so the arm reads nothing"
+}

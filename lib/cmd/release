@@ -8,6 +8,7 @@
 #   release <--patch|--minor|--major|vX.Y.Z> [--dry-run] [--yes]   cut a release
 #   release status <vX.Y.Z>                                         the resume map
 #   release notes                                                   regenerate the notes views
+#   release notes --body <vX.Y.Z>                                   that version's notes body, byte for byte (issue Ief0fb1f)
 #   release check                                                   the declaration, the writers, the notes views
 #   release attach <vX.Y.Z>                                         CI-built assets onto the release object
 #   release attach <vX.Y.Z> --from <dir>                            the files in <dir> onto it (issue 0226)
@@ -67,6 +68,7 @@ usage() {
       attach) printf '%s %s %s <vX.Y.Z> [--from <dir>]\n' "$lead" "$me" "$v" ;;
       snapshot) printf '%s %s %s <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]\n' "$lead" "$me" "$v" ;;
       gates) printf '%s %s %s [--rerun] [--keep-going] [--only <gate>]... [--leg <host> [--undeclared] [--at <sha>]]\n' "$lead" "$me" "$v" ;;
+      notes) printf '%s %s %s [--body <vX.Y.Z>]\n' "$lead" "$me" "$v" ;;
       target) printf '%s %s %s [--ref <ref>]\n' "$lead" "$me" "$v" ;;
       *) printf '%s %s %s\n' "$lead" "$me" "$v" ;;
     esac
@@ -84,6 +86,11 @@ usage() {
     printf '  Under release.publish.url the candidate is the release commit'"'"'s snapshot,\n'
     printf '  pushed to that repository for its CI, and the push makes the snapshot\n'
     printf '  public there: its branch fast-forwarded and the tag at it. Nothing is forced.\n'
+  fi
+  if offered notes; then
+    printf '  notes: regenerate the generated views. --body <vX.Y.Z> writes nothing and\n'
+    printf '  prints that version'"'"'s notes body, byte for byte, the text a release\n'
+    printf '  object carries; a body with nothing but white space is refused.\n'
   fi
   if offered attach; then
     printf '  attach: the assets release.assets.workflow'"'"'s run at the release commit\n'
@@ -183,6 +190,8 @@ keep_going=0
 only_gates=()
 undeclared=0
 at_sha=""
+# release notes --body <version> (issue Ief0fb1f): that version's body, printed.
+body_version=""
 
 # Every verb but the cut has a word, read from the one list (cfg_release_verbs).
 if [ "$1" != cut ] && grep -qxF -- "$1" <<<"$ALL_VERBS"; then
@@ -287,6 +296,14 @@ while [ $# -gt 0 ]; do
       [ -z "$at_sha" ] || refuse "--at once only, got $at_sha and ${2:-nothing}"
       [ $# -ge 2 ] && [ -n "$2" ] || refuse "--at needs a commit's full sha"
       at_sha="$2"
+      shift
+      ;;
+    --body)
+      [ "$verb" = notes ] || refuse "--body applies to release notes, not to release $verb"
+      [ -z "$body_version" ] || refuse "--body once only, got $body_version and ${2:-nothing}"
+      [ $# -ge 2 ] && [ -n "$2" ] || refuse "--body needs a version"
+      is_semver "${2#v}" || refuse "not a version: $2 (want vX.Y.Z or X.Y.Z)"
+      body_version="${2#v}"
       shift
       ;;
     --ref)
@@ -563,6 +580,16 @@ check_trigger() {
       ;;
   esac
   return 0
+}
+
+# print_notes_body <version> -- `release notes --body`: the version's notes
+# body on stdout, byte for byte, and nothing else there, writing nothing. THE ONE
+# READER OF A BODY FOR A WORKFLOW (issue Ief0fb1f): .github/workflows/release.yml
+# publishes this output, so the text a cut tags and the text the release object
+# carries come from notes_body alone. A body with nothing but white space is
+# refused, by notes_body, as a missing note.
+print_notes_body() {
+  notes_body "$PROJECT_ROOT" "$1" || die "release notes --body: no notes body for $1 (above)"
 }
 
 # write_notes -- `release notes`: regenerate the generated views.
@@ -6159,7 +6186,11 @@ case "$verb" in
     # read as its defaults and regenerate views from the wrong provider.
     cfg_validate || die "release notes: $DEVBIN_DIR/config.yaml does not validate (above)"
     select_notes
-    write_notes
+    if [ -n "$body_version" ]; then
+      print_notes_body "$body_version"
+    else
+      write_notes
+    fi
     ;;
   status)
     # Validated first, as `check` and `notes` are: a malformed release: block

@@ -35,22 +35,12 @@ jobs:
 
       # The release body comes from the note, so the published text and the
       # committed record are the same bytes rather than two accounts of one
-      # release. The header block is stripped: it is metadata for the generator,
-      # not prose for a reader.
+      # release. `release notes --body` prints it, the one reader of a body the
+      # cut tags with too, and refuses a missing note or one with no body.
       - name: Extract the release note
         run: |
           set -euo pipefail
-          version="${GITHUB_REF_NAME#v}"
-          note="RELEASES/${version}.md"
-          if [ ! -f "$note" ]; then
-            echo "no release note at $note -- write one before tagging (see docs/releasing.md)"
-            exit 1
-          fi
-          awk 'BEGIN { body = 0 } body { print } !body && /^$/ { body = 1 }' "$note" > /tmp/release-body.md
-          if [ ! -s /tmp/release-body.md ]; then
-            echo "$note has a header block and no body -- refusing to publish an empty release"
-            exit 1
-          fi
+          bin/devbin release notes --body "${GITHUB_REF_NAME#v}" > /tmp/release-body.md
           echo "--- body ---"
           cat /tmp/release-body.md
 

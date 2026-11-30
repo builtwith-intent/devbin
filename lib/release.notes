@@ -599,7 +599,7 @@ _notes_releases_changelog() {
   versions="$(_notes_releases_versions "$root")" || return 1
   printf '# Changelog\n\n'
   printf 'All notable changes to %s are recorded here.\n\n' "$_notes_project"
-  printf '**GENERATED from `RELEASES/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`. The per-release notes are the source; this file and `RELEASES.md` are views of them, so a release cannot appear in one and be missing from another.\n\n'
+  printf '**GENERATED from `%s/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`. The per-release notes are the source; this file and `%s` are views of them, so a release cannot appear in one and be missing from another.\n\n' "$_NOTES_RELEASES_DIR" "$_NOTES_INDEX"
   printf 'The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and %s aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).\n\n' "$_notes_project"
   while IFS= read -r v; do
     [ -n "$v" ] || continue
@@ -624,7 +624,7 @@ _notes_releases_changelog() {
       fi
     done
     [ "$any" -eq 1 ] || printf '_No changelog sections in this release note._\n\n'
-    printf 'Full note: [RELEASES/%s.md](RELEASES/%s.md)\n\n' "$v" "$v"
+    printf 'Full note: [%s/%s.md](%s/%s.md)\n\n' "$_NOTES_RELEASES_DIR" "$v" "$_NOTES_RELEASES_DIR" "$v"
   done <<<"$versions"
 }
 
@@ -635,8 +635,8 @@ _notes_releases_index() {
   local root="$1" versions v state when headline rows="" table
   versions="$(_notes_releases_versions "$root")" || return 1
   printf '# Releases\n\n'
-  printf '**GENERATED from `RELEASES/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`.\n\n'
-  printf 'One file per release under `RELEASES/`, newest first. `CHANGELOG.md` is the terse chronological view of the same source; this is the index.\n\n'
+  printf '**GENERATED from `%s/*.md`. Do not hand-edit** -- regenerate with `bin/devbin release notes`.\n\n' "$_NOTES_RELEASES_DIR"
+  printf 'One file per release under `%s/`, newest first. `%s` is the terse chronological view of the same source; this is the index.\n\n' "$_NOTES_RELEASES_DIR" "$_NOTES_CHANGELOG"
   while IFS= read -r v; do
     [ -n "$v" ] || continue
     state="$(_notes_releases_header "$root" "$v")" || return 1
@@ -654,7 +654,7 @@ _notes_releases_index() {
       return 1
     fi
     headline="${headline//|/\\|}"
-    rows="${rows}[${v}](RELEASES/${v}.md)"$'\t'"${when}"$'\t'"${headline}"$'\n'
+    rows="${rows}[${v}](${_NOTES_RELEASES_DIR}/${v}.md)"$'\t'"${when}"$'\t'"${headline}"$'\n'
   done <<<"$versions"
   table="$(printf 'Version\tDate\tHeadline\n%s' "$rows" | md_table)" || return 1
   printf '%s\n\n' "$table"
@@ -754,10 +754,10 @@ _notes_releases_views_check() {
 
 # _notes_releases_body <root> <version> -- the note below its header block.
 #
-# BYTE FOR BYTE WHAT .github/workflows/release.yml PUBLISHES, because that
-# workflow makes devbin's release object from the same note: two readers of one
-# body that disagreed would tag one text and publish another. The arm holding
-# them equal runs the workflow's own awk rather than a copy of it.
+# WHAT .github/workflows/release.yml PUBLISHES, because that workflow makes
+# devbin's release object from `release notes --body`, which prints this
+# (issue Ief0fb1f): one reader of one body, so the text a cut tags and the text
+# it publishes are the same bytes.
 _notes_releases_body() {
   local rel="$_NOTES_RELEASES_DIR/$2.md" body
   if [ ! -f "$1/$rel" ]; then

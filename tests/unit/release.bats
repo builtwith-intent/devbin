@@ -51,13 +51,6 @@ teardown() {
   devbin_teardown
 }
 
-# workflow_body_awk -- the awk program .github/workflows/release.yml runs to cut
-# a release note's body, read out of the workflow itself rather than copied, so
-# the arm holding notes_body to it cannot drift from the workflow it describes.
-workflow_body_awk() {
-  sed -n "s/^ *awk '\\(BEGIN { body = 0 }[^']*\\)'.*/\\1/p" "$DEVBIN_HOME/.github/workflows/release.yml"
-}
-
 # mknote <version> [date] [headline] [status]
 #
 # Also writes $PROJ/VERSION, and that is not a convenience. `release check` now
@@ -1129,25 +1122,89 @@ current RELEASES.md"
   [ ! -e "$PROJ/CHANGELOG.md" ] || fail "views_check restored the missing CHANGELOG.md -- a predicate, not a repair"
 }
 
+# ---- release notes --body (issue Ief0fb1f) --------------------------------
+#
+# .github/workflows/release.yml published a body it cut with an awk of its own,
+# a second reader of the note beside notes_body. It now publishes what
+# `release notes --body` prints, so these arms hold that option to notes_body
+# and the workflow to the option.
+
 # AT-2.1
-@test "releases: the body is byte for byte what the release workflow publishes, blank lines at the end included" {
-  local prog note v n=0
-  prog="$(workflow_body_awk)"
-  [ -n "$prog" ] || fail "no body awk found in .github/workflows/release.yml -- nothing to hold notes_body to"
+@test "Ief0fb1f: release notes --body prints notes_body's bytes alone, blank lines at the end included, and writes nothing" {
+  local v
   mknote 0.1.0
   printf '\n\n' >>"$PROJ/RELEASES/0.1.0.md"
+  run_in_project "$PROJ" release notes
+  assert_success
+  printf 'MARKER-hand-edit\n' >>"$PROJ/CHANGELOG.md"
+  local log
+  log="$(sha256_of "$PROJ/CHANGELOG.md")"
   notes_select releases "" demo
-  for note in "$PROJ/RELEASES/0.1.0.md" "$DEVBIN_HOME"/RELEASES/*.md; do
-    v="${note##*/}"
-    v="${v%.md}"
-    notes_body "${note%/RELEASES/*}" "$v" >"$DEVBIN_TEST_TMPDIR/body.core"
-    awk "$prog" "$note" >"$DEVBIN_TEST_TMPDIR/body.workflow"
-    cmp "$DEVBIN_TEST_TMPDIR/body.core" "$DEVBIN_TEST_TMPDIR/body.workflow" ||
-      fail "notes_body and the release workflow disagree about $note"
-    n=$((n + 1))
+  for v in 0.1.0 v0.1.0; do
+    notes_body "$PROJ" 0.1.0 >"$DEVBIN_TEST_TMPDIR/body.core"
+    devbin_run "$PROJ" release notes --body "$v" >"$DEVBIN_TEST_TMPDIR/body.verb" 2>"$DEVBIN_TEST_TMPDIR/body.err" ||
+      fail "release notes --body $v failed: $(cat "$DEVBIN_TEST_TMPDIR/body.err")"
+    cmp "$DEVBIN_TEST_TMPDIR/body.core" "$DEVBIN_TEST_TMPDIR/body.verb" ||
+      fail "release notes --body $v and notes_body disagree"
   done
-  # The fixture is one body; past it, this repository's notes must be there.
-  [ "$n" -gt 1 ] || fail "compared only the fixture's body: none of this repository's notes"
+  [ "$log" = "$(sha256_of "$PROJ/CHANGELOG.md")" ] || fail "release notes --body regenerated the views"
+}
+
+# AT-2.1
+@test "Ief0fb1f: release notes --body refuses a note with no body, one whose body is white space alone, and a version with no note" {
+  printf 'version: 0.1.0\ndate: 2026-01-01\nheadline: h\nstatus: released\n\n  \n\t\n' >"$PROJ/RELEASES/0.1.0.md"
+  printf '0.1.0\n' >"$PROJ/VERSION"
+  run_in_project "$PROJ" release notes --body 0.1.0
+  assert_failure
+  assert_output_contains "has a header block and no body"
+  assert_output_contains "release notes --body: no notes body for 0.1.0"
+  run_in_project "$PROJ" release notes --body 0.2.0
+  assert_failure
+  assert_output_contains "there is no RELEASES/0.2.0.md"
+}
+
+@test "Ief0fb1f: release notes --body refuses a missing version, a word that is no version, a second --body, and any other verb" {
+  local refusal want args
+  mknote 0.1.0
+  while IFS='|' read -r args want; do
+    # shellcheck disable=SC2086 # each line is the words of one command line
+    run_in_project "$PROJ" release $args
+    assert_failure
+    # THE REFUSAL LINE ALONE IS SEARCHED, as above: usage carries --body.
+    refusal="$(printf '%s\n' "$output" | grep -F 'demo: release: ' || true)"
+    [[ "$refusal" == *"$want"* ]] || fail "release $args: the refusal line: $refusal"
+  done <<'CASES'
+notes --body|--body needs a version
+notes --body later|not a version: later (want vX.Y.Z or X.Y.Z)
+notes --body 0.1.0 --body 0.1.0|--body once only, got 0.1.0 and 0.1.0
+check --body 0.1.0|--body applies to release notes, not to release check
+CASES
+}
+
+@test "Ief0fb1f: release.yml publishes release notes --body's output and cuts no body of its own" {
+  local wf="$DEVBIN_HOME/.github/workflows/release.yml"
+  grep -qE '^ +bin/devbin release notes --body "\$\{GITHUB_REF_NAME#v\}" > /tmp/release-body\.md$' "$wf" ||
+    fail "release.yml does not write its body with release notes --body"
+  grep -qE '^ +--notes-file /tmp/release-body\.md' "$wf" || fail "release.yml does not publish that file"
+  # Comment lines are prose, and may say "cut"; a step's lines are read.
+  ! grep -vE '^ *#' "$wf" | grep -nE '(^|[^[:alnum:]_])(awk|sed|perl)([^[:alnum:]_]|$)' ||
+    fail "release.yml cuts text with a tool of its own (above)"
+}
+
+@test "Ief0fb1f: release's usage, its page, the reference config and configuration.md name release notes --body" {
+  run_in_project "$PROJ" release --help
+  assert_success
+  assert_output_contains "bin/devbin release notes [--body <vX.Y.Z>]"
+  assert_output_contains "--body <vX.Y.Z> writes nothing and"
+  grep -qxF -- '    bin/devbin release notes [--body <vX.Y.Z>]' "$DEVBIN_HOME/lib/pages/release.md" ||
+    fail "release's page does not list release notes --body"
+  grep -qF -- "--body <v> writes nothing and prints that version's notes" "$DEVBIN_HOME/lib/pages/release.md" ||
+    fail "release's page does not say what --body prints"
+  grep -qE '^    - notes +# release notes \[--body <vX\.Y\.Z>\]: ' "$DEVBIN_HOME/lib/config.reference.yaml" ||
+    fail "the reference config's verbs list does not name --body"
+  # shellcheck disable=SC2016 # the backquotes are the guide's own text
+  grep -qF -- '`bin/devbin release notes --body <version>` prints that version'"'"'s notes body' "$DEVBIN_HOME/docs/configuration.md" ||
+    fail "configuration.md does not name release notes --body"
 }
 
 # AT-2.1

@@ -1,6 +1,6 @@
     bin/devbin release <vX.Y.Z|--patch|--minor|--major> [--dry-run] [--yes]
     bin/devbin release status <vX.Y.Z>
-    bin/devbin release notes
+    bin/devbin release notes [--body <vX.Y.Z>]
     bin/devbin release check
     bin/devbin release attach <vX.Y.Z> [--from <dir>]
     bin/devbin release snapshot <vX.Y.Z | --commit <rev>> <new-dir> [--no-parent]
@@ -171,7 +171,10 @@ A commit is never left out. HEAD moving while the gates or a pre-flight command 
                  evidence -- changes nothing
     notes        regenerate the notes views release.notes.kind generates:
                  CHANGELOG.md and RELEASES.md for releases, none for
-                 changelog, and whatever notes.run writes for command
+                 changelog, and whatever notes.run writes for command;
+                 --body <v> writes nothing and prints that version's notes
+                 body, byte for byte, the text a release object carries, and
+                 refuses a body with nothing but white space
     check        print the release: declaration, each key marked declared or
                  default, name every workflow step that writes a release
                  object under object: local, then check that every generated

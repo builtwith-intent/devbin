@@ -675,7 +675,7 @@ release:
   verbs:                     # the verbs of release this project offers; one left out is refused, exit 2
     - cut                    # a cut: release <--patch|--minor|--major|vX.Y.Z>
     - status
-    - notes
+    - notes                  # release notes [--body <vX.Y.Z>]: regenerate the notes views, or print one version's notes body
     - check
     - attach
     - snapshot               # release snapshot <vX.Y.Z | --commit <rev>> <new-dir>
