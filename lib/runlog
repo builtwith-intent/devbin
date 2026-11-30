@@ -573,6 +573,34 @@ note_line() {
   printf '%s%s\n' "$_DEVBIN_INVOKE_TAG" "$1"
 }
 
+# _DEVBIN_SEAL_FIELDS_AWK -- the awk program that reads a run record's fields,
+# run with -v t="$_DEVBIN_INVOKE_TAG" and -v us=<separator>: the commit the
+# run opened on and its platform, read inside the first invocation block
+# alone, then the commit at close and whether the record has one, on one line,
+# separated by us. The one reading of those lines, which seal_verdict and
+# seal_commit run (issue If9b70cd).
+# shellcheck disable=SC2016 # an awk program: its $0 is awk's, never the shell's
+_DEVBIN_SEAL_FIELDS_AWK='
+  !seen && $0 == t "invocation, one argument per line:" { inb = 1; next }
+  inb && $0 == t { inb = 0; seen = 1; next }
+  inb && index($0, t "  platform: ") == 1 { pl = substr($0, length(t "  platform: ") + 1) }
+  inb && index($0, t "  commit: ") == 1 { opened = substr($0, length(t "  commit: ") + 1) }
+  index($0, t "commit at close: ") == 1 { closed = substr($0, length(t "commit at close: ") + 1); has = 1 }
+  END { printf "%s%s%s%s%s%s%s\n", opened, us, pl, us, closed, us, (has ? "yes" : "no") }
+'
+
+# seal_commit <out> -- the whole commit sha the run record <out> opened on,
+# read by _DEVBIN_SEAL_FIELDS_AWK, as seal_verdict reads it; nothing, at status
+# 1, when <out> cannot be read or names no whole sha there, such as a run
+# outside a git checkout.
+seal_commit() {
+  local us=$'\x1f' fields
+  fields="$(log_awk -v t="$_DEVBIN_INVOKE_TAG" -v us="$us" "$_DEVBIN_SEAL_FIELDS_AWK" "$1" 2>/dev/null)" || return 1
+  fields="${fields%%"$us"*}"
+  is_commit_sha "$fields" full || return 1
+  printf '%s\n' "$fields"
+}
+
 # seal_verdict <dir> <suffix> <sha> <platform> -- what the kept runs of one
 # gate under <dir> say about <sha> on <platform>: one word, a TAB, and a detail
 # that names the seal (ST0011). The words are ci-state's, verbatim, so the
@@ -628,17 +656,9 @@ seal_verdict() {
   local dir="$1" suffix="$2" sha="$3" platform="${4?seal_verdict: <platform> is required, empty to read the newest record on its own platform}" named=yes stem out errors fields
   local open plat close hasclose state word="" seal="" prev="" why
   [ -n "$platform" ] || named=no
-  # The one pass's awk program, held once since a failed pass runs again for
-  # its error (below).
-  # shellcheck disable=SC2016 # an awk program: its $0 is awk's, never the shell's
-  local us=$'\x1f' prog='
-    !seen && $0 == t "invocation, one argument per line:" { inb = 1; next }
-    inb && $0 == t { inb = 0; seen = 1; next }
-    inb && index($0, t "  platform: ") == 1 { pl = substr($0, length(t "  platform: ") + 1) }
-    inb && index($0, t "  commit: ") == 1 { opened = substr($0, length(t "  commit: ") + 1) }
-    index($0, t "commit at close: ") == 1 { closed = substr($0, length(t "commit at close: ") + 1); has = 1 }
-    END { printf "%s%s%s%s%s%s%s\n", opened, us, pl, us, closed, us, (has ? "yes" : "no") }
-  '
+  # The one pass's awk program (_DEVBIN_SEAL_FIELDS_AWK), held once since a
+  # failed pass runs again for its error (below).
+  local us=$'\x1f' prog="$_DEVBIN_SEAL_FIELDS_AWK"
   if ! is_commit_sha "$sha" full; then
     printf 'unknown\t%s is not a whole commit sha, so no run can be read as standing on it\n' "${sha:-an empty sha}"
     return 0

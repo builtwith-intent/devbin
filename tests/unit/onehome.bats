@@ -407,3 +407,8 @@ $out"
 @test "Ibda348f: a commit's release.snapshot.list is read in _snapshot_list_specs alone" {
   assert_one_home lib/cmd/release:_snapshot_list_specs 'pathlist_specs "|holds no such file to read|[}] names no path'
 }
+
+# bats test_tags=treescan
+@test "If9b70cd: a run record's commit line is written and read in lib/runlog alone" {
+  assert_one_home lib/runlog '  commit: '
+}

@@ -1206,7 +1206,7 @@ legs_rehearsal_problem() {
   fi
   while IFS= read -r stem; do
     [ -n "$stem" ] || continue
-    commit="$(awk '/^devbin\|   commit: [0-9a-f]+$/ { print $3; exit }' "$stem.out" 2>/dev/null)" || commit=""
+    commit="$(seal_commit "$stem.out")" || commit=""
     [ -n "$commit" ] && [ -z "${seen[$commit]:-}" ] || continue
     seen[$commit]=1
     # At the tag's commit or after it, by the one reader of which way a
