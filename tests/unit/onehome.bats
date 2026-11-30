@@ -382,3 +382,8 @@ $out"
 @test "I5aaec85: a run record's time is spelled in runlog_clock alone, the leg host's lines included" {
   assert_one_home lib/runlog:runlog_clock '%Y-%m-%dT%H:%M:%SZ'
 }
+
+# bats test_tags=treescan
+@test "Ie35e206: a formula template's def install line is matched in install_def_indent alone" {
+  assert_one_home lib/cmd/formula:install_def_indent 'install\[\[:blank:\]\]\*'
+}

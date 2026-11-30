@@ -463,13 +463,24 @@ bash_build_ruby() {
 # sorts first among them. Each line is ended as that line is, so a CRLF
 # template gets CRLF lines (fill_block). Pure. Fails, printing nothing, where
 # <text> has no `def install` line.
+# install_def_indent <var> <line> -- true when <line> opens a formula
+# template's install, `def install`, with a comment after it or not, and
+# ended by a CR or not, since a CRLF template is read as an LF one (fill_block,
+# issue 0257); <var> is set to its indent. The one match of that line, which
+# bash_build_fill, post_install_fill and install_before ask (issue Ie35e206).
+# Pure.
+install_def_indent() {
+  local -n _idi_out="$1"
+  [[ "$2" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]] || return 1
+  _idi_out="${BASH_REMATCH[1]}"
+}
+
 bash_build_fill() {
   local text="$1" block="$2" indent="" i k=-1 eol l out="" add anchor
   local -a lines=()
   while IFS= read -r l || [ -n "$l" ]; do lines+=("$l"); done < <(printf '%s' "$text")
   for i in "${!lines[@]}"; do
-    if [[ "${lines[$i]}" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]]; then
-      indent="${BASH_REMATCH[1]}"
+    if install_def_indent indent "${lines[$i]}"; then
       break
     fi
   done
@@ -783,8 +794,8 @@ post_install_fill() {
       line="$rest" nl="" rest=""
     fi
     out+="$line$nl"
-    if [ "$state" = 0 ] && [[ "$line" =~ ^([[:blank:]]*)def\ install[[:blank:]]*(#.*)?$'\r'?$ ]]; then
-      indent="${BASH_REMATCH[1]}" state=1
+    if [ "$state" = 0 ] && install_def_indent indent "$line"; then
+      state=1
     elif [ "$state" = 1 ] && [[ "$line" =~ ^([[:blank:]]*)end[[:blank:]]*$'\r'?$ ]] && [ "${BASH_REMATCH[1]}" = "$indent" ]; then
       eol=$'\n'
       [[ "$line" != *$'\r' ]] || eol=$'\r\n'
@@ -805,13 +816,23 @@ post_install_fill() {
 # install_before <text> -- the first line of the formula template body <text>'s
 # install, `def install`, that is neither blank nor a comment and comes before
 # the line holding @@INSTALL@@, trimmed; nothing where none does, or where the
-# body has no such install. Pure.
+# body has no such install. Each line is read without the CR a CRLF template
+# ends it with, so such a template's install is found and read as an LF one's.
+# Pure.
 install_before() {
-  awk '
-    !inside && /^[[:blank:]]*def install[[:blank:]]*(#.*)?$/ { inside = 1; next }
-    inside && /@@INSTALL@@/ { exit }
-    inside && !/^[[:blank:]]*(#.*)?$/ { sub(/^[[:blank:]]+/, ""); sub(/[[:blank:]]+$/, ""); print; exit }
-  ' <<<"$1"
+  local l indent inside=0
+  while IFS= read -r l || [ -n "$l" ]; do
+    l="${l%$'\r'}"
+    if [ "$inside" = 0 ]; then
+      if install_def_indent indent "$l"; then inside=1; fi
+      continue
+    fi
+    [[ "$l" != *@@INSTALL@@* ]] || return 0
+    [[ ! "$l" =~ ^[[:blank:]]*(#.*)?$ ]] || continue
+    l="${l#"${l%%[![:blank:]]*}"}"
+    printf '%s\n' "${l%"${l##*[![:blank:]]}"}"
+    return 0
+  done <<<"$1"
 }
 
 # install_refusal <text> <what> -- why the formula template body <text> (named

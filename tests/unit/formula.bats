@@ -1325,6 +1325,25 @@ YAML
   assert_file_not_exists "$out"
 }
 
+@test "Ie35e206: render refuses a CRLF template whose install runs a line before @@INSTALL@@, as it refuses an LF one" {
+  # install_before matched def install with no CR, so a CRLF template's install
+  # was never found and the line before @@INSTALL@@ went unchecked. The
+  # control: the CRLF template with nothing there renders.
+  local out="$DEVBIN_TEST_TMPDIR/tool.rb" t
+  assets_checkout
+  t="$FX/packaging/homebrew/tool.rb"
+  cp "$t" "$t.orig"
+  sed 's/$/\r/' "$t.orig" >"$t"
+  run formula render v1.2.4 "$out" "$DEVBIN_TEST_TMPDIR/c.rb" --sums "$SUMS"
+  assert_success
+  rm -f "$out" "$DEVBIN_TEST_TMPDIR/c.rb"
+  awk '{ print } /^  def install$/ { print "    bin.install \"tool\"" }' "$t.orig" | sed 's/$/\r/' >"$t"
+  run formula render v1.2.4 "$out" "$DEVBIN_TEST_TMPDIR/c.rb" --sums "$SUMS"
+  assert_failure
+  assert_output_contains 'packaging/homebrew/tool.rb runs "bin.install "tool"" in its install before @@INSTALL@@'
+  assert_file_not_exists "$out"
+}
+
 @test "0326-7: formula.bin is refused by config validation as retired, naming the tool's link set, install.links" {
   # shellcheck source=lib/helpers
   . "$DEVBIN_LIB_DIR/helpers"
