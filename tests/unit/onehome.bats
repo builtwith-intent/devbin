@@ -256,3 +256,8 @@ $out"
   [ -z "$out" ] || fail "spelled outside lib/helpers:cargo_config_names:
 $out"
 }
+
+# bats test_tags=treescan
+@test "I2043a15: the Swift corpus that fmt swift and check format share, and swift-format's install hint, are written in lib/gatecmd alone" {
+  assert_one_home lib/gatecmd '-name Carthage|swift\.org/install'
+}

@@ -972,7 +972,11 @@ $out"
   # check's Swift walk goes through find_list, whose arguments are find's own,
   # so find_list's line is read as a find's (I4), and since issue 0145 the
   # others through find_walk, read the same way.
-  local f fn flagged=$'find(_list|_walk)?[ \t][^\n]*-ignore_readdir_race'
+  #
+  # check's and fmt's Swift walks take find's arguments from lib/gatecmd's
+  # swift_corpus_args (issue I2043a15), so each of the two is held to walk that
+  # list, and the list is held to carry the flag.
+  local f fn walked flagged=$'find(_list|_walk)?[ \t][^\n]*-ignore_readdir_race'
   for f in "lib/cmd/check:_check_format_swift" "lib/cmd/fmt:builtin_fmt_swift" \
     "lib/helpers:cargo_walk" "lib/cmd/new:test_dir" "lib/cmd/clean:_clean_roots"; do
     # COMMENT LINES ARE DROPPED, AND THE FLAG MUST STAND ON A find's OWN LINE:
@@ -980,9 +984,17 @@ $out"
     # cargo_target_dirs' find, since its comment names the flag (mutant W2c).
     fn="$(awk -v fn="${f#*:}" '$0 ~ "^" fn "\\(\\) \\{" {p=1} p && $0 !~ /^[ \t]*#/ {print} p && /^}/ {exit}' "$DEVBIN_HOME/${f%%:*}")"
     [ -n "$fn" ] || fail "no function ${f#*:} in ${f%%:*}: the pin reads nothing"
+    if [[ "$fn" =~ swift_corpus_args[[:space:]]+([a-z_]+) ]]; then
+      walked=$'find(_list|_walk)[ \t][^\n]*"[$][{]'"${BASH_REMATCH[1]}"$'\\[@\\][}]"'
+      [[ "$fn" =~ $walked ]] || fail "${f#*:} in ${f%%:*} asks swift_corpus_args and walks another list"
+      continue
+    fi
     [[ "$fn" =~ find(_list|_walk)?[[:space:]] ]] || fail "${f#*:} in ${f%%:*} holds no find"
     [[ "$fn" =~ $flagged ]] || fail "${f#*:} in ${f%%:*} walks without -ignore_readdir_race"
   done
+  fn="$(awk '/^swift_corpus_args\(\) \{/ {p=1} p && $0 !~ /^[ \t]*#/ {print} p && /^}/ {exit}' "$DEVBIN_LIB_DIR/gatecmd")"
+  [ -n "$fn" ] || fail "no function swift_corpus_args in lib/gatecmd: the pin reads nothing"
+  [[ "$fn" =~ -ignore_readdir_race ]] || fail "swift_corpus_args in lib/gatecmd gives a walk without -ignore_readdir_race"
 }
 
 # NO BACKTICKS IN A TEST NAME. bats EVALS the description to resolve variable

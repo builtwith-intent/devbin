@@ -329,7 +329,7 @@ builtin_check_format() {
 _check_format_swift() {
   local n
   command -v swift-format >/dev/null 2>&1 ||
-    die "swift-format not found, so Swift formatting cannot be verified (brew install swift-format; on Linux it ships with the Swift toolchain, swift.org/install)
+    die "swift-format not found, so Swift formatting cannot be verified ($_DEVBIN_SWIFT_FORMAT_HINT)
        'fmt swift' skips a missing formatter because it claims no verdict; a gate cannot."
 
   # READ WHOLE, WITH ITS STATUS, AND A PARTIAL LIST FAILS THE GATE (issue
@@ -343,11 +343,10 @@ _check_format_swift() {
   # an entry that vanished between listing and reading failed the walk: `check
   # format` went red in 2 of 20 runs with a writer in .build/ (measured).
   # -ignore_readdir_race covers the rest of the tree, as it does in clean. The
-  # file set is the same, and fmt's twin below keeps it.
-  local -a files=()
-  if ! find_list files . -ignore_readdir_race \
-    \( -type d \( -name build -o -name .build -o -name Carthage \) \) -prune -o \
-    -name '*.swift' -print0; then
+  # file set is swift_corpus_args', fmt swift's too.
+  local -a files=() corpus
+  swift_corpus_args corpus
+  if ! find_list files "${corpus[@]}"; then
     die "check format swift: could not list every Swift file (the error above names it) -- a gate over part of them is not a pass"
   fi
 
