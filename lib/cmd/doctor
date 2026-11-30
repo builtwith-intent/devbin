@@ -775,11 +775,11 @@ check_handlers() {
   for f in "$dir"/*; do
     [ -e "$f" ] || continue
     base="${f##*/}"
-    case "$base" in *.yaml | *.md) continue ;; esac
     if [ -d "$f" ]; then
+      # The project checks' directory is doctor's own (0093), named by
+      # project_checks_dir alone.
+      [ "$f" = "$(project_checks_dir)" ] && continue
       case "$base" in
-        # doctor.d is doctor's own: the project checks it runs (0093).
-        doctor.d) ;;
         *.d)
           if ! is_handler "$dir/${base%.d}"; then
             [ "$orphans" -eq 0 ] && _fail "handlers: unreachable files in cmd/"
@@ -790,10 +790,13 @@ check_handlers() {
       esac
       continue
     fi
-    if [ ! -x "$f" ]; then
+    # The file test project_handler_tier makes, with no name set apart: a file
+    # here that is no handler is no command, whatever its suffix (issue
+    # Iaa13da5).
+    if ! is_handler "$f"; then
       [ "$orphans" -eq 0 ] && _fail "handlers: unreachable files in cmd/"
       orphans=$((orphans + 1))
-      _detail "cmd/$base is not executable -- fix: chmod +x bin/.devbin/cmd/$base"
+      _detail "cmd/$base is not executable -- fix: chmod +x bin/.devbin/cmd/$base, or move it out of cmd/"
     fi
   done
   [ "$orphans" -eq 0 ] && _pass "handlers: every file in cmd/ is reachable"

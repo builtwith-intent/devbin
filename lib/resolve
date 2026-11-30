@@ -862,9 +862,10 @@ $(cfg_list commands)
 EOF
   if [ -d "$DEVBIN_DIR/cmd" ]; then
     for cmd in "$DEVBIN_DIR"/cmd/*; do
-      is_handler "$cmd" || continue
       cmd="${cmd##*/}"
-      case "$cmd" in *.yaml) continue ;; esac
+      # The dispatcher's own test, so every file it runs is listed, and help
+      # never leaves out a name it would dispatch (issue Iaa13da5).
+      has_project_handler "$cmd" || continue
       _word_in "$cmd" "$seen" && continue
       # A handler's presence declares the command, but `enabled: false` still
       # wins over it, as it does at dispatch: listing it here offered in help a

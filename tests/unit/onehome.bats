@@ -526,3 +526,8 @@ $out"
   assert_one_home lib/resolve:project_handler_tier 'is_handler "\$DEVBIN_DIR/cmd/\$'
   assert_one_home lib/resolve:project_handler_tier '\[ -n "\$\(cfg_get "commands\.\$[a-z0-9_]+\.handler"\)" \]'
 }
+
+# bats test_tags=treescan
+@test "Iaa13da5: the project checks' directory is named in project_checks_dir alone, which check_handlers asks" {
+  assert_one_home lib/cmd/doctor:project_checks_dir '%s/cmd/doctor\.d|^[[:space:]]*doctor\.d\)'
+}

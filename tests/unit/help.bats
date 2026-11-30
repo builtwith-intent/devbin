@@ -1764,3 +1764,24 @@ YAML
   line="$(printf '%s\n' "$output" | grep -E '^ +--fidelity ')" || fail "help has no --fidelity row: $output"
   [[ "$line" =~ $re ]] || fail "--fidelity borrowed a summary: $line"
 }
+
+@test "Iaa13da5: a handler whose name ends in .yaml is listed, and help on it is not an unknown command, as it dispatches" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  mkdir -p "$proj/bin/.devbin/cmd"
+  printf '#!/usr/bin/env bash\necho "sidecar ran"\n' >"$proj/bin/.devbin/cmd/notes.yaml"
+  chmod +x "$proj/bin/.devbin/cmd/notes.yaml"
+  run devbin_run "$proj" notes.yaml
+  assert_success
+  assert_output_contains "sidecar ran"
+  run devbin_run "$proj" help
+  assert_success
+  assert_output_contains "notes.yaml"
+  run devbin_run "$proj" help notes.yaml
+  [ "$status" -ne 2 ] || fail "help refused a command the dispatcher runs:
+$output"
+  refute_output_contains "unknown command"
+}

@@ -1293,3 +1293,14 @@ doctor_check() {
   assert_output_contains "cache is the project's own, where devbin's is called"
   refute_output_contains "cache shadows the built-in"
 }
+
+@test "Iaa13da5: a file in cmd/ that is no handler is unreachable whatever its suffix, so a .md or .yaml is named too" {
+  proj="$(mkinstalled)"
+  mkdir -p "$proj/bin/.devbin/cmd"
+  printf '# notes\n' >"$proj/bin/.devbin/cmd/notes.md"
+  printf 'summary: x\n' >"$proj/bin/.devbin/cmd/greet.yaml"
+  run devbin_run "$proj" doctor
+  assert_output_contains "FAIL  handlers: unreachable files in cmd/"
+  assert_output_contains "cmd/notes.md is not executable"
+  assert_output_contains "cmd/greet.yaml is not executable"
+}
