@@ -754,7 +754,7 @@ builtin_check_targetdir() {
   local cloud="a cargo config at or above ${TMPDIR:-/tmp} may apply too"
   local -a froms=()
   local -A asked_from=()
-  local -a crates=() trees=() roots=() cfgs=() forks=() holes=()
+  local -a crates=() trees=() roots=() cfgs=() forks=() holes=() cfgnames=()
   [ $# -eq 0 ] ||
     die "check targetdir takes no arguments (got: $*)
        It reads the environment and the cargo config, whole-project."
@@ -827,10 +827,12 @@ builtin_check_targetdir() {
   # crate, fails with its cause unknown to this check rather than guessed.
   # Trees are compared as they are placed (path_place), since cargo does not
   # tidy a `..`. The machine's config is the file cargo reads in CARGO_HOME
-  # (cargo_config_file).
+  # (cargo_config_file). Where there is none, each line names the last of
+  # cargo_config_names, the name cargo's docs give.
   cargo_project_tree pcfg pval ptree
+  cargo_config_names cfgnames
   home_cfg="$(cargo_config_file "$(cargo_home_dir)")"
-  [ -n "$home_cfg" ] || home_cfg="$(cargo_home_dir)/config.toml (none there)"
+  [ -n "$home_cfg" ] || home_cfg="$(cargo_home_dir)/${cfgnames[-1]} (none there)"
   st=0
   cargo_build_dirs crates trees roots cfgs holes || st=$?
   case "$st" in
@@ -1037,10 +1039,10 @@ builtin_check_targetdir() {
     pcfg="${pcfg#"$PROJECT_ROOT"/}"
     if [ "$shared" = 1 ]; then
       printf '    no target-dir override in the environment, %s or %s -- cargo builds into the shared tree\n' \
-        "${pcfg:-.cargo/config.toml}" "$home_cfg"
+        "${pcfg:-.cargo/${cfgnames[-1]}}" "$home_cfg"
     else
       printf '    no target-dir override in the environment, %s or %s -- cargo builds each crate into its own workspace target\n' \
-        "${pcfg:-.cargo/config.toml}" "$home_cfg"
+        "${pcfg:-.cargo/${cfgnames[-1]}}" "$home_cfg"
     fi
   fi
   return "$rc"

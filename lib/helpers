@@ -2172,6 +2172,18 @@ cargo_home_dir() {
   printf '%s\n' "${h%/}"
 }
 
+# cargo_config_names <array-var> -- the names a cargo config file takes in a
+# config directory, a .cargo or CARGO_HOME, into <array-var>, in the order
+# cargo takes them: `config`, then `config.toml`. The last is the name cargo's
+# own docs give, and the one devbin names where there is none. THE ONE
+# STATEMENT OF THE TWO NAMES (issue Ie86d576): which of them cargo reads is
+# cargo_config_file's to say, and a walk that looks for any config looks for
+# each name here.
+cargo_config_names() {
+  local -n _ccn_out="$1"
+  _ccn_out=(config config.toml)
+}
+
 # cargo_config_file <dir> -- the config file cargo reads in the config
 # directory <dir>, a .cargo or CARGO_HOME, or nothing when it reads none:
 # `config` where it can be opened, else `config.toml` where it is there at all.
@@ -2180,12 +2192,15 @@ cargo_home_dir() {
 # `config` it cannot open, or a dangling link, it passes over in silence; and a
 # config.toml it cannot read, it fails on. The one statement of which file
 # that is (issue 0164): check targetdir read config.toml first, so it named,
-# and took the value of, a file cargo ignores.
+# and took the value of, a file cargo ignores. The names, in that order, are
+# cargo_config_names'.
 cargo_config_file() {
-  if [ -r "${1%/}/config" ]; then
-    printf '%s\n' "${1%/}/config"
-  elif [ -e "${1%/}/config.toml" ]; then
-    printf '%s\n' "${1%/}/config.toml"
+  local -a n
+  cargo_config_names n
+  if [ -r "${1%/}/${n[0]}" ]; then
+    printf '%s\n' "${1%/}/${n[0]}"
+  elif [ -e "${1%/}/${n[1]}" ]; then
+    printf '%s\n' "${1%/}/${n[1]}"
   fi
   return 0
 }
@@ -2280,13 +2295,18 @@ cargo_carrier_present() {
 # with TMPDIR under $HOME the probe gave up, and a machine-wide fork failed). A
 # directory that cannot be placed is 0, failing open.
 cargo_config_above() {
-  local d f h
+  local d f h n hn
+  local -a names
   physical_dir "$1" d || return 0
   h="$(cargo_home_dir)"
+  cargo_config_names names
   while :; do
-    for f in "${d%/}/.cargo/config.toml" "${d%/}/.cargo/config"; do
-      if [ "${2:-}" = --not-home ] && { [ "$f" -ef "$h/config.toml" ] || [ "$f" -ef "$h/config" ]; }; then
-        continue
+    for n in "${names[@]}"; do
+      f="${d%/}/.cargo/$n"
+      if [ "${2:-}" = --not-home ]; then
+        for hn in "${names[@]}"; do
+          [ "$f" -ef "$h/$hn" ] && continue 2
+        done
       fi
       _cargo_names_target_dir "$f" && return 0
     done
@@ -2401,14 +2421,21 @@ cargo_build_dirs() {
   local -a _cbds_noroots=()
   local -n _cbds_c="$1" _cbds_t="$2" _cbds_r="${3:-_cbds_noroots}"
   local _cbds_m _cbds_d _cbds_tree _cbds_root _cbds_rc=0 _cbds_cfgname="${4:-}" _cbds_hname="${5:-}" _cbds_hf=""
-  local -a _cbds_list=() _cbds_met=()
+  local -a _cbds_list=() _cbds_met=() _cbds_names=() _cbds_cfgx=()
+  local _cbds_n
   _cbds_c=() _cbds_t=() _cbds_r=()
   # NUL-separated, read whole with its status by nul_read (issue 0150: read a
   # line at a time, a crate directory whose name ends in a newline split, its
   # config unseen, and the cycle read INCONCLUSIVE at rc 0).
   # A config is one directly in a .cargo directory, never one beneath it, as a
-  # project-local CARGO_HOME's .cargo/git/db/<repo>/config is not; a manifest or
-  # a config may be a link, which cargo follows.
+  # project-local CARGO_HOME's .cargo/git/db/<repo>/config is not, under each
+  # name cargo takes (cargo_config_names); a manifest or a config may be a
+  # link, which cargo follows.
+  cargo_config_names _cbds_names
+  for _cbds_n in "${_cbds_names[@]}"; do
+    [ "${#_cbds_cfgx[@]}" -eq 0 ] || _cbds_cfgx+=(-o)
+    _cbds_cfgx+=(-path "*/.cargo/$_cbds_n")
+  done
   if [ -n "$_cbds_hname" ]; then
     # mktemp names its own failure; with no file the holes cannot be read
     # back, and the empty entry below counts one beneath every config.
@@ -2416,7 +2443,7 @@ cargo_build_dirs() {
   fi
   if ! FIND_WALK_HOLES="$_cbds_hf" nul_read _cbds_list cargo_walk -name target \( -type d -o -type l \) -prune -o \
     \( -name Cargo.toml \( -type f -o -type l \) -print0 \) -o \
-    \( \( -path '*/.cargo/config.toml' -o -path '*/.cargo/config' \) \( -type f -o -type l \) -print0 \); then
+    \( \( "${_cbds_cfgx[@]}" \) \( -type f -o -type l \) -print0 \); then
     warn "could not read the whole project for its crates (the error above names it), so a crate beneath what it could not read was not asked about"
     _cbds_rc=2
   fi
@@ -2433,8 +2460,11 @@ cargo_build_dirs() {
   fi
   for _cbds_m in ${_cbds_list[@]+"${_cbds_list[@]}"}; do
     [ -n "$_cbds_m" ] || continue
+    # The walk prints manifests and configs alone, so what is not a manifest is
+    # a config.
     case "$_cbds_m" in
-      */.cargo/config.toml | */.cargo/config)
+      */Cargo.toml) ;;
+      *)
         ! _cargo_names_target_dir "$_cbds_m" || _cbds_met+=("$_cbds_m")
         continue
         ;;

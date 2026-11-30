@@ -873,6 +873,7 @@ _fullcycle_refuse_tree() {
 # does not account for the tree, as check targetdir asks it only for a fork.
 _fullcycle_refuse_config_tree() {
   local subject placed pcfg pval ptree htree="" hcfg hrc=0 unread=""
+  local -a cfgnames=()
   subject="cargo builds $(printf '%q' "$1") into $(printf '%q' "$2")"
   path_place "$2" placed || placed="$2"
   cargo_project_tree pcfg pval ptree
@@ -888,9 +889,12 @@ _fullcycle_refuse_config_tree() {
         "Point that file's build.target-dir at $(_fullcycle_inside_tree), or remove it"
       ;;
     machine)
+      # The workspace's own file is named by cargo_config_names' order, the
+      # order cargo takes them in, as cargo_config_file reads it.
+      cargo_config_names cfgnames
       hcfg="$(cargo_config_file "$(cargo_home_dir)")"
       _fullcycle_refuse_tree "$subject, as the machine's cargo config $(printf '%q' "$hcfg") sends every crate on this machine, which" "$3" \
-        "Set build.target-dir = \"target\" in the workspace's own cargo config, its .cargo/config beside its root Cargo.toml if it has one, else .cargo/config.toml there: cargo puts it before the machine's config, so the workspace builds into its own target, which clean rust removes" \
+        "Set build.target-dir = \"target\" in the workspace's own cargo config, its .cargo/${cfgnames[0]} beside its root Cargo.toml if it has one, else .cargo/${cfgnames[-1]} there: cargo puts it before the machine's config, so the workspace builds into its own target, which clean rust removes" \
         "check targetdir reports a machine-wide config, and does not fail it."
       ;;
     *)

@@ -243,3 +243,16 @@ $hits"
 @test "I5771f89: whether a path is at or below a directory is asked up its ancestors in path_at_or_below alone" {
   assert_one_home lib/helpers:path_at_or_below '\[ "[$]x" -ef '
 }
+
+# bats test_tags=treescan
+@test "Ie86d576: the names of cargo's config file are written in cargo_config_names alone" {
+  local out rc=0
+  out="$(outside_home lib/helpers:cargo_config_names 'config\.toml|\.cargo/config')" || rc=$?
+  [ "$rc" -eq 0 ] || fail "the scan did not read the whole tree, or lib/helpers:cargo_config_names holds no match (status $rc):
+$out"
+  # devbin's help pages name the files to their reader, in prose, so a line of
+  # lib/pages is no copy.
+  out="$(LC_ALL=C awk 'NF && !/^lib\/pages\//' <<<"$out")"
+  [ -z "$out" ] || fail "spelled outside lib/helpers:cargo_config_names:
+$out"
+}
