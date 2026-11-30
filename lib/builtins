@@ -368,15 +368,17 @@ EOF
   return 0
 }
 
-# is_gate_command <command> -- true for the six gate commands, whose handler is
-# run_builtin_gate (lib/gatecmd) and whose usage line is gate_usage_line: THE
-# LIST, stated once. The dispatcher exports each one's active set and answers
-# its -h and --help in any position (issue 0356) by asking here.
+# is_gate_command <command> -- true for a gate command: a command with an
+# option row in the catalogue (<command>.<option>). Each one's handler is
+# run_builtin_gate (lib/gatecmd), and its usage line is gate_usage_line. The
+# option rows are the one statement of the gate commands, so a command's first
+# option row makes it one, with no second list to edit. Each row of the
+# catalogue starts a line, and the match reads a row's name from its start.
+# The dispatcher exports each gate command's active set and answers its -h and
+# --help in any position (issue 0356) by asking here.
 is_gate_command() {
-  case "$1" in
-    check | clean | db | docs | fmt | test) return 0 ;;
-  esac
-  return 1
+  [[ "$1" =~ ^[a-z][a-z0-9-]*$ ]] || return 1
+  [[ "$_DEVBIN_BUILTIN_CATALOGUE" == *$'\n'"$1".* ]]
 }
 
 # usage_options_for <command> -- the usage line's option list, |-joined.

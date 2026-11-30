@@ -36,6 +36,26 @@ teardown() { devbin_teardown; }
   assert_failure
 }
 
+@test "I34da311: is_gate_command holds exactly the built-in commands whose lib/cmd handler runs run_builtin_gate" {
+  # The dispatcher asks is_gate_command to export a gate's active options and
+  # to answer its -h and --help, so a gate handler it does not know misses both.
+  local f cmd
+  local -a handlers=() gates=()
+  for f in "$DEVBIN_LIB_DIR"/cmd/*; do
+    [ -f "$f" ] || continue
+    cmd="$(sed -n -E 's/^run_builtin_gate ([a-z][a-z0-9-]*)( .*)?$/\1/p' "$f")"
+    [ -n "$cmd" ] || continue
+    [ "$cmd" = "${f##*/}" ] || fail "lib/cmd/${f##*/} runs run_builtin_gate for $cmd"
+    handlers+=("$cmd")
+  done
+  for cmd in $_DEVBIN_BUILTIN_COMMANDS; do
+    if is_gate_command "$cmd"; then gates+=("$cmd"); fi
+  done
+  [ "${#handlers[@]}" -gt 0 ] || fail "no lib/cmd handler runs run_builtin_gate"
+  [ "$(printf '%s\n' "${gates[@]}" | sort)" = "$(printf '%s\n' "${handlers[@]}" | sort)" ] ||
+    fail "is_gate_command holds '${gates[*]}', but the handlers that run run_builtin_gate are '${handlers[*]}'"
+}
+
 @test "the catalogue answers every field for a tier-2 option" {
   [ "$(builtin_option_lang check compile)" = "elixir" ]
   [ "$(builtin_option_grammar check compile)" = "mix" ]

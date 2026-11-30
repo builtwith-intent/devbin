@@ -98,7 +98,7 @@ The recognised fields are `summary`, `group` and `args` (the usage hint in help'
 | `DEVBIN_CLI_TASK`         | the mix task `cli` and `repl` call (`project.cli_task`)                                                                  |
 | `DEVBIN_LANGUAGES`        | the declared `project.languages`, one per line                                                                           |
 | `DEVBIN_FMT_ARMS`         | how `check format` treats each declared language's fmt arm: space-separated `<lang>=builtin`, `overridden` or `disabled` |
-| `DEVBIN_ACTIVE_<CMD>`     | when running `check`, `clean`, `db`, `docs`, `fmt` or `test`: its active options                                         |
+| `DEVBIN_ACTIVE_<CMD>`     | when running `check`, `clean`, `db`, `deps`, `docs`, `fmt` or `test`: its active options                                 |
 | `DEVBIN_RUN_ID`           | this invocation's identity, inherited by a child devbin unless the child is a witness run and its parent is not          |
 | `DEVBIN_RUN_WITNESS`      | `1` when this invocation is a witness run, else `0`; a witness run whose parent is not one takes an id of its own        |
 | `DEVBIN_RUN_STAMP`        | the UTC stamp (`YYYYMMDD-HHMM`) this invocation's sealed logs are named from                                             |
