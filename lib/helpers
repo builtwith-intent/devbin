@@ -5490,7 +5490,7 @@ tool_is_install_launcher() {
   [ -f "$want" ] && [ "$got" = "$want" ] && return 0
   physical_dir "$2" root getcwd || return 1
   tool_brew_keg_prefix "$root" "$3" >/dev/null || return 1
-  real_path "${root%/libexec}/bin/$4" want getcwd
+  real_path "$(brew_keg_root "$root")/bin/$4" want getcwd
   [ -f "$want" ] && [ "$got" = "$want" ]
 }
 
@@ -6167,7 +6167,8 @@ tool_brew_answer_state() {
 # links, the keg's own being <root>/bin/<link>.
 brew_launcher_inert() { tool_brew_launcher_inert "$1" "$2" "$DEVBIN_SELF"; }
 tool_brew_launcher_inert() {
-  local hop inert kb="${2%/libexec}/bin/$3"
+  local hop inert kb
+  kb="$(brew_keg_root "$2")/bin/$3"
   local -a _tbli_hops=("$1")
   if [ -f "$kb" ] && [ ! -L "$kb" ]; then
     _tbli_hops+=("$2/bin/$3")

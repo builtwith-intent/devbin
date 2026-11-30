@@ -11,25 +11,40 @@ setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
 # outside_home <home> <ERE> -- each code line under the search roots that
-# matches <ERE> and is not in <home>, a path from the tree's root, as
-# path:line:text. Status 2 when a root is missing or grep cannot read, and 3
-# when <home> holds no match, since a pattern that finds nothing in its own
-# home proves nothing.
+# matches <ERE> and is not in <home>, as path:line:text. <home> is a file, a
+# path from the tree's root, or one function in it, as <path>:<function>: the
+# lines from the function's `<function>() {` to its closing `}` at the start of
+# a line, or its one line. Status 2 when a root is missing, grep cannot read or
+# the function is not found, and 3 when <home> holds no match, since a pattern
+# that finds nothing in its own home proves nothing.
 outside_home() {
-  local home="$1" pat="$2" root out rc=0
+  local home="$1" pat="$2" file fn="" span="" root out rc=0
   local -a roots=(lib bin/devbin bin/.devbin/cmd)
+  file="${home%%:*}"
+  [ "$file" = "$home" ] || fn="${home#*:}"
   for root in "${roots[@]}"; do
     [ -e "$DEVBIN_HOME/$root" ] || return 2
   done
+  if [ -n "$fn" ]; then
+    span="$(LC_ALL=C awk -v f="$fn" '
+      !s && index($0, f "() {") == 1 { s = NR; if ($0 ~ /}[[:space:]]*$/) { e = NR; exit } next }
+      s && /^}/ { e = NR; exit }
+      END { if (s && e) print s " " e }' "$DEVBIN_HOME/$file")"
+    [ -n "$span" ] || return 2
+  fi
   out="$(cd "$DEVBIN_HOME" && LC_ALL=C grep -r -a -H -n -E -- "$pat" "${roots[@]}")" || rc=$?
   [ "$rc" -le 1 ] || return 2
   # pipe-sound: the one exit in the awk program is in its END block, after it
   # has read every line.
-  printf '%s\n' "$out" | LC_ALL=C awk -v h="$home:" '
+  printf '%s\n' "$out" | LC_ALL=C awk -v h="$file:" -v span="$span" '
+    BEGIN { lo = 0; hi = 0; if (span != "") { split(span, s, " "); lo = s[1] + 0; hi = s[2] + 0 } }
     NF == 0 { next }
     { l = $0; sub(/^[^:]+:[0-9]+:/, "", l) }
     l ~ /^[[:space:]]*#/ { next }
-    index($0, h) == 1 { home = 1; next }
+    index($0, h) == 1 {
+      n = substr($0, length(h) + 1); sub(/:.*/, "", n); n += 0
+      if (span == "" || (n >= lo && n <= hi)) { home = 1; next }
+    }
     { print }
     END { if (!home) exit 3 }'
 }
@@ -39,5 +54,13 @@ outside_home() {
   run outside_home lib/helpers 'holds no words, so there is no command to run'
   [ "$status" -eq 0 ] || fail "the scan could not answer (status $status): $output"
   [ -z "$output" ] || fail "the sentence is spelled outside lib/helpers:
+$output"
+}
+
+# bats test_tags=treescan
+@test "Iccdf70b: the keg that holds a libexec root is worked out in brew_keg_root alone" {
+  run outside_home lib/helpers:brew_keg_root '%/libexec\}'
+  [ "$status" -eq 0 ] || fail "the scan could not answer (status $status): $output"
+  [ -z "$output" ] || fail "the keg is worked out outside brew_keg_root:
 $output"
 }
