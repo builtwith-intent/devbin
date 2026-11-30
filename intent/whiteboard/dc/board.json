@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-11-30T16:28:34.722Z",
+    "heartbeat_at": "2026-11-30T17:58:54.515Z",
     "status": "active",
-    "focus": "Folded for hv's compact (vc 16:25Z); holding. Part 1: 18 of 21 units built in scratch hl1130 branch p1; next A11's option, A03, B01, B05",
+    "focus": "Folded for hv's compact (vc 17:57Z); holding. Part 1 rebased on main, 21 units built; next on the bounce: neighbours, path list, Desk run, squash, bank",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2203,9 +2203,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 79,
-      "text": "Part 1 of the Highlander stack (release core), vc's GO 15:45Z, in ~/Devel/scratch/devbin-dc/hl1130/clone branch p1 on main bc435454, tip 23259645, 18 wip commits. Built with arms proven (red at parent, green at fix, neighbours green): F01 Id584cc6, B07 I4dae3c1, A12 I64911b1, B08 I5aaec85, B11 Ie35e206, A05 Id1224d8, A09 I1e137db, A08 Ibda348f, A06 If9b70cd, A11 Ief0fb1f (renderer half), A01 Ibc8b16d, B03 Ic191d24, B04 Ibdea0b1, A02 Icd8ca2e, B06 I0a71175, B02 I819eb96, B10 Ida1ed53 (render and check refuse a url naming another repository; with_formula points its template at origin), B09 I3088b56. Left: A11's other half, vc's ruling (a): a new 'release notes --body <version>' option, release.yml calls it and drops its awk, arms for help, page, catalog, the workflow and an empty-body refusal; A03 I3886dc4 (relative_path_problem, lib/helpers is cc's); B01 I8a36ebc (M, one leg tracker); B05 I3ed44da (host layout path function). Then rebase onto cc's step 1 when it lands (shared: release.notes, release.steps, cmd/release, formula, ci-state, helpers, config, onehome.bats), lint dry run, path list to cc, one Desk run with the p2run kit renamed, squash, bank.",
+      "text": "Part 1 of the Highlander stack (release core), vc's GO 15:45Z, bounce 16:33Z. In ~/Devel/scratch/devbin-dc/hl1130/clone branch p1, REBASED onto main e18e3123 (cc's 13 units); the pre-rebase tip is kept as branch p1-pre-rebase. 26 commits: 21 wip units plus fixups for B03, A11b, A03 and B01. Two conflicts resolved (onehome.bats end arms, release.notes' load check joined); part 1's changed lines match the pre-rebase stack except that joined check. All 21 arms fail at their parent and pass at their fix. B01's tracker is release_track_* (release_leg_start was release.legs' own name; the arm now loads release.legs too). At the rebased tip: scan-added 0 hits (vendored and shipped scope), lint dry run clean, onehome.bats whole green, releasecut.bats green on the 144 it reached before the fold stopped the run. cc read A03's lib/helpers hunk SOUND. Path list (23 files): ~/Devel/scratch/devbin-dc/hl1130/p1/paths.txt. Next on the bounce: neighbour files whole (releasecut, macos, ci-state, release, releasecore, releaselegs, releasestatus, releaseattach, releasepublish, contract, workroom, helpers, formula, documentation, config), path list to cc, one Desk run with the p2run kit renamed, squash, bank, hand over.",
       "state": "live",
-      "recorded_at": "2026-11-30T16:28:34.498Z"
+      "recorded_at": "2026-11-30T16:28:34.498Z",
+      "edited_at": "2026-11-30T17:58:54.127Z"
     }
   ],
   "sent": [

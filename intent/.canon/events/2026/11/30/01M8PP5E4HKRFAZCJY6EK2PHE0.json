@@ -1,0 +1,16 @@
+{
+  "id": "01M8PP5E4HKRFAZCJY6EK2PHE0",
+  "ts": "2026-11-30T16:56:14.225Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 79,
+    "text": "Part 1 of the Highlander stack (release core), vc's GO 15:45Z, bounce 16:33Z. In ~/Devel/scratch/devbin-dc/hl1130/clone branch p1, REBASED onto main e18e3123 (cc's 13 units); the pre-rebase tip is kept as branch p1-pre-rebase. 26 commits: 21 wip units plus fixups for B03, A11b, A03 and B01. Two conflicts resolved (onehome.bats end arms, release.notes' load check joined); part 1's changed lines match the pre-rebase stack except that joined check. All 21 arms fail at their parent and pass at their fix. B01's tracker is release_track_* (release_leg_start was release.legs' own name; the arm now loads release.legs too). At the rebased tip: scan-added 0 hits (vendored and shipped scope), lint dry run clean, onehome.bats whole green, releasecut.bats green on the 144 it reached before the fold stopped the run. cc read A03's lib/helpers hunk SOUND. Path list (23 files): ~/Devel/scratch/devbin-dc/hl1130/p1/paths.txt. Next on the bounce: neighbour files whole (releasecut, macos, ci-state, release, releasecore, releaselegs, releasestatus, releaseattach, releasepublish, contract, workroom, helpers, formula, documentation, config), path list to cc, one Desk run with the p2run kit renamed, squash, bank, hand over."
+  }
+}
