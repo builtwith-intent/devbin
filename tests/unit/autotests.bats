@@ -13,24 +13,17 @@ load ../lib/test_helper
 setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
-# rustproj <name> -- a project declaring rust, with one crate at <root>/crate.
-rustproj() {
+# rustproj_crate -- rustproj, with one crate at <root>/crate.
+rustproj_crate() {
   local proj
-  proj="$(mkproj "${1:-rustdemo}" <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-EOF
-)"
+  proj="$(rustproj)" || return 1
   mkdir -p "$proj/crate/tests"
   printf '[package]\nname = "crate"\nversion = "0.1.0"\n' >"$proj/crate/Cargo.toml"
   echo "$proj"
 }
 
 @test "RED ARM: two auto-discovered test files in one crate is a breach, named and counted" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   : >"$proj/crate/tests/beta.rs"
 
@@ -46,7 +39,7 @@ EOF
   # The crate walk never enters a symlinked tests/, and each count's own find
   # read the link as itself, so two .rs files behind it read as "0 auto target"
   # at status 0. Each count follows the link (-H).
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   rmdir "$proj/crate/tests"
   mkdir -p "$proj/shared-tests"
   : >"$proj/shared-tests/alpha.rs"
@@ -71,7 +64,7 @@ EOF
   # reads it on the way. One reached only through a link -- which the count
   # follows (-H) and the walk never does -- is the count's own to refuse, and
   # before 0139 v2 it counted 0 at status 0.
-  local proj readable=0 elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj)"
+  local proj readable=0 elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj_crate)"
   rmdir "$proj/crate/tests"
   mkdir -p "$elsewhere"
   : >"$elsewhere/alpha.rs"
@@ -120,7 +113,7 @@ EOF
   # holding a main.rs, where cargo counts. Inside the project the crate walk
   # reads both first and refuses on its own terms, so the tests/ here is reached
   # through a link, which the walk never follows and the count does.
-  local proj readable=0 elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj)"
+  local proj readable=0 elsewhere="$BATS_TEST_TMPDIR/elsewhere-tests"; proj="$(rustproj_crate)"
   rmdir "$proj/crate/tests"
   mkdir -p "$elsewhere/.cache" "$elsewhere/multi"
   : >"$elsewhere/alpha.rs"
@@ -143,7 +136,7 @@ EOF
   # tests/multi/Main.rs is a target, which a byte-exact -name main.rs never saw
   # -- "1 auto target" at rc 0 beside cargo's two, and a lone one under
   # autotests = false passed.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/probe"
   [ -e "$proj/crate/tests/PROBE" ] ||
     skip "this filesystem is case-sensitive, where cargo does not read Main.rs as main.rs: the case-folding case was NOT checked"
@@ -168,7 +161,7 @@ EOF
   # undotted subdirectory, not a link, holding a main.rs; not a dotted .rs, a
   # dotted directory, a directory with no main.rs, or a linked one. Five here:
   # alpha, beta, dirlink, gamma, multi.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   mkdir -p "$proj/shared/linkeddir" "$proj/crate/tests/multi" "$proj/crate/tests/.dotdir" "$proj/crate/tests/moddir"
   : >"$proj/crate/tests/alpha.rs"
   : >"$proj/shared/beta.rs"
@@ -210,7 +203,7 @@ EOF
 @test "each crate's targets are counted apart, never carried into the next (0139)" {
   # Without this arm nothing holds the count's reset, so a crate's targets
   # carried into the next one's count would survive every arm.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   mkdir -p "$proj/crate2/tests"
   printf '[package]\nname = "crate2"\nversion = "0.1.0"\n' >"$proj/crate2/Cargo.toml"
@@ -223,7 +216,7 @@ EOF
 }
 
 @test "autotests = false is COMPLIANT however many files sit in tests/" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   : >"$proj/crate/tests/beta.rs"
   : >"$proj/crate/tests/gamma.rs"
@@ -247,7 +240,7 @@ EOF
 # and telling nobody -- not arithmetic. A [[test]] block is a deliberate line a
 # reviewer sees.
 @test "autotests = false passes at ANY declared count, and reports the count" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   local t
   local -a targets=(a b)
@@ -267,7 +260,7 @@ EOF
 # sitting in tests/ -- compiled by nobody, run in no suite. They pass by not
 # existing, which is the failure mode consolidation INVERTS rather than removes.
 @test "autotests = false with NOTHING declared, but files in tests/, is a breach" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/orphan.rs"
   printf 'autotests = false\n' >>"$proj/crate/Cargo.toml"
 
@@ -284,7 +277,7 @@ EOF
 # consolidating, and consolidating something already correct. One target is what
 # this gate passes, and this arm is what proves it does.
 @test "one auto-discovered file is one target and PASSES -- the grep says zero and is wrong" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/only.rs"
   run grep -c '^\[\[test\]\]' "$proj/crate/Cargo.toml"
   [ "$output" = "0" ]
@@ -300,7 +293,7 @@ EOF
   # macOS's find passed over a directory it could list but not search, mode
   # 0644, at rc 0: a crate beneath it, in breach, went uncounted, and the gate
   # passed over the one it saw.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   mkdir -p "$proj/shut/other/tests"
   printf '[package]\nname = "other"\nversion = "0.1.0"\n' >"$proj/shut/other/Cargo.toml"
@@ -323,7 +316,7 @@ EOF
 }
 
 @test "a git worktree is the SAME crate seen twice and must not be counted again" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/alpha.rs"
   : >"$proj/crate/tests/beta.rs"
   mkdir -p "$proj/.worktrees/n1/crate/tests"
@@ -362,7 +355,7 @@ EOF
 }
 
 @test "the verdict names the corpus it examined and the frame it pruned" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_crate)"
   : >"$proj/crate/tests/only.rs"
 
   run devbin_run "$proj" check autotests

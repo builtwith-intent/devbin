@@ -25,15 +25,6 @@ load "../lib/test_helper"
 setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
-rustproj() {
-  mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
-YAML
-}
-
 # A cargo that reports <declared> tests bare and <max> tests under
 # --all-features, in the exact trailer shape the counter reads.
 cargo_counting() {

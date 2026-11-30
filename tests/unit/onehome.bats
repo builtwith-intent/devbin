@@ -223,3 +223,8 @@ $hits"
 @test "I73678d9: the tests run awk over a log as bytes in log_awk alone, its stand-ins included" {
   assert_one_home lib/helpers:log_awk 'LC_ALL=C awk "\$@"' lib tests/lib tests/unit
 }
+
+# bats test_tags=treescan
+@test "I4b5a60a: the tests make a project that declares rust in rustproj alone" {
+  assert_one_home tests/lib/test_helper.bash:rustproj '^rustproj(_norebuild)?\(\) \{' tests/lib tests/unit
+}

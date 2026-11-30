@@ -13,34 +13,15 @@ setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
 # A rust project that CAN rebuild. fullcycle refuses one that cannot, so this is
-# the ordinary fixture and `rustproj_norebuild` below is the exceptional one.
-rustproj() {
+# the ordinary fixture, and test_helper's `rustproj`, with no build command, is
+# the exceptional one.
+rustproj_built() {
   local proj
-  proj="$(mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-EOF
-)"
+  proj="$(rustproj)" || return 1
   # `>/dev/null`: create_test_command PRINTS the path it created, and letting
   # that reach stdout makes this helper emit two lines, so every caller's $proj
   # becomes both paths joined. The symptom was rc 127 three tests away.
   create_test_command "$proj" build >/dev/null
-  echo "$proj"
-}
-
-rustproj_norebuild() {
-  local proj
-  proj="$(mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-EOF
-)"
   echo "$proj"
 }
 
@@ -51,7 +32,7 @@ EOF
 # A dry run that does something is not the lethal failure. `--dryrun` falling
 # through to a REAL run because the parser ignored what it did not recognise is.
 @test "a near-miss of --dry-run REFUSES rather than running for real" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   run devbin_run "$proj" fullcycle --dryrun
   assert_failure
@@ -67,7 +48,7 @@ EOF
 }
 
 @test "an unknown argument names itself, so the refusal is actionable" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   run devbin_run "$proj" fullcycle --yolo
   assert_failure
   assert_output_contains "--yolo"
@@ -79,7 +60,7 @@ EOF
 # ============================================================================
 
 @test "--dry-run lists the phases and executes NOTHING" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target"
   : >"$proj/target/canary"
 
@@ -98,7 +79,7 @@ EOF
 }
 
 @test "--dry-run says what it CANNOT know rather than quoting another project's numbers" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   run devbin_run "$proj" fullcycle --dry-run
   assert_success
   assert_output_contains "Not shown"
@@ -119,7 +100,7 @@ EOF
   # now, in both directions -- WHOLE lines since 0131: the containment check
   # that replaced the old one was a prefix of the line again, and stayed green
   # over a preview that dropped --refuse-partial.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   # Since 0089 the clean phase runs with --force either way:
   # given, or answered by a person's y to the one question fullcycle asks. So
@@ -139,7 +120,7 @@ EOF
   # The property, not the string. Two homes for the flag list is what let the
   # two drift, so this reads what the preview prints and asserts the launcher
   # is handed exactly that -- with `clean` replaced by a recorder.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   create_test_command "$proj" clean \
     "$(printf '#!/usr/bin/env bash\nset -euo pipefail\nprintf "CLEAN-GOT: %%s\\n" "$*"\n')" >/dev/null
 
@@ -160,7 +141,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
   # The half of 0054 that is not cosmetic. The dry branch returns before
   # _fullcycle_run, so this was the one surface saying a consent is being given
   # on the operator's behalf and it was missing from the preview.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   run devbin_run "$proj" fullcycle --dry-run
   assert_success
@@ -170,7 +151,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
 }
 
 @test "--dry-run with --force prints NO consent notice -- there is no consent to report" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   run devbin_run "$proj" fullcycle --dry-run --force
   assert_success
   refute_output_contains "No --force given"
@@ -187,7 +168,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
 # exactly that), the cycle deleted the binary every pre-commit guard resolves
 # through and never put it back. Net-destructive, under a name promising a cycle.
 @test "REFUSES outright when the project has no build command to rebuild through" {
-  local proj; proj="$(rustproj_norebuild)"
+  local proj; proj="$(rustproj)"
 
   run devbin_run "$proj" fullcycle --dry-run
 
@@ -209,7 +190,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
 }
 
 @test "the rebuild phase IS the middle phase when the project can rebuild" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   run devbin_run "$proj" fullcycle --dry-run
 
@@ -223,7 +204,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
 # the cycle under the loop's own break and leave the tree stripped -- the
 # restoring step not running exactly when something went wrong.
 @test "the rebuild is ordered BEFORE the tests, not after them" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   run devbin_run "$proj" fullcycle --dry-run
   assert_success
@@ -246,7 +227,7 @@ $(cat "$proj"/tmp/fullcycle/*.FULLCYC.out)"
 # commit, with a remedy line naming the tool that is absent. Reporting
 # "stopping" and letting them find that out is the silent half.
 @test "a phase failing AFTER the clean says the trees are gone and not rebuilt" {
-  local proj; proj="$(rustproj_norebuild)"
+  local proj; proj="$(rustproj)"
   create_test_command "$proj" build '#!/usr/bin/env bash
 printf "build: deliberately failing\n"
 exit 1' >/dev/null
@@ -269,7 +250,7 @@ exit 1' >/dev/null
 # PATH was dangling -- two minutes after the build had put them back. A false
 # alarm on this branch teaches the reader to discount it on the day it is true.
 @test "a TEST phase failing after a passing build does not say the trees are gone (0068)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   create_test_command "$proj" test '#!/usr/bin/env bash
 printf "test: deliberately failing\n"
 exit 101' >/dev/null
@@ -327,7 +308,7 @@ _darklink_fixture() {
 # names the test, and the after-half still names the dark link. The loop's line
 # may state only the build's exit code, or the two contradict each other.
 @test "a TEST failure after a build that darkened a watched link reports BOTH, without contradiction (0068)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _darklink_fixture "$proj"
   create_test_command "$proj" build '#!/usr/bin/env bash
 case "${1:-}" in --help) exit 0 ;; esac
@@ -357,7 +338,7 @@ exit 101' >/dev/null
 # profile -- a mechanism that did not happen, and a second remedy that differs
 # from the first.
 @test "a FAILED build with a dark watched link gives one cause and one remedy (0071)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _darklink_fixture "$proj"
   create_test_command "$proj" build '#!/usr/bin/env bash
 case "${1:-}" in --help) exit 0 ;; esac
@@ -401,7 +382,7 @@ exit 1" >/dev/null
 }
 
 @test "a clean that fails PARTWAY still reports the watched link it darkened (0072)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _partialclean_fixture "$proj" 1
 
   PATH="$BATS_TEST_TMPDIR/pathbin:$PATH" run devbin_run "$proj" fullcycle --force
@@ -427,7 +408,7 @@ $output"
 }
 
 @test "a clean that fails having removed NOTHING names no dark link and no remedy (0072)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _partialclean_fixture "$proj" 0
 
   PATH="$BATS_TEST_TMPDIR/pathbin:$PATH" run devbin_run "$proj" fullcycle --force
@@ -448,7 +429,7 @@ $output"
 # ============================================================================
 
 @test "the header records HEAD and the dirty count before anything runs" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   git -C "$proj" init -q
   git -C "$proj" -c user.email=t@t -c user.name=t commit -q --allow-empty -m base
 
@@ -463,7 +444,7 @@ $output"
 # its commit when there is no commit to match -- the same false statement a bare
 # sha makes on a dirty tree, pointing the other way.
 @test "a fixture that is NOT a checkout says so rather than reporting zero dirty files" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
 
   run devbin_run "$proj" fullcycle --dry-run
 
@@ -473,7 +454,7 @@ $output"
 }
 
 @test "a fixture git refuses to read says so in the header, never 'not a checkout' (0185)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   git -C "$proj" init -q
   git -C "$proj" -c user.email=t@t -c user.name=t commit -q --allow-empty -m base
   require_git_refusal "$proj"
@@ -489,7 +470,7 @@ $output"
   # The header's probe asked a plain git, which took the inherited GIT_DIR's
   # repository for this one; the count, through git_readonly, did not, failed
   # under pipefail, and took the header down before its dirty line.
-  local proj other; proj="$(rustproj)"
+  local proj other; proj="$(rustproj_built)"
   other="$DEVBIN_TEST_TMPDIR/other"
   mkdir -p "$other"
   git -C "$other" init -q
@@ -503,7 +484,7 @@ $output"
 @test "over an index git cannot read, the header says so in devbin's words and the run goes on (0186)" {
   # The probe passed and the count's status failed into wc under pipefail, so
   # --dry-run exited with git's 128 after a bare sha, in no words of devbin's.
-  local proj sha; proj="$(rustproj)"
+  local proj sha; proj="$(rustproj_built)"
   printf 'one\n' >"$proj/NOTES.txt"
   git -C "$proj" init -q
   git -C "$proj" add -A
@@ -529,7 +510,7 @@ $output"
   # The status was read with its stderr dropped, so a warning git gave on its
   # way to an answer went with it, where the count's pipe had let it through.
   # The count is git's, and the warning is the only sign of what it missed.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   printf 'one\n' >"$proj/NOTES.txt"
   git -C "$proj" init -q
   git -C "$proj" add -A
@@ -563,7 +544,7 @@ $output"
 # probe asked whether a build VERB exists; the property is whether release
 # artefacts come back. That project satisfied the proxy and failed the property.
 @test "a cycle that leaves a PATH symlink dangling REPORTS it and goes RED" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   # BESIDE THE CRATE'S Cargo.toml, WITH THE MARKERS. clean removes a target/
   # only when it sits alongside a manifest and carries cargo's own markers --
   # the first cut of this fixture put it at the project root, clean correctly
@@ -606,7 +587,7 @@ CARGO
   # The watch split PATH with a `read -r -a`, which stopped at the newline,
   # so a link on an entry after it was never watched, and a cycle that darkened
   # it said nothing.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _darklink_fixture "$proj"
   create_test_command "$proj" build '#!/usr/bin/env bash
 case "${1:-}" in --help) exit 0 ;; esac
@@ -646,7 +627,7 @@ exit 0' >/dev/null
   # rebuild with the tree gone, so the watched link went dark -- where the clean
   # before 0131 exited 0 and the cycle rebuilt. The clean phase carries
   # --refuse-partial now, so a partial scan is refused before it removes anything.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _partial_cycle_fixture "$proj"
   PATH="$BATS_TEST_TMPDIR/pathbin:$PATH" run devbin_run "$proj" fullcycle --force
   chmod 755 "$proj/locked"
@@ -670,7 +651,7 @@ exit 0' >/dev/null
   # control wherever expect is missing.
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _partial_cycle_fixture "$proj"
   run run_tty_answer y sh -c "cd '$proj' && PATH='$BATS_TEST_TMPDIR/pathbin':\"\$PATH\" ./bin/devbin fullcycle"
   chmod 755 "$proj/locked"
@@ -687,7 +668,7 @@ exit 0' >/dev/null
   # The tty-free twin of the arm above, live on every runner: a preview that
   # failed to stop the cycle would go on to ask, and say that nobody is here to
   # answer.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _partial_cycle_fixture "$proj"
   PATH="$BATS_TEST_TMPDIR/pathbin:$PATH" run devbin_run "$proj" fullcycle
   chmod 755 "$proj/locked"
@@ -704,7 +685,7 @@ exit 0' >/dev/null
 # only links that resolved at the start. A dangling symlink is invisible to a
 # PATH resolver, so nothing else on the machine reports it either.
 @test "links ALREADY dangling before the run are reported, and do not fail it" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$BATS_TEST_TMPDIR/darkbin"
   : >"$proj/crate/Cargo.toml"
   # A symlink into the tree whose target never existed: dark before we start.
@@ -745,7 +726,7 @@ CARGO
 # print, not that it discriminates -- and a check that fires on every run is the
 # same as one that fires on none.
 @test "a cycle whose build DOES restore the artefact reports no damage" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug/.fingerprint" "$proj/crate/target/release" "$BATS_TEST_TMPDIR/pathbin2"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -774,7 +755,7 @@ exit 0' >/dev/null
 # the framework shipping it could not -- and `build all` would have cleaned the
 # cargo tree in every project declaring rust.
 @test "fullcycle is a COMMAND, so build ships no options and build all cannot reach it" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target"
   : >"$proj/target/canary"
 
@@ -795,7 +776,7 @@ exit 0' >/dev/null
 }
 
 @test "fullcycle runs when asked for by name" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   run devbin_run "$proj" fullcycle --dry-run
   assert_success
   assert_output_contains "DRY RUN"
@@ -814,7 +795,7 @@ exit 0' >/dev/null
   # the same defect lands as a clean green. This test does not close that gap
   # (issue 0048) -- it pins the refusal to let the empty-set green pass itself
   # off as a measured one.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug" "$proj/crate/target/release"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -893,7 +874,7 @@ exit 0' >/dev/null
   # so before 0048 this exact scenario finished rc=0 and said only that it had
   # measured nothing. The tripwire that caught it in another is simply absent
   # here, and the defect is identical.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   devprofile_build "$proj"
@@ -910,7 +891,7 @@ $output"
 
 @test "the same cycle with a RELEASE-profile build is green -- the control" {
   # Without this, the test above passes for a project that always goes red.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -946,7 +927,7 @@ $output"
   #
   # So what is pinned is not a wording. It is that the notice names the arm the
   # caller reaches, and does not promise a refusal that has been pre-answered.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/release" "$BATS_TEST_TMPDIR/pathbin4"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -986,7 +967,7 @@ $output"
 @test "at a terminal, fullcycle without --force shows what goes, asks once, and a y runs the cycle (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   run run_tty_answer y sh -c "cd '$proj' && ./bin/devbin fullcycle"
   refute_output_contains "no tty"
@@ -1000,7 +981,7 @@ $output"
 @test "at a terminal, an n removes nothing and stops the cycle before the build (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   run run_tty_answer n sh -c "cd '$proj' && ./bin/devbin fullcycle"
   assert_failure
@@ -1013,7 +994,7 @@ $output"
 @test "with its stdin piped, fullcycle refuses with no question, although a y waits on the terminal (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   run run_tty_answer y sh -c "cd '$proj' && printf 'y\\n' | ./bin/devbin fullcycle"
   assert_failure
@@ -1032,7 +1013,7 @@ $output"
   require_pty
   require_expect
   local proj log wall t0 t1 total
-  proj="$(rustproj)"
+  proj="$(rustproj_built)"
   create_test_command "$proj" test '#!/usr/bin/env bash
 sleep 3
 printf "test result: ok. 1 passed; finished in 3.00s\n"' >/dev/null
@@ -1073,7 +1054,7 @@ $output"
 @test "an n, asked before the gate, removes nothing and leaves no gate log (0096)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
 
   run run_tty_answer n sh -c "cd '$proj' && ./bin/devbin fullcycle"
@@ -1091,7 +1072,7 @@ $output"
 @test "fullcycle shows what goes BEFORE it asks, not after (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   run run_tty_answer y sh -c "cd '$proj' && ./bin/devbin fullcycle"
   # No status assertion: this fixture's test phase fails on its empty
@@ -1109,7 +1090,7 @@ $output" ;;
 @test "a preview that fails stops fullcycle before it asks, and nothing runs (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   create_test_command "$proj" clean \
     "$(printf '#!/usr/bin/env bash\ncase " $* " in *" --dry-run "*) exit 1 ;; esac\nprintf "CLEAN-RAN: %%s\\n" "$*"\n')" >/dev/null
   run run_tty_answer y sh -c "cd '$proj' && ./bin/devbin fullcycle"
@@ -1123,7 +1104,7 @@ $output" ;;
 @test "a capital Y is a yes too (0089)" {
   require_pty
   require_expect
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   run run_tty_answer Y sh -c "cd '$proj' && ./bin/devbin fullcycle"
   assert_output_contains "[y/N]"
@@ -1138,7 +1119,7 @@ $output"
   # dev tree whose PATH resolves into its own target/release/. That is the
   # normal shape here and precisely the tree someone reaches for fullcycle to
   # rebuild from clean.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/release" "$BATS_TEST_TMPDIR/pathbin5"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -1271,7 +1252,7 @@ exit 0' >/dev/null
 }
 
 @test "a dev-profile cycle RESTORES what it darkened and finishes green" {
-  local proj cargodir; proj="$(rustproj)"
+  local proj cargodir; proj="$(rustproj_built)"
   devprofile_project "$proj"
   declare_restore "$proj" "cargo build --release"
   cargodir="$(cargo_stub "$proj" restores)"
@@ -1290,7 +1271,7 @@ $output"
   # The control, and the load-bearing one. Without it the test above passes for
   # a cycle that never checks anything after restoring -- which is how this verb
   # got into trouble the first time.
-  local proj cargodir; proj="$(rustproj)"
+  local proj cargodir; proj="$(rustproj_built)"
   devprofile_project "$proj"
   declare_restore "$proj" "cargo build --release"
   cargodir="$(cargo_stub "$proj" useless)"
@@ -1318,7 +1299,7 @@ exit 101' >/dev/null
 }
 
 @test "a TEST failure after a passing build still runs the declared restore (0070)" {
-  local proj cargodir; proj="$(rustproj)"
+  local proj cargodir; proj="$(rustproj_built)"
   devprofile_project "$proj"
   failing_test_cmd "$proj"
   declare_restore "$proj" "cargo build --release"
@@ -1334,7 +1315,7 @@ exit 101' >/dev/null
 }
 
 @test "a restore that fails after a failed test keeps the TEST's rc as the verdict (0070)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   failing_test_cmd "$proj"
   mkdir -p "$BATS_TEST_TMPDIR/probebin"
@@ -1351,7 +1332,7 @@ exit 101' >/dev/null
 }
 
 @test "with no restore declared, a failed test's cycle SAYS the restore could not run (0070)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   failing_test_cmd "$proj"
 
@@ -1367,7 +1348,7 @@ exit 101' >/dev/null
   # nothing a restore could be putting back, and a release build run over a tree
   # whose build just failed is the unsafe direction; the loop's own remedy (0071)
   # is the one thing the operator should read.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   create_test_command "$proj" build '#!/usr/bin/env bash
 case "${1:-}" in --help) exit 0 ;; esac
@@ -1408,7 +1389,7 @@ exit 3' >/dev/null
 @test "an UNDECLARED restore does not run cargo, and says why" {
   # THE FAIL-CLOSED DIRECTION. A cargo that would have restored everything sits
   # right there on PATH; the cycle must not reach for it.
-  local proj cargodir; proj="$(rustproj)"
+  local proj cargodir; proj="$(rustproj_built)"
   devprofile_project "$proj"
   cargodir="$(cargo_stub "$proj" restores)"
 
@@ -1529,7 +1510,7 @@ $other"
 @test "a declared restore is run VERBATIM, not interpreted" {
   # It is a project command line, word-split unquoted and never eval'd -- the
   # same rule a config `run:` gets, for the same reason.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   declare_restore "$proj" "restore-probe one two"
   mkdir -p "$BATS_TEST_TMPDIR/probebin"
@@ -1554,7 +1535,7 @@ $other"
   # A check that cries wolf on four trees out of five gets its output ignored,
   # which is the same end state as the vacuity it replaces reached from the
   # other direction.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -1583,7 +1564,7 @@ $output"
 @test "the artefact check names how many trees it examined, always" {
   # "compared one tree and it was fine" and "found no tree to compare" must not
   # render identically. That collapse IS issue 0048.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -1604,7 +1585,7 @@ $output"
   # A mode-000 target/ read as a tree with no
   # binaries, so the cycle said INCONCLUSIVE at rc 0, and an unlistable release/
   # beside a readable debug/ was reported as release artefacts lost.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -1647,7 +1628,7 @@ exit 0' >/dev/null
   # The tree is only passed through, to debug/ and
   # release/ by name, so it needs search alone. Refused for want of read, a
   # target/ at 0111 whose profiles could be read went INCOMPLETE at rc 1.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1678,7 +1659,7 @@ exit 0' >/dev/null
   # default -P a link is never -type d, so a target/ reached through one was
   # never listed, and a debug/ without release/ behind it read as "NO cargo
   # build tree" and INCONCLUSIVE at rc 0.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1718,7 +1699,7 @@ exit 0' >/dev/null
   # A CARGO_TARGET_DIR the build never made is
   # named as absent, not examined, and not a hole: the directory that would
   # hold it can be searched, so the tree is gone, not out of reach.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -1764,7 +1745,7 @@ exit 0' >/dev/null
   # INCONCLUSIVE at rc 0 over a debug/ with no release/. The path is resolved a
   # link at a time. locked/ is outside the project, so the walk for build trees
   # never meets it and the only hole is the tree's own.
-  local proj readable=0 outside="$BATS_TEST_TMPDIR/outside"; proj="$(rustproj)"
+  local proj readable=0 outside="$BATS_TEST_TMPDIR/outside"; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1793,7 +1774,7 @@ exit 0' >/dev/null
   # does not exist, INCONCLUSIVE at rc 0 over a debug/ with no release/, since
   # the walk split the content at the newline; it is out of reach. A link loop
   # has the arm below.
-  local proj readable=0 locked="$BATS_TEST_TMPDIR/outside/lk"$'\n'"x"; proj="$(rustproj)"
+  local proj readable=0 locked="$BATS_TEST_TMPDIR/outside/lk"$'\n'"x"; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$locked/t/debug" "$locked/t/release"
   : >"$proj/crate/Cargo.toml"
   printf '#!/bin/sh\nexit 0\n' >"$locked/t/debug/demo"
@@ -1846,7 +1827,7 @@ exit 0' >/dev/null
   # summary lists this cause among the rest
   # (issue 0177): it had no line there, and the tree read as one that could not
   # be reached or searched.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1870,7 +1851,7 @@ exit 0' >/dev/null
   # rc 0 both times, over a debug/ with no release/. `[ -e ]` fails for EACCES
   # as for ENOENT, so a tree is gone only when a directory that can be searched
   # says a name on its path is not there.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1904,7 +1885,7 @@ exit 0' >/dev/null
 @test "one tree examined, one out of reach and a hole in the walk: each is said, and the cycle fails (0139, 0177)" {
   # A tree found and not examined is counted
   # apart, and INCOMPLETE says each of its causes.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   passing_test_cmd "$proj"
@@ -1932,7 +1913,7 @@ exit 0' >/dev/null
 }
 
 @test "an artefact check whose walk cannot read everything fails the cycle (0139, 0145)" {
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -1994,7 +1975,7 @@ exit 0' >/dev/null
 # resolves the link, and find, with its error sent to /dev/null, listed nothing,
 # so the cycle said it watched NOTHING and went green with the link dark.
 @test "a PATH directory the watch cannot list fails the cycle, and the watch names what it read (0139)" {
-  local proj bin="$BATS_TEST_TMPDIR/hidebin"; proj="$(rustproj)"
+  local proj bin="$BATS_TEST_TMPDIR/hidebin"; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug/.fingerprint" "$proj/crate/target/release" "$bin"
   : >"$proj/crate/Cargo.toml"
   : >"$proj/crate/target/release/toolish"
@@ -2168,7 +2149,7 @@ $output"
 
 @test "a project declaring only rust runs exactly what test rust runs (0083)" {
   local proj direct cycle
-  proj="$(rustproj)"
+  proj="$(rustproj_built)"
   fc_build_recorder "$proj"
   fc_recorder cargo 0 >/dev/null
 
@@ -2265,7 +2246,7 @@ $(fc_ran cargo)"
   # options owns its whole argument list, `all` included, so the cycle now
   # hands it `all` where it handed it `rust`, and the handler decides what that
   # runs. One consumer's `test` is this shape.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   create_test_command "$proj" test '#!/usr/bin/env bash
 printf "TEST-HANDLER-GOT: %s\n" "$*"
 exit 0' >/dev/null
@@ -2288,7 +2269,7 @@ exit 0' >/dev/null
   # cycle never types `all` over a line: its test phase is `test`, the line
   # alone, so the suite runs and the cycle stops red on the suite's own
   # failure. The runner below behaves as cargo does, and logs each run.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   write_config "$proj" <<'YAML'
 project:
   name: rustdemo
@@ -2348,7 +2329,7 @@ $body"
 @test "a declared restore's words are glob patterns matched at the project root (0082)" {
   # The same rule as every other declared command line, at the one site that is
   # neither an option nor a command: `commands.fullcycle.restore`.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   : >"$proj/alpha.md"
   : >"$proj/beta.md"
@@ -2370,7 +2351,7 @@ $body"
   # COMMAND -- and an empty command exits 0. So the phase printed rc=0, the
   # cycle finished green, and nothing had been restored: the false green this
   # verb exists to avoid, reached through its own config.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   declare_restore "$proj" '"   "'
 
@@ -2388,7 +2369,7 @@ $output"
 }
 
 @test "a restore declared empty is refused rather than read as undeclared (0082)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   devprofile_project "$proj"
   declare_restore "$proj" '""'
 
@@ -2495,7 +2476,7 @@ $(cat "$proj/build.log" 2>/dev/null)"
 @test "a cycle whose test phase would run nothing is refused before anything is removed, in the dispatcher's words (0134)" {
   # IT REMOVED THE TREES, REBUILT, AND FAILED AT `test all`, which did not
   # resolve. Nothing runs test here: its one option is switched off.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   write_config "$proj" <<'YAML'
 project:
   name: rustdemo
@@ -2558,7 +2539,7 @@ YAML
 }
 
 @test "the no-build refusal gives the dispatcher's reason for build (0134)" {
-  local proj; proj="$(rustproj_norebuild)"
+  local proj; proj="$(rustproj)"
 
   run devbin_run "$proj" fullcycle --dry-run
 
@@ -2572,7 +2553,7 @@ YAML
 @test "the artefact check says what is true of release/, and claims no removal the clean never made (0134)" {
   # No target/ before the run: the clean removed nothing, and a dev build then
   # made debug/. The sentence claimed the clean had removed release/.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   devprofile_build "$proj"
@@ -2623,7 +2604,7 @@ _pathwatch_fixture() {
   # header said "watching: 1", and after the cycle it named only the physical
   # one dangling. A PATH entry that is a link to a directory was listed as one
   # link and never searched (0139).
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   _pathwatch_fixture "$proj"
   create_test_command "$proj" build '#!/usr/bin/env bash
 echo "build: dev profile only, release/ untouched"
@@ -2652,7 +2633,7 @@ $output"
   # find narrows by the project's directory name; the decision is where the
   # link resolves. A sibling directory holding the same name in its path is
   # not this tree.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   local t="$DEVBIN_TEST_TMPDIR"
   mkdir -p "$t/elsewhere/${proj##*/}" "$t/pathbin"
   printf '#!/bin/sh\nexit 0\n' >"$t/elsewhere/${proj##*/}/decoy"
@@ -2689,7 +2670,7 @@ $output"
   require_expect
   local proj a
   for a in yes YES Yes; do
-    proj="$(rustproj)"
+    proj="$(rustproj_built)"
     mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
     run run_tty_answer "$a" sh -c "cd '$proj' && ./bin/devbin fullcycle"
     assert_output_contains "[y/N]"
@@ -2812,7 +2793,7 @@ $output"
   # is missing: read as text it did, and was reported as already dark in it.
   # The control, a dangling link that names the
   # tree plainly, is reported.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   local t="$DEVBIN_TEST_TMPDIR"
   mkdir -p "$t/pathbin"
   ln -s "$proj/gone/../../elsewhere/tool" "$t/pathbin/escapes"
@@ -2906,7 +2887,7 @@ YAML
 @test "an option named all that config switched off, beside a handler, is refused in the dispatcher's words (0134)" {
   # arg_route answers `inactive`, and the check
   # printed "devbin ships the name only" beside a handler that exists.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   write_config "$proj" <<'YAML'
 project:
   name: rustdemo
@@ -2934,7 +2915,7 @@ YAML
   # A content ending in a newline cannot be read back exactly (link_step), so
   # where the link leads is unknown; it is named, as follow_links names a live
   # one, rather than left out of the report of links already dark.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   local t="$DEVBIN_TEST_TMPDIR"
   mkdir -p "$t/pathbin"
   ln -s "$proj/gone/tool"$'\n' "$t/pathbin/newline"
@@ -2950,7 +2931,7 @@ YAML
   # The catalogue's test.rust runs through devbin's own lib/cmd/test. With that
   # file gone from this install, option_run_tier answers `unrunnable`, and
   # `test all` would refuse it after the clean.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   rm "$proj/bin/.devbin/lib/cmd/test"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   local why
@@ -3019,7 +3000,7 @@ $output"
   # cargo reads a relative value from the directory it runs in: a build run
   # from a crate's directory built a tree the check never looked at, and the
   # cycle passed at rc 0, INCONCLUSIVE, over release artefacts lost.
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   for v in rel/t ./target target; do
@@ -3049,7 +3030,7 @@ $output"
 }
 
 @test "a CARGO_TARGET_DIR holding a newline is refused before anything is removed, shell-quoted (0148)" {
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   v="$proj/a"$'\n'"b"
@@ -3061,7 +3042,7 @@ $output"
 @test "a CARGO_TARGET_DIR set but empty is refused before anything is removed (0148)" {
   # cargo refuses an empty value, but only when the build runs, after the clean
   # has removed the trees.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   CARGO_TARGET_DIR= run devbin_run "$proj" fullcycle --force
@@ -3072,7 +3053,7 @@ $output"
 @test "a CARGO_TARGET_DIR of / is refused before anything is removed (0148)" {
   # ${v%/} emptied it, and the check read "NO cargo build tree found" at rc 0
   # without walking anything.
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   for v in / //; do
@@ -3105,7 +3086,7 @@ stale_release() {
   # debug-only build passed, and the check counted the stale one: rc 0 over
   # the signature it exists for. Older than 0148: cargo_target_dirs has
   # returned CARGO_TARGET_DIR since 0139.
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   # Spelled physically, so it is reported as it is, not as what it resolves to.
   out="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/outside/t"
   passing_test_cmd "$proj"
@@ -3122,7 +3103,7 @@ stale_release() {
 @test "a CARGO_TARGET_DIR inside the project through a link to a directory outside it is refused (0148)" {
   # The clean's find does not follow the link, so the tree beneath it is not
   # removed, as one spelled outside is not.
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   out="$DEVBIN_TEST_TMPDIR/outside2"
   passing_test_cmd "$proj"
   envtree_build "$proj"
@@ -3140,7 +3121,7 @@ stale_release() {
   # when a Cargo.toml is beside it, as here: the release artefacts a previous
   # cycle left cannot stand in for this one's. Only beside one: the arms after
   # this hold what happens to a tree the clean does not remove.
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   v="$proj/out"
   passing_test_cmd "$proj"
   envtree_build "$proj"
@@ -3183,7 +3164,7 @@ kept_release_cycle() {
   # <root>/build/out beside no Cargo.toml was
   # skipped by the clean, and its stale release binary passed a debug-only
   # build at rc 0.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   : >"$proj/Cargo.toml"
   kept_release_cycle "$proj" "$proj/build/out"
 }
@@ -3191,14 +3172,14 @@ kept_release_cycle() {
 @test "a <root>/target/<node> with the crate at native/cli, one consumer's shape, keeps its release binary and is not compared: the cycle fails (0148)" {
   # The value 0148's own remedy once recommended: the clean skipped
   # target/ with no Cargo.toml at the root.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/native/cli"
   : >"$proj/native/cli/Cargo.toml"
   kept_release_cycle "$proj" "$proj/target/n1"
 }
 
 @test "a tree under a directory the clean never walks, .direnv, keeps its release binary and is not compared: the cycle fails (0148)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   : >"$proj/Cargo.toml"
   kept_release_cycle "$proj" "$proj/.direnv/t"
 }
@@ -3212,7 +3193,7 @@ exit 0' >/dev/null
 }
 
 @test "a cargo tree a project's own clean line leaves with a release binary is not compared, and the remedy is to remove it or build where the clean removes (0148)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -3230,7 +3211,7 @@ exit 0' >/dev/null
   # tools/target/release/runme, which the clean
   # ignores as holding no cargo marker, failed the cycle with a remedy to
   # remove a build tree it is not. Named in its own words.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$proj/tools/target/release"
   : >"$proj/crate/Cargo.toml"
   printf '#!/bin/sh\nexit 0\n' >"$proj/tools/target/release/runme"
@@ -3248,7 +3229,7 @@ exit 0' >/dev/null
   # --refuse-partial, a stale release under locked/ at mode 000, and a build
   # that opens locked/ and makes only debug/: the post-clean walk's status was
   # dropped, and the check compared the stale release at rc 0.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/locked/target/debug"
   : >"$proj/locked/Cargo.toml"
   cargo_tag "$proj/locked/target"
@@ -3277,7 +3258,7 @@ exit 0' >/dev/null
 @test "a hole the walk after the clean met, with nothing compared, is INCOMPLETE and never INCONCLUSIVE too (0148)" {
   # Dropping kept_partial from the INCONCLUSIVE
   # conditions printed both verdicts, and no arm went red.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$proj/locked"
   : >"$proj/crate/Cargo.toml"
   noop_clean "$proj"
@@ -3303,7 +3284,7 @@ exit 0' >/dev/null
   # A second answer to the clean's marker question
   # called a .fingerprint tree unrecognised, and gave a pytest tag the cargo
   # remedy. _clean_has_markers is now the one answer.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$proj/tools/target/release/.fingerprint"
   : >"$proj/crate/Cargo.toml"
   printf '#!/bin/sh\nexit 0\n' >"$proj/tools/target/release/runme"
@@ -3328,7 +3309,7 @@ exit 0' >/dev/null
 @test "a target reached through a link, beside the project's Cargo.toml as the clean reads it, is not told to unset CARGO_TARGET_DIR (0148)" {
   # "Beside" was resolved through the link, where
   # the clean reads the path as given, and the advice sent the user in a circle.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/build/tgt/debug"
   : >"$proj/Cargo.toml"
   ln -s build/tgt "$proj/target"
@@ -3346,7 +3327,7 @@ exit 0' >/dev/null
 @test "the tree CARGO_TARGET_DIR names beside its manifest, kept by a project's own clean line, is not told to unset it (0148)" {
   # Unsetting changes nothing for a tree already
   # beside its Cargo.toml.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -3364,7 +3345,7 @@ exit 0' >/dev/null
 @test "over a directory it cannot read, devbin's own clean refuses before removing anything, so the cycle stops with every tree in place (0148, 0150)" {
   # What makes a partial walk for crates safe to proceed over (0150): the
   # clean, run with --refuse-partial, decides at its scan.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/target/debug" "$proj/locked/t"
   : >"$proj/crate/Cargo.toml"
   cargo_tag "$proj/crate/target"
@@ -3388,7 +3369,7 @@ exit 0' >/dev/null
 @test "a CARGO_TARGET_DIR spelled through the other name of the project's directory is inside it (0148)" {
   # /var and /private/var name one directory on macOS: a value spelled either
   # way is the project's.
-  local proj phys v; proj="$(rustproj)"
+  local proj phys v; proj="$(rustproj_built)"
   phys="$(cd -P "$proj" && pwd -P)"
   if [ "$phys" = "$proj" ]; then
     case "$proj" in
@@ -3409,7 +3390,7 @@ exit 0' >/dev/null
 }
 
 @test "cargo_tree_outside_why answers nothing inside the project, and names each way out (0148)" {
-  local proj why out; proj="$(rustproj)"
+  local proj why out; proj="$(rustproj_built)"
   out="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/away"
   mkdir -p "$out" "$proj/real"
   ln -s "$out" "$proj/lnk"
@@ -3446,7 +3427,7 @@ exit 0' >/dev/null
   # With a relative value let through, the walk up once spun for 11
   # minutes. Bounded here at 10 seconds, so a return of the hang
   # is a red arm, never a stalled suite.
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   out="$(fixture_run "$proj" 'cargo_tree_outside_why "$1" "$2" & p=$!; ( sleep 10; kill "$p" 2>/dev/null ) >/dev/null 2>&1 & w=$!; rc=0; wait "$p" || rc=$?; kill "$w" 2>/dev/null; exit "$rc"' rel/t "$proj")" ||
     fail "it did not return within 10s, or failed: $out"
   # In cargo_target_dir_why's words, which it asks first (issue 0166).
@@ -3457,7 +3438,7 @@ exit 0' >/dev/null
   # It tidied / to an empty string, cargo_place answered with a 3 nothing read,
   # and the walk up called the root "outside the project". No caller met it,
   # since each asks cargo_target_dir_why first; asked directly, it was wrong.
-  local proj why v; proj="$(rustproj)"
+  local proj why v; proj="$(rustproj_built)"
   for v in / // ///; do
     why="$(fixture_ask "$proj" cargo_tree_outside_why "$v" "$proj")"
     [ "$why" = "is the filesystem root, which the artefact check cannot examine as a build tree" ] || fail "$v: $why"
@@ -3465,7 +3446,7 @@ exit 0' >/dev/null
 }
 
 @test "cargo_target_dir_why answers for each value, and nothing for an absolute one (0148)" {
-  local proj why v; proj="$(rustproj)"
+  local proj why v; proj="$(rustproj_built)"
   for v in rel/t ./target '~/x'; do
     why="$(fixture_ask "$proj" cargo_target_dir_why "$v")"
     [ "$why" = "is relative, and cargo reads it from the directory it runs in, which fullcycle cannot know" ] ||
@@ -3486,7 +3467,7 @@ exit 0' >/dev/null
 }
 
 @test "an absolute CARGO_TARGET_DIR, a trailing slash included, is examined as before: the control (0148)" {
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   releaseprofile_build "$proj"
@@ -3538,7 +3519,7 @@ exit 0' >/dev/null
 }
 
 @test "a relative CARGO_BUILD_TARGET_DIR is refused before anything is removed, naming it (0150)" {
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
   CARGO_BUILD_TARGET_DIR=rel/t run devbin_run "$proj" fullcycle --force
@@ -3549,7 +3530,7 @@ exit 0' >/dev/null
 }
 
 @test "a CARGO_BUILD_TARGET_DIR outside the project is refused; CARGO_TARGET_DIR, which cargo puts first, is the one judged (0150)" {
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   out="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/outside/b"
   passing_test_cmd "$proj"
   mkdir -p "$proj/target/debug" && cargo_tag "$proj/target" && : >"$proj/Cargo.toml"
@@ -3564,7 +3545,7 @@ exit 0' >/dev/null
 }
 
 @test "a CARGO_BUILD_TARGET_DIR inside the project is the tree examined: a debug-only build there fails the cycle (0150)" {
-  local proj v; proj="$(rustproj)"
+  local proj v; proj="$(rustproj_built)"
   v="$proj/out"
   passing_test_cmd "$proj"
   buildenv_build "$proj"
@@ -3580,7 +3561,7 @@ exit 0' >/dev/null
   # `target-dir = "out"` went unseen, and a
   # debug-only build read NO cargo build tree found, INCONCLUSIVE at rc 0.
   need_cargo
-  local proj crate; proj="$(rustproj)"
+  local proj crate; proj="$(rustproj_built)"
   crate="$proj/crate"
   real_crate "$crate"
   mkdir -p "$crate/.cargo"
@@ -3595,7 +3576,7 @@ exit 0' >/dev/null
 
 @test "a crate's config target-dir outside the project is refused before anything is removed, naming the crate and the tree (0150)" {
   need_cargo
-  local proj crate out; proj="$(rustproj)"
+  local proj crate out; proj="$(rustproj_built)"
   crate="$proj/crate"
   out="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/elsewhere"
   real_crate "$crate"
@@ -3623,7 +3604,7 @@ _machine_fixture() {
   # reader to check targetdir, which reports a machine-wide fork and does not
   # fail it: the machine's config is not this project's to change.
   need_cargo
-  local proj crate out home; proj="$(rustproj)"
+  local proj crate out home; proj="$(rustproj_built)"
   crate="$proj/crate"
   out="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)/elsewhere"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
@@ -3648,7 +3629,7 @@ _machine_fixture() {
   # comparison, every crate config's outside tree on a machine whose config
   # names a target-dir was blamed on the machine.
   need_cargo
-  local proj crate base home; proj="$(rustproj)"
+  local proj crate base home; proj="$(rustproj_built)"
   crate="$proj/crate"
   base="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
@@ -3671,7 +3652,7 @@ _machine_fixture() {
   # cargo names the tree as the config spells it; the refusal and the probe
   # each place theirs, and an arm with a physical tree held neither placement.
   need_cargo
-  local proj crate base home; proj="$(rustproj)"
+  local proj crate base home; proj="$(rustproj_built)"
   crate="$proj/crate"
   base="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
@@ -3689,7 +3670,7 @@ _machine_fixture() {
 
 @test "with both config and config.toml in CARGO_HOME, the refusal names config, the file cargo reads (0164)" {
   need_cargo
-  local proj crate base home; proj="$(rustproj)"
+  local proj crate base home; proj="$(rustproj_built)"
   crate="$proj/crate"
   base="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
@@ -3711,7 +3692,7 @@ _machine_fixture() {
   # The project's value is relative, so the value named reads apart from the
   # tree it places.
   need_cargo
-  local proj crate home; proj="$(rustproj)"
+  local proj crate home; proj="$(rustproj_built)"
   crate="$proj/crate"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
   _machine_fixture "$proj" "$home"
@@ -3734,7 +3715,7 @@ _machine_fixture() {
   # The probe's status 2 ended fullcycle under errexit with no word, had it
   # not been caught; caught, it is said.
   need_cargo
-  local proj crate base home; proj="$(rustproj)"
+  local proj crate base home; proj="$(rustproj_built)"
   crate="$proj/crate"
   base="$(cd -P "$DEVBIN_TEST_TMPDIR" && pwd -P)"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
@@ -3757,7 +3738,7 @@ _machine_fixture() {
   # machine's, and its own target is one the clean removes and check targetdir
   # passes.
   need_cargo
-  local proj crate home; proj="$(rustproj)"
+  local proj crate home; proj="$(rustproj_built)"
   crate="$proj/crate"
   home="$DEVBIN_TEST_TMPDIR/machinecargo"
   _machine_fixture "$proj" "$home"
@@ -3774,7 +3755,7 @@ _machine_fixture() {
 
 @test "a manifest cargo cannot read, where a config names target-dir, is refused before anything is removed, in cargo's words (0150)" {
   need_cargo
-  local proj crate; proj="$(rustproj)"
+  local proj crate; proj="$(rustproj_built)"
   crate="$proj/crate"
   mkdir -p "$crate/.cargo" "$crate/target/debug" && cargo_tag "$crate/target"
   printf 'this is not toml [\n' >"$crate/Cargo.toml"
@@ -3791,7 +3772,7 @@ _machine_fixture() {
 @test "with no carrier present cargo is not run, and the cycle is as it was: the control (0150)" {
   # A fixture crate whose Cargo.toml is empty, which cargo refuses to read, as
   # 51 of this file's are: nothing asks cargo about it, so nothing refuses it.
-  local proj bin; proj="$(rustproj)"
+  local proj bin; proj="$(rustproj_built)"
   bin="$DEVBIN_TEST_TMPDIR/cargobin"
   mkdir -p "$bin" "$proj/crate"
   printf '#!/bin/sh\necho "cargo $*" >>"%s/cargo.calls"\nexit 101\n' "$DEVBIN_TEST_TMPDIR" >"$bin/cargo"
@@ -3807,7 +3788,7 @@ _machine_fixture() {
 }
 
 @test "cargo_carrier_present opens for a config naming target-dir, in the crate, above it, or in CARGO_HOME, and for no other (0150)" {
-  local proj crate why; proj="$(rustproj)"
+  local proj crate why; proj="$(rustproj_built)"
   crate="$proj/a/crate"
   mkdir -p "$crate"
   ! fixture_ask "$proj" cargo_carrier_present "$crate" || fail "open with no config"
@@ -3845,7 +3826,7 @@ _machine_fixture() {
 
 @test "cargo_build_dir asks cargo from the crate's directory, offline, and leaves Cargo.lock as it was (0150)" {
   need_cargo
-  local proj crate m1 m2 why; proj="$(rustproj)"
+  local proj crate m1 m2 why; proj="$(rustproj_built)"
   crate="$proj/crate"
   real_crate "$crate"
   (cd "$crate" && cargo generate-lockfile --offline >/dev/null 2>&1) || skip "cargo could not write a lock offline here: NOT checked"
@@ -3867,7 +3848,7 @@ _machine_fixture() {
 }
 
 @test "cargo_build_dirs refuses, naming it, when a config names target-dir and cargo is not on PATH (0150)" {
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   mkdir -p "$proj/crate/.cargo"
   : >"$proj/crate/Cargo.toml"
   printf '[build]\ntarget-dir = "out"\n' >"$proj/crate/.cargo/config.toml"
@@ -3884,7 +3865,7 @@ _machine_fixture() {
   # disable, and an empty third name had bash refuse it on stderr while the
   # call ran on. stderr is part of what is compared, so that refusal is red.
   need_cargo
-  local proj crate out frc; proj="$(rustproj)"
+  local proj crate out frc; proj="$(rustproj_built)"
   crate="$proj/crate"
   real_crate "$crate"
   mkdir -p "$crate/.cargo"
@@ -3907,7 +3888,7 @@ _machine_fixture() {
   # never asked, so this holds both call shapes on every runner: an unbound
   # $3, an empty name refused on stderr, and roots left in a global are each
   # red, with cargo on PATH or not.
-  local proj out frc; proj="$(rustproj)"
+  local proj out frc; proj="$(rustproj_built)"
   frc=0
   out="$(fixture_run "$proj" 'rc=0; cargo_build_dirs c t || rc=$?; r=dropped; declare -p _cbds_noroots >/dev/null 2>&1 && r=kept; printf "rc=%s n=%s %s|roots %s" "$rc" "${#c[@]}" "${#t[@]}" "$r"' 2>&1)" || frc=$?
   [ "$out" = "rc=0 n=0 0|roots dropped" ] || fail "two names, fixture_run rc=$frc: $out"
@@ -3920,7 +3901,7 @@ _machine_fixture() {
   # jq's @tsv read a\b back as a\\b, so the check
   # looked at a tree that does not exist and read INCONCLUSIVE at rc 0.
   need_cargo
-  local proj crate; proj="$(rustproj)"
+  local proj crate; proj="$(rustproj_built)"
   crate="$proj/a\\b"
   real_crate "$crate"
   mkdir -p "$crate/.cargo"
@@ -3935,7 +3916,7 @@ _machine_fixture() {
 
 @test "cargo_build_dir names jq, not cargo, when jq is not on PATH (0150)" {
   need_cargo
-  local proj out bin; proj="$(rustproj)"
+  local proj out bin; proj="$(rustproj_built)"
   real_crate "$proj/crate"
   # The test's PATH with every jq on it hidden (path_without, issue
   # I6c9c291): macOS ships /usr/bin/jq, so a PATH of the system directories
@@ -3952,7 +3933,7 @@ _machine_fixture() {
   # the name split, the crate's config went unseen, and the cycle read
   # INCONCLUSIVE at rc 0.
   need_cargo
-  local proj crate; proj="$(rustproj)"
+  local proj crate; proj="$(rustproj_built)"
   crate="$proj/c"$'\n'
   real_crate "$crate"
   mkdir -p "$crate/.cargo"
@@ -3971,7 +3952,7 @@ _machine_fixture() {
 @test "cargo_place answers a relative path at once, status 3, and does not hang (0150)" {
   # The walk up never ends on a path with no leading / (it once spun for 11
   # minutes). Bounded at 10 seconds, so its return is a red arm.
-  local proj out; proj="$(rustproj)"
+  local proj out; proj="$(rustproj_built)"
   out="$(fixture_run "$proj" '{ c=0; cargo_place "$1" o || c=$?; printf "rc=%s o=%s" "$c" "$o"; } & p=$!; ( sleep 10; kill "$p" 2>/dev/null ) >/dev/null 2>&1 & w=$!; rc=0; wait "$p" || rc=$?; kill "$w" 2>/dev/null; exit "$rc"' rel/t)" ||
     fail "it did not return within 10s: $out"
   [ "$out" = "rc=3 o=rel/t" ] || fail "relative: $out"
@@ -3999,7 +3980,7 @@ exit 0" >/dev/null
 @test "a release built only under a target triple, beside a host debug build, is read as built (0168)" {
   # Read from the tree's own release/ alone, --release --target <triple>
   # beside a plain cargo build came back WITHOUT ITS RELEASE ARTEFACTS, rc 1.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo aarch64-apple-darwin/release/demo
@@ -4014,7 +3995,7 @@ exit 0" >/dev/null
 @test "a debug build under a target triple whose release was lost fails as release artefacts lost (0168)" {
   # The triple's debug/ went unread, so the tree held no binary the check saw
   # and the cycle was INCONCLUSIVE at rc 0 over a lost release.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" aarch64-apple-darwin/debug/demo
@@ -4032,7 +4013,7 @@ exit 0" >/dev/null
   # Only the tree's own release/ was asked whether it kept artefacts, so a
   # triple's release a previous cycle left in a tree the clean keeps was read
   # as this cycle's.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$proj/tools/target/aarch64-apple-darwin/release"
   : >"$proj/tools/target/aarch64-apple-darwin/release/.cargo-lock"
   : >"$proj/crate/Cargo.toml"
@@ -4051,7 +4032,7 @@ exit 0" >/dev/null
   # A control: the directory carries .rustc_info.json, as a nested
   # CARGO_TARGET_DIR does, so it is a target dir of its own, not a profile of
   # this tree's.
-  local proj; proj="$(rustproj)"
+  local proj; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo session-a/release/demo session-a/.rustc_info.json
@@ -4064,7 +4045,7 @@ exit 0" >/dev/null
 @test "a build tree the check can search but not list is compared only where its own release settles it, and the summary lists that cause (0168, 0177)" {
   # Its triples cannot be listed, so with no binary in its own release/ a
   # triple's release may be what it cannot see: named, not read as lost.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo aarch64-apple-darwin/release/demo
@@ -4087,7 +4068,7 @@ exit 0" >/dev/null
 }
 
 @test "a directory in a build tree the check cannot search, which may be a triple's, is named, the tree not compared, and the summary lists that cause (0168, 0177)" {
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo aarch64-apple-darwin/release/demo
@@ -4114,7 +4095,7 @@ exit 0" >/dev/null
   # a triple, even holding a release/ of its own. A per-node directory built
   # with CARGO_CACHE_RUSTC_INFO=0 carries no .rustc_info.json and IS read as a
   # triple: the declared limit, pinned so a change to it is seen.
-  local proj out d; proj="$(rustproj)"
+  local proj out d; proj="$(rustproj_built)"
   mkdir -p "$proj/t/aarch64-apple-darwin/release" "$proj/t/x86_64-unknown-linux-gnu/debug" \
     "$proj/t/session-a/debug" "$proj/t/norustcinfo/debug" "$proj/t/doc" \
     "$proj/t/debug" "$proj/t/release/release" "$proj/t/tmp/release" "$proj/elsewhere/release"
@@ -4132,7 +4113,7 @@ exit 0" >/dev/null
 
 @test "real cargo: --release --target the host's triple beside a plain build passes the artefact check (0168)" {
   need_cargo
-  local proj triple; proj="$(rustproj)"
+  local proj triple; proj="$(rustproj_built)"
   triple="$(rustc -vV 2>/dev/null | /usr/bin/sed -n 's/^host: //p')"
   [ -n "$triple" ] || skip "rustc names no host triple here: NOT checked"
   real_crate "$proj/crate"
@@ -4154,7 +4135,7 @@ cd \"\$PWD/crate\" && cargo build --offline -q && cargo build --offline -q --rel
 @test "a profile under what may be a target triple that cannot be listed is named, the tree not compared, and the summary lists that cause (0168, 0177)" {
   # The release is the triple's only profile and cannot be searched, so not
   # even its lock file can be seen: still named, never read as lost.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo aarch64-apple-darwin/release/demo
@@ -4177,7 +4158,7 @@ exit 0" >/dev/null
 }
 
 @test "the tree's own release/ that cannot be listed is named once, as a profile and not as a triple (0168)" {
-  local proj readable=0 n; proj="$(rustproj)"
+  local proj readable=0 n; proj="$(rustproj_built)"
   mkdir -p "$proj/crate"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo release/demo
@@ -4200,7 +4181,7 @@ exit 0" >/dev/null
   # never seen: a false red, then INCONCLUSIVE at rc 0 over a lost release
   # (measured on cargo 1.99.0).
   need_cargo
-  local proj triple; proj="$(rustproj)"
+  local proj triple; proj="$(rustproj_built)"
   triple="$(rustc -vV 2>/dev/null | /usr/bin/sed -n 's/^host: //p')"
   [ -n "$triple" ] || skip "rustc names no host triple here: NOT checked"
   real_crate "$proj/crate"
@@ -4230,7 +4211,7 @@ cd \"\$PWD/crate\" && cargo build --offline -q --target $triple" >/dev/null
   # Each would turn the cycle INCOMPLETE if read as a profile or a triple:
   # a link is no triple, a per-node directory is a
   # target dir of its own, and a profile is a directory.
-  local proj readable=0; proj="$(rustproj)"
+  local proj readable=0; proj="$(rustproj_built)"
   mkdir -p "$proj/crate" "$BATS_TEST_TMPDIR/locked"
   : >"$proj/crate/Cargo.toml"
   triple_build "$proj" debug/demo release/demo session-a/release/demo session-a/.rustc_info.json notes/x

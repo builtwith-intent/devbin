@@ -27,16 +27,6 @@ setup() {
 }
 teardown() { devbin_teardown; }
 
-
-rustproj() {
-  mkproj demo <<'YAML'
-project:
-  name: demo
-  languages:
-    - rust
-YAML
-}
-
 # A cargo target tree, complete with the markers cargo writes and the manifest
 # that proves it can be rebuilt.
 mktarget() {
@@ -77,7 +67,7 @@ runclean_path() {
 # ---------------------------------------------------------------------------
 
 @test "clean REFUSES when a PATH symlink resolves into the tree it would remove" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   # The measured shape: a consumer's daemon resolved through target/debug, so a
   # comprehensive clean would have darkened the live binary machine-wide.
@@ -101,7 +91,7 @@ runclean_path() {
 # binaries. The line claims "one binary that goes dark", so a doubled list
 # overstates the risk an operator is weighing when they decide about --force.
 @test "a binary present in BOTH debug/ and release/ is listed ONCE, not once per copy" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   for sub in debug release; do
     : >"$proj/target/$sub/twicely"
@@ -130,7 +120,7 @@ $output"
 # binary the tree PROVIDES to a PATH element outside it), so interleaving them
 # alphabetically buries the distinction an operator is reading for.
 @test "the kinds of live-PATH finding stay grouped, not interleaved" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   # (a) a PATH element that is itself inside the tree
   mkdir -p "$proj/target/debug/bin"
@@ -171,7 +161,7 @@ $output"
 # symlinks and opened a ~4 minute ungated window across every project carrying
 # its hooks; a `clean rust --force` there makes the same window permanent.
 @test "the INSTALLED-TOOL shape: PATH entry OUTSIDE the tree, release/, nested target" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/native/rust/target/debug/.fingerprint" "$proj/native/rust/target/release"
   cargo_tag "$proj/native/rust/target"
   : >"$proj/native/rust/Cargo.toml"
@@ -193,7 +183,7 @@ $output"
 # longer resolves. --force is allowed to do this; it is not allowed to do it
 # quietly, which is what the name assertion above pins.
 @test "the INSTALLED-TOOL shape under --force: proceeds, NAMES it, and leaves the link dangling" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/native/rust/target/debug/.fingerprint" "$proj/native/rust/target/release"
   cargo_tag "$proj/native/rust/target"
   : >"$proj/native/rust/Cargo.toml"
@@ -211,7 +201,7 @@ $output"
 }
 
 @test "clean PROCEEDS when no PATH entry resolves into the tree -- the arm's negative control" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/fakebin"
   : >"$proj/fakebin/unrelated"
@@ -229,7 +219,7 @@ $output"
 # written: they keep the scan as it is.
 # AT-4.1
 @test "with the Windows PATH appended, a PATH entry inside the tree whose name carries spaces and parentheses is named whole and refused (ST0008 AC-4.1)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/target/release/In Tree (x86)"
   wp="$(windows_path)"
@@ -243,7 +233,7 @@ $output"
 
 # AT-4.1
 @test "with the Windows PATH appended and nothing of the tree on it, clean proceeds and runs no .exe (ST0008 AC-4.1)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   wp="$(windows_path)"
 
@@ -254,7 +244,7 @@ $output"
 }
 
 @test "--force overrides the refusal and NAMES what goes dark" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   : >"$proj/target/debug/myappd"
   chmod +x "$proj/target/debug/myappd"
@@ -273,7 +263,7 @@ $output"
 # ---------------------------------------------------------------------------
 
 @test "a BROKEN PATH SPLITTER is caught by the two-instrument control" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
 
   # BREAK THE CONTROL AND WATCH IT GO RED. This is the second of the two
@@ -300,7 +290,7 @@ $output"
 }
 
 @test "the unbroken splitter agrees with its second instrument -- the control's negative arm" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   # Same fixture, same command, splitter untouched. A control that fires on a
   # healthy input is an outage of its own, and refusing every clean would be a
@@ -319,7 +309,7 @@ $output"
   # NUL, so a directory in the tree whose name holds a newline is one entry,
   # named whole, quoted as clean quotes such a name.
   local odd nl shown
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   odd="$DEVBIN_TEST_TMPDIR/odd"$'\n'"dir"
   nl="$proj/target/debug/nl"$'\n'"bin"
@@ -356,7 +346,7 @@ $output"
 # ---------------------------------------------------------------------------
 
 @test "a target tree five levels deep is found -- no maxdepth" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/a/b/c/d/e"
   mktarget "$proj/a/b/c/d/e"
   runclean "$proj" rust --force
@@ -365,7 +355,7 @@ $output"
 }
 
 @test "a directory NAMED target with no build markers is NOT removed, and says so" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   # Xcode's PIF caches under *.noindex are the measured case: named target,
   # carrying no cargo output whatever.
   mkdir -p "$proj/Build.noindex/target"
@@ -379,7 +369,7 @@ $output"
 }
 
 @test "a nested target inside a target is not reported as a second root" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/target/debug/build/inner/target/debug/.fingerprint"
   : >"$proj/target/debug/build/inner/Cargo.toml"
@@ -395,7 +385,7 @@ $output"
 # ---------------------------------------------------------------------------
 
 @test "an unmarked build tree that is SKIPPED gets .metadata_never_index" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   # No sibling manifest, so it is skipped -- and skipped is exactly when the
   # marker matters, because the directory survives the run.
   mkdir -p "$proj/redirected/debug/.fingerprint"
@@ -411,7 +401,7 @@ $output"
 # ---------------------------------------------------------------------------
 
 @test "a build tree with no sibling manifest is SKIPPED and REPORTED, never silent" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   # The measured shape: CARGO_TARGET_DIR points a build tree somewhere with no
   # manifest beside it. 33 GB and 534,337 files on one machine. A name-keyed
@@ -431,7 +421,7 @@ $output"
 }
 
 @test "a redirected build dir is found by MARKER even though it is not named target" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/buildcache/release/.fingerprint"
   cargo_tag "$proj/buildcache"
   : >"$proj/Cargo.toml"
@@ -448,7 +438,7 @@ $output"
 # ---------------------------------------------------------------------------
 
 @test "per-node build dirs are NAMED before anything is removed" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   # A per-node dir is a cargo target dir of its own, which cargo marks with a
   # .rustc_info.json at its root (0131).
@@ -478,7 +468,7 @@ $output"
   # the child its OWN pty, already at EOF, so the unanswered state is produced
   # rather than inherited -- identically with a terminal and without one.
   require_pty
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run run_tty_eof env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo \
@@ -498,7 +488,7 @@ $output"
   # here with "no tty".
   require_pty
   require_expect
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run run_tty_answer y env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo \
@@ -514,7 +504,7 @@ $output"
   # as well. The near-miss is the control that the answer is still read.
   require_pty
   require_expect
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run run_tty_answer ye env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo \
@@ -537,7 +527,7 @@ $output"
   # and the y removed the tree.
   require_pty
   require_expect
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run run_tty_answer y env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo \
@@ -612,7 +602,7 @@ $output"
     echo "# NOT exercised. The prompt-decline path above covers the reachable half." >&3
     skip "no controlling-terminal-free runner available; branch declared unexercised"
   fi
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo \
@@ -623,14 +613,14 @@ $output"
 }
 
 @test "no removable trees REPORTS and PASSES -- a determinate zero is not a failure" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   runclean "$proj" rust --force
   assert_success
   assert_output_contains "no removable target/ trees"
 }
 
 @test "clean with no option exits non-zero -- a bare destructive verb is a usage error" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   runclean "$proj"
   assert_failure
   assert_output_contains "usage:"
@@ -682,7 +672,7 @@ pytest_cache() {
 }
 
 @test "a CACHEDIR.TAG another tool wrote is not a cargo tree: pytest's cache survives clean rust (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   pytest_cache "$proj"
   # And a directory NAMED target whose only marker is another tool's tag: found
@@ -709,7 +699,7 @@ pytest_cache() {
 
 @test "the elixir and swift arms do not search for cargo's markers (0131)" {
   local arm
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/_build/dev" "$proj/.build/debug"
   : >"$proj/mix.exs"
@@ -729,7 +719,7 @@ pytest_cache() {
 }
 
 @test "cargo's release/ note is printed by the rust arm alone (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/_build/dev" "$proj/.build/debug"
   : >"$proj/mix.exs"
@@ -747,7 +737,7 @@ pytest_cache() {
 }
 
 @test "--dry-run writes no Spotlight marker, says a real run would, and changes nothing outside tmp/clean/ (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/redirected/debug/.fingerprint"
   cargo_tag "$proj/redirected"
   local before after
@@ -768,7 +758,7 @@ $(diff <(printf '%s\n' "$before") <(printf '%s\n' "$after"))"
 }
 
 @test "one ignored directory is a directory, two are directories (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/a/target" "$proj/b/target"
   : >"$proj/a/Cargo.toml"
   runclean "$proj" rust --dry-run
@@ -832,7 +822,7 @@ YAML
   # and nothing here would notice. It cannot tell reading the tag's writer from
   # reading its presence -- its pytest twin does -- and its title once said it
   # could.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/target"
   cargo_tag "$proj/target"
   : >"$proj/Cargo.toml"
@@ -849,7 +839,7 @@ YAML
   # cargo's before the tag is read, and this arm was green over a walk that
   # never searched for the marker. Skipped both times, for want of a Cargo.toml
   # beside it.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/sub/stale"
   : >"$proj/sub/stale/.rustc_info.json"
@@ -865,7 +855,7 @@ YAML
 }
 
 @test "a Spotlight marker that cannot be written is said, not swallowed (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/redirected/debug/.fingerprint"
   cargo_tag "$proj/redirected"
   chmod 555 "$proj/redirected"
@@ -935,7 +925,7 @@ YAML
 }
 
 @test "a partial scan still removes what it found as asked, and exits 1 (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/locked/sub"
   mktarget "$proj/locked/sub"
@@ -951,7 +941,7 @@ YAML
 
 @test "a partial scan that finds nothing to remove exits 1, not the determinate zero (0131)" {
   # The control is "no removable trees REPORTS and PASSES", above.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/locked/sub"
   mktarget "$proj/locked/sub"
   lock "$proj/locked"
@@ -963,7 +953,7 @@ YAML
 }
 
 @test "a cargo tag the scan cannot read is named and makes the scan PARTIAL, never read as another tool's (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/sub/relocated"
   cargo_tag "$proj/sub/relocated"
@@ -988,7 +978,7 @@ YAML
   # of it, so nothing is lost. This arm's name once said "a found tree": a tree
   # found by its marker has no name to prune at and is walked in full, so the
   # second half below holds the other side of the same line.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/target/debug/locked"
   lock "$proj/target/debug/locked"
@@ -1015,7 +1005,7 @@ YAML
   # and there a tag that cannot be read has to count. Not read, it says neither
   # "tree" nor "not a tree", so it is listed apart from the unmarked, and grep's
   # own error names the tag.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/target"
   cargo_tag "$proj/target"
   : >"$proj/Cargo.toml"
@@ -1033,7 +1023,7 @@ YAML
   # Followed, a tag the scan never read was read, and one that could not be
   # made no partial scan. The link here points at cargo's own tag, so following
   # it would take the tree as cargo's.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/target" "$proj/tags"
   # cargo's own words from the one fixture (test_helper's cargo_tag), under
   # another name, so the tags directory is not a tree of its own.
@@ -1050,7 +1040,7 @@ YAML
 @test "If35d505: a .rustc_info.json that is a link makes no per-node target dir, as it makes no marker (0131)" {
   # cargo_target_root takes the file as find's -type f does, so a link to one
   # is no per-node dir's root, and no SHARED warning names the directory.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/target/n1" "$proj/infos"
   : >"$proj/infos/rustc-info"
@@ -1064,7 +1054,7 @@ YAML
 @test "--refuse-partial refuses a partial scan before anything is removed or marked, and a dry run says a real run would (0131)" {
   # fullcycle passes it: a cycle that removed some trees and then stopped at a
   # failed clean left them unbuilt.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/redirected/debug/.fingerprint" "$proj/locked/sub"
   cargo_tag "$proj/redirected"
@@ -1096,7 +1086,7 @@ YAML
 }
 
 @test "a dry run says a skipped tree it cannot write to will not be marked, as the real run finds (0131)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/redirected/debug/.fingerprint"
   cargo_tag "$proj/redirected"
   chmod 555 "$proj/redirected"
@@ -1114,7 +1104,7 @@ YAML
 @test "a partial scan declined at the prompt removes nothing and still exits 1 (0131)" {
   require_pty
   require_expect
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/locked/sub"
   mktarget "$proj/locked/sub"
@@ -1134,7 +1124,7 @@ YAML
   # The marker tests are file tests, false on "permission denied", so a
   # mode-000 target/ holding every marker cargo writes was listed as unmarked
   # at exit 0 with no word at all.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/crate"
   mktarget "$proj/crate"
   # THE CONTROL: readable, it is a tree.
@@ -1155,7 +1145,7 @@ YAML
   # After `CARGO_TARGET_DIR=target/n1 cargo build`, target/ holds n1/ and nothing
   # of cargo's at its own root, so it was listed as unmarked and nothing inside
   # it was listed at all (cargo 1.98.1).
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/target/n1/debug/.fingerprint"
   cargo_tag "$proj/target/n1"
@@ -1199,7 +1189,7 @@ YAML
   # Found by its tag, such a tree read as PARTIAL; found by its name, it passed
   # with grep's error printed over the result. .rustc_info.json says the tree is
   # cargo's without a read.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/target" "$proj/out"
   local d
@@ -1226,7 +1216,7 @@ YAML
   # Green on the code it pins, by construction: the mutant that matches a
   # substring instead of the whole line is what this arm exists to kill: no arm
   # told -x from a substring.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/padded" "$proj/genuine"
   printf 'Signature: 8a477f597d28d172789f06886806bc55\n# This file is a cache directory tag created by cargo. And kept by another tool.\n' >"$proj/padded/CACHEDIR.TAG"
@@ -1242,7 +1232,7 @@ YAML
 @test "a refusal over PATH says the scan was partial, and not that what was found is handled as asked (0131)" {
   # Printed directly above the refusal, "handled as asked" said the opposite of
   # the line under it.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$BATS_TEST_TMPDIR/pathbin"
   : >"$proj/target/release/toolish"
@@ -1266,7 +1256,7 @@ YAML
   # then set aside as built in place with no build output in it at all. A
   # directory named like a tree that holds its own manifest is a crate, and is
   # walked like any other directory.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/crates/target/src"
   : >"$proj/crates/target/src/lib.rs"
@@ -1326,7 +1316,7 @@ YAML
   # tree found by name and PARTIAL found by its tag; and the walk's [ -f ]
   # followed a linked .rustc_info.json that find's -type f never prints, so the
   # tag beside it was skipped for a candidate no line added.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/target/debug/.fingerprint" "$proj/out/debug/.fingerprint"
   local d
@@ -1367,7 +1357,7 @@ YAML
 @test "a target whose only marker sits under a directory the scan cannot search is listed as unread, not as unmarked (0131)" {
   # Each marker test is false on "permission denied", so with debug/ unsearchable
   # a target/ whose only marker is debug/.fingerprint read as unmarked at exit 0.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/target/debug/.fingerprint"
   # THE CONTROL: searchable, it is a tree.
@@ -1403,7 +1393,7 @@ YAML
   # Under find's default -P a linked root was not descended at all: the scan
   # examined nothing and said so at exit 0. The dispatcher makes the root
   # physical; a caller setting it directly may not.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   ln -s "$proj" "$BATS_TEST_TMPDIR/linkedroot"
   run env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$BATS_TEST_TMPDIR/linkedroot" \
@@ -1420,7 +1410,7 @@ YAML
   # once per directory named like the tree, and decided the prune: exiting 0 it
   # pruned the crate named target again, exiting 1 it pruned nothing, and find
   # exited 0 either way. The walk runs /bin/sh, named whole.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/crates/target/src"
   local st d
   local -a built=("$proj/crates/target" "$proj")
@@ -1442,7 +1432,7 @@ YAML
   # following a, so with a directory at the tidied spelling the guard read the
   # wrong one, and a live PATH link into the tree went unlisted and unrefused.
   # The guard's cd is physical.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   printf '#!/bin/sh\n' >"$proj/target/release/devbinprobezz"
   chmod +x "$proj/target/release/devbinprobezz"
@@ -1464,7 +1454,7 @@ YAML
   # read a relative PATH entry as a directory it does not name: release through
   # a CDPATH into the tree was blamed on the tree, and a - linked into the tree
   # went unlisted. A relative entry is spelled from ./.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/release"
   local bash_bin
@@ -1487,7 +1477,7 @@ YAML
   # Every marker test inside a directory needs search permission only, and a
   # search-only directory, mode 100, was reported as one a marker in it could
   # not be looked for in, with the scan PARTIAL.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/target/x"
   chmod 100 "$proj/target/x"
@@ -1519,7 +1509,7 @@ YAML
   # as it is asked to read one, which is the race held still, and hands every
   # other call to the grep this suite finds. No tag is not cargo's tag either:
   # read as one, the directory was listed.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/out" "$BATS_TEST_TMPDIR/fakebin"
   cargo_tag "$proj/out"
@@ -1542,7 +1532,7 @@ YAML
   # alone, so a link into target/n1/debug went dark under --force unsaid, where
   # the base ignored the tree. A triple's release/, per-node or not, was missed
   # before 0131 too.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   local bin="$BATS_TEST_TMPDIR/pathbin" at
   mkdir -p "$bin"
@@ -1566,7 +1556,7 @@ YAML
   # compared as prefixes disagreed whenever one of them was spelled from //: a
   # shell that entered the project as //... hands bin/devbin that root, and
   # every link into its trees went unrefused.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   printf '#!/bin/sh\n' >"$proj/target/release/devbinslashzz"
   chmod +x "$proj/target/release/devbinslashzz"
@@ -1592,7 +1582,7 @@ YAML
   # PATH entry, and the guard skipped every answer that was not absolute, so a
   # link in ./tools or tools, the Rails ./bin idiom, went unrefused. The answer
   # is read from the project root, as the lookup was.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   printf '#!/bin/sh\n' >"$proj/target/release/devbinrelzz"
   chmod +x "$proj/target/release/devbinrelzz"
@@ -1613,7 +1603,7 @@ YAML
   # went unseen and the scan read as whole. GNU find names it in its own words,
   # so the option's own naming is what this arm holds on both. The directory is
   # no candidate, and is not listed as one.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/vendor/crate"
   mktarget "$proj/vendor/crate"
   chmod 644 "$proj/vendor"
@@ -1636,7 +1626,7 @@ YAML
   # find_walk's clause ran before the walk's own prune, so a .git it can list
   # but not search made the scan partial, and fullcycle's clean refused the
   # cycle. clean's own clause sat after its prune.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mkdir -p "$proj/.git/objects"
   mktarget "$proj"
   chmod 644 "$proj/.git"
@@ -1667,7 +1657,7 @@ YAML
   # found by its tag is walked into, and the second half below is the shape
   # that still reaches the nesting test: a mutant testing the last root kept
   # survived the first half alone.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$proj/target/n1/debug/.fingerprint"
   cargo_tag "$proj/target/n1"
@@ -1718,7 +1708,7 @@ YAML
 # ---------------------------------------------------------------------------
 
 @test "a name holding a newline does not reach a tree outside the project, and a real run leaves it (0141)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   # THE CONTROL: a real tree in the project, which the same run removes.
   mktarget "$proj"
   # The victim, OUTSIDE the project: a real build tree with its manifest.
@@ -1738,7 +1728,7 @@ YAML
 }
 
 @test "a name ending in a TAB lists that tree, not the source directory beside it, and a real run removes only it (0141)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   mkdir -p "$proj/out/src" "$proj/out"$'\t'"/debug/.fingerprint"
   : >"$proj/out/src/keep.rs"
@@ -1752,7 +1742,7 @@ YAML
 }
 
 @test "a crate built with --target-dir . is built in place and never removed; the trees beneath and beside it still are (0141)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   # THE CONTROL: a real tree beside it, removed. Each tree the arm makes is one of
   # these, so the trees removed are counted off them.
   local d
@@ -1776,7 +1766,7 @@ YAML
 }
 
 @test "the project root holding cargo's markers hides no tree beneath it, and nothing is written into it (0141)" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   : >"$proj/.rustc_info.json"
   runclean "$proj" rust --dry-run
@@ -1806,7 +1796,7 @@ YAML
   # Unreachable through a real find, which is the point: the guarantee does not
   # rest on parsing alone. A find that answers with a path outside the project,
   # as a broken reader would produce, stops the run before anything is removed.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   local victim="$BATS_TEST_TMPDIR/elsewhere"
   mkdir -p "$victim" "$BATS_TEST_TMPDIR/fakebin"
@@ -1826,7 +1816,7 @@ YAML
   # newline: out<LF> was compared as out/, so a link into it went unlisted and
   # unrefused, and a PATH entry in the source directory out/ was blamed on it.
   # The removal itself was exact; the refusal was not.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   local t="$proj/out"$'\n' bin="$BATS_TEST_TMPDIR/pathbin"
   mkdir -p "$t/release/.fingerprint" "$bin"
@@ -1853,7 +1843,7 @@ YAML
   # [[:cntrl:]] does not match U+202E, the right-to-left override, so a crafted
   # name could display as another path in the list read before a y. Any byte
   # that is not printable ASCII quotes the name.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   local d="$proj/evil"$'\xe2\x80\xae'"txt" shown
   mkdir -p "$d/debug/.fingerprint"
@@ -1870,7 +1860,7 @@ YAML
   # the reading of it; unguarded, it read as "cannot read" and the scan as
   # PARTIAL, so fullcycle refused. A find stubbed on PATH names one that is not
   # there, which is the race held still.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   mkdir -p "$BATS_TEST_TMPDIR/fakebin"
   printf '#!/usr/bin/env bash\n: >"%s/find.ran"\nprintf "%%s\\0" "%s/target" "%s/ghost/target"\n' "$BATS_TEST_TMPDIR" "$proj" "$proj" >"$BATS_TEST_TMPDIR/fakebin/find"
@@ -1899,7 +1889,7 @@ YAML
   [ -n "$loc" ] || skip "no UTF-8 locale on this runner: the UTF-8 case was NOT checked"
   LC_ALL="$loc" bash -c '[[ $1 != *[![:print:]]* ]]' _ "caf"$'\xc3\xa9' ||
     skip "$loc does not call an e-acute printable here: the UTF-8 case was NOT checked"
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   : >"$proj/Cargo.toml"
   e="$proj/caf"$'\xc3\xa9'
   mkdir -p "$e/debug/.fingerprint"
@@ -1918,7 +1908,7 @@ YAML
   # The root's other raw print, clean's own "cannot enter", is never reached:
   # the gate enters the same root first, in the words every devbin command uses
   # for it.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   local odd="$BATS_TEST_TMPDIR/demo"$'\xe2\x80\xae'"x" shown
   shown="$(export LC_ALL=C; printf '%q' "$odd")"
   [[ "$shown" == *'\342\200\256'* ]] || fail "the expected form is not byte-quoted: $shown"
@@ -2022,7 +2012,7 @@ _marker_in_fn() {
   # declines, so the trees survive for a reason that has nothing to do with the
   # flag. It is kept because the property is the one that matters; it is the
   # differential and preview tests below that actually hold it.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   runclean "$proj" rust --dry-run
   assert_success
@@ -2032,7 +2022,7 @@ _marker_in_fn() {
 }
 
 @test "--dry-run still prints the scan -- the sizes and the trees" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   runclean "$proj" rust --dry-run
   assert_success
@@ -2052,7 +2042,7 @@ _marker_in_fn() {
   # at all. Same fixture, same terminal, one flag apart. Asserting the preview
   # alone would pass equally against a --dry-run that asked first.
   require_pty
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
 
   run run_tty_eof env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
@@ -2080,7 +2070,7 @@ _marker_in_fn() {
     echo "# NOT exercised. The pty-at-EOF differential above covers the reachable half." >&3
     skip "no controlling-terminal-free runner available; branch declared unexercised"
   fi
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   run env DEVBIN_LIB="$proj/bin/.devbin/lib" PROJECT_ROOT="$proj" \
     DEVBIN_NAME=demo DEVBIN_ACTIVE_CLEAN="rust elixir swift" \
@@ -2094,7 +2084,7 @@ _marker_in_fn() {
 @test "--dry-run NAMES which state a real run would reach" {
   # "Nothing was removed" answers the easy half. The asked half is "would this
   # have worked", and a preview that leaves it out sends the reader to try it.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
 
   runclean "$proj" rust --dry-run
@@ -2108,7 +2098,7 @@ _marker_in_fn() {
   # The arm that would otherwise make the flag useless exactly where it matters
   # most: a `die` here exits non-zero, and a caller reads that as "the scan
   # failed" rather than as "the scan found something".
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   : >"$proj/target/debug/blockedbin"
   chmod +x "$proj/target/debug/blockedbin"
@@ -2126,7 +2116,7 @@ _marker_in_fn() {
 @test "the blocked refusal is UNCHANGED without --dry-run -- the control" {
   # Orthogonal to the test above and needed: a --dry-run that reported the
   # refusal by REMOVING the refusal would pass that test and lose the guard.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   : >"$proj/target/debug/blockedbin"
   chmod +x "$proj/target/debug/blockedbin"
@@ -2140,7 +2130,7 @@ _marker_in_fn() {
 }
 
 @test "--dry-run with --force-blocked says a real run would PROCEED, and still removes nothing" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   : >"$proj/target/debug/blockedbin"
   chmod +x "$proj/target/debug/blockedbin"
@@ -2157,7 +2147,7 @@ _marker_in_fn() {
   # The same discipline fullcycle's parser has, for the same reason: for a verb
   # that deletes build trees the lethal failure is not a dry run that does
   # something, it is `--dryrun` falling through to a REAL run.
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
 
   runclean "$proj" rust --dryrun
@@ -2176,7 +2166,7 @@ _marker_in_fn() {
 }
 
 @test "the refusal names every flag, so it is actionable" {
-  proj="$(rustproj)"
+  proj="$(rustproj demo)"
   mktarget "$proj"
   runclean "$proj" rust --yolo
   assert_failure

@@ -11,19 +11,6 @@ load ../lib/test_helper
 setup() { devbin_setup; }
 teardown() { devbin_teardown; }
 
-rustproj() {
-  local proj
-  proj="$(mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-EOF
-)"
-  echo "$proj"
-}
-
 @test "RED ARM: a forked CARGO_TARGET_DIR fails, and names the path" {
   local proj; proj="$(rustproj)"
 

@@ -714,6 +714,21 @@ mkproj() {
   echo "$proj"
 }
 
+# rustproj [<name>] -- a project named <name> (rustdemo by default) that
+# declares rust, with alias rd, made by mkproj. The one rust fixture (issue
+# I4b5a60a): a caller that needs a crate or a build command adds it to the
+# project this prints.
+rustproj() {
+  local name="${1:-rustdemo}"
+  mkproj "$name" <<EOF2
+project:
+  name: $name
+  alias: rd
+  languages:
+    - rust
+EOF2
+}
+
 # cargo_tag <dir> -- the CACHEDIR.TAG cargo writes, in cargo's own words.
 #
 # lib/cmd/clean counts a tag only when it names cargo as its writer (issue
