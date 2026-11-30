@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-11-30T13:56:06.640Z",
+    "heartbeat_at": "2026-11-30T18:14:41.355Z",
     "status": "active",
-    "focus": "2026-11-30 12:30Z by date -u: closed for hv's lid; the Desk is held (01M8P6E3HNK7JDJF7TDA1FQ0JB). Next session: unhold, sec10 first, then Cybri ic's final run, devbin-dc's part 2 run; devbin main's push waits for hv.",
+    "focus": "2026-11-30 18:14Z by date -u: folded for hv's compact (fold 23); the Desk is held. Next session: tally fold-tally-23.md, unhold, bounce every team; land Cybri on its green chain; devbin-cc phase A and dc part 1 go on; pushes wait for hv.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7632,7 +7632,8 @@
       "kind": "decision",
       "seq": 428,
       "text": "hv in devbin-vc's window, read by 2026-11-30 11:05Z by date -u, hv's words: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' vc's reading: no run is on the Desk, so the fold starts now. vc holds the Desk; each team folds at its next gap with no release, commits its own paths, holds, and replies FOLDED; vc tallies the replies in fold-tally-20.md, folds itself, tells hv, and bounces every team after its own compact.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T18:14:36.343Z",
       "recorded_at": "2026-11-30T11:05:59.364Z"
     },
     {
@@ -7656,8 +7657,51 @@
       "kind": "decision",
       "seq": 430,
       "text": "hv in devbin-vc's window, read by 2026-11-30 16:25Z by date -u: 'Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..' Desk held 01M8PMCP9AY597DAEC062ZNVQF; tally ~/Devel/scratch/devbin-vc/20261130/fold-tally-22.md.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-11-30T18:14:36.558Z",
       "recorded_at": "2026-11-30T16:25:23.084Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 431,
+      "text": "hv, read by 2026-11-30 16:34Z by date -u, in vc's window, hv's words: \"devbin-vc has The Pen and The Desk. I will be remote, available via Herdr on iOS.\" The pen never reaches what hv keeps: pushes, cuts, deploys and kovacs or gyges acts still need hv's word.",
+      "state": "live",
+      "recorded_at": "2026-11-30T16:34:17.990Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 432,
+      "text": "hv, read by 2026-11-30 17:28Z by date -u, in vc's window, hv's words: \"i cant di thst from here  i approve gyges and kovscs sysadms to do it\". Scope: Molt 1.5.0 on gyges (brew upgrade molt, molt upgrade) and on kovacs (brew upgrade molt; kovacs's timesyncd part in Molt-matts per Molt hv decision 30; molt upgrade), done by gyges-sysadm and kovacs-sysadm.",
+      "state": "archived",
+      "archived_at": "2026-11-30T18:14:36.762Z",
+      "recorded_at": "2026-11-30T17:28:14.401Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 433,
+      "text": "hv, read by 2026-11-30 17:31Z by date -u, in vc's window, hv's words: \"ok do tbat\", in answer to vc's option \"rs do it\": rhadamanth-sysadm does Molt 1.5.0 on gyges and kovacs by ssh now, with the same steps and limits (no Molt-matts push; stop on any error); kovacs-sysadm gets the login notice to read when it next starts.",
+      "state": "archived",
+      "archived_at": "2026-11-30T18:14:36.975Z",
+      "recorded_at": "2026-11-30T17:31:19.718Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 434,
+      "text": "hv, read by 2026-11-30 17:57Z by date -u, in vc's window, hv's words: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..\" vc holds the Desk, lets the runs in flight end, sends FOLD to every team, and tallies FOLDED.",
+      "state": "live",
+      "recorded_at": "2026-11-30T17:57:59.993Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 435,
+      "text": "hv, read by 2026-11-30 18:03Z by date -u, in vc's window, hv's words: \"ok that's great and _much_ more efficient. we should do that process from now on\". Standing: the estate fold+compact cycle runs through Herdr. After each team's FOLDED, vc types /compact, presses Enter, waits, then sends /in-session in each of that team's Claude windows (~/Devel/scratch/devbin-vc/20261130/compact-cycle.zsh); never vc's own window, which hv compacts last.",
+      "state": "live",
+      "recorded_at": "2026-11-30T18:14:37.208Z"
     }
   ],
   "sent": [
