@@ -381,9 +381,11 @@ tag_version() {
 # source_template <tag> -- read the source template into TPL_MAGIC and
 # TPL_BODY (template_split), and die, naming it, on a template render cannot
 # fill for <tag>: nothing after its header, a placeholder count, a tag no
-# release carries, or an install body (install_refusal). Runs in the caller's
-# shell, never in a substitution. Nothing here reads git: `formula check` runs
-# it with a stand-in tag before any tag exists (issue I3ce05fa).
+# release carries, an install body (install_refusal), or a url that names
+# another repository than the revision is read from (source_url_refusal). Runs
+# in the caller's shell, never in a substitution. Nothing here reads a tag:
+# `formula check` runs it with a stand-in tag before any tag exists (issue
+# I3ce05fa).
 source_template() {
   local text why
   text="$(file_text "$F_TEMPLATE")" || die "cannot read the formula template at $PROJECT_ROOT/$F_TEMPLATE"
@@ -396,6 +398,43 @@ source_template() {
   [ -z "$why" ] || die "$why"
   why="$(bash_build_refusal "$TPL_BODY" "$F_TEMPLATE")"
   [ -z "$why" ] || die "$why"
+  why="$(source_url_refusal "$TPL_BODY" "$F_TEMPLATE")"
+  [ -z "$why" ] || die "$why"
+}
+
+# source_url_refusal <text> <what> -- why the source template body <text>
+# (named <what>) has brew fetch another repository than the one render reads
+# the tag's commit from, or nothing (issue Ida1ed53): release.publish.url's,
+# where it is declared, since brew then fetches the public repository
+# (formula_revision), else the release repository (release_repo_declared).
+# Compared as repositories are (release_repo_folded), so the url's spelling and
+# its .git do not matter. A project that adds release.publish.url, or moves its
+# repository, and does not edit the template, would ship a revision brew cannot
+# match. Only a mismatch is refused: where the template names no url, or
+# either side names no repository as HOST/OWNER/NAME (a local path, or no
+# release repository to name), there is nothing to compare. Reads the config,
+# and the first remote's url where release.repo is not declared; never a tag.
+source_url_refusal() {
+  local url hp got want from publish
+  [[ "$1" =~ (^|$'\n')[[:blank:]]*url[[:blank:]]+\"([^\"]+)\" ]] || return 0
+  url="${BASH_REMATCH[2]}"
+  hp="$(_release_url_named "$url")" || return 0
+  got="$(release_repo_named "$hp")"
+  publish="$(cfg_release_get publish.url)" || {
+    printf 'release.publish.url cannot be read, so which repository brew must fetch is not known\n'
+    return 0
+  }
+  if [ -n "$publish" ]; then
+    from="release.publish.url"
+    hp="$(_release_url_named "$publish")" || return 0
+    want="$(release_repo_named "$hp")"
+  else
+    from="the release repository"
+    want="$(release_repo_declared)" || return 0
+  fi
+  [ "$(release_repo_folded "$got")" != "$(release_repo_folded "$want")" ] || return 0
+  printf '%s has brew fetch %s, and render reads the tag'"'"'s commit from %s, %s, so brew'"'"'s checkout would not match the revision -- point the url at %s\n' \
+    "$2" "$got" "$from" "$want" "$want"
 }
 
 # source_filled <tag> <commit> -- TPL_BODY filled for <tag> and <commit>, on
