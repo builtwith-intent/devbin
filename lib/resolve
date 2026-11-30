@@ -1698,8 +1698,7 @@ run_command() {
       # the run resolution, which is what keeps a surface running: `server` has a
       # command line and no options, so it never lands here.
       opts="$(command_options "$cmd" | tr '\n' ' ')"
-      printf 'usage: %s %s <%s|all>\n' "$DEVBIN_INVOKE" "$cmd" \
-        "$(printf '%s' "$opts" | sed 's/ *$//; s/ /|/g')"
+      options_usage_line "$cmd" "$(printf '%s' "$opts" | sed 's/ *$//; s/ /|/g')"
       # ASKING for usage succeeded; being unable to run because no option was
       # named did not. Exit 1, the usage-error code in devbin's own contract.
       #

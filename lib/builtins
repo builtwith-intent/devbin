@@ -405,13 +405,21 @@ usage_options_for() {
   fi
 }
 
-# gate_usage_line <command> -- a gate command's usage line, with the options
-# active here: THE ONE STATEMENT of it, which run_builtin_gate prints for a bare
-# command and for -h or --help in the option's place, and the dispatcher for
-# -h or --help anywhere on a route of devbin's own (issue 0356).
-gate_usage_line() {
-  printf 'usage: %s %s <%s|all>\n' "${DEVBIN_INVOKE:-bin/devbin}" "$1" "$(usage_options_for "$1")"
+# options_usage_line <command> <options> -- the usage line of a command that
+# takes an option, <options> |-joined: THE ONE STATEMENT of its form.
+# gate_usage_line prints it with a gate command's active options, and
+# run_command (lib/resolve) with the options of a command that has options and
+# no command line of its own, which is never a gate command, since each of
+# those has its handler.
+options_usage_line() {
+  printf 'usage: %s %s <%s|all>\n' "${DEVBIN_INVOKE:-bin/devbin}" "$1" "$2"
 }
+
+# gate_usage_line <command> -- a gate command's usage line, with the options
+# active here, which run_builtin_gate prints for a bare command and for -h or
+# --help in the option's place, and the dispatcher for -h or --help anywhere
+# on a route of devbin's own (issue 0356).
+gate_usage_line() { options_usage_line "$1" "$(usage_options_for "$1")"; }
 
 # is_builtin_command <name> -- true when <name> is one of the catalogue's
 # commands, matched whole (_word_in), so a name holding two of them is none.

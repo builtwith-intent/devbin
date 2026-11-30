@@ -77,3 +77,8 @@ ${out:-nothing}" ;;
 @test "Ief33ca5: a path's runs of slashes are squeezed in path_tidy alone" {
   assert_one_home lib/helpers:path_tidy '\\/\\//\\/'
 }
+
+# bats test_tags=treescan
+@test "I2175c77: the usage line of a command that takes an option is formed in options_usage_line alone" {
+  assert_one_home lib/builtins:options_usage_line 'usage: %s %s <%s\|all>'
+}
