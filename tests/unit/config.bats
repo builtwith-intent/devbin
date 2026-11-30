@@ -502,6 +502,15 @@ YAML
   assert_output_contains "required key missing: project.name"
 }
 
+@test "I5df14cb: validation refuses without a function it calls from lib/helpers, naming that function and no other" {
+  # The check and the refusal read one list, so the refusal names what is not
+  # defined. The function is taken away in a shell of the arm's own.
+  run bash -c '. "$1/helpers" && . "$1/config" && unset -f is_host_alias && cfg_validate' _ "$DEVBIN_LIB_DIR"
+  assert_failure 1
+  assert_output_contains "these functions it calls from there are not defined: is_host_alias"
+  refute_output_contains "is_core_verb"
+}
+
 @test "validation rejects an unknown key" {
   parse <<'YAML'
 project:

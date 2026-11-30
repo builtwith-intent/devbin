@@ -2078,16 +2078,20 @@ _cfg_install_problems() {
 #
 # REFUSES WITHOUT lib/helpers rather than failing each check. `! is_true_word`
 # on a missing function is true, so every boolean value would be reported as
-# wrong, naming the project's file for a defect in the loader.
+# wrong, naming the project's file for a defect in the loader. The functions it
+# calls from lib/helpers are one list, which the check reads and the refusal
+# names, each one that is not defined.
 cfg_validate() {
-  local k v why rc=0
-  if ! declare -F is_true_word >/dev/null || ! declare -F is_false_word >/dev/null ||
-    ! declare -F has_words >/dev/null || ! declare -F cargo_root_problem >/dev/null ||
-    ! declare -F is_cache_tool >/dev/null || ! declare -F cache_path_problem >/dev/null ||
-    ! declare -F cache_paths_overlap >/dev/null || ! declare -F is_artefact_name >/dev/null ||
-    ! declare -F is_platform_word >/dev/null || ! declare -F is_host_alias >/dev/null ||
-    ! declare -F relative_path_problem >/dev/null || ! declare -F is_core_verb >/dev/null; then
-    printf 'config: cfg_validate needs lib/helpers sourced first -- it reads the boolean words, the platform words, the toolchain table, has_words, cargo_root_problem, cache_path_problem, relative_path_problem, cache_paths_overlap, is_artefact_name, is_host_alias and is_core_verb there\n' >&2
+  local k v why _cv_f _cv_list rc=0
+  local -a _cv_needs=(is_true_word is_false_word is_platform_word is_cache_tool has_words
+    cargo_root_problem cache_path_problem relative_path_problem cache_paths_overlap
+    is_artefact_name is_host_alias is_core_verb) _cv_missing=()
+  for _cv_f in "${_cv_needs[@]}"; do
+    declare -F "$_cv_f" >/dev/null || _cv_missing+=("$_cv_f")
+  done
+  if [ "${#_cv_missing[@]}" -gt 0 ]; then
+    printf -v _cv_list '%s, ' "${_cv_missing[@]}"
+    printf 'config: cfg_validate needs lib/helpers sourced first -- these functions it calls from there are not defined: %s\n' "${_cv_list%, }" >&2
     return 1
   fi
   if ! cfg_has project.name; then
