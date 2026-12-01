@@ -672,3 +672,10 @@ $out"
   grep -qE '^  not_yet "\{\{NAME\}\}" ' "$DEVBIN_HOME/lib/tmpl/handler" ||
     fail "lib/tmpl/handler does not refuse through not_yet"
 }
+
+# bats test_tags=treescan
+@test "I23f94d4: whether a path in cmd/ is a handler is asked of is_handler alone, so a directory is never taken for one" {
+  # is_handler's own test ends its line; -x on a path under cmd/ anywhere else
+  # is a second test, and -x is true for a directory.
+  assert_one_home lib/helpers:is_handler '\[ -x "\$(1" \]$|[{]?[A-Za-z_]+[}]?/cmd/)'
+}
