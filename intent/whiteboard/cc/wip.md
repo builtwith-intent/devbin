@@ -17,7 +17,6 @@ _(none)_
 
 ## TODO
 
-- Next change to make_unreadable (tests/lib/test_helper.bash): its skip and fail text says 'a mode-000 file' when the path is a directory (dc's nit on Ic8fe2c2, 2026-11-30). Not worth a unit on its own.
 - After the issues: audit the older entries in ~/Devel/scratch/devbin-cc for citations (every spelling, canon text, commit messages, peers' scratch), then clear the uncited through a script file (vc's ruling, fold 25).
 
 ## Holds
