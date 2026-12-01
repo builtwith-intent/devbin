@@ -51,10 +51,10 @@ In this order:
                     cache, fails: a build handler reaches that verb through
                     bin/devbin, so it would reach the project's command
                     instead; give the project's command another name
-    launcher        bin/devbin is executable; a bin/<project.name> link to
-                    devbin is noted as a retired alias, and a
-                    project.alias shortcut chained through that link is
-                    noted with the command that repoints it
+    launcher        a bin/<project.name> link to devbin is noted as a
+                    retired alias, and a project.alias shortcut chained
+                    through that link is noted with the command that
+                    repoints it; bin/devbin itself is the dispatcher row
     source          whether the devbin this project was vendored from has
                     moved: level, behind, moved, ahead, differs, matches
                     or unknown, each said apart; only behind suggests an

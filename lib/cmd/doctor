@@ -842,12 +842,9 @@ check_handlers() {
 check_symlinks() {
   local pname palias path pointers other
 
-  if [ -x "$PROJECT_ROOT/bin/devbin" ]; then
-    _pass "launcher: bin/devbin"
-  else
-    _fail "launcher: bin/devbin is missing or not executable"
-    _detail "this is the dispatcher; reinstall with: devbin install --into $PROJECT_ROOT"
-  fi
+  # bin/devbin ITSELF IS check_dispatcher'S ROW (issue I7ebf017): this one
+  # asked again whether it was there and executable, so a bad launcher failed
+  # two rows with two remedies. This row reads the aliases alone.
 
   # THE TWO NAMES ARE DIFFERENT THINGS AND THIS LOOP USED TO CONFLATE THEM.
   # It iterated `project.name project.alias` together and called both retired,

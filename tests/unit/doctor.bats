@@ -68,7 +68,6 @@ note_detail() {
   assert_output_contains commands
   assert_output_contains handlers
   assert_output_contains shadowing
-  assert_output_contains launcher
   assert_output_contains bash
   assert_output_contains languages
 }
@@ -715,7 +714,7 @@ EOF
   proj="$(mkinstalled)"
   run devbin_run "$proj" doctor
   assert_success
-  assert_output_contains "launcher: bin/devbin"
+  assert_output_contains "dispatcher: bin/devbin"
 }
 
 @test "doctor FAILS when bin/devbin itself is missing" {
@@ -1319,4 +1318,15 @@ doctor_check() {
   assert_output_contains "FAIL  line endings: 1 project file(s) cannot be read, and no other row reads them -- make each readable, eg chmod u+r <file>"
   assert_output_contains "unread:  bin/.devbin/help/notes.md"
   refute_output_contains "(the rows above fail them)"
+}
+
+@test "I7ebf017: a launcher that is not executable fails check_dispatcher's row alone, with its one remedy" {
+  proj="$(mkinstalled)"
+  chmod -x "$proj/bin/devbin"
+  run devbin_run_under "$proj" bash doctor
+  assert_failure
+  assert_output_contains "FAIL  dispatcher: bin/devbin is not executable"
+  assert_output_contains "fix: chmod +x bin/devbin"
+  refute_output_contains "launcher: bin/devbin"
+  refute_output_contains "reinstall with: devbin install --into"
 }
