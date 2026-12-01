@@ -496,6 +496,13 @@ $out"
 }
 
 # bats test_tags=treescan
+@test "I72a8056: the cache root's line is read in cache_place alone, and a project's name held to cache_name_problem alone" {
+  assert_one_home lib/helpers:cache_place '[$][(]cache_root_resolved'
+  # The rule's case pattern: `. | ..` among the names it refuses.
+  assert_one_home lib/helpers:cache_name_problem '\| \. \| \.\. \|'
+}
+
+# bats test_tags=treescan
 @test "I3088b56: Developer ID signing, and the hardened-runtime check, are written once each in lib/cmd/macos" {
   assert_one_home lib/cmd/macos:devid_sign '--options runtime'
   assert_one_home lib/cmd/macos:devid_runtime_check '[*]runtime[*]'

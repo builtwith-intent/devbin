@@ -1558,24 +1558,26 @@ check_bash() {
 # that cache itself, an unusable root is a FAILURE. No row where neither
 # reads the root. Then a build: block's input paths (check_cache_inputs).
 check_cache() {
-  local line root how why="" fix="" build=no gates=no
+  local tag root how problem why="" fix="" build=no gates=no
   [ -z "$(cfg_list build)" ] || build=yes
   if command_active release && [ -z "${DEVBIN_GATE_CACHE:-}" ]; then gates=yes; fi
   [ "$build" = yes ] || [ "$gates" = yes ] || return 0
-  if ! line="$(cache_root_resolved)"; then
-    why="no root -- $line"
-  else
-    root="${line%%$'\t'*}"
-    how="${line#*$'\t'}"
-    if why="$(cache_root_problem "$root")"; then
-      why="the root $root ($how) $why"
+  # shellcheck disable=SC2119  # no name: the root alone is asked
+  IFS=$'\t' read -r tag root how problem <<<"$(cache_place)"
+  case "$tag" in
+    none) why="no root -- $root" ;;
+    unusable)
+      why="the root $root ($how) $problem"
       fix=" -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
-    elif [ -d "$root" ]; then
-      _pass "cache: root $root ($how), writable"
-    else
-      _pass "cache: root $root ($how), made at the first put"
-    fi
-  fi
+      ;;
+    *)
+      if [ -d "$root" ]; then
+        _pass "cache: root $root ($how), writable"
+      else
+        _pass "cache: root $root ($how), made at the first put"
+      fi
+      ;;
+  esac
   if [ -n "$why" ] && [ "$gates" = yes ]; then
     _fail "cache: $why, so release gates, and every cut, refuse: the gates keep their cache below it$fix"
   elif [ -n "$why" ]; then

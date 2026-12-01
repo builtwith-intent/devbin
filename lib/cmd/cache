@@ -162,18 +162,17 @@ is_cache_key() {
   [[ "$1" =~ ^[0-9a-f]{64}$ ]]
 }
 
-# cache_root -- the registry's root (cache_root_resolved, lib/helpers). Refuses,
-# naming the root and why, when there is none or it cannot be used
-# (cache_root_problem).
+# cache_root -- the registry's root (cache_place, lib/helpers). Refuses, naming
+# the root and why, when there is none or it cannot be used.
 cache_root() {
-  local line root how why
-  line="$(cache_root_resolved)" || refuse "no cache root: $line"
-  root="${line%%$'\t'*}"
-  how="${line#*$'\t'}"
-  if why="$(cache_root_problem "$root")"; then
-    refuse "the cache root $root $why ($how), so the registry cannot be used here"
-  fi
-  printf '%s\n' "$root"
+  local tag root how why
+  # shellcheck disable=SC2119  # no name: the root alone is asked
+  IFS=$'\t' read -r tag root how why <<<"$(cache_place)"
+  case "$tag" in
+    ok) printf '%s\n' "$root" ;;
+    none) refuse "no cache root: $root" ;;
+    *) refuse "the cache root $root $why ($how), so the registry cannot be used here" ;;
+  esac
 }
 
 # cache_project -- what every verb does first: read and validate the config,
@@ -181,14 +180,13 @@ cache_root() {
 # that is this project's, so it must be one directory name. The dispatcher
 # already refuses a declared name it cannot make its root variable of, so an
 # empty one is what reaches here; the rest is held too, since gc removes under
-# the directory this names.
+# the directory this names. The rule is cache_name_problem's (lib/helpers).
 cache_project() {
+  local why
   cfg_load_project cache || exit 7
   cfg_validate || refuse "$(config_shown) does not validate (above)"
   CS_PROJECT="$(cfg_get project.name)"
-  case "$CS_PROJECT" in
-    '' | . | .. | */*) refuse "project.name '$CS_PROJECT' is not one directory name, so the registry has no place for this project" ;;
-  esac
+  if why="$(cache_name_problem "$CS_PROJECT")"; then refuse "$why"; fi
 }
 
 # cache_artefact_name <name> -- refuse <name> unless it has the form of an

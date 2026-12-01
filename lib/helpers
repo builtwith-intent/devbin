@@ -4111,8 +4111,9 @@ core_verb() {
 # was named: `<root><TAB>declared` from DEVBIN_CACHE_HOME, or the XDG cache
 # directory's devbin, `<root><TAB>default`, when that is unset or empty. When the
 # default is asked for and the XDG cache directory cannot be named, it prints
-# why instead, at status 1. The cache command and doctor both ask it, so the two
-# name one root, and say one thing when there is none.
+# why instead, at status 1. cache_place, below, is its one reader, so the cache
+# command, doctor and the release's gates name one root, and say one thing when
+# there is none.
 cache_root_resolved() {
   local base
   if [ -n "${DEVBIN_CACHE_HOME:-}" ]; then
@@ -4169,6 +4170,51 @@ cache_root_problem() {
     return 0
   fi
   return 1
+}
+
+# cache_name_problem <name> -- why <name>, a project's name, cannot name that
+# project's directory under the cache root, or nothing, at status 1, when it
+# can. THE ONE RULE for the name (issue I72a8056): one directory name, so not
+# empty, `.` or `..`, and with no `/`, since gc removes under the directory it
+# names. Pure.
+cache_name_problem() {
+  case "$1" in
+    '' | . | .. | */*)
+      printf "project.name '%s' is not one directory name, so the registry has no place for this project" "$1"
+      return 0
+      ;;
+  esac
+  return 1
+}
+
+# cache_place [<name>] -- the cache root checked (cache_root_resolved and
+# cache_root_problem), and given <name>, the directory under it of the project
+# of that name, held to cache_name_problem. The one reader of
+# cache_root_resolved's line (issue I72a8056), for the cache command, doctor
+# and the release's gates. One line, its first field the answer:
+#   ok<TAB><root><TAB><how><TAB><dir>   <dir> is empty when no name was given
+#   none<TAB><why>                      no root can be named
+#   unusable<TAB><root><TAB><how><TAB><why>
+#   badname<TAB><why>
+# <how> is declared or default. The name is asked first, so a bad name is said
+# whatever the root.
+cache_place() {
+  local line root how why
+  if [ "$#" -gt 0 ] && why="$(cache_name_problem "$1")"; then
+    printf 'badname\t%s\n' "$why"
+    return 0
+  fi
+  if ! line="$(cache_root_resolved)"; then
+    printf 'none\t%s\n' "$line"
+    return 0
+  fi
+  root="${line%%$'\t'*}"
+  how="${line#*$'\t'}"
+  if why="$(cache_root_problem "$root")"; then
+    printf 'unusable\t%s\t%s\t%s\n' "$root" "$how" "$why"
+    return 0
+  fi
+  printf 'ok\t%s\t%s\t%s\n' "$root" "$how" "${1:+$root/$1}"
 }
 
 # cache_path_problem <path> -- why <path> cannot be one of a build: block's

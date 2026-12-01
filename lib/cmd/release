@@ -689,12 +689,13 @@ release_one_repository() {
 # gate can keep a build there, eg a private worktree's CARGO_TARGET_DIR; what
 # goes in it is the project's. The one DEVBIN_GATE_CACHE
 # already names, as a remote leg's host names work/<project>-leg.cache for its
-# run (lib/release.legs), else this machine's: .gate-cache in the project's
-# directory under the artefact cache's root (cache_root_resolved), named as a
-# remote host's bare repository is (legs_project_name), a name no artefact can
-# take, so the cache's verbs never read it. Made when missing. Prints the path;
-# status 1, printing why instead, when it cannot be named or made, since a gate
-# handed none could point a build at the filesystem's root.
+# run (lib/release.legs), held to cache_root_problem as the root is, else this
+# machine's: .gate-cache in the project's directory under the artefact cache's
+# root, as cache_place (lib/helpers) gives it by the cache's one rule for the
+# name, a name no artefact can take, so the cache's verbs never read it. Made
+# when missing. Prints the path; status 1, printing why instead, when it
+# cannot be named or made, since a gate handed none could point a build at the
+# filesystem's root.
 #
 # THIS MACHINE'S IS HELD TO release.gate_cache.max (issue 0361), as each leg's
 # host holds its own (lib/release.legs), by the one rule, gate_cache_bound,
@@ -708,11 +709,27 @@ release_one_repository() {
 # whether another run is reading the cache: two runs of one project's gates
 # at once here are not a thing a cut or `release gates` makes.
 gates_cache_dir() {
-  local line d err kib
+  local line d err kib tag root how dir why
   if [ -n "${DEVBIN_GATE_CACHE:-}" ]; then
     d="$DEVBIN_GATE_CACHE"
-  elif line="$(cache_root_resolved)"; then
-    d="${line%%$'\t'*}/$(legs_project_name)/.gate-cache"
+    if why="$(cache_root_problem "$d")"; then
+      printf '%s %s\n' "$d" "$why"
+      return 1
+    fi
+  else
+    IFS=$'\t' read -r tag root how dir <<<"$(cache_place "$(cfg_get project.name)")"
+    case "$tag" in
+      ok) ;;
+      unusable)
+        printf 'the cache root %s %s (%s)\n' "$root" "$dir" "$how"
+        return 1
+        ;;
+      *)
+        printf '%s\n' "$root"
+        return 1
+        ;;
+    esac
+    d="$dir/.gate-cache"
     if ! kib="$(gates_cache_bound_kib)"; then
       printf '%s\n' "$kib"
       return 1
@@ -722,17 +739,7 @@ gates_cache_dir() {
       emptied) printf 'release: gates: %s\n' "${line#*$'\t'}" >&2 ;;
       refused) warn "release: gates: ${line#*$'\t'}" ;;
     esac
-  else
-    printf '%s\n' "$line"
-    return 1
   fi
-  case "$d" in
-    /*) ;;
-    *)
-      printf '%s is not an absolute path\n' "$d"
-      return 1
-      ;;
-  esac
   if ! err="$(mkdir -p "$d" 2>&1)"; then
     printf '%s could not be made: %s\n' "$d" "${err%%$'\n'*}"
     return 1
