@@ -32,6 +32,14 @@ usage() {
   printf 'usage: %s devbin [templates|bash|--version]\n' "${DEVBIN_INVOKE:-bin/devbin}"
 }
 
+# _runtime_root -- the root whose manifest records the running devbin: the
+# project DEVBIN_DIR sits in. rc 1, printing nothing, where DEVBIN_DIR is not
+# set. runtime_version and runtime_identity read the one root.
+_runtime_root() {
+  [ -n "${DEVBIN_DIR:-}" ] || return 1
+  dirname "$(dirname "$DEVBIN_DIR")"
+}
+
 # The vendored runtime's own version: stamped into the manifest at install.
 #
 # THE ABSENCE OF A MANIFEST AND AN INCOMPLETE MANIFEST ARE DIFFERENT FACTS AND
@@ -53,8 +61,7 @@ usage() {
 # one manifest two ways. The root is the one DEVBIN_DIR names.
 runtime_version() {
   local root="" mf="" v=""
-  if [ -n "${DEVBIN_DIR:-}" ]; then
-    root="$(dirname "$(dirname "$DEVBIN_DIR")")"
+  if root="$(_runtime_root)"; then
     mf="$(manifest_path "$root")"
   fi
   if [ -n "$mf" ] && [ -f "$mf" ]; then
@@ -97,8 +104,8 @@ runtime_version() {
 # statement, and it beats both dying on `--version` and substituting the
 # consumer's own HEAD, which would be 0043's defect wearing a different hat.
 runtime_identity() {
-  local rec=""
-  if [ -n "${DEVBIN_DIR:-}" ] && [ -f "${DEVBIN_DIR}/manifest.sha256" ]; then
+  local rec="" root
+  if root="$(_runtime_root)" && [ -f "$(manifest_path "$root")" ]; then
     rec="$(manifest_source_commit "${PROJECT_ROOT:-.}" 2>/dev/null || true)"
     [ -n "$rec" ] || rec="provenance unrecorded -- re-run upgrade"
     printf '%s' "$rec"
@@ -109,8 +116,18 @@ runtime_identity() {
   git_head_identity "${PROJECT_ROOT:-.}"
 }
 
+# show_version -- `devbin --version`. In a devbin tree, dev, opt or brew, it is
+# T4's line, devbin_tree_line, which `bin/devbin --version` prints there too
+# (issue I985f69a): no third site prints that line. In a vendored project it is
+# the version and the provenance its manifest records for the vendored bytes.
 show_version() {
   local ver ident
+  case "$(devbin_tree "${PROJECT_ROOT:-.}")" in
+    dev | opt | brew)
+      devbin_tree_line "${PROJECT_ROOT:-.}"
+      return 0
+      ;;
+  esac
   ver="$(runtime_version)" || exit 1
   ident="$(runtime_identity)"
   printf 'devbin %s (%s)\n' "$ver" "$ident"

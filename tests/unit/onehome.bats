@@ -709,3 +709,9 @@ $out"
   # of DEVBIN_DIR with /config.yaml after it: a second spelling of the path.
   assert_one_home lib/helpers:config_path 'DEVBIN_DIR(:[-?][^}]*)?[}]?"?/config\.yaml|_shown( "\$DEVBIN_DIR")?\)/config\.yaml'
 }
+
+# bats test_tags=treescan
+@test "I985f69a: devbin's manifest's file name is written in lib/helpers alone, in DEVBIN_MANIFEST_REL" {
+  # The name closing a quoted path; the pages name it in backticks, to a reader.
+  assert_one_home lib/helpers 'manifest\.sha256"'
+}

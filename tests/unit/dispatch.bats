@@ -3565,6 +3565,16 @@ YAML
   refute_output_contains "9.9.9"
 }
 
+@test "I985f69a: in devbin's own checkout, devbin --version prints the line bin/devbin --version prints, T4's" {
+  run devbin_run "$DEVBIN_HOME" --version
+  assert_success
+  local want="$output"
+  [[ "$want" == "devbin "*" (dev, "*")" ]] || fail "bin/devbin --version here is not T4's dev line: $want"
+  run devbin_run "$DEVBIN_HOME" devbin --version
+  assert_success
+  [ "$output" = "$want" ] || fail "devbin --version printed '$output', and bin/devbin --version '$want'"
+}
+
 @test "devbin --version and -v and version all answer, none is a usage error" {
   proj="$(mkproj demo <<'YAML'
 project:
