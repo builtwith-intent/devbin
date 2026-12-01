@@ -3059,6 +3059,25 @@ _find_walk_find() {
     \( "${_fw_expr[@]}" \) 3>&1 >&"$_fw_fd" 2>&"$_fw_efd"
 }
 
+# path_shown <path> -- <path> as a reader should see it: relative to the
+# project root, where every remedy is typed from, `.` for the root itself, and
+# as given anywhere else. THE ONE PLACE a path is made relative to the root
+# (issue I4cb7845): help, resolve, howto, check, new, fullcycle, release and
+# lib_rel each stripped "$PROJECT_ROOT"/ inline. Relative only where the path
+# really sits under a PROJECT_ROOT that is set: stripping an empty root would
+# take the leading slash alone and print a path that names nothing, so
+# anywhere else the path as given is the honest answer. Pure.
+path_shown() {
+  if [ -n "${PROJECT_ROOT:-}" ] && [ "$1" = "$PROJECT_ROOT" ]; then
+    printf '.\n'
+    return 0
+  fi
+  case "$1" in
+    "${PROJECT_ROOT:-/nonexistent/}"/*) printf '%s\n' "${1#"$PROJECT_ROOT"/}" ;;
+    *) printf '%s\n' "$1" ;;
+  esac
+}
+
 # path_tidy <var> -- the path in <var> with every run of / as one and a
 # trailing / dropped, / itself kept: how find_walk reads a depth and
 # cargo_tree_outside_why reads a target, and the one place a path's slashes
@@ -5354,7 +5373,7 @@ install_remedies() {
 # needs it, and a second copy of a one-line derivation is how the first defect
 # comes back.
 lib_rel() {
-  printf '%s' "${DEVBIN_LIB#"$PROJECT_ROOT"/}"
+  printf '%s' "$(path_shown "$DEVBIN_LIB")"
 }
 
 # home_relative <path> -- <path> with a leading $HOME written as `~`.

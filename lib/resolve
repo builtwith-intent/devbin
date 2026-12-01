@@ -485,14 +485,10 @@ EOF
 # shipped page, where `bin/.devbin/config.yaml` says the same in a fraction of
 # the width.
 #
-# Relative only where DEVBIN_DIR really sits under a PROJECT_ROOT that is set:
-# stripping an empty root would take the leading slash alone and print a path
-# that names nothing, so anywhere else the absolute path is the honest answer.
+# path_shown (lib/helpers) makes it relative, and keeps it absolute where
+# DEVBIN_DIR is not under a PROJECT_ROOT that is set.
 devbin_dir_shown() {
-  case "$DEVBIN_DIR" in
-    "${PROJECT_ROOT:-/nonexistent/}"/*) printf '%s\n' "${DEVBIN_DIR#"$PROJECT_ROOT"/}" ;;
-    *) printf '%s\n' "$DEVBIN_DIR" ;;
-  esac
+  path_shown "$DEVBIN_DIR"
 }
 
 # language_absence_reason <language> -- the ONE sentence for a command or option
@@ -581,7 +577,7 @@ nonexec_handler_hint() {
   local f="$DEVBIN_DIR/cmd/$1"
   [ -f "$f" ] && [ ! -x "$f" ] || return 1
   printf '%s is there but not executable, so it is not a handler -- fix: chmod +x %s\n' \
-    "${f#"$PROJECT_ROOT"/}" "${f#"$PROJECT_ROOT"/}"
+    "$(path_shown "$f")" "$(path_shown "$f")"
 }
 
 # command_unavailable_reason <command> -- why a command is not available here,

@@ -158,7 +158,7 @@ test_dir() {
   sorted="$(printf '%s\n' "$listing" | LC_ALL=C sort)"
   while IFS= read -r f; do
     [ -n "$f" ] || continue
-    rel="${f#"$PROJECT_ROOT"/}"
+    rel="$(path_shown "$f")"
     case "/$rel" in
       */"$DEVBIN_LIB_REL"/*) continue ;;
     esac
@@ -238,10 +238,10 @@ main() {
   if tests_dir="$(test_dir)"; then
     test_file="$tests_dir/$NEW_NAME.bats"
     if [ -e "$test_file" ]; then
-      printf '  kept   %s (already written)\n' "${test_file#"$PROJECT_ROOT"/}"
+      printf '  kept   %s (already written)\n' "$(path_shown "$test_file")"
     else
       render "$tmpl/test.bats" >"$test_file"
-      printf '  wrote  %s\n' "${test_file#"$PROJECT_ROOT"/}"
+      printf '  wrote  %s\n' "$(path_shown "$test_file")"
     fi
   else
     printf '  (no bats suite found -- skipped the test stub)\n'

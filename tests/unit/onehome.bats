@@ -652,3 +652,8 @@ $out"
 @test "Ifed08fd: a dotted key is rendered as nested YAML in _infra_init_emit_awk alone, for infra init's defaults and each domain" {
   assert_one_home lib/infra.init:_infra_init_emit_awk 'index\(top, "\."\)'
 }
+
+# bats test_tags=treescan
+@test "I4cb7845: a path is made relative to the project root in path_shown alone" {
+  assert_one_home lib/helpers:path_shown '#"\$PROJECT_ROOT"/\}'
+}

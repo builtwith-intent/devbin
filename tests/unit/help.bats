@@ -1785,3 +1785,31 @@ YAML
 $output"
   refute_output_contains "unknown command"
 }
+
+@test "I4cb7845: help --why names a mapped handler one way, by its path and as mapped, on its command's line and each option's" {
+  local row line
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+commands:
+  ls:
+    handler: myls
+    summary: List things
+    options:
+      deep:
+        summary: List deeply
+YAML
+  )"
+  create_test_command "$proj" myls >/dev/null
+  run devbin_run "$proj" help --why
+  assert_success
+  # The line under ls's own row and under its option's. cmd/myls is a command
+  # in its own right too, and its row names it as a plain handler.
+  for row in '  ls ' '    deep '; do
+    line="$(grep -A1 -F -- "$row" <<<"$output")" || fail "help --why has no row '$row':
+$output"
+    line="${line#*$'\n'}"
+    [[ "$line" == *"from: project handler bin/.devbin/cmd/myls (mapped)" ]] ||
+      fail "the row '$row' names the mapped handler another way: $line"
+  done
+}

@@ -258,19 +258,33 @@ EOF
 
 # --- provenance (--why) ------------------------------------------------------
 
+# _handler_origin <handler> [mapped] -- the origin line for a project handler:
+# its path as path_shown gives it, and `(mapped)` where a config mapping names
+# it. THE ONE WORDING (issue I4cb7845) for a command's line and each of its
+# options' lines: a mapped `ls` read as `myls (mapped)` on one and as
+# bin/.devbin/cmd/myls on the others.
+_handler_origin() {
+  printf 'project handler %s%s\n' "$(path_shown "$1")" "${2:+ (mapped)}"
+}
+
 # command_origin <command> -- where this command resolved from, in the words of
 # the resolution order. The whole value of `--why`: most of these answers
 # are invisible from the listing alone, and the resolution order has been got
 # wrong three times in this codebase precisely because nothing displayed it.
 command_origin() {
-  local cmd="$1" tier
+  local cmd="$1" tier handler
   # THE ORDER IS command_tier's (issue 0128): this function spelled the
   # project's tiers and devbin's out by hand, in the same order as
   # run_command, and nothing kept the copies in step. It labels the answer now.
   tier="$(command_tier "$cmd")" || die "devbin defect: command_tier gave no answer for '$cmd'"
   case "$tier" in
-    handler) printf 'project handler %s\n' "$(devbin_dir_shown)/cmd/$cmd" ;;
-    mapped) printf 'project handler %s (mapped)\n' "$(cfg_get "commands.$cmd.handler")" ;;
+    handler) _handler_origin "$DEVBIN_DIR/cmd/$cmd" ;;
+    mapped)
+      # The path resolve_handler maps it to, or the mapping as written where
+      # that path is no handler: resolve_handler refuses one.
+      handler="$(resolve_handler "$cmd" 2>/dev/null)" || handler="$(cfg_get "commands.$cmd.handler")"
+      _handler_origin "$handler" mapped
+      ;;
     run) printf 'config commands.%s.run\n' "$cmd" ;;
     devbin) printf 'devbin lib/cmd/%s\n' "$cmd" ;;
     catalogue) printf 'devbin catalogue\n' ;;
@@ -312,9 +326,12 @@ option_origin() {
       # rather than `help --why`.
       handler="$(resolve_handler "$cmd" 2>/dev/null)" || handler=""
       if [ "$leaf" = sub-handler ]; then
-        printf 'project sub-handler %s\n' "${handler#"$PROJECT_ROOT"/}.d/$opt"
+        printf 'project sub-handler %s\n' "$(path_shown "$handler.d/$opt")"
+      elif [ "$(project_handler_tier "$cmd")" = mapped ]; then
+        # Mapped is the command's fact, whichever leaf an option reaches.
+        _handler_origin "$handler" mapped
       else
-        printf 'project handler %s\n' "${handler#"$PROJECT_ROOT"/}"
+        _handler_origin "$handler"
       fi
       ;;
     option-run) printf 'config commands.%s.options.%s.run\n' "$cmd" "$opt" ;;

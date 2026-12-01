@@ -885,7 +885,7 @@ _fullcycle_refuse_config_tree() {
   [ "$hrc" -ne 2 ] || unread=", and where the machine's config sends a build could not be measured: a cargo config at or above ${TMPDIR:-/tmp} may apply too"
   case "$(cargo_tree_cause "$placed" "$ptree" "$htree")" in
     project)
-      _fullcycle_refuse_tree "$subject, as the project's cargo config $(printf '%q' "${pcfg#"$PROJECT_ROOT"/}") sets build.target-dir = $(printf '%q' "$pval"), which" "$3" \
+      _fullcycle_refuse_tree "$subject, as the project's cargo config $(printf '%q' "$(path_shown "$pcfg")") sets build.target-dir = $(printf '%q' "$pval"), which" "$3" \
         "Point that file's build.target-dir at $(_fullcycle_inside_tree), or remove it"
       ;;
     machine)

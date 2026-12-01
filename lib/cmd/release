@@ -1166,7 +1166,7 @@ gates_leg_verb() {
 # which leg_config_lines and release_list_at each load in a subshell of their
 # own, so this run's config stays as it is.
 config_text_at() {
-  git -C "$PROJECT_ROOT" show "$1:${DEVBIN_DIR#"$PROJECT_ROOT"/}/config.yaml" 2>/dev/null
+  git -C "$PROJECT_ROOT" show "$1:$(path_shown "$DEVBIN_DIR")/config.yaml" 2>/dev/null
 }
 
 # release_list_at <commit> <key> -- the release list <key>, legs or gates, as
@@ -3620,7 +3620,7 @@ cut_run() {
       # The owned set is now whole: what was known, plus what derived: wrote.
       local w norm=""
       while IFS= read -r w; do
-        [ -z "$w" ] || norm+="${w#"$PROJECT_ROOT"/}"$'\n'
+        [ -z "$w" ] || norm+="$(path_shown "$w")"$'\n'
       done <<<"$written"
       written="$norm"
       if ! dirt="$(release_dirt out 2>&1)"; then

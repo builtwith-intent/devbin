@@ -653,8 +653,7 @@ EOF
     dir="$(dirname "$manifest")"
     [ -d "$dir/tests" ] || continue
     crates=$((crates + 1))
-    rel="${dir#"$PROJECT_ROOT"/}"
-    [ "$rel" = "$dir" ] && rel="."
+    rel="$(path_shown "$dir")"
     # `autotests` is a bare TOML key, so whitespace around the `=` is the only
     # variation there is to allow for.
     if grep -Eq '^[[:space:]]*autotests[[:space:]]*=[[:space:]]*false' "$manifest"; then
@@ -875,7 +874,7 @@ builtin_check_targetdir() {
         project)
           reach=""
           [ "$shared" = 1 ] || ! cargo_tree_same "$tree" "$want" || reach=" With no Cargo.toml beside it, $want is no tree clean removes."
-          warn "${pcfg#"$PROJECT_ROOT"/} sets build.target-dir = $pval, and cargo builds $crate into $tree -- this forks the cache for every session in this project, not just yours.$reach"
+          warn "$(path_shown "$pcfg") sets build.target-dir = $pval, and cargo builds $crate into $tree -- this forks the cache for every session in this project, not just yours.$reach"
           rc=1
           ;;
         machine)
@@ -1016,7 +1015,7 @@ builtin_check_targetdir() {
   # asked and named no crate.
   if [ "$asked" = 1 ] && [ "${#trees[@]}" -eq 0 ] && [ -n "$pval" ]; then
     seen=1
-    printf '    config   %s sets build.target-dir = %s, and no crate here builds with it -- not failed\n' "${pcfg#"$PROJECT_ROOT"/}" "$pval"
+    printf '    config   %s sets build.target-dir = %s, and no crate here builds with it -- not failed\n' "$(path_shown "$pcfg")" "$pval"
   fi
   # THE MACHINE'S CONFIG IS REPORTED AS CARGO READS IT (issue 0164), over a
   # hole too, since it is never in play there, as of the crates the walk
@@ -1048,7 +1047,7 @@ builtin_check_targetdir() {
   # there is none: it named that one whatever it read (issue 0176).
   if [ "$seen" = 0 ]; then
     pcfg="$(cargo_config_file "$PROJECT_ROOT/.cargo")"
-    pcfg="${pcfg#"$PROJECT_ROOT"/}"
+    pcfg="$(path_shown "$pcfg")"
     if [ "$shared" = 1 ]; then
       printf '    no target-dir override in the environment, %s or %s -- cargo builds into the shared tree\n' \
         "${pcfg:-.cargo/${cfgnames[-1]}}" "$home_cfg"
