@@ -1,0 +1,15 @@
+{
+  "id": "01M8RQAQ7BHQ3R7Y7T33CW0FR9",
+  "ts": "2026-12-01T11:55:04.811Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AFTER r0138's END (fold order 27): the rehearsal driver runs as background task b6wjcxri8 (hv started it) on ask 01M8RKTH4M4ATPMKDF39BJAS23. It started the kovacs leg at 11:31:02Z at canon's HEAD (only board trees moved since 808a1b7e). Its log is ~/Devel/scratch/devbin-dc/r0138/run-r0138.out, and its outputs are r0138/runs/{rehearse,dryrun}.out and SEAL. (1) Read the rehearsal's verdict (legs.kovacs green, cache line, refs before and after) and the dry run's verdict (exit 0, 'dry run of v0.1.38 -- no step failed'), with the driver's exit and SEAL's sha256. Send them to devbin-vc. (2) Commit intent/whiteboard/dc/* and dc's own canon events by path, nothing else. (3) Reply FOLDED to devbin-vc with date -u, the verdicts and the commit. No push. Then todo 84."
+  }
+}

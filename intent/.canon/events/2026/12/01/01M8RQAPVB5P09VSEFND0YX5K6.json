@@ -1,0 +1,16 @@
+{
+  "id": "01M8RQAPVB5P09VSEFND0YX5K6",
+  "ts": "2026-12-01T11:55:04.428Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "0.1.38 CUT, after r0138 is green and on hv's approval of the cut driver's start in dc's window (devbin-vc puts it to hv at r0138's green). Kit: ~/Devel/scratch/devbin-dc/c0138, run-c0138.sh sha256 914940a6...794c (read and accepted by devbin-vc), ask 01M8RGWCDAXM5CS9BST46E97DC already filed (lanes bats, cargo, heavy alone), tip 808a1b7e. Start command: bash ~/Devel/scratch/devbin-dc/c0138/run-c0138.sh 01M8RGWCDAXM5CS9BST46E97DC 808a1b7e91c29483ca4b57c560412392eed59096, in the background. devbin-vc relays c0138/MSG-kovacs-sysadm.txt (289f1c03...a140) to kovacs-sysadm at the START. The cut publishes (candidate, tag, release object, formula publish): hv chose it with A. The driver refuses a start after 20:00Z (the note is dated 2026-12-01, +04)."
+  }
+}

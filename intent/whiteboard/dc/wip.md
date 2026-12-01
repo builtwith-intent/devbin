@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-01 09:45Z
+heartbeat_at: 2026-12-01 11:56Z
 status: active
-focus: "Frozen for the 0.1.38 cut. pc0138 runs to its END; then fold order 26's steps, as todo says."
+focus: "0.1.38: r0138 is green. The cut waits for hv's approval of its driver's start in dc's window, as todo 84 says."
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- AFTER pc0138's END (fold order 26): the driver runs in the background on ask 01M8RE3NE88MDPN53SJXS67J6Q at tip 808a1b7e (the 0.1.38 note's commit, on main). Its log is ~/Devel/scratch/devbin-dc/pc0138/run-pc0138.out, and each phase's summary is in ~/Devel/scratch/devbin-dc/pc0138/runs/<phase>/summary. (1) Read its four phases, gates, bsd, lintbats and dryrun, with the driver's exit and runs/SEAL's sha256. Send them to devbin-vc with each verdict. (2) Commit intent/whiteboard/dc/* and dc's own canon events by path, release.unread only: canon is FROZEN for the 0.1.38 cut, so touch no other path. (3) Check that no background task of dc's runs, and hold. (4) Reply FOLDED to devbin-vc with date -u, pc0138's verdict and the commit. No push.
-- 0.1.38 cut, after the bounce and on a green pc0138, on vc's word (hv: A): ask release v0.1.38 --yes in lanes bats, cargo and heavy, from canon at 808a1b7e. Name its kovacs leg, a login under decision 91, to kovacs-sysadm through devbin-vc at the START. Note RELEASES/0.1.38.md is on main, released, dated 2026-12-01 (rhadamanth's local day): the cut must start before 20:00Z, or the date line needs a new commit first. Kit notes: ~/Devel/scratch/devbin-dc/pc0138 and rn0138. No kovacs rehearsal is needed: config.yaml has a 0-line diff from v0.1.37, and kovacs is green at b93a3878.
+- 0.1.38 CUT, after r0138 is green and on hv's approval of the cut driver's start in dc's window (devbin-vc puts it to hv at r0138's green). Kit: ~/Devel/scratch/devbin-dc/c0138, run-c0138.sh sha256 914940a6...794c (read and accepted by devbin-vc), ask 01M8RGWCDAXM5CS9BST46E97DC already filed (lanes bats, cargo, heavy alone), tip 808a1b7e. Start command: bash ~/Devel/scratch/devbin-dc/c0138/run-c0138.sh 01M8RGWCDAXM5CS9BST46E97DC 808a1b7e91c29483ca4b57c560412392eed59096, in the background. devbin-vc relays c0138/MSG-kovacs-sysadm.txt (289f1c03...a140) to kovacs-sysadm at the START. The cut publishes (candidate, tag, release object, formula publish): hv chose it with A. The driver refuses a start after 20:00Z (the note is dated 2026-12-01, +04). (edited)
 
 ## Holds
 
