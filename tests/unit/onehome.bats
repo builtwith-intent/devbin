@@ -731,3 +731,9 @@ $out"
 @test "If2b6e1b: a T4 line's commit field is read in tool_line_parse alone, so doctor asks tool_line_unknown_dev and spells no glob of the line" {
   assert_one_home lib/helpers:tool_line_parse '\(dev, unknown\)|[{]12[}][|]unknown'
 }
+
+# bats test_tags=treescan
+@test "Ic64d464: the trees every cargo walk prunes are named in lib/helpers alone, and fullcycle's message reads them from there" {
+  # Two of the names side by side, as a list, a sentence or a page writes them.
+  assert_one_home lib/helpers 'deps(/`?,? `?| )_build'
+}

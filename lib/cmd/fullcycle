@@ -1308,8 +1308,10 @@ _fullcycle_run() {
     if [ "$looked" -gt 0 ]; then
       printf '\n    artefact check: %d cargo build tree(s) examined\n' "$looked"
       printf '      %s\n' "${seen[@]}"
-      printf '    Dependency trees are not examined -- deps/, _build/, node_modules/,\n'
-      printf '    .venv/ are somebody else'"'"'s crates and this cycle did not build them.\n'
+      # The trees every cargo walk prunes, read from its one list
+      # (_DEVBIN_CARGO_PRUNES, lib/helpers; issue Ic64d464).
+      printf '    Not examined: %s, the trees every cargo walk prunes. They are somebody\n' "${_DEVBIN_CARGO_PRUNES// //, }/"
+      printf '    else'"'"'s, and this cycle did not build them.\n'
       [ "$found" -eq "$looked" ] ||
         printf '    %d more not examined, each named above.\n' "$((found - looked))"
     elif [ "$found" -gt 0 ]; then
