@@ -36,8 +36,6 @@ set -euo pipefail
 usage() {
   cat <<EOF
 usage: $DEVBIN_INVOKE {{NAME}} [args]
-
-{{SUMMARY}}
 EOF
 }
 

@@ -329,3 +329,28 @@ EOF
     refute_file_contains "$f" '{{'
   done
 }
+
+@test "Ic8a9aee: a scaffolded command's summary is written in its handler's header alone, so -h and the page cannot keep old words" {
+  proj="$(mkinstalled)"
+  mkdir -p "$proj/tests/unit"
+  printf '#!/usr/bin/env bats\n' >"$proj/tests/unit/existing.bats"
+  run devbin_run "$proj" new greet --summary "Say hello to someone"
+  assert_success
+  # Every line of every scaffolded file that holds the summary: the header's
+  # `# devbin: summary =` line alone.
+  local -a files=("$proj/bin/.devbin/cmd/greet" "$proj/bin/.devbin/help/greet.md" "$proj/tests/unit/greet.bats")
+  local f got=""
+  for f in "${files[@]}"; do
+    assert_file_exists "$f"
+    got+="$(grep -F 'Say hello to someone' "$f" | sed "s#^#${f#"$proj"/}: #")"$'\n'
+  done
+  [ "$got" = $'bin/.devbin/cmd/greet: # devbin: summary = Say hello to someone\n\n\n' ] ||
+    fail "the summary is written outside the handler's header:"$'\n'"$got"
+  # The listing still reads it from the header.
+  run devbin_run "$proj" help
+  assert_success
+  assert_output_contains "Say hello to someone"
+  run devbin_run "$proj" greet -h
+  assert_success
+  refute_output_contains "Say hello to someone"
+}
