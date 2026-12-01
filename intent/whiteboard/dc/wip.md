@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-01 03:42Z
-status: paused
-focus: "Folded for hv's estate-wide bank, fold and hold (vc 03:40Z); holding until the bounce. Ie8e7bed-2 on hold for not_available_here on main"
+heartbeat_at: 2026-12-01 05:36Z
+status: active
+focus: "Folded for hv's estate localfold and compact (vc order 25); holding for the bounce. Ie8e7bed-2 on hold for not_available_here on main"
 claims: []
 ---
 

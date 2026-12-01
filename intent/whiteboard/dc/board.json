@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-12-01T03:42:40.023Z",
-    "status": "paused",
-    "focus": "Folded for hv's estate-wide bank, fold and hold (vc 03:40Z); holding until the bounce. Ie8e7bed-2 on hold for not_available_here on main",
+    "heartbeat_at": "2026-12-01T05:36:12.705Z",
+    "status": "active",
+    "focus": "Folded for hv's estate localfold and compact (vc order 25); holding for the bounce. Ie8e7bed-2 on hold for not_available_here on main",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
