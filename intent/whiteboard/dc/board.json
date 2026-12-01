@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-12-01T05:36:54.005Z",
+    "heartbeat_at": "2026-12-01T07:34:46.549Z",
     "status": "active",
-    "focus": "Folded for hv's estate localfold and compact (vc order 25); holding for the bounce. Ie8e7bed-2 on hold for not_available_here on main",
+    "focus": "Four-issue stack landed and closed; holding Ie8e7bed-2 until not_available_here is on main.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2232,7 +2232,8 @@
       "kind": "todo",
       "seq": 81,
       "text": "After the bounce (vc ruling plus addition): build I847845a, I77680a5, I72a8056 (the cache root) and Ia243bed (du sizes) as one stack on main with one Desk run. cc reads the lib/helpers hunks. Ie8e7bed-2 stays on hold 55 until not_available_here lands.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T07:34:46.312Z",
       "recorded_at": "2026-12-01T05:36:46.253Z",
       "edited_at": "2026-12-01T05:37:53.694Z"
     }
