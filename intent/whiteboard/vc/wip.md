@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-01 03:43Z
-status: paused
-focus: "2026-12-01 03:43Z by date -u: closed for hv's move. Desk HELD 01M8QV0K7A0ZDE0RSXP27CPGZN. Next: fold-tally-24.md in vc's scratch, its Next session list."
+heartbeat_at: 2026-12-01 05:57Z
+status: active
+focus: "2026-12-01 05:57Z by date -u: fold 25 done, Desk open, every team bounced. Next: devbin's open issues (cc's 31, dc's stack of 4)."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK: devbin-vc holds it on hv's word (decision 431). Desk HELD for fold 25 (01M8QV0K7A0ZDE0RSXP27CPGZN). (edited)
+- THE DESK: devbin-vc holds it on hv's word (decision 431). Open since 05:57Z on 2026-12-01, after fold 25's bounce. (edited)
 
 ## TODO
 
