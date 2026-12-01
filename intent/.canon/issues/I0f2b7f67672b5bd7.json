@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I0f2b7f67672b5bd7",
   "origin": "01M8RB36DHGNJHGB89EQTHBES0",
-  "realised": true,
   "slug": "make-unreadable-s-skip-and-failure-call-a-direct",
   "title": "make_unreadable's skip and failure call a directory a mode-000 file",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-12-01",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`make_unreadable` (tests/lib/test_helper.bash) takes a file or a directory. Its skip and its CI failure say \"a mode-000 file\" for either. For a directory the words are wrong. Found by dc's read of issue Ic8fe2c2's unit.\n\n## What fixes it\n\nThe skip and the failure name what the path is: a mode-000 directory or a mode-000 file. Size XS.\n"
+  "body": "## What is broken\n\n`make_unreadable` (tests/lib/test_helper.bash) takes a file or a directory. Its skip and its CI failure say \"a mode-000 file\" for either. For a directory the words are wrong. Found by dc's read of issue Ic8fe2c2's unit.\n\n## What fixes it\n\nThe skip and the failure name what the path is: a mode-000 directory or a mode-000 file. Size XS.\n\nResolution: Fixed, landed on main as 2585ad17 from bank 623d6e55, after its Desk run, 01M8RBCYRMBE0T1RGPR805TH9T (dc's, batched with Ie8e7bed-2), was green."
 }
