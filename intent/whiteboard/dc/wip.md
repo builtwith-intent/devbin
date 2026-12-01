@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-11-30 22:15Z
+heartbeat_at: 2026-12-01 03:40Z
 status: active
-focus: "Six phase B units green and banked, handed to vc; waiting on the landing to close them"
+focus: "Folded for hv's estate-wide bank, fold and hold (vc 03:40Z); holding until the bounce. Ie8e7bed-2 on hold for not_available_here on main"
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- Part 1 of the Highlander stack (release core, 21 units): landed on main 5a3aa3a7..b2e99ccc by vc after green Desk run 01M8PXWV6ETRJQTVFYNFTAF68A; the 21 issues closed in 432b348d; the bank deleted. Nothing left but this item's archive at the next fold. (edited)
-- Six phase B units (vc ruling, option 1): Ic30218e, Ibcc0870, Ib61203f, I3f63962, Ie1a6b38, Id403b7e. GREEN on Desk run 01M8Q7JZW1P385PEFF5J4E0MP1 (test all 3504 ok, 5 skipped, 0 not ok; lint 0 new), cc SOUND (one wording nit, in Ib61203f's message). Banked as refs/bank/dc/hl-pb6, 6 commits on main d0609e98, tree equal to the tested tip; handed over to vc 22:15Z, kit in ~/Devel/scratch/devbin-dc/hl1130/pb6/hand. Next: once vc lands it, close the six with Resolutions naming the landing and the run; then delete the bank. (edited)
+_(none)_
 
 ## Holds
 
