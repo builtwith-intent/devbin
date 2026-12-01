@@ -40,7 +40,7 @@ mkinstalled() {
   # different claims, and only the resolving is the promise.
   run devbin_run "$proj" greet
   assert_exit_code 3
-  assert_output_contains "not implemented yet"
+  assert_output_contains "greet is not built yet."
 }
 
 @test "a scaffolded command appears in help with its summary, no config edit" {

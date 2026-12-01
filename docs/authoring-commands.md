@@ -17,7 +17,7 @@ bin/devbin deploy resolves now. Try:
   bin/devbin deploy
 ```
 
-The files are all yours, none of them touched by `devbin upgrade` ever again. The handler is executable, carries its header, prints "not implemented yet" naming the file to edit, and **exits 3** -- "resolves but is not built yet" -- until you replace the placeholder. Its usage block prints on `-h`. Returning 0 from an unbuilt command is the false green the rest of this framework exists to prevent, so the scaffold refuses to do it for you.
+The files are all yours, none of them touched by `devbin upgrade` ever again. The handler is executable, carries its header, refuses through `not_yet` with "is not built yet" and the file to edit, and **exits 3** -- "resolves but is not built yet" -- until you replace the placeholder. Its usage block prints on `-h`. Returning 0 from an unbuilt command is the false green the rest of this framework exists to prevent, so the scaffold refuses to do it for you.
 
 The test stub is written only if the project already has a bats suite. `new` will not invent a test directory for you.
 

@@ -662,3 +662,13 @@ $out"
 @test "I8bff6c2: this project's config is loaded in cfg_load_project alone, by the dispatcher and each handler" {
   assert_one_home lib/config:cfg_load_project 'cfg_load "\$(\{DEVBIN_DIR|DEVBIN_DIR/|cfg"|file")'
 }
+
+# bats test_tags=treescan
+@test "I4168a90: the refusal of an unbuilt verb is worded in report_not_yet alone, and the scaffolded handler calls not_yet" {
+  # A line that ends a refusal's format string with "not built yet" or "not
+  # implemented yet" is the stub's words. A printf whose words are a status in
+  # a table, or a sentence that goes on, is no copy.
+  assert_one_home lib/helpers:report_not_yet 'not (built|implemented) yet[.]?\\n'
+  grep -qE '^  not_yet "\{\{NAME\}\}" ' "$DEVBIN_HOME/lib/tmpl/handler" ||
+    fail "lib/tmpl/handler does not refuse through not_yet"
+}
