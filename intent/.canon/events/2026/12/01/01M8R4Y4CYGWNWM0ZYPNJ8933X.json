@@ -1,0 +1,15 @@
+{
+  "id": "01M8R4Y4CYGWNWM0ZYPNJ8933X",
+  "ts": "2026-12-01T06:33:37.958Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ia69fc7fe0ed05eb3"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "runlog: the overhead meter reports UNDEFINED for a sequential run whose whole-second wall is up to 1 s short"
+  }
+}
