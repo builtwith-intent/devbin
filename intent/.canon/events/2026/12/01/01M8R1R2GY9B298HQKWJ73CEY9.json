@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1R2GY9B298HQKWJ73CEY9",
+  "ts": "2026-12-01T05:37:53.694Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 81,
+    "text": "After the bounce (vc ruling plus addition): build I847845a, I77680a5, I72a8056 (the cache root) and Ia243bed (du sizes) as one stack on main with one Desk run. cc reads the lib/helpers hunks. Ie8e7bed-2 stays on hold 55 until not_available_here lands."
+  }
+}
