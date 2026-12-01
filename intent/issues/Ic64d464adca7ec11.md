@@ -1,9 +1,10 @@
 ---
 issue: Ic64d464
 title: fullcycle's message and page restate the trees cargo_walk prunes
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ lib/cmd/fullcycle:1315-1316 prints "deps/, _build/, node_modules/, .venv/", and 
 The message reads `cargo_walk`'s list. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as 18866a5b from bank 7cb0aa79, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green.
 
 ---
 

@@ -1,9 +1,10 @@
 ---
 issue: Ia5e185f
 title: The version file's default, VERSION, is written in 14 places
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 One constant in lib/helpers, read by `cfg_version_from` and by one accessor for the exported file. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as ee54d1e5 from bank 000d388a, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green.
 
 ---
 

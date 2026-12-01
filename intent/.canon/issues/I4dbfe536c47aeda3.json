@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I4dbfe536c47aeda3",
   "origin": "01M8MECPVJ2V2Q9KJS248EKEK9",
-  "realised": true,
   "slug": "t3-s-manifest-header-is-written-in-three-places",
   "title": "T3's manifest header is written in three places, with one reader",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe header keys and the body line are written at lib/install:1264-1272 and 1298 (devbin), lib/tool:535-538 (a tool) and lib/cmd/formula:649-657 (release assets, as Ruby strings). There is one reader, `tool_manifest_field` (lib/helpers:4781).\n\n## What fixes it\n\nOne writer of T3's keys beside that reader; the formula quotes its lines. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nThe header keys and the body line are written at lib/install:1264-1272 and 1298 (devbin), lib/tool:535-538 (a tool) and lib/cmd/formula:649-657 (release assets, as Ruby strings). There is one reader, `tool_manifest_field` (lib/helpers:4781).\n\n## What fixes it\n\nOne writer of T3's keys beside that reader; the formula quotes its lines. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as cf9264b9 from bank c5010644, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green."
 }

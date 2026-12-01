@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "If2b6e1be6254735a",
   "origin": "01M8MECTA9M5NYNAY105D62V09",
-  "realised": true,
   "slug": "doctor-tests-whether-a-t4-line-names-a-commit-wi",
   "title": "doctor tests whether a T4 line names a commit with its own glob, beside tool_line_parse",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/doctor:989 (`check_tree`) and :1175 (`_check_tool_dev`) each test `*\"(dev, unknown)\"`. `tool_line_parse` (lib/helpers:5000, used at doctor:1213-1226) is the one reader of the commit field.\n\n## What fixes it\n\n`tool_line_parse`'s commit field, or a predicate beside it. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/doctor:989 (`check_tree`) and :1175 (`_check_tool_dev`) each test `*\"(dev, unknown)\"`. `tool_line_parse` (lib/helpers:5000, used at doctor:1213-1226) is the one reader of the commit field.\n\n## What fixes it\n\n`tool_line_parse`'s commit field, or a predicate beside it. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as ea70b82c from bank a9547725, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green."
 }

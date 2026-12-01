@@ -1,9 +1,10 @@
 ---
 issue: Ia69fc7f
 title: runlog: the overhead meter reports UNDEFINED for a sequential run whose whole-second wall is up to 1 s short
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-01
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -14,6 +15,8 @@ The wall is whole seconds: `$(date +%s) - DEVBIN_RUN_T0`, and DEVBIN_RUN_T0 is a
 Seen in another estate's run of devbin 0.1.37: "overhead: UNDEFINED -- wall 15s is BELOW the 15.27s the runner reports".
 
 Fix: report UNDEFINED only when `w + 1 < s`. A wall within 1 s of the summed time is reported as about 1.00x. The other fix is a wall read below one second, which needs a clock that bash 5 on macOS gives without a fork. Add an arm for a wall 1 s below the summed time.
+
+Resolution: Fixed, landed on main as 06f838b9 from bank 9a42c055, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green.
 
 ---
 

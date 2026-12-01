@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I4126128f5f06c579",
   "origin": "01M8MECP7BTR68MDXR07ABSPY8",
-  "realised": true,
   "slug": "t5-s-switch-over-a-link-set-has-its-command-laye",
   "title": "T5's switch over a link set has its command layer twice, for devbin in lib/cmd/use and for a tool in lib/tool",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe helpers below are already one: devbin's wrap the `tool_` functions (lib/helpers:5651-6198). The command layer is not:\n\n- Point a link: lib/cmd/use:108-117 and lib/tool:816-825.\n- Report: lib/cmd/use:54-78 and lib/tool:655-690, both printing \"use: the link %s names\" and \"use: no link, so brew\".\n- Shadow refusal: lib/cmd/use:88-100 and lib/tool:757-774.\n- use brew: lib/cmd/use:132-151 and 229-252, and lib/tool:836-882, with the same \"use brew removes nothing\" refusal.\n\nThe words have drifted: \"no choice devbin use made\" against \"no choice bin/devbin use made\", and `$DEVBIN_INVOKE use brew` against `bin/devbin use brew`.\n\n## What fixes it\n\n`tool_use` in lib/tool, with devbin as a link set of one (`DEVBIN_SELF`), its checkout test and its opt prefix passed in. The contract's line 7 says devbin is its own case of the same. Size L.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nThe helpers below are already one: devbin's wrap the `tool_` functions (lib/helpers:5651-6198). The command layer is not:\n\n- Point a link: lib/cmd/use:108-117 and lib/tool:816-825.\n- Report: lib/cmd/use:54-78 and lib/tool:655-690, both printing \"use: the link %s names\" and \"use: no link, so brew\".\n- Shadow refusal: lib/cmd/use:88-100 and lib/tool:757-774.\n- use brew: lib/cmd/use:132-151 and 229-252, and lib/tool:836-882, with the same \"use brew removes nothing\" refusal.\n\nThe words have drifted: \"no choice devbin use made\" against \"no choice bin/devbin use made\", and `$DEVBIN_INVOKE use brew` against `bin/devbin use brew`.\n\n## What fixes it\n\n`tool_use` in lib/tool, with devbin as a link set of one (`DEVBIN_SELF`), its checkout test and its opt prefix passed in. The contract's line 7 says devbin is its own case of the same. Size L.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 28caac75 from bank 90599390, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green. Every step of the switch, pointing a link, its report, its shadow refusal and use brew's refusals, is written once, in lib/helpers, for devbin and a tool. devbin keeps its own flow over its one link and does not run as tool_use over a set of one: that flow reads devbin's own trees (dev from the checkout, opt from install.prefix, brew by its opt link) and serves every vendored project through machine_link_state, which a tool's set has no part in, so a set of one would add a branch for each in tool_use and share no step that is not shared now."
 }

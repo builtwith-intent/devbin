@@ -1,9 +1,10 @@
 ---
 issue: I985f69a
 title: lib/cmd/devbin prints its own version line and spells the manifest path, beside devbin_tree_line and manifest_path
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -17,6 +18,8 @@ reporter: Matthew Sinclair
 `devbin_tree_line`, or `install_line` over a consumer's manifest, for the line; `manifest_path` for the path. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as 468ab40a from bank 8cc494c1, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green.
 
 ---
 

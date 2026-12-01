@@ -1,9 +1,10 @@
 ---
 issue: I4dbfe53
 title: T3's manifest header is written in three places, with one reader
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ The header keys and the body line are written at lib/install:1264-1272 and 1298 
 One writer of T3's keys beside that reader; the formula quotes its lines. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as cf9264b9 from bank c5010644, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green.
 
 ---
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ia5e185f4f1cbc4c0",
   "origin": "01M8MED0GZ0CNBD524M828NJQ8",
-  "realised": true,
   "slug": "the-version-file-s-default-version-is-written-in",
   "title": "The version file's default, VERSION, is written in 14 places",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`cfg_version_from` (lib/config:370) is \"THE ONE READING of the key and its default\". `${DEVBIN_VERSION_FILE:-VERSION}` repeats the default at lib/helpers:1375, 1490, 1534 and 1574, lib/cmd/version:42, lib/cmd/macos:884, lib/cmd/release:2869, 3067, 3632 and 5459, and lib/release.steps:448, 463 and 477. bin/devbin:592-593 always exports the variable, so these act only outside the dispatcher.\n\n## What fixes it\n\nOne constant in lib/helpers, read by `cfg_version_from` and by one accessor for the exported file. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`cfg_version_from` (lib/config:370) is \"THE ONE READING of the key and its default\". `${DEVBIN_VERSION_FILE:-VERSION}` repeats the default at lib/helpers:1375, 1490, 1534 and 1574, lib/cmd/version:42, lib/cmd/macos:884, lib/cmd/release:2869, 3067, 3632 and 5459, and lib/release.steps:448, 463 and 477. bin/devbin:592-593 always exports the variable, so these act only outside the dispatcher.\n\n## What fixes it\n\nOne constant in lib/helpers, read by `cfg_version_from` and by one accessor for the exported file. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as ee54d1e5 from bank 000d388a, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green."
 }

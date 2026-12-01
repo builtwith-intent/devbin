@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic64d464adca7ec11",
   "origin": "01M8MECWBQMGW86BXNZ3R54GMD",
-  "realised": true,
   "slug": "fullcycle-s-message-and-page-restate-the-trees-c",
   "title": "fullcycle's message and page restate the trees cargo_walk prunes",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/fullcycle:1315-1316 prints \"deps/, _build/, node_modules/, .venv/\", and lib/pages/fullcycle.md:39 repeats it. `cargo_walk` prunes those trees (lib/helpers:2219-2220). A related copy in check autotests is issue Icd9f502.\n\n## What fixes it\n\nThe message reads `cargo_walk`'s list. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/fullcycle:1315-1316 prints \"deps/, _build/, node_modules/, .venv/\", and lib/pages/fullcycle.md:39 repeats it. `cargo_walk` prunes those trees (lib/helpers:2219-2220). A related copy in check autotests is issue Icd9f502.\n\n## What fixes it\n\nThe message reads `cargo_walk`'s list. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 18866a5b from bank 7cb0aa79, after its Desk run, 01M8R99SKKPFWWS4V9HS14WBQZ, was green."
 }
