@@ -1,0 +1,15 @@
+{
+  "id": "01M8R1P0NDWAG13G71ZBRWNW6H",
+  "ts": "2026-12-01T05:36:46.253Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the bounce (vc ruling, 2026-12-01): build I847845a (rustproj takes added config lines; tests/lib/test_helper.bash and five test files; onehome arm) and I77680a5 (cache_entry_verifies and install's _two_space_to_tab join release_sums_lines' one parse; cc reads the lib/helpers hunk), as one stack on main with one Desk run, beside Ie8e7bed-2 (hold 55). vc may add more of phase B. Start nothing before the bounce."
+  }
+}

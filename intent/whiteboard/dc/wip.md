@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- After the bounce (vc ruling, 2026-12-01): build I847845a (rustproj takes added config lines; tests/lib/test_helper.bash and five test files; onehome arm) and I77680a5 (cache_entry_verifies and install's _two_space_to_tab join release_sums_lines' one parse; cc reads the lib/helpers hunk), as one stack on main with one Desk run, beside Ie8e7bed-2 (hold 55). vc may add more of phase B. Start nothing before the bounce.
 
 ## Holds
 
