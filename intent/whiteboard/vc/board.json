@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-12-01T09:47:25.239Z",
+    "heartbeat_at": "2026-12-01T11:56:28.530Z",
     "status": "active",
-    "focus": "2026-12-01 09:25Z by date -u: fold 26 called on hv's word; Desk HELD; devbin canon frozen for the 0.1.38 cut after the bounce.",
+    "focus": "2026-12-01 11:54Z by date -u: fold 27 called on hv's word; Desk HELD; devbin's 0.1.38 rehearsal runs to its END, then the cut on hv's driver approval.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7742,6 +7742,38 @@
       "text": "After fold 26's bounce: grant in order Cybri's kovacs remove (01M8RE3GSJ5YPWW9Y2GV26SJ6J, alone), then devbin's 0.1.38 cut on a green pc0138 (canon frozen until its END), then the new team's 2.5 run 5 and intent-cc's clippy. Tally: fold-tally-26.md in vc's scratch for 20261201.",
       "state": "live",
       "recorded_at": "2026-12-01T09:26:30.296Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 437,
+      "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for the papillon team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:59:52.380Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 438,
+      "text": "hv, read by 2026-12-01 10:53Z by date -u, in vc's window: \"A on rehearsal, A on the subagent cleanup\". (1) devbin 0.1.38: rehearse the kovacs leg (release gates --leg kovacs, r0138 kit) before the cut. (2) Intent STb142f54's v1 subagent cleanup goes to rhadamanth-sysadm, gyges-sysadm and kovacs-sysadm now.",
+      "state": "live",
+      "recorded_at": "2026-12-01T10:53:22.741Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 439,
+      "text": "hv, read by 2026-12-01 10:57Z by date -u, in vc's window: \"yes on the rmdir\". On intent-vc's ask, rmdir ~/.local/share/intent/agents on rhadamanth, gyges and kovacs, routed to the three sysadms.",
+      "state": "live",
+      "recorded_at": "2026-12-01T10:57:15.696Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 440,
+      "text": "hv, read by 2026-12-01 11:29Z by date -u, in vc's window: \"the rehearsal driver is approved in dc's window\". devbin-dc starts run-r0138.sh (79203121) for ask 01M8RKTH4M4ATPMKDF39BJAS23. It waits for the Desk's grant, alone, after Intent's 3.6.0 final booking.",
+      "state": "live",
+      "recorded_at": "2026-12-01T11:29:04.531Z"
     }
   ],
   "sent": [

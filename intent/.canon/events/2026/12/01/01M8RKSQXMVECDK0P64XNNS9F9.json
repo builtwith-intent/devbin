@@ -1,0 +1,15 @@
+{
+  "id": "01M8RKSQXMVECDK0P64XNNS9F9",
+  "ts": "2026-12-01T10:53:22.741Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, read by 2026-12-01 10:53Z by date -u, in vc's window: \"A on rehearsal, A on the subagent cleanup\". (1) devbin 0.1.38: rehearse the kovacs leg (release gates --leg kovacs, r0138 kit) before the cut. (2) Intent STb142f54's v1 subagent cleanup goes to rhadamanth-sysadm, gyges-sysadm and kovacs-sysadm now."
+  }
+}

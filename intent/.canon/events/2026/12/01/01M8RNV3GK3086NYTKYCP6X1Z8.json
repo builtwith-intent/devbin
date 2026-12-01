@@ -1,0 +1,15 @@
+{
+  "id": "01M8RNV3GK3086NYTKYCP6X1Z8",
+  "ts": "2026-12-01T11:29:04.531Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, read by 2026-12-01 11:29Z by date -u, in vc's window: \"the rehearsal driver is approved in dc's window\". devbin-dc starts run-r0138.sh (79203121) for ask 01M8RKTH4M4ATPMKDF39BJAS23. It waits for the Desk's grant, alone, after Intent's 3.6.0 final booking."
+  }
+}
