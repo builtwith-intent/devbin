@@ -502,7 +502,7 @@ EOF
 # cause. A binary is passed over: a CR byte in one is data.
 check_line_endings() {
   local root="$PROJECT_ROOT" files="" f out line val n=0 cr
-  local -a rels=() readable=() unread=() loose=()
+  local -a rels=() readable=() unread=() loose_unread=() loose=()
   if [ -d "$root/bin/.devbin" ]; then
     if ! files="$(find_walk "$root/bin/.devbin" -type f -print)"; then
       _fail "line endings: could not list all of bin/.devbin (the error above names it), so its line endings are unchecked"
@@ -521,17 +521,35 @@ EOF
     return 0
   fi
 
-  # A FILE DEVBIN CANNOT READ IS THE MANIFEST'S TO FAIL, NOT THIS CHECK'S. The
-  # manifest check owns "cannot read" for a vendored file and names its remedy,
-  # and config's own check fails an unreadable config.yaml; a second failure
-  # here over the same file would count one fault twice. So the CR scan reads
-  # only what can be read, and what it passes over is said, as a note.
+  # A FILE DEVBIN CANNOT READ IS FAILED ONCE, BY THE ROW THAT OWNS IT. The
+  # manifest check owns "cannot read" for the manifest, for a vendored file,
+  # and for bin/devbin in an install, and names its remedy, and config's own
+  # check fails an unreadable config.yaml; a second failure here over the same
+  # file would count one fault twice, so the CR scan passes over those and says
+  # so, as a note. No other
+  # row reads the project's own files, its cmd/ handlers, help/ pages and
+  # howto/ topics among them, so this row fails one it cannot read (issue
+  # Ic2d363d): the note said the rows above failed them, and doctor exited 0.
   for f in "${rels[@]}"; do
-    if [ -r "$root/$f" ]; then readable+=("$f"); else unread+=("$f"); fi
+    if [ -r "$root/$f" ]; then
+      readable+=("$f")
+    else
+      case "$f" in
+        bin/.devbin/config.yaml | "$DEVBIN_MANIFEST_REL" | "$DEVBIN_LIB_REL"/*) unread+=("$f") ;;
+        bin/devbin) if is_devbin_installed "$root"; then unread+=("$f"); else loose_unread+=("$f"); fi ;;
+        *) loose_unread+=("$f") ;;
+      esac
+    fi
   done
   if [ "${#unread[@]}" -gt 0 ]; then
     _note "line endings: ${#unread[@]} file(s) cannot be read, so whether they carry CR bytes is unchecked (the rows above fail them)"
     for f in "${unread[@]}"; do
+      _detail "unread:  $f"
+    done
+  fi
+  if [ "${#loose_unread[@]}" -gt 0 ]; then
+    _fail "line endings: ${#loose_unread[@]} project file(s) cannot be read, and no other row reads them -- make each readable, eg chmod u+r <file>"
+    for f in "${loose_unread[@]}"; do
       _detail "unread:  $f"
     done
   fi

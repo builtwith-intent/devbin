@@ -1304,3 +1304,19 @@ doctor_check() {
   assert_output_contains "cmd/notes.md is not executable"
   assert_output_contains "cmd/greet.yaml is not executable"
 }
+
+@test "Ic2d363d: a project file doctor cannot read, a help page here, fails the line endings row, since no other row reads it" {
+  proj="$(mkinstalled)"
+  mkdir -p "$proj/bin/.devbin/help"
+  printf '# notes\n' >"$proj/bin/.devbin/help/notes.md"
+  # THE CONTROL: readable, the row passes over nothing.
+  run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "unread:  bin/.devbin/help/notes.md"
+  make_unreadable "$proj/bin/.devbin/help/notes.md"
+  run devbin_run "$proj" doctor
+  assert_failure
+  assert_output_contains "FAIL  line endings: 1 project file(s) cannot be read, and no other row reads them -- make each readable, eg chmod u+r <file>"
+  assert_output_contains "unread:  bin/.devbin/help/notes.md"
+  refute_output_contains "(the rows above fail them)"
+}
