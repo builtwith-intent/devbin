@@ -3,8 +3,8 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-01 03:41Z
-status: active
+heartbeat_at: 2026-12-01 03:42Z
+status: paused
 focus: "Folded for hv's bank, fold and hold. 31 units banked; I8bff6c2 in progress, one test line to change; Ic8a9aee and I847845a next. Holding for vc's bounce."
 claims: []
 ---
