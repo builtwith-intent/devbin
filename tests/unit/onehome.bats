@@ -642,3 +642,8 @@ $out"
 @test "Ic794f81: the files an infra profile is searched for are listed by infra_profile_candidates alone, which the search walks and a miss prints" {
   assert_one_home lib/infra:infra_profile_candidates '\{PROJECT_ROOT:-\.\}/infra\.yaml'
 }
+
+# bats test_tags=treescan
+@test "Ie20bc4c: a DMARC report's container magic is held in _dmarc_container alone, which the unpacker and the report test both ask" {
+  assert_one_home lib/cmd/infra.d/mail.d/dmarc:_dmarc_container '504b|1f8b'
+}
