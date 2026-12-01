@@ -130,9 +130,9 @@ case "$verb" in
     printf 'profile: %s\n' "$profile"
     printf 'name:    %s\n' "$(cfg_get name '(unnamed)')"
     printf 'domains:\n'
-    for h in $(cfg_list domains); do
-      printf '  %-16s %s\n' "$h" "$(cfg_get "domains.$h.name")"
-    done
+    while IFS=$'\t' read -r h fqdn; do
+      [ -z "$h" ] || printf '  %-16s %s\n' "$h" "$fqdn"
+    done <<<"$(infra_domain_pairs)"
     ;;
   check)
     # THE unreviewed GATE, and it REFUSES rather than warns. `init` emits

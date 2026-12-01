@@ -288,8 +288,10 @@ infra_validate_profile() {
   for sender in $(cfg_list senders 2>/dev/null || true); do
     infra_sender_dkim_shape "$sender" || rc=1
   done
-  for handle in $(cfg_list domains); do
-    fqdn="$(cfg_get "domains.$handle.name" 2>/dev/null || true)"
+  # The domains as infra_domain_pairs spells them (issue Iaacd0f6), a handle
+  # with no name: among them, with an empty fqdn.
+  while IFS=$'\t' read -r handle fqdn; do
+    [ -n "$handle" ] || continue
     if [ -z "$fqdn" ]; then
       printf 'infra: domain `%s` has no `name:` field -- the FQDN is a field, not the key.\n' "$handle" >&2
       rc=1; continue
@@ -342,7 +344,7 @@ infra_validate_profile() {
       fi
       infra_sender_pair_complete "$sender" || rc=1
     done
-  done
+  done <<<"$(infra_domain_pairs)"
   [ -n "$warn_out" ] && printf 'infra: handles worth a second look (not an error):\n%s' "$warn_out" >&2
   return $rc
 }

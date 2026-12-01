@@ -622,3 +622,8 @@ $out"
 @test "I864d4b7: the words for manifest_check's states are written in _manifest_state_said alone, for the project and an opt or brew tree" {
   assert_one_home lib/cmd/doctor:_manifest_state_said '(edited|missing|unreadable): +(%s|\$rel)'
 }
+
+# bats test_tags=treescan
+@test "Iaacd0f6: a profile's domains are walked in infra_domain_pairs alone, which the validator and infra show both read" {
+  assert_one_home lib/infra:infra_domain_pairs '\$\(cfg_list domains\)'
+}
