@@ -6,6 +6,91 @@ All notable changes to devbin are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and devbin aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.38] - 2026-12-01
+
+### Added
+
+#### reaches every project
+
+- **`release notes --body <vX.Y.Z>` prints the notes body of that version, byte for byte, and writes nothing (issue `Ief0fb1f`).** It refuses a note that is not there, a body with only white space, a word that is not a version, a second `--body`, and any verb but `notes`. devbin's own release workflow publishes this output, so the text that a cut tags and the text that the release object carries come from one reader.
+- **A project runner that does not use `run_gate` calls `run_gate_open` and `run_gate_seal` from `lib/runlog` (issue `Id403b7e`).** They are `run_gate`'s own open and seal steps. Before, such a runner had to copy the seal step, and each copy drifted. `docs/authoring-commands.md` gives a runner's shape.
+
+### Changed
+
+#### a script or a config may get a different result
+
+- **A failed load of the project's config is refused in one form by the dispatcher and by each handler (issue `I8bff6c2`).** The refusal names the caller and the file: "no config at <path>" for a file that is not there, or "could not load <path> (the error above says why)". The words change for each handler but `dormancy`. `fullcycle` now refuses a config that does not load, with "nothing was run", before any phase. Before, it ran on with an empty config.
+- **Messages from `cache`, `ci-state`, `macos`, `release` and `bin/devbin` name the config file as `bin/.devbin/config.yaml`, relative to the project root (issue `Id7232c1`).** Before, they named its absolute path.
+- **`check critic` fails a language that armed no rule, and refuses an answer from `intent critic` that gives no armed count (issue `I5a59d09`).** An install with only Intent v2 is now refused. Before, `check critic` passed a run that armed no rule.
+- **`test shell <path>` runs that path alone (issue `I70f93a5`).** With no path, it runs the suite in lanes. Before, it added the suite to the path.
+- **`doctor` reads the cache root wherever `release` is enabled, with or without a `build:` block, and fails a root that a cut cannot use (issue `I3f63962`).** Where `DEVBIN_GATE_CACHE` names the gates' cache, it does not. With a `build:` block alone, it is a note, as before.
+- **The release's gates stop before they start where the cache root cannot hold the registry, in the words that `cache` and `doctor` use (issue `I72a8056`).** A `DEVBIN_GATE_CACHE` from the environment is held to the same check, which names a path that cannot be made or written as well as one that is not absolute.
+- **A manifest line that is not `<sha256>  <name>`, or a path that a manifest gives twice, makes the manifest read as one that cannot be read (issue `I77680a5`).** Each such line is named on stderr. A cache entry's `SHA256SUMS` is read by the same parser, and must use two spaces, as `cache put` writes it. Before, the install's parser dropped such a line, and the cache also took one space and a `*`.
+- **A size is read from `du` in one way, and each command says what a partial read costs (issue `Ia243bed`).** `clean` prints a size in whole K, M or G, rounded up, and `?` where `du` could not read all of a tree. `cache gc` refuses a partial read and names `du`'s error. `worktrees` prints a partial size with `du`'s error in its line. Before, `clean` printed `du -sh`'s figure.
+- **`release` refuses a verb that `release.verbs` leaves out in the words the dispatcher uses for a command (issue `Ie8e7bed`).** The refusal is "'bin/devbin release <verb>' is not available here: release.verbs does not offer <verb>: it offers <list> (<config>)", and for the cut, "'bin/devbin release' is not available here". The exit code is 2, as before. `dormancy` gives the same form where it cannot find why `test` is off.
+- **Refusals that come from several places are now worded in one place each:**
+  - `formula.mode` (issue `Ibcc0870`), `release.formula` and `release.preflight` (issue `Ib61203f`), a `formula:` key of the wrong shape (issue `Ifa79c59`), and `release.notes`' kind and `notes.run` (issue `I23456ca`) are refused in the words of the config validator.
+  - With no `install.prefix`, a tool's publish and a tool's `use opt` refuse in the words that devbin's own publish uses, naming the tool (issue `I560f6d5`).
+  - `vendor` and `upgrade` refuse a manifest they cannot read, or one that is missing, in one set of words, and say what was written (issue `I0602041`).
+  - `install` in vendor mode writes the manifest before the project half, so a copy that comes out unreadable stops it before `config.yaml` is written. It names the manifest by its path (issue `Ia20e856`).
+  - The words for `use`'s reports and refusals are the same for devbin and a tool (issue `I4126128`).
+  - A refusal that cannot name the release repository gives its reason on the same line (issue `Ibc8b16d`).
+  - `macos bin-publish` and the cut's pre-flight refuse a bad `macos.pack.name` or `macos.pack.root` in one set of words, which give the exact reason (issue `Ic191d24`).
+  - The hardened-runtime refusal is "macos: <path> carries no hardened runtime (flags=...) -- notarisation would refuse it" (issue `I3088b56`), and a `macos` path key that cannot be read stops with "macos: cannot read macos.<key>" (issue `Ic30218e`).
+  - One rare release refusal about git's local variables ends "so this would change repositories in silence" (issue `Id584cc6`).
+- **`formula render` and `formula check` refuse a source template whose url names another repository than the release's (issue `Ida1ed53`).** They write nothing. Before, such a template rendered, and brew could not match the revision.
+- **`release.notes.run`'s paths, and `ci-state --fires`' paths, are held to the one rule for a path below the root (issue `I3886dc4`).** `./CHANGELOG.md`, `a//b`, `.git/x` and a path that holds a newline are refused.
+- **`check autotests` prunes the same directories as every other cargo walk, `.direnv`, `_build` and `.venv` among them, and passes over a directory that goes away during the walk (issue `Icd9f502`).** `fullcycle`'s artefact check names that list too (issue `Ic64d464`).
+- **`doctor` checks `bin/devbin` in its dispatcher row alone (issue `I7ebf017`).** A launcher without its executable bit fails one row, with the remedy `chmod +x`. `doctor` counts one check fewer.
+- **In `doctor`, an edited file in an opt or brew tree that carries CR bytes says so (issue `I864d4b7`).**
+- **`help --why` names a mapped project handler by its path, `bin/.devbin/cmd/<name>`, on every row (issue `I4cb7845`).**
+- **A command that `new` scaffolds keeps its summary in its handler's header alone, and it refuses through devbin's own words for an unbuilt verb: "<project>: <name> is not built yet." (issues `Ic8a9aee` and `I4168a90`).** Its `-h` prints only the usage line. The exit code stays 3. Commands scaffolded before the upgrade keep their own words.
+- **`howto -h` prints the usage line and points to `help howto` for the forms and exit codes (issue `Ie1666ab`).**
+- **The header of a tool checkout's `.devbin-tool` names devbin's guide as `dev-opt-brew.md` (issue `I17e6aeb`).** Each such file reads as stale once: until `bin/devbin build` or `bin/devbin upgrade` writes it again, a publish refuses and names `build`.
+- **`url_host_path` reads git's scp form `host:/owner/name`, and a doubled slash after the host, as the release does (issue `Iaf9c996`).**
+- **A manifest records `source_commit` before `source` (issue `I4dbfe53`).** Every reader reads by key. The rendered formula does not change.
+
+#### devbin's own tree
+
+- **Each rule that the review found in more than one place is now in one place, with no change that a user can see, and `tests/unit/onehome.bats` holds each to its one home.** The issues: `I636dc0f`, `Iccdf70b`, `Ief33ca5`, `I2175c77`, `I5df14cb`, `I3986c9b`, `I70003ef`, `Ie86d576`, `Id6e9c2d`, `I2043a15`, `I5489492`, `I59564bc`, `Ice78f11`, `I7ebd0a6`, `Id576a62`, `I4dae3c1`, `I64911b1`, `I5aaec85`, `Id1224d8`, `I1e137db`, `Ibda348f`, `If9b70cd`, `Ibdea0b1`, `I819eb96`, `I8a36ebc`, `I3ed44da`, `I09aeb97`, `If0fdff9`, `Ifa9b1af`, `I0a1b656`, `I3713f46`, `Ide32a80`, `I685242a`, `Iaacd0f6`, `Id9803f7`, `I7f15948`, `Ic794f81`, `Ie20bc4c`, `Ifed08fd`, `I23f94d4`, `If2b6e1b`, `I234e19f` and `Ia5e185f`.
+- **The tests keep each fixture and stub in one helper:** issues `Icfbf1ab`, `Ic3edacd`, `Ie5a529a`, `Iad38f9d`, `I8222ed5`, `If9e77b5`, `I060f617`, `Ic289a29`, `I1d435f6`, `Ibc1def1`, `Ie54e77f`, `If41974d`, `I8e2d2a8`, `I3d992c2`, `Ic8e1a79`, `I88f4f36`, `Ie80d3be`, `I6c9c291`, `Idd4877b`, `I73678d9`, `I4b5a60a`, `I847845a`, `I0fdec3d`, `I9149199`, `Ic8fe2c2` and `I0f2b7f6`.
+- **CI installs bats and its apt packages, and runs its gates, from one script each, and its shell analysis job runs `bin/devbin check lint` (issues `I7c06538`, `Ie130e96`, `Ie8fa52f` and `I273307a`).**
+- **The docs, the usage text and the help pages say what the code does at 0.1.37, and say each thing once (issues `Ic191a58` and `I1a2cf1b`).** The configuration page and the reference name each refusal of the YAML subset (issue `Iaec4469`), every grammar and alias (issue `I6e77787`), and `documentation.bats` ties seven more lists that the docs restate to the code's lists.
+
+### Fixed
+
+#### reaches every project
+
+- **A gate whose executed-test count devbin could not read sealed green (issue `I62ff8a7`).** A count such as `1e+19`, `007`, or one of 16 or more digits passed. Such a run is now promoted as unverified, and its seal line's counts are null. `--allow-empty` does not cover it.
+- **`deps` is a gate command (issue `I34da311`).** A bare `deps` lists only the active options, and `deps <option> --help` prints the help. Before, `deps <option> --help` handed `--help` to `cargo fetch --locked` or `mix deps.get` as a sealed run.
+- **Each test of a word against a list matches whole words (issue `I7f56020`).** `bin/devbin 'server iex'` is an unknown command at exit 2, where it was a devbin defect at exit 3. A `build:` artefact's `tool: cargo elixir` is refused (issue `Ia64b798`).
+- **The shadow check of `use` and `doctor` counts a copy on PATH only when it would run (issue `Ie9323f7`).** A link on PATH whose file would not run fails, naming the link.
+- **Under a relative HOME, or HOME of `/`, HOME starts no path (issue `I6b0a693`).** `install.prefix` keeps its `~`, which a publish refuses by name, and `use` places no link. Before, `~/opt/devbin` became a path below the working directory. With no usable home and no `<NAME>_REPL_HISTORY`, `repl` starts with no history and names that variable (issue `I5fcd4a2`).
+- **Under a caller's `IFS=`, the readers of a config list read every item (issue `I6a89b39`).**
+- **Under an inherited `GIT_DIR`, the source head, the way HEAD moved and the ancestors are read from the named checkout (issue `I57530a2`).** `doctor`, `upgrade` and `vendor` read them. `formula` reads a release tag's commit with git's local variables cleared (issue `I0a71175`).
+- **On a disk that folds case:**
+  - a `TMPDIR` inside the project, typed in other letters, is refused (issue `I5771f89`);
+  - devbin reached by the project's path in other letters no longer refuses every guarded command (issue `Iec6abb0`);
+  - a tool's republish after a rename in case only keeps the file (issue `Iac42b66`).
+- **The release's snapshot refusal and the formula's T8 refusal name devbin's guides where devbin finds them (issue `Idef09ce`).**
+- **A run-log directory behind a file or a broken link is no longer read as ignored, and gets no warning (issue `Ib2e39e1`).**
+- **A `.rustc_info.json` that is a link no longer makes a target directory per node in `clean` (issue `If35d505`).**
+- **When `run_gate`'s counter fails, the awk error it shows is scrubbed of control bytes (issue `I16254bb`).**
+- **`formula render` refuses a CRLF template whose install runs a line before `@@INSTALL@@`, as it refuses an LF one (issue `Ie35e206`).**
+- **A cut reads the macos verb's `published:` line for the app's zip before it says done, as it does for the binaries' archive (issue `Icd8ca2e`).**
+- **`cache gc` reads only the tagged cache line of a release seal (issue `Ie1a6b38`).** A line that a gate printed itself keeps no key.
+- **`help` lists an executable `cmd/x.yaml`, and `doctor` names a `cmd/x.md` or `cmd/x.yaml` that is not executable (issue `Iaa13da5`).**
+- **`install`'s publish to a Homebrew keg from a dirty checkout gets the keg's refusal (issue `I80797cf`).** A tool's publish refuses a keg with no manifest as Homebrew's, and says "is already installed at", as devbin's does (issue `I1d15819`).
+- **A tool's `use` checks every link's place before the first link moves (issue `I1007f17`).** Before, a blocked place could leave the set split across trees.
+- **A tool's publish keeps a name that holds two spaces in a row as written, and names a manifest it cannot read (issue `Ied21981`).** A tool's build refuses a file entry that lists excludes and is not a tracked directory, as the publish does (issue `I20c47e1`).
+- **devbin's overview lists its own commands from the catalogue, so `use` shows where it is offered (issue `Ie561a03`).**
+- **`doctor` fails a project file that it cannot read, in its line endings row (issue `Ic2d363d`).** Before, it was a note at exit 0.
+- **`infra` compares names as DNS does:** an FQDN in other letters under two handles fails validation (issue `I1f00713`), and MX hosts that differ only in case are no drift (issue `Id4d1667`).
+- **The overhead meter reports UNDEFINED only where the wall is more than 1 s below the runner's time (issue `Ia69fc7f`).**
+- **In devbin's checkout, `bin/devbin --version` and `bin/devbin devbin --version` print the same line (issue `I985f69a`), and an ignored or assume-unchanged file under `lib/` makes it say `+dirty`, as the stamp does (issue `Ibdb44a3`).** A `cache` input path that holds `*`, `?` or `[` is read literally.
+
+Full note: [RELEASES/0.1.38.md](RELEASES/0.1.38.md)
+
 ## [0.1.37] - 2026-11-29
 
 ### Added
