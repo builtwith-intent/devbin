@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "82b3397a-54c7-4c58-9e0f-0674ca96571b",
-    "heartbeat_at": "2026-12-01T08:21:04.279Z",
+    "heartbeat_at": "2026-12-01T08:56:27.016Z",
     "status": "active",
-    "focus": "Building Ie8e7bed-2: release's switched-off verb refusal through not_available_here.",
+    "focus": "Cycle code done: Ie8e7bed-2 landed; queue empty.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2243,7 +2243,8 @@
       "kind": "todo",
       "seq": 82,
       "text": "Ie8e7bed-2: lib/cmd/release's 'release: <verb> is not available here' warn asks cc's not_available_here (on main as a96f2da5); releasecore asserts and a onehome arm; one short Desk run; END to vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T08:56:26.602Z",
       "recorded_at": "2026-12-01T08:21:04.053Z"
     }
   ],

@@ -9,5 +9,5 @@
   "created": "2026-11-29",
   "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nFor a command: lib/help:675, bin/devbin:815 and :817, and lib/cmd/dormancy:118. For an option: bin/devbin:906. For a flag: lib/resolve:2225, whose comment (:2208-2213) asks for one wording.\n\n## What fixes it\n\nOne printer in lib/resolve beside `language_absence_reason` (:449-452). Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as a96f2da5 from bank 23017bc9, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
+  "body": "## What is broken\n\nFor a command: lib/help:675, bin/devbin:815 and :817, and lib/cmd/dormancy:118. For an option: bin/devbin:906. For a flag: lib/resolve:2225, whose comment (:2208-2213) asks for one wording.\n\n## What fixes it\n\nOne printer in lib/resolve beside `language_absence_reason` (:449-452). Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as a96f2da5 from bank 23017bc9, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green. Its second unit, lib/cmd/release's refusal of a verb release.verbs leaves out, landed as b9652a98 (dc's Ie8e7bed-2), after Desk run 01M8RBCYRMBE0T1RGPR805TH9T was green at 7e0e4339.\n"
 }
