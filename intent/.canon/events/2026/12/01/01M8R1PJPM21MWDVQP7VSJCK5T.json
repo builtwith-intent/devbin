@@ -1,0 +1,15 @@
+{
+  "id": "01M8R1PJPM21MWDVQP7VSJCK5T",
+  "ts": "2026-12-01T05:37:04.724Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "After the issues: audit the older entries in ~/Devel/scratch/devbin-cc for citations (every spelling, canon text, commit messages, peers' scratch), then clear the uncited through a script file (vc's ruling, fold 25)."
+  }
+}
