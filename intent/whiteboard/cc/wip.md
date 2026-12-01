@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-11-30 18:08Z
+heartbeat_at: 2026-12-01 03:41Z
 status: active
-focus: "Folded for hv's compact. Phase A of the 55-unit stack: I09aeb97 banked, Iaa13da5 next. Holding for vc's bounce."
+focus: "Folded for hv's bank, fold and hold. 31 units banked; I8bff6c2 in progress, one test line to change; Ic8a9aee and I847845a next. Holding for vc's bounce."
 claims: []
 ---
 
@@ -18,7 +18,7 @@ _(none)_
 ## TODO
 
 - Next change to make_unreadable (tests/lib/test_helper.bash): its skip and fail text says 'a mode-000 file' when the path is a directory (dc's nit on Ic8fe2c2, 2026-11-30). Not worth a unit on its own.
-- The 55 open issues in cc's remit, this release cycle (directive 13). One stack in cc's scratch 20261130/wt7 on main 34600957, one commit per issue, banked at refs/bank/cc/<id>. Phase A: 34 units with no file in dc's part 1. Phase B: 21 units, after part 1 lands. Banked: I09aeb97 (1 of 34). Next: Iaa13da5, then the rest of the resolve, help and scaffold part. Order and rules: 20261130/progress.md, fold 22. Probe contract, workroom and onehome at every tip. (edited)
+- The open issues in cc's remit, this release cycle (directive 13), one commit each in cc's scratch 20261130/wt7, banked at refs/bank/cc/<id>, the stack on main b95cf66d. Banked, 31: the resolve, help and scaffold part (10), install, tool and use (9), doctor (3), and from infra and fullcycle Iaacd0f6, Id9803f7, I1f00713, I7f15948, Ic794f81, Ie20bc4c, Ifed08fd, Id4d1667, then I4cb7845 (path_shown, built early as I8bff6c2 needs it). Tip 35053ea5 = refs/bank/cc/I4cb7845. In progress, NOT committed: I8bff6c2, in wt7's tree and saved as 20261130/I8bff6c2/wip.diff with its message; 24 of 25 files green, and shellinit.bats arm 38 reads 'could not be read' where cfg_load_project now says 'could not load': change that line, rerun shellinit.bats, then commit, bank and send dc the bin/devbin, release, macos, formula and ci-state hunks. Next: Ic8a9aee (hv chose A: the page seed holds no summary line), then I847845a, then phase B's 15. Rules: 20261130/progress.md. (edited)
 
 ## Holds
 

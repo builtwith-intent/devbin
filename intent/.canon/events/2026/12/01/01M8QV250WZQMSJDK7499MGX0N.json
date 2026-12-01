@@ -1,0 +1,16 @@
+{
+  "id": "01M8QV250WZQMSJDK7499MGX0N",
+  "ts": "2026-12-01T03:41:03.900Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 83,
+    "text": "The open issues in cc's remit, this release cycle (directive 13), one commit each in cc's scratch 20261130/wt7, banked at refs/bank/cc/<id>, the stack on main b95cf66d. Banked, 31: the resolve, help and scaffold part (10), install, tool and use (9), doctor (3), and from infra and fullcycle Iaacd0f6, Id9803f7, I1f00713, I7f15948, Ic794f81, Ie20bc4c, Ifed08fd, Id4d1667, then I4cb7845 (path_shown, built early as I8bff6c2 needs it). Tip 35053ea5 = refs/bank/cc/I4cb7845. In progress, NOT committed: I8bff6c2, in wt7's tree and saved as 20261130/I8bff6c2/wip.diff with its message; 24 of 25 files green, and shellinit.bats arm 38 reads 'could not be read' where cfg_load_project now says 'could not load': change that line, rerun shellinit.bats, then commit, bank and send dc the bin/devbin, release, macos, formula and ci-state hunks. Next: Ic8a9aee (hv chose A: the page seed holds no summary line), then I847845a, then phase B's 15. Rules: 20261130/progress.md."
+  }
+}
