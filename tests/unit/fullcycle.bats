@@ -2071,12 +2071,7 @@ exit 0" >/dev/null
 # `test` declares <options-yaml> beside the catalogue's own `rust`.
 rustproj_testopts() {
   local proj
-  proj="$(mkproj rustdemo <<EOF
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  proj="$(rustproj_with <<EOF
 commands:
   test:
     options:
@@ -2266,12 +2261,7 @@ exit 0' >/dev/null
   # alone, so the suite runs and the cycle stops red on the suite's own
   # failure. The runner below behaves as cargo does, and logs each run.
   local proj; proj="$(rustproj_built)"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   test:
     run: scripts/filtered
@@ -2388,12 +2378,7 @@ $output"
 # records each run's arguments in build.log at the project root.
 rustproj_buildrun() {
   local proj
-  proj="$(mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  proj="$(rustproj_with <<'EOF'
 commands:
   build:
     run: scripts/build
@@ -2473,12 +2458,7 @@ $(cat "$proj/build.log" 2>/dev/null)"
   # IT REMOVED THE TREES, REBUILT, AND FAILED AT `test all`, which did not
   # resolve. Nothing runs test here: its one option is switched off.
   local proj; proj="$(rustproj_built)"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   test:
     options:
@@ -2501,12 +2481,7 @@ YAML
 
   # And a test line the project switched off runs nothing either, though a
   # run: line is declared: the command is inactive.
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   test:
     enabled: false
@@ -2521,13 +2496,7 @@ YAML
   [ -e "$proj/target" ] || fail "the refused cycle removed the target tree"
 
   # The control: with test running, the same project cycles.
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-YAML
+  rust_config </dev/null | write_config "$proj"
   passing_test_cmd "$proj"
   run devbin_run "$proj" fullcycle --force
   refute_output_contains "REFUSING"
@@ -2699,12 +2668,7 @@ $(cat "$1/build.log")"
 
 @test "a build run: line with no words is refused before the clean, naming the key (0134)" {
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     run: ""
@@ -2719,12 +2683,7 @@ YAML
 
 @test "a build handler that does not resolve is refused before the clean, as the dispatcher refuses it (0134)" {
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     handler: nosuch
@@ -2742,12 +2701,7 @@ YAML
 
 @test "a build whose every option is kept out of all is refused before the clean (0134)" {
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     options:
@@ -2763,12 +2717,7 @@ YAML
   assert_output_line "build: every option it offers is excluded from all: release"
 
   # The control: with the option in all, the same project cycles and builds.
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     options:
@@ -2808,12 +2757,7 @@ $output"
   # out of all. all_partition reads only active options, as run_all does, so
   # `build all` would run nothing, and the cycle says so before the clean.
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     options:
@@ -2838,12 +2782,7 @@ YAML
   # clean, so the cycle removed target/ and then failed. One is enough to
   # refuse, and both are named at once.
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     options:
@@ -2872,8 +2811,8 @@ YAML
   for broken in "      release:
         in_all: true" "      docs:
         run: \"\""; do
-    printf 'project:\n  name: rustdemo\n  alias: rd\n  languages:\n    - rust\ncommands:\n  build:\n    options:\n      debug:\n        run: scripts/build\n%s\n' \
-      "$broken" >"$proj/bin/.devbin/config.yaml"
+    printf 'commands:\n  build:\n    options:\n      debug:\n        run: scripts/build\n%s\n' \
+      "$broken" | rust_config | write_config "$proj"
     run devbin_run "$proj" fullcycle --force
     _refused_before_clean "$proj"
   done
@@ -2884,12 +2823,7 @@ YAML
   # arg_route answers `inactive`, and the check
   # printed "devbin ships the name only" beside a handler that exists.
   local proj; proj="$(rustproj_built)"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     options:
@@ -2948,12 +2882,7 @@ YAML
   # commands.build.run, and with that line empty `build all` refused after the
   # clean. Two such options share the one line, so it is named once.
   local proj; proj="$(rustproj_buildrun 'exit 0')"
-  write_config "$proj" <<'YAML'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
+  rust_config <<'YAML' | write_config "$proj"
 commands:
   build:
     run: ""

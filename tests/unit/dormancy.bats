@@ -143,11 +143,7 @@ EOF
 }
 
 @test "a declared invocation ALREADY at the maximum says so and measures nothing" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -170,11 +166,7 @@ YAML
   # Appending --all-features to a project's own script produces a command
   # nobody wrote. The delta against it would be a number about an invocation
   # that does not exist, which is worse than no number because it is a number.
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -276,11 +268,7 @@ EOF
 @test "--all-features goes before a --, where cargo reads it (0135)" {
   # Appended to `cargo test -- --test-threads=1`, the flag went to the test
   # binaries, which reject it as libtest does, and the leg had no trailer.
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -327,11 +315,7 @@ $(cat "$bin/cargo.log")"
 @test "test rust switched off is refused before either leg, in option_unavailable_reason's words (0135)" {
   # shell is declared too, so test stays active with its rust option off: the
   # option's own reason, where test off as a whole is named as test (below).
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
     - shell
 commands:
   test:
@@ -355,11 +339,7 @@ YAML
 @test "a declared rust line with no words is refused, naming the key, not read as undeclared (0135)" {
   # `[ -n ]` read `run: ""` as undeclared and printed the catalogue's line;
   # 0082's rule is cfg_has.
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -376,11 +356,7 @@ YAML
 }
 
 @test "a command-level test run: is refused as not a cargo test line of test rust's own (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     run: cargo test
@@ -448,11 +424,7 @@ YAML
 }
 
 @test "test switched off as a command is refused naming test, as the dispatcher does (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     enabled: false
@@ -466,11 +438,7 @@ YAML
 }
 
 @test "--all-features after -- is not the maximum: only the words cargo reads count (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -485,11 +453,7 @@ YAML
 }
 
 @test "a config line is printed with its key as its source (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -504,11 +468,7 @@ YAML
 }
 
 @test "the declared line's words are matched at the project root, wherever dormancy is run from (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -528,12 +488,8 @@ YAML
 @test "a project declaring rust and another language is measured, never told it does not declare rust (0135)" {
   # The dispatcher exports the languages one a line, and dormancy's own guard
   # read them between spaces, so rust beside shell was refused as undeclared.
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
+  proj="$(rustproj_with <<'YAML'
     - shell
-    - rust
 YAML
 )"
   bin="$(cargo_counting 12 19)"
@@ -548,11 +504,7 @@ YAML
   # sealed dormancy's legs apart from `test rust` wherever config said
   # otherwise. The grammar here is one run_gate does not know, so its warning
   # is how the arm sees the legs carry it.
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -577,11 +529,7 @@ $output"
 @test "a catalogue test rust keeps RUST and cargo whatever a dead log: in config says, as test rust does (0135)" {
   # With no run: of its own, test rust is the catalogue's, and config's log:
   # and grammar: beside no run: are read by nothing (0133).
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:
@@ -600,11 +548,7 @@ YAML
 }
 
 @test "a test.rust line declared unsealed is refused before either leg, naming the key (0135)" {
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:

@@ -168,14 +168,7 @@ assert_unwritten() {
 
 @test "fullcycle's header leaves .git untouched on a stale index" {
   local proj marker
-  proj="$(mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  alias: rd
-  languages:
-    - rust
-EOF
-)"
+  proj="$(rustproj)"
   create_test_command "$proj" build >/dev/null
   printf 'tmp/\n' >"$proj/.gitignore"
   git -C "$proj" init -q

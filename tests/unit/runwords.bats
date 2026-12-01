@@ -218,11 +218,7 @@ YAML
 
 @test "an empty run: over a catalogue option is refused, where it used to run the catalogue's line (0082)" {
   local proj
-  proj="$(mkproj rustdemo <<'YAML'
-project:
-  name: rustdemo
-  languages:
-    - rust
+  proj="$(rustproj_with <<'YAML'
 commands:
   test:
     options:

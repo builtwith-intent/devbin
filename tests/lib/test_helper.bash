@@ -726,19 +726,37 @@ mkproj() {
   echo "$proj"
 }
 
-# rustproj [<name>] -- a project named <name> (rustdemo by default) that
-# declares rust, with alias rd, made by mkproj. The one rust fixture (issue
-# I4b5a60a): a caller that needs a crate or a build command adds it to the
-# project this prints.
-rustproj() {
-  local name="${1:-rustdemo}"
-  mkproj "$name" <<EOF2
+# The one rust fixture (issues I4b5a60a and I847845a): a project named
+# RUSTPROJ_NAME unless the caller names it, with alias rd, that declares rust.
+RUSTPROJ_NAME=rustdemo
+
+# rust_config [<name>] -- the rust fixture's config. The lines on stdin follow
+# its project block: a line indented two spaces adds a key to the project, a
+# `    - <lang>` line adds a language after rust, and a line at the left margin
+# adds a top-level key, such as a `commands:` block. A caller with no lines to
+# add gives </dev/null.
+rust_config() {
+  cat <<EOF2
 project:
-  name: $name
+  name: ${1:-$RUSTPROJ_NAME}
   alias: rd
   languages:
     - rust
 EOF2
+  cat
+}
+
+# rustproj_with [<name>] -- the rust fixture's project, made by mkproj, with the
+# config lines on stdin added as rust_config says.
+rustproj_with() {
+  local name="${1:-$RUSTPROJ_NAME}"
+  rust_config "$name" | mkproj "$name"
+}
+
+# rustproj [<name>] -- the rust fixture's project with nothing added. A caller
+# that needs a crate or a build command adds it to the project this prints.
+rustproj() {
+  rustproj_with "$@" </dev/null
 }
 
 # cargo_tag <dir> -- the CACHEDIR.TAG cargo writes, in cargo's own words.

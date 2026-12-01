@@ -253,6 +253,13 @@ $hits"
 }
 
 # bats test_tags=treescan
+@test "I847845a: the rust fixture's name is written in tests/lib/test_helper.bash alone, so no test writes its config inline" {
+  # A project block of its own, or mkproj called with the fixture's name, is a
+  # copy of the fixture: rust_config prints the block, rustproj_with adds lines.
+  assert_one_home tests/lib/test_helper.bash '(name: |mkproj |RUSTPROJ_NAME=)rustdemo' tests/lib tests/unit
+}
+
+# bats test_tags=treescan
 @test "I70003ef: the name of a gate command's active-options variable is formed in active_options_var alone" {
   assert_one_home lib/builtins:active_options_var 'DEVBIN_ACTIVE_%s'
 }

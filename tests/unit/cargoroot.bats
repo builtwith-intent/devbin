@@ -18,12 +18,8 @@ teardown() { devbin_teardown; }
 # named by project.cargo_root, with no Cargo.toml at its root.
 nestedproj() {
   local proj
-  proj="$(mkproj rustdemo <<EOF
-project:
-  name: rustdemo
+  proj="$(rustproj_with <<EOF
   cargo_root: native
-  languages:
-    - rust
 ${1:-}
 EOF
 )"
@@ -34,12 +30,7 @@ EOF
 
 # flatproj -- the same project with the setting absent.
 flatproj() {
-  mkproj rustdemo <<'EOF'
-project:
-  name: rustdemo
-  languages:
-    - rust
-EOF
+  rustproj
 }
 
 # cargo_here -- a cargo that says where it ran, physically, and reports a
