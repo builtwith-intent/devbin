@@ -5492,6 +5492,18 @@ tool_line_parse() {
   printf '%s\t%s\t%s\t%s\t%s\n' "${BASH_REMATCH[1]}" "${BASH_REMATCH[2]}" "${BASH_REMATCH[3]}" "${BASH_REMATCH[4]}" "${BASH_REMATCH[5]}"
 }
 
+# tool_line_unknown_dev <line> -- rc 0 when <line>, a version line in T4's
+# shape, is a dev tree's and names no commit: git could not read the checkout.
+# Read through tool_line_parse, the one reader of the line's fields (issue
+# If2b6e1b), for doctor's tree row and a tool's dev row. rc 1 for any other
+# line, one not in T4's shape among them. Pure.
+tool_line_unknown_dev() {
+  local parts tree sha
+  parts="$(tool_line_parse "$1")" || return 1
+  IFS=$'\t' read -r _ _ tree sha _ <<<"$parts"
+  [ "$tree" = dev ] && [ "$sha" = unknown ]
+}
+
 # tool_link_line <line> <name> -- <line>, a tool's version line, as the binary
 # <name> of its link set prints it (T4; issue 0331): read up to its closing
 # parenthesis, as T4's reader reads it, with the binary's own name in its first

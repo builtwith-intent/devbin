@@ -103,6 +103,14 @@ demo_tree() {
     fail "no version and no commit: $(tool_line demo "" brew unknown)"
 }
 
+@test "If2b6e1b: tool_line_unknown_dev is true for a dev line that names no commit, and for no other line" {
+  local sha=0123456789abcdef0123456789abcdef01234567
+  tool_line_unknown_dev "$(tool_line demo 1.2.3 dev unknown)" || fail "a dev line with no commit"
+  ! tool_line_unknown_dev "$(tool_line demo 1.2.3 dev "$sha")" || fail "a dev line with a commit"
+  ! tool_line_unknown_dev "$(tool_line demo 1.2.3 opt unknown)" || fail "an opt line with no commit"
+  ! tool_line_unknown_dev "devbin (dev, unknown)" || fail "a line not in T4's shape"
+}
+
 @test "0326-1: a tool's install manifest names its tree by T4's first two rules: brew by managed_by, opt by its own tool, unknown for another's" {
   local r="$DEVBIN_TEST_TMPDIR/demo-root"
   mkdir -p "$r"

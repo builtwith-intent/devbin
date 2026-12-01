@@ -1003,10 +1003,11 @@ check_source_currency() {
 # one of devbin's trees: its own install is named under source.
 check_tree() {
   [ -n "$TREE_LINE" ] || return 0
-  case "$(tree_line_head "$TREE_LINE")" in
-    *"(dev, unknown)") _fail "tree: git cannot read this checkout, so the version line above names no commit" ;;
-    *) _pass "tree: the version line above names this checkout's commit" ;;
-  esac
+  if tool_line_unknown_dev "$TREE_LINE"; then
+    _fail "tree: git cannot read this checkout, so the version line above names no commit"
+  else
+    _pass "tree: the version line above names this checkout's commit"
+  fi
   return 0
 }
 
@@ -1189,12 +1190,10 @@ _check_tool_dev() {
     _fail "$formula dev: the line a build here carries cannot be worked out (above)"
     return 0
   fi
-  case "$want" in
-    *"(dev, unknown)")
-      _fail "$formula dev: git cannot read this checkout, so the line a build here carries names no commit: $want"
-      return 0
-      ;;
-  esac
+  if tool_line_unknown_dev "$want"; then
+    _fail "$formula dev: git cannot read this checkout, so the line a build here carries names no commit: $want"
+    return 0
+  fi
   while IFS=$'\t' read -r name from; do
     [ -n "$name" ] || continue
     if ! mine="$(tool_link_line "$want" "$name")"; then

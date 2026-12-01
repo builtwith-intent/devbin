@@ -726,3 +726,8 @@ $out"
   # The dev line asks the seam's question, as the stamp does.
   assert_one_home lib/helpers:devbin_tree_line 'seam_git_state "\$root" bin/devbin lib' lib/helpers
 }
+
+# bats test_tags=treescan
+@test "If2b6e1b: a T4 line's commit field is read in tool_line_parse alone, so doctor asks tool_line_unknown_dev and spells no glob of the line" {
+  assert_one_home lib/helpers:tool_line_parse '\(dev, unknown\)|[{]12[}][|]unknown'
+}
