@@ -503,6 +503,11 @@ $out"
 }
 
 # bats test_tags=treescan
+@test "Ia243bed: a size is read from du in dir_kib alone" {
+  assert_one_home lib/helpers:dir_kib '(^|[^[:alnum:]_])du -s'
+}
+
+# bats test_tags=treescan
 @test "I3088b56: Developer ID signing, and the hardened-runtime check, are written once each in lib/cmd/macos" {
   assert_one_home lib/cmd/macos:devid_sign '--options runtime'
   assert_one_home lib/cmd/macos:devid_runtime_check '[*]runtime[*]'

@@ -1253,6 +1253,36 @@ abs_path() {
   esac
 }
 
+# dir_kib <path> -- the size of <path> as `du -sk` reads it, in KiB, which
+# every host's du takes. THE ONE READ of a size from du (issue Ia243bed): the
+# cache's gc, clean, worktrees and a gate cache's bound (here and on a leg's
+# host, sent in RELEASE_LEG_REMOTE_SHARED) ask it, and each formats the answer.
+# du's error is held, never printed, so the caller says what it costs. One
+# line, its first field the answer:
+#   whole<TAB><kib>               du read all of it
+#   partial<TAB><kib><TAB><err>   du gave a figure and failed, so the figure
+#                                 is short of what it could not read
+#   unread<TAB>?<TAB><err>        du gave no figure
+# <err> is du's first line of error.
+dir_kib() {
+  local out rc=0 line kib="" err=""
+  out="$(du -sk -- "$1" 2>&1)" || rc=$?
+  while IFS= read -r line; do
+    if [ -z "$kib" ] && [[ "$line" =~ ^([0-9]+)[[:space:]] ]]; then
+      kib="${BASH_REMATCH[1]}"
+    elif [ -z "$err" ] && [ -n "$line" ]; then
+      err="$line"
+    fi
+  done <<<"$out"
+  if [ -z "$kib" ]; then
+    printf 'unread\t?\t%s\n' "${err:-du gave no size (exit $rc)}"
+  elif [ "$rc" -ne 0 ]; then
+    printf 'partial\t%s\t%s\n' "$kib" "${err:-du failed (exit $rc)}"
+  else
+    printf 'whole\t%s\n' "$kib"
+  fi
+}
+
 # dir_unreadable <dir> -- true when <dir> is not a directory this user can list
 # and search, so what is kept under it cannot be read. THE ONE TEST a reader
 # makes before it globs a directory it must read whole: a glob over a directory

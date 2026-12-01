@@ -928,17 +928,16 @@ _wt_print() {
   done
 }
 
-# _wt_size <dir> -- its size as du -sk gives it, in KiB, with `(partial)` when
-# du could not read all of it; du's own error names what it could not.
+# _wt_size <dir> -- its size in KiB, read by dir_kib (lib/helpers), with
+# `(partial: <du's error>)` when du could not read all of it, and `?` for
+# the size when it read none.
 _wt_size() {
-  local out rc=0
-  out="$(du -sk -- "$1")" || rc=$?
-  out="${out%%[[:space:]]*}"
-  if [ "$rc" -ne 0 ]; then
-    printf '%s KiB (partial: du could not read all of it, above)' "${out:-?}"
-  else
-    printf '%s KiB' "${out:-?}"
-  fi
+  local state kib err
+  IFS=$'\t' read -r state kib err <<<"$(dir_kib "$1")"
+  case "$state" in
+    whole) printf '%s KiB' "$kib" ;;
+    *) printf '%s KiB (partial: %s)' "$kib" "$err" ;;
+  esac
 }
 
 # _wt_plain_dirs -- every directory beside a linked worktree that git lists as

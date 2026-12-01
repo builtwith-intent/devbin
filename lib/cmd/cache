@@ -531,7 +531,7 @@ cache_keys_newest_first() {
 }
 
 cmd_gc() {
-  local keep="$1" root a an e i t size freed=0
+  local keep="$1" root a an e i t size state err freed=0
   cache_project
   root="$(cache_root)"
   # Every directory gc reads is listable before anything is removed
@@ -555,8 +555,8 @@ cmd_gc() {
       if [ -n "$CS_SEALED" ] && grep -qxF "$e" <<<"$CS_SEALED"; then
         continue
       fi
-      size="$(du -sk "$a$e")" || refuse "the size of the entry $a$e could not be read (above)"
-      size="${size%%[!0-9]*}"
+      IFS=$'\t' read -r state size err <<<"$(dir_kib "$a$e")"
+      [ "$state" = whole ] || refuse "the size of the entry $a$e could not be read: $err"
       rm -rf -- "$a$e" || refuse "the entry $a$e could not be removed (above)"
       freed=$((freed + size * 1024))
       printf 'removed %s %s\n' "$an" "$e"

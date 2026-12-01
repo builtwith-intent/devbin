@@ -169,7 +169,9 @@ RELEASE_LEG_SSH_OPTS=(-o BatchMode=yes -o "ConnectTimeout=$RELEASE_LEG_CONNECT_T
 # The functions every remote half may call, sent over beside it by
 # release_leg_remote, so a rule is stated once, here: runlog_clock, lib/runlog's
 # one spelling of a record's time, which the lock's holder and the leg log's
-# lines are stamped with (issue I5aaec85); gate_cache_bound, which
+# lines are stamped with (issue I5aaec85); dir_kib, lib/helpers' one read of
+# a size from du (issue Ia243bed), which gate_cache_bound asks;
+# gate_cache_bound, which
 # gates_cache_dir (lib/cmd/release) applies to this machine's cache and
 # _release_leg_remote_start to a host's; _release_leg_run_state, the one test
 # of whether a run is going, which the start's bound, its sweep of ended runs
@@ -177,7 +179,7 @@ RELEASE_LEG_SSH_OPTS=(-o BatchMode=yes -o "ConnectTimeout=$RELEASE_LEG_CONNECT_T
 # is given before it goes back; _release_leg_lock_held_by, the one test of
 # whose the host's lock is; and _release_leg_lock_write, the one writer of its
 # holder file.
-RELEASE_LEG_REMOTE_SHARED=(runlog_clock gate_cache_bound release_leg_layout _release_leg_run_state _release_leg_gone_note _release_leg_lock_held_by _release_leg_lock_write)
+RELEASE_LEG_REMOTE_SHARED=(runlog_clock dir_kib gate_cache_bound release_leg_layout _release_leg_run_state _release_leg_gone_note _release_leg_lock_held_by _release_leg_lock_write)
 
 # release_leg_layout <part> <project> [<sha>] -- where <part> of <project>'s
 # leg lies on a host, relative to its home: `repo`, the bare repository the
@@ -405,17 +407,17 @@ _release_leg_remote_unlock() {
 # cache's size: this machine's (gates_cache_dir, lib/cmd/release) and each
 # host's (_release_leg_remote_start) are held to it alike.
 gate_cache_bound() {
-  local d="$1" bound="$2" kib err out free="" disk why i
+  local d="$1" bound="$2" kib state err out free="" disk why i
   local -a _gcb_w
   if [ ! -d "$d" ]; then
     printf 'kept\t%s is not there yet, and the run makes it\n' "$d"
     return 0
   fi
-  if ! kib="$(du -sk "$d" 2>&1)"; then
-    printf 'refused\t%s could not be measured, so it is left as it stands: %s\n' "$d" "${kib%%$'\n'*}"
+  IFS=$'\t' read -r state kib err <<<"$(dir_kib "$d")"
+  if [ "$state" != whole ]; then
+    printf 'refused\t%s could not be measured, so it is left as it stands: %s\n' "$d" "$err"
     return 0
   fi
-  kib="${kib%%[[:space:]]*}"
   if out="$(df -Pk "$d" 2>&1)"; then
     read -r -a _gcb_w <<<"${out#*$'\n'}"
     for ((i = 2; i < ${#_gcb_w[@]}; i++)); do

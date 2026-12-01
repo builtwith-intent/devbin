@@ -525,13 +525,23 @@ _clean_mark() {
   return 0
 }
 
-# _clean_size <dir> -- human size, or `?` when du cannot answer.
+# _clean_size <dir> -- its size in K, M or G, whole units rounded up, read by
+# dir_kib (lib/helpers); or `?` when du could not read all of it, since a short
+# figure in a list of sizes reads as the size.
 _clean_size() {
-  local s
-  s="$(du -sh "$1" 2>/dev/null)" || s=""
-  s="$(awk '{print $1; exit}' <<<"$s")"
-  printf '%s\n' "${s:-?}"
-  return 0
+  local state kib unit
+  IFS=$'\t' read -r state kib _ <<<"$(dir_kib "$1")"
+  if [ "$state" != whole ]; then
+    printf '?\n'
+    return 0
+  fi
+  for unit in K M G; do
+    if [ "$kib" -lt 1024 ] || [ "$unit" = G ]; then
+      printf '%s%s\n' "$kib" "$unit"
+      return 0
+    fi
+    kib=$(((kib + 1023) / 1024))
+  done
 }
 
 # _clean_confirm <n> <what> -- ask on the TTY, or refuse. The question is asked
