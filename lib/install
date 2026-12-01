@@ -408,14 +408,7 @@ publish_install() {
 # manifest until that publish writes one, and `brew reinstall` builds the new
 # keg at the place its opt link leads to.
 install_managed_refusal() {
-  if [ "$(manifest_field "$1" managed_by 2>/dev/null || true)" != brew ]; then
-    if [ "${2:-}" = brew ] || ! _devbin_unmanifested_keg "$1"; then
-      return 0
-    fi
-  fi
-  warn "$1 is the devbin Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
-  warn "  to update it:  brew upgrade devbin"
-  return 1
+  tool_managed_refusal "$1" "$DEVBIN_SELF" "$DEVBIN_MANIFEST_REL" "${2:-}"
 }
 
 # remove_unshipped <dstroot> <shipped> <candidates> [<scope>] -- remove each

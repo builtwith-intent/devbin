@@ -5420,6 +5420,36 @@ publish_prefix_refusal() {
   return 0
 }
 
+# tool_managed_refusal <prefix> <tool> <manifest> [<managed>] -- warn, naming
+# <prefix>, and rc 1 where <prefix> is Homebrew's keg of <tool>: its manifest
+# says `managed_by: brew`, or it has no manifest and is Homebrew's opt link for
+# <tool> (tool_unmanifested_keg), a keg from before kegs carried one. Under
+# <managed> `brew`, the formula's own publish into the keg Homebrew builds
+# fresh, a keg with no manifest passes. rc 0 otherwise. THE ONE KEG REFUSAL
+# (issue I1d15819), for devbin's writers (install_managed_refusal, lib/install)
+# and a tool's publish (_tool_publish_target, lib/tool), and it names
+# `brew upgrade <tool>` as T2 asks.
+tool_managed_refusal() {
+  if [ "$(tool_manifest_field "$1" "$3" managed_by 2>/dev/null || true)" != brew ]; then
+    if [ "${4:-}" = brew ] || ! tool_unmanifested_keg "$1" "$2" "$3"; then
+      return 0
+    fi
+  fi
+  warn "$1 is the $2 Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it"
+  warn "  to update it:  brew upgrade $2"
+  return 1
+}
+
+# tool_installed_refusal <prefix> <tool> -- warn that <tool> is installed at
+# <prefix> already, with the one remedy, and rc 1: an install is replaced only
+# with --force (T2). The one wording (issue I1d15819) for devbin's publish
+# (lib/cmd/install) and a tool's (_tool_publish_target, lib/tool).
+tool_installed_refusal() {
+  warn "$2 is already installed at $1"
+  warn "  to replace it:  ${DEVBIN_INVOKE:-bin/devbin} install --force"
+  return 1
+}
+
 # devbin_tree_line <root> -- the one line that says which devbin is running:
 # `devbin <version> (<tree>, <sha12>[+dirty])` (T4). In brew and opt the
 # version and the commit are the manifest's; in dev they are the checkout's

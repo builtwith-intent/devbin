@@ -563,7 +563,7 @@ $marked" ] || fail "the builds carried, in turn: $(cat "$proj/target/runs")"
   [ -f "$opt/share/notes.md" ] || fail "the first publish shipped no share/notes.md"
   run devbin_run "$proj" install
   assert_failure
-  assert_output_contains "demo is already published at $opt"
+  assert_output_contains "demo is already installed at $opt"
   # shellcheck disable=SC2059 # the head and tail are this arm's own formats
   printf "$head$tail" "$opt" >"$cfg"
   stamp_facts "$proj" || fail "the fixture's facts could not be written"
@@ -573,6 +573,23 @@ $marked" ] || fail "the builds carried, in turn: $(cat "$proj/target/runs")"
   assert_output_contains "removed    share/notes.md (demo no longer ships it)"
   [ ! -e "$opt/share" ] || fail "the file and its emptied directory are still there"
   [ -x "$opt/bin/demo-cli" ] || fail "the replace lost bin/demo-cli"
+}
+
+@test "I1d15819: a tool's publish to Homebrew's keg with no manifest is refused as Homebrew's, naming brew upgrade, as devbin's is" {
+  local proj cfg keg="$HOMEBREW_PREFIX/opt/demo/libexec" head='project:\n  name: demo\ninstall:\n  prefix: %s\n  links:\n    demo-cli: target/release/demo-cli\n'
+  local tail='commands:\n  build:\n    run: sh tools/build.sh\n'
+  demo_keg 1.0.0 || fail "the fixture's keg could not be made"
+  proj="$(stamp_project)" || fail "the fixture's project could not be made"
+  cfg="$proj/bin/.devbin/config.yaml"
+  # shellcheck disable=SC2059 # the head and tail are this arm's own formats
+  printf "$head$tail" "$keg" >"$cfg"
+  stamp_facts "$proj" || fail "the fixture's facts could not be written"
+  git -C "$proj" -c user.email=t@t -c user.name=t commit -qam "the keg" || fail "the config naming the keg could not be committed"
+  run devbin_run "$proj" install
+  assert_failure
+  assert_output_contains "$keg is the demo Homebrew installed, and Homebrew replaces it whole at each version"
+  assert_output_contains "to update it:  brew upgrade demo"
+  [ ! -e "$keg/.demo-install" ] || fail "the refused publish wrote a manifest into the keg"
 }
 
 @test "0326-4: --managed-by brew marks the install Homebrew's, with a brew line, and a later install will not write into it" {

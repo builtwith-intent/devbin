@@ -371,11 +371,7 @@ main() {
   # 0213): replacing what every project vendors from is always a flag you typed.
   # publish_replace refuses a tree devbin did not write.
   if is_devbin_installed "$dstroot" && [ "$mode" = publish ]; then
-    if [ -z "$force" ]; then
-      warn "devbin is already installed at $dstroot"
-      warn "  to replace it:  $DEVBIN_INVOKE install --force"
-      return 1
-    fi
+    [ -n "$force" ] || { tool_installed_refusal "$dstroot" "$DEVBIN_SELF"; return 1; }
     publish_replace "$srcroot" "$dstroot" || return 1
     printf '\nA project carries the OLD bytes until it upgrades from here:\n'
     vendor_from_hint "$dstroot"

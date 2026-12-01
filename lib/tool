@@ -384,7 +384,7 @@ tool_publish() {
   sha="$(git_head_sha "$PROJECT_ROOT" full)"
   [ "$sha" != unknown ] || die "cannot publish $name: git cannot name the commit of $PROJECT_ROOT, so the install would claim none"
   _tool_publish_clean "$name" "$sha"
-  _tool_publish_target "$prefix" "$name" "$m" "$force"
+  _tool_publish_target "$prefix" "$name" "$m" "$force" "$managed"
   if [ "$managed" != brew ]; then
     _tool_publish_facts "$name"
   fi
@@ -451,22 +451,19 @@ _tool_publish_facts() {
        write it, then commit it with the block:  $DEVBIN_INVOKE build"
 }
 
-# _tool_publish_target <prefix> <name> <manifest> <force> -- refuse a prefix the
-# publish may not write: a file, or a directory holding files and no manifest
-# of this tool's (publish_prefix_refusal), Homebrew's keg (its manifest says
-# `managed_by: brew`), another tool's install, or this tool's without --force
-# (T2).
+# _tool_publish_target <prefix> <name> <manifest> <force> <managed> -- refuse a
+# prefix the publish may not write: Homebrew's keg, with a manifest or from
+# before kegs carried one (tool_managed_refusal), a file, or a directory holding
+# files and no manifest of this tool's (publish_prefix_refusal), another tool's
+# install, or this tool's without --force (tool_installed_refusal) (T2).
 _tool_publish_target() {
-  local p="$1" name="$2" m="$3" force="$4" owner t
+  local p="$1" name="$2" m="$3" force="$4" managed="$5" t
+  tool_managed_refusal "$p" "$name" "$m" "$managed" || exit 1
   publish_prefix_refusal "$p" "$name" "$m"
   [ -f "$p/$m" ] || return 0
-  owner="$(tool_manifest_field "$p" "$m" managed_by 2>/dev/null || true)"
   t="$(tool_manifest_field "$p" "$m" tool 2>/dev/null || true)"
-  [ "$owner" != brew ] || die "$p is the $name Homebrew installed, and Homebrew replaces it whole at each version, so devbin will not write into it
-       to update it:  brew upgrade $name"
   [ "$t" = "$name" ] || die "$p holds an install whose manifest names ${t:-no tool}, not $name, so it is left as it is"
-  [ "$force" = yes ] || die "$name is already published at $p
-       to replace it:  $DEVBIN_INVOKE install --force"
+  [ "$force" = yes ] || { tool_installed_refusal "$p" "$name"; exit 1; }
   return 0
 }
 

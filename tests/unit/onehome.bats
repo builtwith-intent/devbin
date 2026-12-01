@@ -742,3 +742,11 @@ $out"
 @test "I234e19f: whether an input path has an object at a commit is asked in paths_at_commit alone, for the cache key and doctor" {
   assert_one_home lib/helpers:paths_at_commit 'rev-parse -q --verify "[^"]*:\$p"'
 }
+
+# bats test_tags=treescan
+@test "I1d15819: T2's refusals of a keg and of an existing install are worded in tool_managed_refusal and tool_installed_refusal alone, for devbin and a tool" {
+  assert_one_home lib/helpers:tool_managed_refusal 'replaces it whole at each version'
+  # A publish's refusal names the prefix alone; vendor mode's names the runtime
+  # under a project, with its own remedies, and is not T2's.
+  assert_one_home lib/helpers:tool_installed_refusal 'is already (installed|published) at \$[[:alnum:]_]+"$'
+}
