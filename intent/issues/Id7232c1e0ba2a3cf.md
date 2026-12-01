@@ -1,9 +1,10 @@
 ---
 issue: Id7232c1
 title: The project config's path is written as a literal at each use
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 One config path, and one `config_shown` helper, in lib/helpers. Size M.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as c2ef2d23 from bank fdbc1adb, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

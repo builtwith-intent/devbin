@@ -1,9 +1,10 @@
 ---
 issue: Ic8a9aee
 title: A scaffolded command's summary is written three times
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 The header is the one source: `usage()` prints only the usage line. Whether the page seed keeps a copy, so that a project page stands alone, is hv's decision. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as d19f8247 from bank aea8c26b, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

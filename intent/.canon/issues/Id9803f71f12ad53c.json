@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Id9803f71f12ad53c",
   "origin": "01M8MECTRVDV2N1S46RNG7A0FT",
-  "realised": true,
   "slug": "loading-and-validating-an-infra-profile-is-writt",
   "title": "Loading and validating an infra profile is written three times",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/infra:120-126, lib/cmd/infra.d/profiles:94-103 and lib/cmd/infra.d/init:113-117 each load a profile, set `_DEVBIN_INFRA_FILE` by hand after `cfg_load` (which keeps the path in `_DEVBIN_CFG_FILE`, lib/config:273), and validate. Until issue 0121, profiles loaded profiles without validating them.\n\n## What fixes it\n\nOne `infra_load_profile <file>` in lib/infra that reads the path from `_DEVBIN_CFG_FILE`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/infra:120-126, lib/cmd/infra.d/profiles:94-103 and lib/cmd/infra.d/init:113-117 each load a profile, set `_DEVBIN_INFRA_FILE` by hand after `cfg_load` (which keeps the path in `_DEVBIN_CFG_FILE`, lib/config:273), and validate. Until issue 0121, profiles loaded profiles without validating them.\n\n## What fixes it\n\nOne `infra_load_profile <file>` in lib/infra that reads the path from `_DEVBIN_CFG_FILE`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as cd2a91e6 from bank 8671d49b, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

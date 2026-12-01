@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic2d363dc3818ec70",
   "origin": "01M8MECRJAQRWJREZ9RY32RPH3",
-  "realised": true,
   "slug": "doctor-s-note-says-a-row-fails-an-unreadable-pro",
   "title": "doctor's note says a row fails an unreadable project file, but no row does",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe walk at lib/cmd/doctor:506-518 reads every file under bin/.devbin, the project's cmd/ handlers and help/ pages included. No row fails one of those that cannot be read: `check_handlers` tests `-x` only (:793), and no row reads help/. The note at :533 still says \"the rows above fail them\", and doctor can exit 0. The comment at :524-528 covers only vendored files and config.yaml.\n\n## What fixes it\n\nEither print the note only for the files a row fails, or add a row that fails an unreadable project file. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nThe walk at lib/cmd/doctor:506-518 reads every file under bin/.devbin, the project's cmd/ handlers and help/ pages included. No row fails one of those that cannot be read: `check_handlers` tests `-x` only (:793), and no row reads help/. The note at :533 still says \"the rows above fail them\", and doctor can exit 0. The comment at :524-528 covers only vendored files and config.yaml.\n\n## What fixes it\n\nEither print the note only for the files a row fails, or add a row that fails an unreadable project file. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 0866447f from bank faf0f024, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

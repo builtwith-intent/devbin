@@ -1,9 +1,10 @@
 ---
 issue: Ide32a80
 title: Three predicates are written inline at several places in lib/resolve
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -18,6 +19,8 @@ reporter: Matthew Sinclair
 `option_switched_off` and `command_switched_off` beside `option_declared`, and `[ -n "$(command_option_candidates "$cmd")" ]` for the third. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as a2c148ca from bank c0d8e809, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

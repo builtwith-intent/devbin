@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I1007f17d5c90aa80",
   "origin": "01M8MECP0EDTBQF8ZWQXSM4Z6N",
-  "realised": true,
   "slug": "a-tool-s-use-can-leave-its-link-set-split-when-a",
   "title": "A tool's use can leave its link set split when a later link's place is blocked",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe contract's T5 (docs/dev-opt-brew.md:103) says a set of many links moves as one. `_tool_use_point_set` (lib/tool:792-809) finds every target before it points a link, but it checks each link's place only inside `_tool_use_point` (:819-821). A file at a later link's place stops the run after the earlier links moved, so the set is left split across trees.\n\n## What fixes it\n\nCheck every link's place before the first link moves. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nThe contract's T5 (docs/dev-opt-brew.md:103) says a set of many links moves as one. `_tool_use_point_set` (lib/tool:792-809) finds every target before it points a link, but it checks each link's place only inside `_tool_use_point` (:819-821). A file at a later link's place stops the run after the earlier links moved, so the set is left split across trees.\n\n## What fixes it\n\nCheck every link's place before the first link moves. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 626d08ad from bank d61ac560, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

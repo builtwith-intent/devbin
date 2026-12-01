@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I1f0071317989b602",
   "origin": "01M8MECV0GAW4T3H89N1VH5HT7",
-  "realised": true,
   "slug": "one-fqdn-one-entry-is-checked-three-ways-and-onl",
   "title": "\"One FQDN, one entry\" is checked three ways, and only init folds case",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nThe validator (lib/infra:297-311) and `infra profiles` (lib/cmd/infra.d/profiles:118-124) compare names as written. `infra init` (lib/cmd/infra.d/init:76-78) compares names that `infra_init_handles` lowercased (lib/infra.init:129). So `Example.com` and `example.com` under two handles pass validation, and `check` reads both against the same records, the hazard lib/infra:297-301 names.\n\n## What fixes it\n\nOne function in lib/infra that normalises an FQDN and finds duplicates in a list of pairs. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nThe validator (lib/infra:297-311) and `infra profiles` (lib/cmd/infra.d/profiles:118-124) compare names as written. `infra init` (lib/cmd/infra.d/init:76-78) compares names that `infra_init_handles` lowercased (lib/infra.init:129). So `Example.com` and `example.com` under two handles pass validation, and `check` reads both against the same records, the hazard lib/infra:297-301 names.\n\n## What fixes it\n\nOne function in lib/infra that normalises an FQDN and finds duplicates in a list of pairs. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as ab870d89 from bank 3df6857b, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

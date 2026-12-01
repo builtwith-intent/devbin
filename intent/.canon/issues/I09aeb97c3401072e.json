@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I09aeb97c3401072e",
   "origin": "01M8MECJ40ZGW5ZDTY4DXGQ0A1",
-  "realised": true,
   "slug": "the-command-resolution-order-is-walked-twice-in",
   "title": "The command resolution order is walked twice in lib/resolve",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`command_tier` (lib/resolve:139-154, with `project_tier` :118-127 and `has_project_handler` :46-50) is the order. `resolve_handler` (:797-821) tests the file, the mapping and lib/cmd again for itself, and does not see a command-level `run:` between the mapping and lib/cmd. The comment at :113-117 says a stricter handler test moves `resolve_handler` with it, which it does not.\n\n## What fixes it\n\nMake `resolve_handler` map `command_tier`'s tier word to a path, so the order is walked once. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`command_tier` (lib/resolve:139-154, with `project_tier` :118-127 and `has_project_handler` :46-50) is the order. `resolve_handler` (:797-821) tests the file, the mapping and lib/cmd again for itself, and does not see a command-level `run:` between the mapping and lib/cmd. The comment at :113-117 says a stricter handler test moves `resolve_handler` with it, which it does not.\n\n## What fixes it\n\nMake `resolve_handler` map `command_tier`'s tier word to a path, so the order is walked once. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 14d2255b from bank dd39d43d, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

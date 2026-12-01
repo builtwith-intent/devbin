@@ -1,9 +1,10 @@
 ---
 issue: Ie8e7bed
 title: The "is not available here" refusal is written in several files
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ For a command: lib/help:675, bin/devbin:815 and :817, and lib/cmd/dormancy:118. 
 One printer in lib/resolve beside `language_absence_reason` (:449-452). Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as a96f2da5 from bank 23017bc9, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic794f8181f18c6aa",
   "origin": "01M8MECVPJCZ9BW9EWTW7Z5035",
-  "realised": true,
   "slug": "the-infra-profile-search-order-is-written-in-two",
   "title": "The infra profile search order is written in two functions and three docs",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`infra_profile_paths` (lib/infra:52-56, what a miss prints) and `infra_resolve_profile` (:79-82, the search) each hold the order. lib/cmd/infra:88-90, lib/pages/infra.md:20-23 and lib/infra.reference.yaml:8-13 restate it.\n\n## What fixes it\n\nOne function that gives the candidate files; the search walks them and a miss prints them. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`infra_profile_paths` (lib/infra:52-56, what a miss prints) and `infra_resolve_profile` (:79-82, the search) each hold the order. lib/cmd/infra:88-90, lib/pages/infra.md:20-23 and lib/infra.reference.yaml:8-13 restate it.\n\n## What fixes it\n\nOne function that gives the candidate files; the search walks them and a miss prints them. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 6db0fccb from bank c7e036d3, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

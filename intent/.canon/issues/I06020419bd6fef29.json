@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I06020419bd6fef29",
   "origin": "01M8MECQG5AZ0A2V53J2854VDW",
-  "realised": true,
   "slug": "upgrade-and-vendor-find-and-check-a-project-s-ve",
   "title": "upgrade and vendor find and check a project's vendored source with the same code twice",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n- Not installed: lib/cmd/upgrade:151-165 and lib/cmd/vendor:91-104.\n- No manifest, or one that records no files: :180-191 and :116-122.\n- `--from` or `manifest_source`: :193-202 and :124-133.\n- Not a devbin source: :207-213 and :135-141.\n\nlib/cmd/vendor:92 says \"The same shapes upgrade distinguishes\". The copies already differ: upgrade's source-checkout branch (:157-159) cannot run, since :144 returns first for devbin's checkout.\n\n## What fixes it\n\nOne function in lib/install that prints the source root or refuses, given the verb for its remedies. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n- Not installed: lib/cmd/upgrade:151-165 and lib/cmd/vendor:91-104.\n- No manifest, or one that records no files: :180-191 and :116-122.\n- `--from` or `manifest_source`: :193-202 and :124-133.\n- Not a devbin source: :207-213 and :135-141.\n\nlib/cmd/vendor:92 says \"The same shapes upgrade distinguishes\". The copies already differ: upgrade's source-checkout branch (:157-159) cannot run, since :144 returns first for devbin's checkout.\n\n## What fixes it\n\nOne function in lib/install that prints the source root or refuses, given the verb for its remedies. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as bb3fa397 from bank b142f0f6, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

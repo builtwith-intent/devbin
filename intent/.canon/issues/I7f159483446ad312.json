@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I7f159483446ad312",
   "origin": "01M8MECWJEXR0N7630V9VF8WTA",
-  "realised": true,
   "slug": "the-name-shown-for-an-infra-profile-with-no-name",
   "title": "The name shown for an infra profile with no name is written twice",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/infra:131 and :183 each call `cfg_get name '(unnamed)'`.\n\n## What fixes it\n\nOne function in lib/infra that `show` and `check` call. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/infra:131 and :183 each call `cfg_get name '(unnamed)'`.\n\n## What fixes it\n\nOne function in lib/infra that `show` and `check` call. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as f1ca1934 from bank 2bbc04e2, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

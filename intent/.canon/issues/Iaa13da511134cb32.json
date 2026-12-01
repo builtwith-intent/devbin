@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Iaa13da511134cb32",
   "origin": "01M8MECJAQWTCGG5JVD2CQQM3F",
-  "realised": true,
   "slug": "three-predicates-decide-which-files-in-bin-devbi",
   "title": "Three predicates decide which files in bin/.devbin/cmd are commands, and they disagree",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n- `known_commands` (lib/resolve:843-856) skips `*.yaml` (:847), left from the retired `cmd/<name>.yaml` sidecar.\n- `has_project_handler` (:47) and `resolve_handler` (:800) skip nothing.\n- doctor's `check_handlers` (lib/cmd/doctor:778, :782) skips `*.yaml` and `*.md`, and writes `doctor.d` as a literal where `project_checks_dir` (:1641) derives it.\n\nSo an executable `cmd/<x>.yaml` is active and the dispatcher runs it (bin/devbin:797, :917-925), but help leaves it out and `help <x>.yaml` refuses it as an unknown command, exit 2. lib/resolve:873-874, lib/help:12-14 and docs/authoring-commands.md:297 say a command cannot be dispatchable but unlisted. An executable `cmd/x.md` becomes the command `x.md`, and doctor says nothing about it.\n\n## What fixes it\n\nOne predicate, `has_project_handler`, read by all three, and doctor's name from `project_checks_dir`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n- `known_commands` (lib/resolve:843-856) skips `*.yaml` (:847), left from the retired `cmd/<name>.yaml` sidecar.\n- `has_project_handler` (:47) and `resolve_handler` (:800) skip nothing.\n- doctor's `check_handlers` (lib/cmd/doctor:778, :782) skips `*.yaml` and `*.md`, and writes `doctor.d` as a literal where `project_checks_dir` (:1641) derives it.\n\nSo an executable `cmd/<x>.yaml` is active and the dispatcher runs it (bin/devbin:797, :917-925), but help leaves it out and `help <x>.yaml` refuses it as an unknown command, exit 2. lib/resolve:873-874, lib/help:12-14 and docs/authoring-commands.md:297 say a command cannot be dispatchable but unlisted. An executable `cmd/x.md` becomes the command `x.md`, and doctor says nothing about it.\n\n## What fixes it\n\nOne predicate, `has_project_handler`, read by all three, and doctor's name from `project_checks_dir`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 05177828 from bank 79802ece, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

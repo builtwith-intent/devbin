@@ -1,9 +1,10 @@
 ---
 issue: I864d4b7
 title: The words for manifest_check's states are written twice in doctor
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 `_tree_body_row`'s mapping, used by `check_manifest` too, with the CRLF detail added. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as c97c4322 from bank bd4bb2be, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

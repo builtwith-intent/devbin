@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I23f94d42218e86af",
   "origin": "01M8MECMQ1TBWXQ48PJT71ER0N",
-  "realised": true,
   "slug": "doctor-asks-whether-devbin-s-own-handler-is-ther",
   "title": "doctor asks whether devbin's own handler is there with -x, beside is_handler",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`command_tier` (lib/resolve:144) uses `is_handler`. `_ships_behind_name` (lib/cmd/doctor:758) uses `[ -x ]`, which is also true for a directory. The comment on `is_handler` (lib/helpers:4444-4453) asks for one predicate at every site.\n\n## What fixes it\n\n`_ships_behind_name` calls `is_handler`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`command_tier` (lib/resolve:144) uses `is_handler`. `_ships_behind_name` (lib/cmd/doctor:758) uses `[ -x ]`, which is also true for a directory. The comment on `is_handler` (lib/helpers:4444-4453) asks for one predicate at every site.\n\n## What fixes it\n\n`_ships_behind_name` calls `is_handler`. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as d2e964c6 from bank 8b95ce8d, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

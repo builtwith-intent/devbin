@@ -1,9 +1,10 @@
 ---
 issue: Ied21981
 title: lib/tool parses a manifest's body with its own awk, beside tool_manifest_entries
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ lib/tool:472 reads a manifest's body inline. `tool_manifest_entries` and `_two_s
 lib/tool calls `tool_manifest_entries`; it already needs lib/install (lib/tool:135). Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as 5f46c01d from bank f0da4021, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

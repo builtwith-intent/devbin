@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I8bff6c27366f4417",
   "origin": "01M8MECV80TCPT4H560ME2ZMJZ",
-  "realised": true,
   "slug": "each-built-in-handler-loads-the-project-config-a",
   "title": "Each built-in handler loads the project config and handles a failed load its own way",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`cfg_load \"$DEVBIN_DIR/config.yaml\"` is at about 19 sites in 11 handlers and bin/devbin:348, eg lib/cmd/fullcycle:39-40, release:146, macos:201, worktrees:186, ci-state:923, formula:309, cache:186, shell-init:236, upgrade:486, install:227 and use:181. Each chooses to die, refuse, warn or stay silent, in its own words. fullcycle discards a failed load (`>/dev/null 2>&1 || true`) and then reads config for its phases and its restore; its own comment (:33-38) calls that shape dangerous. doctor loads seven times (lib/cmd/doctor:111, 144, 175, 252, 279, 306, 1123) and answers a failed load two ways, a quiet return or a \"not checked\" note; :301-303 records what that cost.\n\n## What fixes it\n\nOne helper in lib/config that loads the file and fails in one stated way. A caller that must go on after a failure (doctor) says so where it calls the helper, and doctor records the result once. Size M.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`cfg_load \"$DEVBIN_DIR/config.yaml\"` is at about 19 sites in 11 handlers and bin/devbin:348, eg lib/cmd/fullcycle:39-40, release:146, macos:201, worktrees:186, ci-state:923, formula:309, cache:186, shell-init:236, upgrade:486, install:227 and use:181. Each chooses to die, refuse, warn or stay silent, in its own words. fullcycle discards a failed load (`>/dev/null 2>&1 || true`) and then reads config for its phases and its restore; its own comment (:33-38) calls that shape dangerous. doctor loads seven times (lib/cmd/doctor:111, 144, 175, 252, 279, 306, 1123) and answers a failed load two ways, a quiet return or a \"not checked\" note; :301-303 records what that cost.\n\n## What fixes it\n\nOne helper in lib/config that loads the file and fails in one stated way. A caller that must go on after a failure (doctor) says so where it calls the helper, and doctor records the result once. Size M.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 9c9326a3 from bank 197b7be1, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

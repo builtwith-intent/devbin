@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ie561a03885951280",
   "origin": "01M8MECQQ0DYVBQV2TWDHA4AF2",
-  "realised": true,
   "slug": "lib-cmd-devbin-lists-devbin-s-own-commands-by-ha",
   "title": "lib/cmd/devbin lists devbin's own commands by hand, beside the catalogue's Devbin group",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/devbin:214 prints `install | upgrade | vendor | doctor | new | shell-init`. The catalogue rows at lib/builtins:107-114 are the list, and they include `use` and `devbin`. `use` is offered in devbin's checkout and in a project with a tool of its own, but the hand list leaves it out.\n\n## What fixes it\n\nThe catalogue's Devbin group, filtered by `command_active`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/devbin:214 prints `install | upgrade | vendor | doctor | new | shell-init`. The catalogue rows at lib/builtins:107-114 are the list, and they include `use` and `devbin`. `use` is offered in devbin's checkout and in a project with a tool of its own, but the hand list leaves it out.\n\n## What fixes it\n\nThe catalogue's Devbin group, filtered by `command_active`. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 64dc8f30 from bank 8a49937c, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

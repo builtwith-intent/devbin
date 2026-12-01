@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ifed08fd71fb38e4c",
   "origin": "01M8MECW50PDJ10CXQNNXC3NT4",
-  "realised": true,
   "slug": "rendering-a-dotted-key-as-nested-yaml-is-written",
   "title": "Rendering a dotted key as nested YAML is written twice in infra init",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/infra.init:407-417 (`emit`, for defaults) and :424-431 (an inline copy, for each domain) each render a `top.sub` key as nested YAML.\n\n## What fixes it\n\nOne awk function that both programs use. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/infra.init:407-417 (`emit`, for defaults) and :424-431 (an inline copy, for each domain) each render a `top.sub` key as nested YAML.\n\n## What fixes it\n\nOne awk function that both programs use. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 1472c543 from bank 3dd237fb, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

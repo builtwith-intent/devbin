@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ie1666ab99a39ced4",
   "origin": "01M8MECMXT6EHGNPCTWCMXRM2N",
-  "realised": true,
   "slug": "howto-s-forms-and-exit-codes-are-written-three-t",
   "title": "howto's forms and exit codes are written three times",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/cmd/howto:5-8 (the header) and :44-58 (the usage), and lib/pages/howto.md:7-10 and :37. They disagreed on `-h` until unit Ic191a58 corrected the page.\n\n## What fixes it\n\nThe page holds them; `usage()` keeps the usage line and points at `help howto`, as :59 already does. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/cmd/howto:5-8 (the header) and :44-58 (the usage), and lib/pages/howto.md:7-10 and :37. They disagreed on `-h` until unit Ic191a58 corrected the page.\n\n## What fixes it\n\nThe page holds them; `usage()` keeps the usage line and points at `help howto`, as :59 already does. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as 5c9bc470 from bank a8d7363f, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

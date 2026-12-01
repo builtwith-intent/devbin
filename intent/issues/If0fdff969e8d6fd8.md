@@ -1,9 +1,10 @@
 ---
 issue: If0fdff9
 title: help's own arguments are parsed twice, for a project and for an install
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ reporter: Matthew Sinclair
 One parser in lib/help that both call; for an install it sees no declared shared option. Size S.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as 8d76463f from bank 6c865ebd, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 

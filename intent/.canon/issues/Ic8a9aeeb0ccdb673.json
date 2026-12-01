@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "Ic8a9aeeb0ccdb673",
   "origin": "01M8MECKV5RCW929KSNGD1KWC3",
-  "realised": true,
   "slug": "a-scaffolded-command-s-summary-is-written-three",
   "title": "A scaffolded command's summary is written three times",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`new` renders `{{SUMMARY}}` into the handler's header (lib/tmpl/handler:3), its usage text (:40) and its help page (lib/tmpl/help.md:3). An edit to the header leaves `-h` and the page with the old words. The comment at lib/tmpl/handler:8-10 says the header is the one place the summary is declared.\n\n## What fixes it\n\nThe header is the one source: `usage()` prints only the usage line. Whether the page seed keeps a copy, so that a project page stands alone, is hv's decision. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`new` renders `{{SUMMARY}}` into the handler's header (lib/tmpl/handler:3), its usage text (:40) and its help page (lib/tmpl/help.md:3). An edit to the header leaves `-h` and the page with the old words. The comment at lib/tmpl/handler:8-10 says the header is the one place the summary is declared.\n\n## What fixes it\n\nThe header is the one source: `usage()` prints only the usage line. Whether the page seed keeps a copy, so that a project page stands alone, is hv's decision. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as d19f8247 from bank aea8c26b, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

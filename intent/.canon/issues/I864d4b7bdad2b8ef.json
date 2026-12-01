@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I864d4b7bdad2b8ef",
   "origin": "01M8MECS0AYPC6VTZ08EFVCNDV",
-  "realised": true,
   "slug": "the-words-for-manifest-check-s-states-are-writte",
   "title": "The words for manifest_check's states are written twice in doctor",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\n`check_manifest` (lib/cmd/doctor:384-414) and `_tree_body_row` (:1385-1391) each word the states edited, missing and unreadable. `_tree_body_row` says \"ONE WORDING\", but it covers only the opt and brew trees.\n\n## What fixes it\n\n`_tree_body_row`'s mapping, used by `check_manifest` too, with the CRLF detail added. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\n`check_manifest` (lib/cmd/doctor:384-414) and `_tree_body_row` (:1385-1391) each word the states edited, missing and unreadable. `_tree_body_row` says \"ONE WORDING\", but it covers only the opt and brew trees.\n\n## What fixes it\n\n`_tree_body_row`'s mapping, used by `check_manifest` too, with the CRLF detail added. Size S.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as c97c4322 from bank bd4bb2be, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

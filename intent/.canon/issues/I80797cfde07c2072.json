@@ -2,12 +2,12 @@
   "schema": "intent/issue@4.0",
   "id": "I80797cfde07c2072",
   "origin": "01M8MECNBNE4137SS8V6WVCJWG",
-  "realised": true,
   "slug": "install-s-publish-asks-the-dirty-gate-before-it",
   "title": "install's publish asks the dirty gate before it refuses a Homebrew keg",
-  "status": "open",
+  "status": "closed",
   "severity": "low",
   "created": "2026-11-29",
+  "closed": "2026-12-01",
   "reporter": "Matthew Sinclair",
-  "body": "## What is broken\n\nlib/pages/install.md:115 says an install Homebrew placed is refused before the gate reads anything. lib/cmd/install:334-336 runs `publish_gate` before `install_managed_refusal` (:361). `publish_replace` checks the keg first (lib/install:435) and runs the gate after it (:451). So a dirty checkout that publishes to a keg gets the dirty-tree refusal, not the keg's. Nothing is written either way.\n\n## What fixes it\n\nlib/cmd/install asks `install_managed_refusal` before `publish_gate`, as `publish_replace` does. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n"
+  "body": "## What is broken\n\nlib/pages/install.md:115 says an install Homebrew placed is refused before the gate reads anything. lib/cmd/install:334-336 runs `publish_gate` before `install_managed_refusal` (:361). `publish_replace` checks the keg first (lib/install:435) and runs the gate after it (:451). So a dirty checkout that publishes to a keg gets the dirty-tree refusal, not the keg's. Nothing is written either way.\n\n## What fixes it\n\nlib/cmd/install asks `install_managed_refusal` before `publish_gate`, as `publish_replace` does. Size XS.\n\nLines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.\n\nResolution: Fixed, landed on main as b3b2b366 from bank b1cd1f7f, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green."
 }

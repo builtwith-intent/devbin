@@ -1,9 +1,10 @@
 ---
 issue: Ifed08fd
 title: Rendering a dotted key as nested YAML is written twice in infra init
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-11-29
+closed: 2026-12-01
 reporter: Matthew Sinclair
 ---
 
@@ -16,6 +17,8 @@ lib/infra.init:407-417 (`emit`, for defaults) and :424-431 (an inline copy, for 
 One awk function that both programs use. Size XS.
 
 Lines are as at main 10d88dbd. Found by the day-end Highlander review of 2026-11-29.
+
+Resolution: Fixed, landed on main as 1472c543 from bank 3dd237fb, after its Desk run, 01M8R737TC65AS83WTYW26CDZG, was green.
 
 ---
 
