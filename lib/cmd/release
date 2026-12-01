@@ -221,9 +221,13 @@ fi
 
 # A VERB THIS PROJECT SWITCHED OFF IS REFUSED HERE, before its arguments are
 # read and before anything else is: no validation, no git, no gh (ST0008 WP-08).
+# In not_available_here's words (lib/resolve; issue Ie8e7bed), as the dispatcher
+# refuses a command. The cut has no word, so it is named in the reason alone.
 if ! offered "$verb"; then
   offers="${OFFERED//$'\n'/, }"
-  warn "release: $verb is not available here: release.verbs offers ${offers:-no verb} ($(config_shown))"
+  inv="${DEVBIN_INVOKE:-bin/devbin} release"
+  [ "$verb" = cut ] || inv+=" $verb"
+  warn "$(not_available_here "$inv" "release.verbs does not offer $verb: it offers ${offers:-no verb} ($(config_shown))")"
   # code-2: a verb release.verbs leaves out is not available here, which is
   # what 2 means from the dispatcher for a command.
   exit 2

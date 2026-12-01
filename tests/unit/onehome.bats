@@ -599,6 +599,9 @@ $out"
 # bats test_tags=treescan
 @test "Ie8e7bed: the refusal for what this project does not offer is worded in not_available_here alone" {
   assert_one_home lib/resolve:not_available_here '[[:punct:]] is not available here'
+  # release's switched-off verb, which named the verb bare before the words
+  # (Ie8e7bed's second unit), is the dispatcher's refusal too.
+  assert_one_home lib/resolve:not_available_here ' is not available here'
 }
 
 # bats test_tags=treescan

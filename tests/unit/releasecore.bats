@@ -1062,21 +1062,23 @@ EOF2
   proj="$(verbs_project check attach)"
   git_project "$proj"
   before="$(fingerprint "$proj")"
-  local args verb
-  while IFS='|' read -r args verb; do
+  local args verb inv
+  # Each line: the arguments, the verb they ask for, and the invocation the
+  # refusal names, which has no word for the cut.
+  while IFS='|' read -r args verb inv; do
     [ -n "$args" ] || continue
     # shellcheck disable=SC2086  # each line is an argument list
     run release_in "$proj" $args
     [ "$status" -eq 2 ] || fail "release $args exited $status, want 2: $output"
-    assert_output_contains "demo: release: $verb is not available here: release.verbs offers check, attach"
+    assert_output_contains "demo: '$inv' is not available here: release.verbs does not offer $verb: it offers check, attach (bin/.devbin/config.yaml)"
     # Before validation, which refuses object: github, and before every read.
     refute_output_contains "does not validate"
   done <<'EOF2'
-v1.2.3|cut
---patch --dry-run|cut
-status v1.0.0|status
-status|status
-notes|notes
+v1.2.3|cut|bin/devbin release
+--patch --dry-run|cut|bin/devbin release
+status v1.0.0|status|bin/devbin release status
+status|status|bin/devbin release status
+notes|notes|bin/devbin release notes
 EOF2
   [ "$(fingerprint "$proj")" = "$before" ] || fail "a refused verb wrote or read through gh"
   [ ! -e "$DEVBIN_TEST_TMPDIR/gh.calls" ] || fail "a refused verb called gh: $(cat "$DEVBIN_TEST_TMPDIR/gh.calls")"
@@ -1555,7 +1557,7 @@ target_lines() {
   git_project "$proj"
   run release_in "$proj" target
   [ "$status" -eq 2 ] || fail "release target exited $status, want 2: $output"
-  assert_output_contains "demo: release: target is not available here: release.verbs offers check, attach"
+  assert_output_contains "demo: 'bin/devbin release target' is not available here: release.verbs does not offer target: it offers check, attach (bin/.devbin/config.yaml)"
 }
 
 @test "0352-1: a release.tag declared where release.verbs offers gates alone validates, since release gates reads it" {
