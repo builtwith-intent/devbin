@@ -344,7 +344,7 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     die "no config at $DEVBIN_DIR/config.yaml (try: devbin install)"
   fi
 else
-  cfg_load "$DEVBIN_DIR/config.yaml" || exit 1
+  cfg_load_project devbin || exit 1
 fi
 
 # THE REFERENT (issue 0049, consumer-filed). `project.referent` names a command

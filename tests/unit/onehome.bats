@@ -657,3 +657,8 @@ $out"
 @test "I4cb7845: a path is made relative to the project root in path_shown alone" {
   assert_one_home lib/helpers:path_shown '#"\$PROJECT_ROOT"/\}'
 }
+
+# bats test_tags=treescan
+@test "I8bff6c2: this project's config is loaded in cfg_load_project alone, by the dispatcher and each handler" {
+  assert_one_home lib/config:cfg_load_project 'cfg_load "\$(\{DEVBIN_DIR|DEVBIN_DIR/|cfg"|file")'
+}

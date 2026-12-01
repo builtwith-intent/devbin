@@ -919,8 +919,7 @@ cistate_walk() {
 
 # cistate_settings -- read the workflow and the summary into the CS_ globals.
 cistate_settings() {
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null ||
-    die "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
+  cfg_load_project ci-state || exit 1
   # Validation holds release.ci.workflow to a file name in .github/workflows/,
   # which gh names a workflow by and the paths-ignore read opens.
   cfg_validate || die "ci-state: $DEVBIN_DIR/config.yaml does not validate (above)"

@@ -189,7 +189,7 @@ _wt_diff() {
 }
 
 ROOT="${PROJECT_ROOT:?}"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "worktrees: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project worktrees || exit 1
 GITC="$ROOT"
 [ "$REPO_GIVEN" = no ] || GITC="$REPO_ARG"
 # git's local variables are cleared from THIS shell before git is first asked,

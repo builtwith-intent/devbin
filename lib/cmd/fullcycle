@@ -36,8 +36,11 @@ set -euo pipefail
 # rather than a loud one: the restore phase would read "nothing declared" in a
 # project that had declared one, and silently decline to put back what it
 # deleted.
-[ -z "${DEVBIN_DIR:-}" ] || [ ! -f "$DEVBIN_DIR/config.yaml" ] ||
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 || true
+# A config that is there and does not load stops the cycle (issue I8bff6c2):
+# this discarded the failure and read the empty cache on, the shape above.
+if [ -n "${DEVBIN_DIR:-}" ] && [ -f "$DEVBIN_DIR/config.yaml" ]; then
+  cfg_load_project fullcycle "nothing was run" || exit 1
+fi
 
 _fullcycle_usage() {
   printf 'usage: %s fullcycle [--dry-run] [--force]\n\n' "${DEVBIN_INVOKE:-bin/devbin}"

@@ -192,9 +192,8 @@ show_install_overview() {
 # which devbin's checkout and a project with a tool of its own are offered.
 # The config is loaded here, since its cache does not cross into a handler.
 _devbin_surface() {
-  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml" cmd out=""
-  cfg_load "$cfg" >/dev/null ||
-    die "could not load $(devbin_dir_shown)/config.yaml (the error above says why)"
+  local cmd out=""
+  cfg_load_project devbin || exit 1
   while IFS= read -r cmd; do
     [ -n "$cmd" ] || continue
     [ "$(builtin_command_group "$cmd")" = Devbin ] || continue

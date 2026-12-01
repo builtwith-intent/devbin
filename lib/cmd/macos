@@ -198,7 +198,7 @@ fi
 # a config that does not load stops the command.
 ROOT="${PROJECT_ROOT:?}"
 cd "$ROOT" || die "cannot enter $ROOT"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "macos: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project macos || exit 1
 # The release core's readers, for the tag a version is released under and the
 # names an asset may take, sourced as lib/cmd/release sources them.
 # shellcheck source=lib/runlog

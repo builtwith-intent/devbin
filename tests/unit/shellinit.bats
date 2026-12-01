@@ -706,7 +706,7 @@ prefix_holds() {
   assert_success
   assert_output_contains "dvb() {"
   assert_output_contains "local prefix=\${DEVBIN_INSTALL_PREFIX:-''}"
-  grep -q 'could not be read' "$DEVBIN_TEST_TMPDIR/err" || fail "nothing said on stderr: $(cat "$DEVBIN_TEST_TMPDIR/err")"
+  grep -q 'could not load' "$DEVBIN_TEST_TMPDIR/err" || fail "nothing said on stderr: $(cat "$DEVBIN_TEST_TMPDIR/err")"
 }
 
 # AT-3.1

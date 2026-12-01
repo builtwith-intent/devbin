@@ -71,11 +71,7 @@ _dormancy_usage() {
 # Through the dispatcher neither is reached -- bin/devbin loads the same file
 # first and stops -- so this answers a direct invocation.
 _dormancy_load_config() {
-  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml"
-  [ -f "$cfg" ] ||
-    die "dormancy: no config at $(devbin_dir_shown)/config.yaml (try: ${DEVBIN_INVOKE:-bin/devbin} install) -- nothing was measured"
-  cfg_load "$cfg" >/dev/null ||
-    die "dormancy: could not load $(devbin_dir_shown)/config.yaml (the error above says why) -- nothing was measured"
+  cfg_load_project dormancy "nothing was measured" || exit 1
 }
 
 # _dormancy_declared <words-var> <source-var> -- the command line `test rust`

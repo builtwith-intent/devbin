@@ -308,8 +308,7 @@ is_ruby_word() {
 # setting the mode does not read, so nothing declared is silently ignored.
 formula_settings() {
   local k v links name
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null ||
-    die "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
+  cfg_load_project formula || exit 1
   F_MODE="$(cfg_formula_get mode)" || exit 1
   # lib/config's one list of the modes (issue Ibcc0870); the case below acts
   # on each.

@@ -274,6 +274,33 @@ cfg_load() {
   return 0
 }
 
+# cfg_load_project <who> [<cost>] -- load this project's config,
+# $DEVBIN_DIR/config.yaml, into the cache. THE ONE LOAD of it that devbin's
+# dispatcher and each handler make (issue I8bff6c2), with one stated way to
+# fail. Status 0; 1 when there is no such file, or it does not load, with one
+# refusal on stderr that names <who> and the file, and <cost> after it where
+# the caller gives one. cfg_load's own words, for a file that does not load,
+# come first.
+#
+# A HANDLER IS A SEPARATE PROCESS, so the dispatcher's cache does not cross
+# into it, and every accessor over an empty cache answers with its default:
+# the dangerous shape, since a project that declared otherwise reads as one
+# that declared nothing. So a handler loads the config itself, through this.
+# The handlers did it at 19 sites, each failing its own way: some died, some
+# refused, one discarded the failure and read the empty cache on. A caller
+# that must go on after a failure, as doctor must, says so where it calls
+# this.
+cfg_load_project() {
+  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml" cost="${2:+ -- $2}"
+  if [ ! -f "$cfg" ]; then
+    warn "$1: no config at $(path_shown "$cfg") (try: ${DEVBIN_INVOKE:-bin/devbin} install)$cost"
+    return 1
+  fi
+  cfg_load "$cfg" >/dev/null && return 0
+  warn "$1: could not load $(path_shown "$cfg") (the error above says why)$cost"
+  return 1
+}
+
 # cfg_load_string -- parse from stdin. Used by the tests, and by release_list_at
 # and leg_config_lines (lib/cmd/release), which read a commit's own config.yaml
 # from git, not from the tree.

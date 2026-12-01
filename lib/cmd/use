@@ -178,7 +178,9 @@ main() {
   # answer is use_target's, the dispatcher's too, read once the config is
   # loaded; devbin's opt and brew trees carry no config, and are devbin's by
   # their tree alone.
-  if cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 && [ "$(use_target "$PROJECT_ROOT")" = tool ]; then
+  # A PROBE, which goes on after a failed load: devbin's opt and brew trees
+  # carry no config, and use opt below loads it again where it needs it.
+  if cfg_load_project use 2>/dev/null && [ "$(use_target "$PROJECT_ROOT")" = tool ]; then
     # A TOOL THAT KEEPS ITS OWN SWITCH (install.switch; issue 0332) has its
     # links pointed by that command alone, so use refuses here, bare or with a
     # tree, pointing nothing and reporting nothing, and names it. Doctor still
@@ -213,8 +215,7 @@ main() {
       ;;
     opt)
       _use_in_checkout opt
-      cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 ||
-        die "cannot read devbin's own config at $DEVBIN_DIR/config.yaml"
+      cfg_load_project use || exit 1
       root="$(install_prefix_configured)" || die_install_prefix_unset
       if [ "$(devbin_tree "$root")" != opt ]; then
         if devbin_install_old "$root"; then

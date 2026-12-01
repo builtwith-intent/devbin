@@ -147,7 +147,7 @@ refuse() {
 # as "declared nothing" -- every key at its default, in a project that declared
 # otherwise. So a config that does not load stops the command.
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
-cfg_load "${DEVBIN_DIR:?}/config.yaml" || die "release: cannot read $DEVBIN_DIR/config.yaml"
+cfg_load_project release || exit 1
 ALL_VERBS="$(cfg_release_verbs)" || die "release: the release: schema names no verbs"
 OFFERED="$(cfg_release_list verbs)" || die "release: cannot read release.verbs"
 

@@ -234,11 +234,8 @@ _shell_init_prefix() {
   fi
   is_devbin_dev_tree "$PROJECT_ROOT" || return 0
   [ -f "${DEVBIN_DIR:-}/config.yaml" ] || return 0
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null; then
-    printf 'devbin shell-init: %s/config.yaml could not be read (above), so dvb has no machine-install fallback from it\n' \
-      "$DEVBIN_DIR" >&2
-    return 0
-  fi
+  # It goes on after a failed load: the shell function is still emitted.
+  cfg_load_project shell-init "dvb has no machine-install fallback from it" || return 0
   install_prefix_configured || return 0
 }
 

@@ -227,7 +227,9 @@ main() {
   # publishes devbin. Anywhere else is VENDOR, as before.
   if [ -z "$into" ] && is_devbin_dev_tree "$srcroot"; then
     mode=publish
-  elif [ -z "$into" ] && cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 && cfg_is_tool; then
+  # A PROBE, which goes on after a failed load: VENDOR below loads the same
+  # file again, and refuses it there.
+  elif [ -z "$into" ] && cfg_load_project install 2>/dev/null && cfg_is_tool; then
     mode=tool
   else
     mode=vendor
@@ -289,8 +291,7 @@ main() {
     # reached by `exec` (exec_handler, lib/resolve) so nothing survives into this one.
     # Loaded HERE and read HERE, before the target's config is loaded further
     # down over the top of it.
-    cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1 ||
-      die "cannot read devbin's own config at $DEVBIN_DIR/config.yaml"
+    cfg_load_project install || exit 1
     # `|| die_...` rather than a bare assignment, so the refusal happens HERE
     # rather than as an unexplained errexit death at the assignment. There is no
     # baked default any more: an unconfigured prefix is a configuration error,

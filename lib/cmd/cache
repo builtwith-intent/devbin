@@ -183,7 +183,7 @@ cache_root() {
 # empty one is what reaches here; the rest is held too, since gc removes under
 # the directory this names.
 cache_project() {
-  cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null || refuse "cannot read the config at $DEVBIN_DIR/config.yaml (above)"
+  cfg_load_project cache || exit 7
   cfg_validate || refuse "$DEVBIN_DIR/config.yaml does not validate (above)"
   CS_PROJECT="$(cfg_get project.name)"
   case "$CS_PROJECT" in

@@ -4251,3 +4251,15 @@ exit 0" >/dev/null
   assert_success
   assert_output_contains "relbin/reltool -> ../gone/tool"
 }
+
+@test "I8bff6c2: a config that is there and will not load stops fullcycle by name, before any phase, never read on as empty" {
+  # fullcycle discarded a failed load (`|| true`) and read the empty cache on,
+  # the shape its own comment calls dangerous. Run directly: through the
+  # dispatcher bin/devbin loads the same file first and stops.
+  proj="$(rustproj)"
+  printf 'project:\n\tname: tab\n' >"$proj/bin/.devbin/config.yaml"
+  run env DEVBIN_LIB="$proj/bin/.devbin/lib" DEVBIN_DIR="$proj/bin/.devbin" \
+    PROJECT_ROOT="$proj" DEVBIN_NAME=demo "$proj/bin/.devbin/lib/cmd/fullcycle" --dry-run
+  assert_failure
+  assert_output_contains "fullcycle: could not load bin/.devbin/config.yaml (the error above says why) -- nothing was run"
+}

@@ -427,9 +427,10 @@ EOF
   # will read it.
   # shellcheck source=lib/config
   . "$DEVBIN_LIB/config"
-  if ! cfg_load "$DEVBIN_DIR/config.yaml" >/dev/null 2>&1; then
-    warn "the runtime is upgraded, but $DEVBIN_DIR/config.yaml cannot be read, so the tool's facts file was not checked: $DEVBIN_INVOKE doctor says why"
-  elif [ "$(use_target "$dstroot")" = tool ]; then
+  # It goes on after a failed load, which it names: the runtime is already
+  # upgraded.
+  if cfg_load_project upgrade "the runtime is upgraded, but the tool's facts file was not checked" &&
+    [ "$(use_target "$dstroot")" = tool ]; then
     # shellcheck source=lib/tool
     . "$DEVBIN_LIB/tool"
     tool_facts_sync || die "the runtime is upgraded, but $DEVBIN_TOOL_FACTS could not be written from the install: block (above)"
