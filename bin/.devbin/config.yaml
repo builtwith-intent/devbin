@@ -92,11 +92,14 @@ release:
     # A candidate runs the whole matrix, macOS and WSL beside Ubuntu, the
     # suite in shards on Ubuntu and macOS (issue 0357). The first sharded
     # candidate went green in 1312s and kovacs in 1037s from its own start,
-    # where the whole suite on macOS had taken about 70 minutes. 45m is about
-    # twice the slower of the two, which leaves room for a macOS runner's
-    # queue; a cut stopped at ci.wait tags nothing, and running it again reads
-    # CI again.
-    wait: 45m
+    # where the whole suite on macOS had taken about 70 minutes. The first
+    # macOS shard runs its part of the suite and then the gates, and on the
+    # candidates of 0.1.37 and 0.1.38 it took 31 to 46 minutes on its runner,
+    # after up to 10 minutes in GitHub's queue, and GitHub cancels a job that
+    # no runner takes in about 15 minutes. 75m covers the slowest of these, 46
+    # and 15, with room to spare. A cut stopped at ci.wait tags nothing, and
+    # running it again reads CI again.
+    wait: 75m
   object: ci
   repo: matthewsinclair/devbin
   # THE RELEASE COMMIT ENDS WITH THE HOUSE LINE (issue 0328): the cut commits
