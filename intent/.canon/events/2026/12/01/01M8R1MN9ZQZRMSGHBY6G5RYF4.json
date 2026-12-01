@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1MN9ZQZRMSGHBY6G5RYF4",
+  "ts": "2026-12-01T05:36:01.855Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 238,
+    "text": "Fold 25: read fold-tally-25.md in vc's scratch for 20261201. Carried hv words: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A, devbin's open issues fixed asap."
+  }
+}

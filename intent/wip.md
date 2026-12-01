@@ -1,21 +1,19 @@
 ---
-verblock: "29 Nov 2026:v3.122: Matthew Sinclair - globalfold for hv's day-end wrap"
+verblock: "01 Dec 2026:v3.123: Matthew Sinclair - fold 25 lean"
 ---
 
 # Work In Progress
 
-DOING and TODO only, one line each. Done work lives in git, `intent issues list` and `RELEASES/`.
+DOING and TODO only. Git, `intent issues list` and `RELEASES/` hold what is done.
 
 ## DOING
 
-- Nothing runs. The estate plan, `~/Devel/scratch/estate-plan/PLAN.md`, is where the next session starts. devbin-vc is its only writer and the route to hv. Read it first after any reset, then the latest fold tally in `~/Devel/scratch/devbin-vc/20261129/`.
+- Fold 25: every team tidies, folds and compacts. The Desk is held. devbin-vc's scratch holds the tally.
 
 ## TODO
 
-- The Highlander issues from hv's day-end review (vc decision 421) are in `intent issues list`. Their fixes go into devbin's next release cycle (vc decision 408).
-- Cybri's spike: dc's one proof chain on Cybri's main, with the Highlander fixes for the stack's code first (cybri-vc's plan). The Cybri seats build and run, and devbin-vc books each run at the Desk.
-- Each project that the 0.1.37 sweep did not push pushes at its next push (vc decision 422, part 4 of the plan).
-- Tell ccusage-vc at its next start that devbin 0.1.37 carries its gate option (vc decision 409).
-- Board todo 233: Cybri's two refs in devbin's canon, deleted when the spike ends.
-- ST30b816f, parked until hv schedules it.
-- hv's hands: parts 2 to 5 of the plan.
+- Fix devbin's open issues (`intent outstanding`) on hv's word: cc's banked stack lands first, then the rest. The next cut waits for them (decision 408).
+- Cybri's two refs in devbin's canon (board todo 233) go when its spike ends.
+- Projects that the 0.1.37 sweep did not push push at their next push (decision 422).
+- ST30b816f stays parked until hv schedules it.
+- hv's hands: parts 2 to 5 of the estate plan, `~/Devel/scratch/estate-plan/PLAN.md`.

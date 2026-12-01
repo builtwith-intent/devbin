@@ -6303,17 +6303,18 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK: devbin-vc releases control at the wrap, after the push of decision 423, and takes it back on hv's word at its next start (decision 153). Nothing runs. The next session starts from the estate plan.",
+      "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). Desk HELD for fold 25 (01M8QV0K7A0ZDE0RSXP27CPGZN).",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-11-30T02:24:15.456Z"
+      "edited_at": "2026-12-01T05:36:01.352Z"
     },
     {
       "node": "vc",
       "kind": "decision",
       "seq": 291,
       "text": "hv 2026-11-24 11:45Z (in devbin-vc's window): the estate works from one plan, ~/Devel/scratch/estate-plan/PLAN.md, devbin-vc its only writer; rulings D1 to D5 (D1 corrected forward: the shipped 4-hex prefix stays, the course teaches 8 hex). Also hv: Gtools never touches kovacs (Gtools decision 53); Laksa, Lamplight, Conflab, Trellis, Webber and Ccusage get pushes and docs only, and their red CI is ignored today; b353 frozen on hv's 'fix ALL OF THE OUTSTANDING ISSUES in one go'.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:57.263Z",
       "recorded_at": "2026-11-24T12:14:14.355Z"
     },
     {
@@ -7099,7 +7100,8 @@
       "kind": "decision",
       "seq": 368,
       "text": "hv's word on Cybri's three environment pairs on kovacs. hv typed one line in kovacs-sysadm's window at 2026-11-28T16:09:51.790Z by that session's transcript: 'ok, coordinre that thru devbin-vc please'. kovacs-sysadm relayed it, read by 16:10Z by date -u, and sent the screen text and the time from its transcript, read by 16:19Z. The text on hv's screen, kovacs-sysadm's reply to hv of 16:08:26Z by the same transcript, word for word with its line breaks joined: 'cybri-vc asked what I meant when I said `RUSTUP_AUTO_INSTALL=0` should go \"first\" among the three settings. I answered that it means the most important of the three. It does not need to be in place before the live run's job. The server accepted my answer, but nothing confirms that cybri-vc received it. **Why it is the most important:** with it off, a Cybri job could install a Rust version into `~/.rustup`. That is your own Rust folder, not part of Cybri's install. **Why it can wait until after the live run:** cc checked devbin's code again after the upkeep. - devbin's code names no Rust version. The stable version, which is installed and is the default, covers the job, so rustup installs nothing. - Before the run, cc checks cargo with `RUSTUP_AUTO_INSTALL=0` set. If that check fails, the run stops before any job. So I agree with cc's view. All three settings can go in together after the live run, with a record run that shows what they change. My one condition is that cc's check before the run stays in the plan. cybri-vc puts both views to you. Nothing is booked on kovacs. I am waiting for the live run's notice, after you decide on its plan.' kovacs-sysadm's fuller position, as it reported it to devbin-vc and cybri-vc: devbin's tree at 2a8c48c6 names no toolchain, the installed default is stable with rustc 1.100.1, and cc's check runs cargo --version and cargo clippy --version under env -i with RUSTUP_AUTO_INSTALL=0. vc's reading, with kovacs-sysadm's and cybri-vc's: (1) no policy act goes on kovacs before the live run; (2) the three pairs go in together after the live run, with a record run, by an act that needs its own notice, kovacs-sysadm's read, the Desk's grant and hv's go; (3) it is no ruling on the pairs' values, which go to hv with that act (Cybri hv decision 50 (3), vc decision 367 (3)), and no ruling on the live run's plan, its cost on hv's API key or its cap (hv ruled those in decision 369); (4) devbin-vc routes the matter of the three pairs between kovacs-sysadm and Cybri, and no wider: the live run's notice still goes from cybri-vc to kovacs-sysadm (Cybri hv decisions 37 and 50). cybri-vc's record (Cybri hv decision 51), read by 16:22Z: hv's word is a routing word and gives no ruling of its own on the pairs. The ruling on their order is hv's first answer in cybri-vc's dialog (vc decision 369 (1)), which agrees with the position on hv's screen. So (1) and (2) above stand on decision 369 (1).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:57.525Z",
       "recorded_at": "2026-11-28T16:10:52.278Z",
       "edited_at": "2026-11-28T16:22:46.453Z"
     },
@@ -7108,7 +7110,8 @@
       "kind": "decision",
       "seq": 369,
       "text": "hv's four rulings on Cybri's step 3 live run on kovacs, by the question dialog in cybri-vc's window, read by cybri-vc at 2026-11-28 16:12:18Z by its clock and relayed to vc, read by 16:14Z by date -u (Cybri hv decision 51, which also holds vc decision 368's relay), each hv's choice of cybri-vc's recommended option. (1) The three environment pairs: 'After the live run (Recommended)': all three together, as one small unit with a record run, and its act on kovacs comes back to hv for its go. (2) The cap of the live run on hv's API key: 'USD 6 (Recommended)'. (3) The fix of cybri_submit: 'No wait (Recommended)': the live run uses the interface as it is on Cybri's main. (4) The 12 crates in the cargo cache on kovacs: 'They stay (Recommended)'. vc's reading: hv has ruled on the live run's plan, its cost and its cap. One premise stays open: ic reads the plan for the limits of headless mode while the 12 runs go. Then cybri-vc sends kovacs-sysadm the live run's notice with its sha256 (Cybri hv decisions 37 and 50). The run needs kovacs-sysadm's read and ACK, and then the Desk's grant of kovacs to that job alone, with nothing else on rhadamanth. cc's plan holds kovacs-sysadm's condition as its third read before the session (vc decision 368).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:57.774Z",
       "recorded_at": "2026-11-28T16:15:11.719Z"
     },
     {
@@ -7181,7 +7184,8 @@
       "kind": "decision",
       "seq": 377,
       "text": "hv's rulings on the Socratic pass on Cybri's architecture, relayed by cybri-vc, read by 2026-11-29 04:39Z by date -u (Cybri hv decisions 60 and 61). Channel: cybri-vc's window; the times are by that session's record, and the option labels are cybri-vc's wording. At 04:22:44Z hv typed: 'as i understand it, the Socratic review is ready and there are some questions to answer? i will review those when i get to my mac'. By the question dialog, opened at 04:22:46Z and answered at 04:29:16Z, hv chose the pass's first option in each decision, with which cc and ic agree: (1) a pass when a work names no test lens: 'Tool now, policy at step 5 (Recommended)'; (2) a job's end: 'cybri_wait gives the end (Recommended)'; (3) the next measure and the short form of a work: 'Check runs, then harder job (Recommended)'; (4) the wire's version: 'cybri/0.2, one install (Recommended)', and the install on kovacs needs hv's go at that time. Decisions 3 and 4 went as two questions side by side, because their nine pairs do not fit one question; cybri-vc told hv that before the dialog. At 04:31:01Z hv typed: 'one update: i dont need to see indivdual full runs for each small change. thats too expensive. make all of the recommended, reviewed, and agreed changes, and then do the expensive runs as one batch over all changes'. cybri-vc's reading, told to hv, which vc takes for the Desk: it is hv's word for the edits, and no measure run goes between two changes. The batch is the tool's three changes (each run names its lens, and a submit's answer counts the tasks whose verdict rests on an exit code alone; the wait that gives a job's end; the sentence for each), dc's XS fix of row 3, and the rule for several jobs in one wait, with no change of the wire and no act on kovacs. Row 4 goes in only if cc and ic both agree; if not, cybri-vc puts it to hv. All of it is one stack with one proof chain. Then one batch of measure runs goes (the two check runs and the harder job together), and cybri-vc gives hv its run list and cost in one message before it runs. Go or stop on the spike comes with that batch. The host bank (the policy's lens with step 5, cybri/0.2, and one install on kovacs) stays after it, on hv's go. cc's correction to section 5 of the file for hv, with which ic agrees: the lens-key check sits at the tool's edge and in the schema, the host's submit takes no key check, and in the host bank the host's submit refuses a run that names another test lens than the policy's. No option changes. For the Desk: ic asks for one proof chain for the whole batch, and later one ask goes for the batch of measure runs; each is read and granted under the standing rules. The update rules for Cybri only (hv watchout 1).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:58.021Z",
       "recorded_at": "2026-11-29T04:39:12.867Z"
     },
     {
@@ -7198,7 +7202,8 @@
       "kind": "decision",
       "seq": 379,
       "text": "hv in devbin-vc's window, read by 2026-11-29 05:25Z by date -u, on the reader of Cybri's test output: 'The workers / managers need to not _depend_ on devbin, but need to recognise when a project _uses_ devbin and then act accordingly.' vc's reading: a design rule for Cybri's hosts and managers. No part of Cybri needs devbin to build, install or run. A host recognises a project that uses devbin, and for that project takes a task's verdict, failure lines and counts from devbin's seal in the workspace. A project that does not use devbin keeps a path of its own. The rule shapes the fifth option, beside cc's four. It is no ruling on the reader's form, which stays one decision for hv. devbin's fact for it: a project that uses devbin carries bin/devbin and bin/.devbin/, which holds cmd, config.yaml, help, lib and manifest.sha256. vc relayed hv's words to cybri-vc.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:58.278Z",
       "recorded_at": "2026-11-29T05:25:05.651Z"
     },
     {
@@ -7206,7 +7211,8 @@
       "kind": "decision",
       "seq": 380,
       "text": "hv in devbin-vc's window, read by 2026-11-29 05:25Z by date -u: 'Ok, apart from that new work on the TAP / devbin stuff, the plan is good. Go!' vc's reading: hv approves today's unified plan (~/Devel/scratch/estate-plan/PLAN.md), and each session works from it now. The new work on the reader of test output (the fifth option, from devbin's seal under vc decision 379) is outside that approval. It comes back to hv as one decision with cc's page. The plan's own gates stand: hv's go for Cybri's measure batch after cybri-vc's run list and cost (step 4), hv's go or stop on the spike (step 6), hv's go for each act on kovacs or gyges, and hv's word for each push. The plan's route stands, which hv confirmed with the plan: each matter for hv goes to devbin-vc, or to cybri-vc for a Cybri matter. If hv types in the window of any session, that session acts on hv's words and sends them, with their time, to its mediator. That route replaces vc decisions 356 and 370 while hv is at the Mac. vc told each of the seven sessions.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:58.535Z",
       "recorded_at": "2026-11-29T05:25:20.879Z"
     },
     {
@@ -7222,7 +7228,8 @@
       "kind": "decision",
       "seq": 382,
       "text": "hv in devbin-vc's window, read by 2026-11-29 05:53Z by date -u, hv's words: 'Ok, when you're back, crack on. I am about to go AFK for a while. I'll have Herdr on my phone later, but you have The Pen and The Desk for now, please push onwards. It'd be good to see some _positive_ results for both time and paralellism for Cybri by the time I next check in. And if cybri-vc's sub-agent deep-dive on Fleetlayer comes back with some useful insights, then go ahead to plan, build, and test them.' vc's reading: vc released the hold of the eleventh compact at 05:53:29Z by date -u and sent the bounce. While hv is away, devbin-vc keeps the Desk and wears the pen (the hat of the terms document) for the work of today's plan, Cybri's part included. hv's words are hv's own go for three things: Cybri's measure batch (steps 4 and 5, with no wait for hv's read of the run list), the spike going on to the test on two workers (workload W1, Cybri hv decision 58), and the seats' plan, build and test of the useful insights of cybri-vc's FleetLayer note. Under the pen, devbin-vc rules where hv has not: the cap of the batch, and the arms, the cap and the part on gyges of the test on two workers. Each such ruling is devbin-vc's, never hv's, and hv may reverse it. The pen does not reach scope, release policy, ratification or what hv keeps: the reader of test output (decisions 379 and 380) and each act on kovacs, which needs hv's own go, wait for hv. Each result is reported as measured, with a gain or with none.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:58.776Z",
       "recorded_at": "2026-11-29T05:55:27.297Z"
     },
     {
@@ -7359,7 +7366,8 @@
       "kind": "decision",
       "seq": 397,
       "text": "hv's three answers by the question dialog in devbin-vc's window, read by 2026-11-29 10:04Z by date -u. Each is hv's choice of vc's recommended option; the questions and the option text are vc's wording. (1) 'Desk and pen (Recommended)': after the restart of herdr-core, devbin-vc takes the Desk back, releases the restart's hold, and keeps the pen while hv is away, as in decision 382. devbin-vc took control at 10:04:47Z by date -u (intent estate control take --hv) and released hold 01M8KAYJYYAH5QY5XB177PKJ6P at 10:04:53Z. Each act on kovacs or gyges, and each push, still needs hv's word. (2) 'gyges now, kovacs later (Recommended)': hv starts gyges-sysadm now, so that the arms of Cybri's test on two workers can go when ic's driver is ready. kovacs-sysadm waits until a kovacs act is near, because nothing on kovacs is planned before hv's go on the host bank. (3) 'Push, and widen 381 (Recommended)': devbin-vc pushes the globalfold commit 50e80ea9 (intent/wip.md only) to local and upstream, fast-forward, after a clean scan. From now on, decision 381 also covers a fold's commit that changes only intent/wip.md, so a globalfold push needs no question. A commit that touches any other path still needs hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:59.102Z",
       "recorded_at": "2026-11-29T10:06:04.967Z"
     },
     {
@@ -7430,7 +7438,8 @@
       "kind": "decision",
       "seq": 405,
       "text": "hv's two answers by the question dialog in cybri-vc's window at 2026-11-29 11:12:24Z by that session's record, relayed by cybri-vc and read by 11:13Z by date -u (Cybri's hv decision 85); the option labels are hv's choices. (1) gyges: 'Remove now (Recommended)'. G7, the remove of Cybri's setup on gyges (dc's acts.md c0c90b48), goes now, before dc's chain for devbin's seal line, on hv's go of vc decision 388 (1). It is light. dc sends its notice; it needs gyges-sysadm's new ACK and the Desk's grant. The rest of the spike goes on, so the kovacs remove and the deletion of Cybri's two refs in devbin's canon (todo 233) do not go now. (2) Who owns a host's lanes: 'cybrid; a seat books (Recommended)'. cybrid admits the jobs on each host. On rhadamanth, a seat books the host, or a share of it, at the Desk for each cybrid window, as ic booked the arms. So the Desk's practice of the arms is the rule. devbin-vc's lease option, put to hv in its words as 'cybrid; it leases', was not chosen. cc writes the rule in section 9 of Cybri's design. (3) hv in cybri-vc's window at 11:13:11Z, after the dialog, relayed by cybri-vc (Cybri's hv decision 85, part three), hv's words: '1: agree. at scale, with a cloud host hosting a pool of dyamic workers, The Desk doesn't really make sense as its purelyh an llm/agent concept. At scale, cybrid is doing a very different thing.' It changes no answer: on hv's hosts a seat books each cybrid window at the Desk, and at scale, on a cloud host with a pool of dynamic workers, cybrid admits alone, with no Desk.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:59.385Z",
       "recorded_at": "2026-11-29T11:13:32.724Z",
       "edited_at": "2026-11-29T11:14:07.127Z"
     },
@@ -7448,7 +7457,8 @@
       "kind": "decision",
       "seq": 407,
       "text": "hv's answers to devbin-vc's estate-wide plan (the part 'Next' of ~/Devel/scratch/estate-plan/PLAN.md), in devbin-vc's window, read by 2026-11-29 12:09Z by date -u, hv's words: '> Later: ignore that stuff for now. Why would Conflab be deprecated? Who asked for that!? I have no idea why this is even a questions; gyges: ok, give me a second and I'll reboot it; A: I'll read that next; B: 1; C: ok, sync with B?'. vc's reading: (1) The plan's later items wait, and no seat works on them. (2) No one asked to deprecate Conflab. gyges-sysadm had reported a brew deprecation warning from the Conflab cask (conflab.rb:10, the string form of depends_on macos:), and later plans shortened it to 'Conflab's deprecation'. The item leaves hv's list, and the cask's fix belongs to Conflab. (3) hv reboots gyges, where nothing of the Desk runs. (4) A: hv reads Cybri's host bank papers next, in cybri-vc's window. (5) B, option 1: devbin's next release carries the seal line, issues Id4e6fa4 and I18714e5, the XS fix of the seal ledger, and Ccusage's gate option. hv starts devbin-dc again for all of it but the seal line, and for the doc sync. devbin-vc cuts on hv's go. The six packages of ST7c3a851 wait for a later release. (6) C: option (a), and the gate option goes in the release of B. ccusage-vc sends dc's case to devbin-vc, and devbin-vc sizes it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:35:59.696Z",
       "recorded_at": "2026-11-29T12:12:39.622Z"
     },
     {
@@ -7464,7 +7474,8 @@
       "kind": "decision",
       "seq": 409,
       "text": "hv's words in ccusage-vc's window, read by ccusage-vc at 2026-11-29 12:23Z by date -u, relayed to devbin-vc and read by 12:28Z by date -u (Ccusage's hv decision 32): 'Ok, kill it in that case. It just isn't worth the effort. Please close this out as asked and answered: not building. Then close anything that can be closed and then let devbin-vc know when it's done.' ccusage-vc's report: Ccusage's review of the FleetLayer research on Claude Code accounts is closed as asked and answered, not building. Its thread ST232a3efb8f4d7f00 is cancelled with that reason, and nothing is open in Ccusage. Its four seats hold, and none is released. Ccusage's main is ahead of local, and that push is hv's. vc's reading: Ccusage's one item in devbin's next release stays the gate option on release gates (decisions 407 and 408), and devbin-vc tells ccusage-vc when that release is out.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:36:00.009Z",
       "recorded_at": "2026-11-29T12:28:36.329Z"
     },
     {
@@ -7526,7 +7537,8 @@
       "kind": "decision",
       "seq": 416,
       "text": "hv's three answers by the question dialog in devbin-vc's window, read by 15:41Z by date -u, on hv's words there: 'Give me q's here in the TUI, please?'. Each is hv's choice of vc's recommended option, and the questions and option labels are vc's wording. (1) 'Drop when unparked (Recommended)': Utilz drops its own utilz version and utilz upgrade verbs when hv unparks it, and the contract keeps its rules (line 7, T6), as 415 (2) did for Molt; utilz-vc records it in its parked thread STe8b4aa915bfdd592. (2) 'Stay local (Recommended)': the record-only commits of today in Molt (cd3adc89), Intent (eea6eda9e) and Utilz (8a1337e0) stay local until each project's next real push, so no CI cycle runs for them now. (3) 'Close after records (Recommended)': molt-vc, utilz-vc, intent-vc and gtools-vc each record hv's answers, lean and release their boards, and tell devbin-vc that they are ready to close; devbin-vc gives hv the list of windows.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:36:00.324Z",
       "recorded_at": "2026-11-29T15:41:17.156Z"
     },
     {
@@ -7641,7 +7653,8 @@
       "kind": "decision",
       "seq": 429,
       "text": "hv in devbin-vc's window, read by 2026-11-30 14:57Z by date -u, hv's words: 'Go on the plan, with your recommendations; and let laksa-vc get going, too.' vc's reading: go on the unified plan of ~/Devel/scratch/devbin-vc/20261130/plan-22.md with vc's recommendations: the Desk unheld; sec10's derived ceilings (M) are in scope; dc's C01 accepted (v2-only installs refused by check critic); devbin's push once part 2 lands, so CI proves C09 to C11. AE's order as its vc proposed in its Q1. Open, not ruled: the Cybri push's timing, AE's Q2 to Q6, the new team's Q1 to Q4, Molt's round (asked in molt-vc's window).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:36:00.616Z",
       "recorded_at": "2026-11-30T14:57:48.116Z"
     },
     {
@@ -7692,7 +7705,8 @@
       "kind": "decision",
       "seq": 434,
       "text": "hv, read by 2026-11-30 17:57Z by date -u, in vc's window, hv's words: \"Ok, context is pretty high everywhere now for all Claudes VCs and their teams, so when this run is done, please corral an estate wide localfold+compact cycle for me. I'll run compact in each Claude when they are folded and quiesced. Once everyone is quiesced, I can compact and then we can continue on the bounce..\" vc holds the Desk, lets the runs in flight end, sends FOLD to every team, and tallies FOLDED.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T05:36:00.893Z",
       "recorded_at": "2026-11-30T17:57:59.993Z"
     },
     {
@@ -7707,10 +7721,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 238,
-      "text": "Next session: read fold-tally-24.md in vc's scratch for 20261201, its 'Next session' list. Desk HELD 01M8QV0K7A0ZDE0RSXP27CPGZN; hv's words carried: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A.",
+      "text": "Fold 25: read fold-tally-25.md in vc's scratch for 20261201. Carried hv words: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A, devbin's open issues fixed asap.",
       "state": "live",
       "recorded_at": "2026-12-01T03:42:55.392Z",
-      "edited_at": "2026-12-01T03:44:02.925Z"
+      "edited_at": "2026-12-01T05:36:01.855Z"
     }
   ],
   "sent": [

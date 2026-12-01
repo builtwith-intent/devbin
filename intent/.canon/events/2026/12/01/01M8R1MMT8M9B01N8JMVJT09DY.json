@@ -1,0 +1,16 @@
+{
+  "id": "01M8R1MMT8M9B01N8JMVJT09DY",
+  "ts": "2026-12-01T05:36:01.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). Desk HELD for fold 25 (01M8QV0K7A0ZDE0RSXP27CPGZN)."
+  }
+}
