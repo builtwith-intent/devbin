@@ -1,0 +1,15 @@
+{
+  "id": "01M8RFVGWS2NEKA6NBCQJG8M7J",
+  "ts": "2026-12-01T09:44:26.777Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "AFTER pc0138's END (fold order 26): the driver runs in the background on ask 01M8RE3NE88MDPN53SJXS67J6Q at tip 808a1b7e (the 0.1.38 note's commit, on main). Its log is ~/Devel/scratch/devbin-dc/pc0138/run-pc0138.out, and each phase's summary is in ~/Devel/scratch/devbin-dc/pc0138/runs/<phase>/summary. (1) Read its four phases, gates, bsd, lintbats and dryrun, with the driver's exit and runs/SEAL's sha256. Send them to devbin-vc with each verdict. (2) Commit intent/whiteboard/dc/* and dc's own canon events by path, release.unread only: canon is FROZEN for the 0.1.38 cut, so touch no other path. (3) Check that no background task of dc's runs, and hold. (4) Reply FOLDED to devbin-vc with date -u, pc0138's verdict and the commit. No push."
+  }
+}

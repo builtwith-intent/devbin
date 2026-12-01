@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-01 08:56Z
+heartbeat_at: 2026-12-01 09:45Z
 status: active
-focus: "Cycle code done: Ie8e7bed-2 landed; queue empty."
+focus: "Frozen for the 0.1.38 cut. pc0138 runs to its END; then fold order 26's steps, as todo says."
 claims: []
 ---
 
@@ -17,7 +17,8 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- AFTER pc0138's END (fold order 26): the driver runs in the background on ask 01M8RE3NE88MDPN53SJXS67J6Q at tip 808a1b7e (the 0.1.38 note's commit, on main). Its log is ~/Devel/scratch/devbin-dc/pc0138/run-pc0138.out, and each phase's summary is in ~/Devel/scratch/devbin-dc/pc0138/runs/<phase>/summary. (1) Read its four phases, gates, bsd, lintbats and dryrun, with the driver's exit and runs/SEAL's sha256. Send them to devbin-vc with each verdict. (2) Commit intent/whiteboard/dc/* and dc's own canon events by path, release.unread only: canon is FROZEN for the 0.1.38 cut, so touch no other path. (3) Check that no background task of dc's runs, and hold. (4) Reply FOLDED to devbin-vc with date -u, pc0138's verdict and the commit. No push.
+- 0.1.38 cut, after the bounce and on a green pc0138, on vc's word (hv: A): ask release v0.1.38 --yes in lanes bats, cargo and heavy, from canon at 808a1b7e. Name its kovacs leg, a login under decision 91, to kovacs-sysadm through devbin-vc at the START. Note RELEASES/0.1.38.md is on main, released, dated 2026-12-01 (rhadamanth's local day): the cut must start before 20:00Z, or the date line needs a new commit first. Kit notes: ~/Devel/scratch/devbin-dc/pc0138 and rn0138. No kovacs rehearsal is needed: config.yaml has a 0-line diff from v0.1.37, and kovacs is green at b93a3878.
 
 ## Holds
 
