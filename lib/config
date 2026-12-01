@@ -405,7 +405,7 @@ cfg_dump() {
 # no config, and doctor asks it of the config it loaded itself, so a verdict on
 # the version is never about a key nobody read.
 cfg_version_from() {
-  cfg_get project.version_from VERSION
+  cfg_get project.version_from "$DEVBIN_VERSION_FILE_DEFAULT"
 }
 
 # --- schema ----------------------------------------------------------------

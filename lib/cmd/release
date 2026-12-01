@@ -2854,7 +2854,7 @@ cut_run() {
   # a Cargo.toml with a Cargo.lock beside it, the stamp step syncs the lock
   # (cut_lock_sync), and names it as a written path, as a derived: command's
   # is. Nothing is declared; a Cargo.toml with no lock beside it has none.
-  lock="$(release_cargo_lock "${DEVBIN_VERSION_FILE:-VERSION}")"
+  lock="$(release_cargo_lock "$(project_version_file)")"
   case "$lock" in
     '') ;;
     /*) [ -f "$lock" ] || lock="" ;;
@@ -3051,7 +3051,7 @@ cut_run() {
     # the lock in step, a cargo that is not here is refused before anything is
     # stamped, never found at the stamp step or passed over.
     if [ -n "$lock" ] && [ "$head_is_release" = no ] && ! command -v cargo >/dev/null 2>&1; then
-      refusals+=("project.version_from is ${DEVBIN_VERSION_FILE:-VERSION}, with $lock beside it, so the stamp step brings the lock in step through cargo metadata, and cargo is not on PATH -- put cargo on PATH")
+      refusals+=("project.version_from is $(project_version_file), with $lock beside it, so the stamp step brings the lock in step through cargo metadata, and cargo is not on PATH -- put cargo on PATH")
     fi
     # A CUT RESUMED ONTO ITS OWN RELEASE COMMIT IS CHECKED AGAINST THAT
     # COMMIT'S DATE, never today's (issue 0372): HEAD already carries the stamp
@@ -3606,7 +3606,7 @@ cut_run() {
       # THE LOCK IN STEP WITH THE STAMP (issue 0323), before any derived:
       # command runs, and named as a path the stamp wrote.
       if [ -n "$lock" ]; then
-        out="$(cut_lock_sync "${DEVBIN_VERSION_FILE:-VERSION}" "$lock")" || cut_fail stamp "$out"
+        out="$(cut_lock_sync "$(project_version_file)" "$lock")" || cut_fail stamp "$out"
         written+="$lock"$'\n'
       fi
       local d
@@ -5448,7 +5448,7 @@ snapshot_build() {
     SNAPSHOT_WHY="cannot make a directory under the run's scratch $SCRATCH -- nothing written"
     return 1
   fi
-  vfile="${DEVBIN_VERSION_FILE:-VERSION}"
+  vfile="$(project_version_file)"
   ver=""
   if mkdir -- "$work/version" &&
     _snapshot_git -C "$PROJECT_ROOT" cat-file blob "$commit:$vfile" >"$work/version/${vfile##*/}" 2>/dev/null; then

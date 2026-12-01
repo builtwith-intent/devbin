@@ -1477,6 +1477,16 @@ depth > 0 { depth += brackets($0); if (depth < 0) depth = 0; next }
   printf '%s\n' "$line"
 }
 
+# DEVBIN_VERSION_FILE_DEFAULT -- the version file where project.version_from is
+# not declared: THE ONE PLACE the default is written (issue Ia5e185f), which
+# cfg_version_from (lib/config) and project_version_file read.
+DEVBIN_VERSION_FILE_DEFAULT=VERSION
+
+# project_version_file -- the project's version file: DEVBIN_VERSION_FILE, which
+# the dispatcher exports from cfg_version_from, or the default outside the
+# dispatcher. The one accessor every reader of the exported file asks.
+project_version_file() { printf '%s\n' "${DEVBIN_VERSION_FILE:-$DEVBIN_VERSION_FILE_DEFAULT}"; }
+
 # read_version [file] [role] -- the project version, or `unknown`.
 #
 # THE DRIFT: most projects read a VERSION file; one reads the version out of
@@ -1504,7 +1514,7 @@ depth > 0 { depth += brackets($0); if (depth < 0) depth = 0; next }
 # Callers that pass a <file> are reading a SIDECAR; both forms are real and
 # in-file analysis cannot see the sidecar callers, which live in lib/cmd/version.
 read_version() {
-  local file="${1:-${DEVBIN_VERSION_FILE:-VERSION}}" role path v="" pb
+  local file="${1:-$(project_version_file)}" role path v="" pb
   if [ $# -ge 1 ]; then role="${2:-sidecar}"; else role=version-file; fi
   path="$(version_path "$file")"
   if [ -f "$path" ]; then
@@ -1619,7 +1629,7 @@ plistbuddy_path() {
 # one state has one wording wherever it is reported. A failed read is never an
 # empty file: noread is asked first.
 version_file_state() {
-  local file="${1:-${DEVBIN_VERSION_FILE:-VERSION}}" role="${2:-version-file}" path dir
+  local file="${1:-$(project_version_file)}" role="${2:-version-file}" path dir
   path="$(version_path "$file")"
   if [ -L "$path" ] && [ ! -e "$path" ]; then
     printf 'dangling\n'
@@ -1663,7 +1673,7 @@ version_file_state() {
 # asks replace_problem's question: a read-only one is still rewritten and keeps
 # its mode, and one whose directory takes no new file is not.
 version_unwritten() {
-  local file="${2:-${DEVBIN_VERSION_FILE:-VERSION}}" path said
+  local file="${2:-$(project_version_file)}" path said
   path="$(version_path "$file")"
   [ -e "$path" ] || return 1
   case "$(version_kind "$file")" in
@@ -1703,7 +1713,7 @@ version_unwritten() {
 # answer, so that remedy is never moot. A file set starts or fills is no
 # refusal of its own there.
 version_unread() {
-  local file="${2:-${DEVBIN_VERSION_FILE:-VERSION}}" role="${3:-version-file}"
+  local file="${2:-$(project_version_file)}" role="${3:-version-file}"
   local state ask=no set_it why fix dir elsewhere noun
   if [ "$role" = sidecar ]; then
     elsewhere="drop it from project.version_sidecars"

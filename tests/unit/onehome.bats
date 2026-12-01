@@ -756,3 +756,9 @@ $out"
   # A quoted `# <key>: ` that opens a header line, in a format or as a literal.
   assert_one_home lib/helpers:manifest_header_line "'[^']*\"?# (%s|devbin_version|kind|tool|version|source|source_commit|source_tree|managed_by|line|ancestry): "
 }
+
+# bats test_tags=treescan
+@test "Ia5e185f: the version file's default is read in project_version_file alone, and cfg_version_from takes it from DEVBIN_VERSION_FILE_DEFAULT" {
+  # A fallback for the exported file, or the key's default written as a word.
+  assert_one_home lib/helpers:project_version_file 'DEVBIN_VERSION_FILE:-|version_from VERSION$'
+}

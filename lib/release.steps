@@ -466,7 +466,7 @@ release_read_stamp() {
     printf 'UNREADABLE\tthe generated views cannot be compared: %s\n' "${views//$'\n'/ }"
     return 0
   fi
-  [ "$have" = "$v" ] || missing+="; ${DEVBIN_VERSION_FILE:-VERSION} is $have"
+  [ "$have" = "$v" ] || missing+="; $(project_version_file) is $have"
   case "$state" in
     "dated "*) ;;
     *) missing+="; the note for $v is $state" ;;
@@ -481,7 +481,7 @@ release_read_stamp() {
     fi
   fi
   if [ -z "$missing" ]; then
-    printf 'already\t%s is %s and its note is %s%s\n' "${DEVBIN_VERSION_FILE:-VERSION}" "$v" "$state" "$aside"
+    printf 'already\t%s is %s and its note is %s%s\n' "$(project_version_file)" "$v" "$state" "$aside"
   else
     printf 'pending\t%s\n' "${missing#; }"
   fi
@@ -495,7 +495,7 @@ release_read_stamp() {
 # which only running those commands can tell; the cut adds them at the stamp step.
 release_owned() {
   local root="$1" v="$2" notes s
-  printf '%s\n' "${DEVBIN_VERSION_FILE:-VERSION}"
+  printf '%s\n' "$(project_version_file)"
   while IFS= read -r s; do
     [ -z "$s" ] || printf '%s\n' "$s"
   done <<<"${DEVBIN_VERSION_SIDECARS:-}"

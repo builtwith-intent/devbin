@@ -39,7 +39,7 @@ set -euo pipefail
 
 cd "${PROJECT_ROOT:?}" || die "cannot enter $PROJECT_ROOT"
 
-version_file="${DEVBIN_VERSION_FILE:-VERSION}"
+version_file="$(project_version_file)"
 
 usage() {
   printf 'usage: %s version [show|set <version>|bump <major|minor|patch>|sync|check]\n' \
