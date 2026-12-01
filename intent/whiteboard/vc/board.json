@@ -7725,6 +7725,14 @@
       "state": "live",
       "recorded_at": "2026-12-01T03:42:55.392Z",
       "edited_at": "2026-12-01T05:36:01.855Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 436,
+      "text": "hv in devbin-vc's window, read by 2026-12-01 09:04Z by date -u, hv's words: 'A on the devbin cut, A on AE'. Devbin: option A of vc's question, in vc's wording: start the 0.1.38 cut now. devbin-dc writes the release note (released, dated), one pre-cut run on the Desk at the tip, then bin/devbin release v0.1.38 on rhadamanth, which pushes main and the tag and publishes the GitHub release and the formula. Canon is frozen from the cut's ask to its END. AE: option A, in vc's wording: agentic-engineering-vc reads each of the 13 shipped images on the cohort's GitLab with read-only glab calls and compares each sha256 with dc's local .sha256 file. dc removes a release-* folder only after a match and on agentic-engineering-vc's word.",
+      "state": "live",
+      "recorded_at": "2026-12-01T09:04:41.010Z"
     }
   ],
   "sent": [
