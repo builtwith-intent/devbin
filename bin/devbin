@@ -225,7 +225,7 @@ unset _devbin_wrong_tree_check
 # read rather than the absence being inferred, which is why that line exists,
 # and _devbin_install_tree carries the answer down to where DEVBIN_INVOKE is set.
 _devbin_install_tree=no
-if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
+if [ ! -f "$(config_path)" ]; then
   if is_install_tree "$PROJECT_ROOT"; then
     _devbin_install_tree=yes
     # `install` IS EXEMPT, because SEEDING A PROJECT IS WHAT AN INSTALL IS FOR.
@@ -341,7 +341,7 @@ if [ ! -f "$DEVBIN_DIR/config.yaml" ]; then
     if ! manifest_readable "$PROJECT_ROOT" 2>/dev/null; then
       die "cannot read the manifest $(manifest_path "$PROJECT_ROOT"), so devbin cannot tell whether this tree is an install or a project -- let devbin read it, or reinstall"
     fi
-    die "no config at $DEVBIN_DIR/config.yaml (try: devbin install)"
+    die "no config at $(config_shown) (try: devbin install)"
   fi
 else
   cfg_load_project devbin || exit 1
@@ -541,7 +541,7 @@ if [ -z "$PROJECT_ROOT_VAR" ]; then
   assert_identifier "$PROJECT_ROOT_VAR" \
     "project.name gives the root variable '$PROJECT_ROOT_VAR', which"
 else
-  assert_identifier "$PROJECT_ROOT_VAR" "project.root_var in $DEVBIN_DIR/config.yaml"
+  assert_identifier "$PROJECT_ROOT_VAR" "project.root_var in $(config_shown)"
 fi
 # THE REMEDIATION MUST WORK FROM WHERE THE READER IS STANDING (ST0005).
 #

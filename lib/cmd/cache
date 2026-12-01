@@ -184,7 +184,7 @@ cache_root() {
 # the directory this names.
 cache_project() {
   cfg_load_project cache || exit 7
-  cfg_validate || refuse "$DEVBIN_DIR/config.yaml does not validate (above)"
+  cfg_validate || refuse "$(config_shown) does not validate (above)"
   CS_PROJECT="$(cfg_get project.name)"
   case "$CS_PROJECT" in
     '' | . | .. | */*) refuse "project.name '$CS_PROJECT' is not one directory name, so the registry has no place for this project" ;;

@@ -3078,6 +3078,24 @@ path_shown() {
   esac
 }
 
+# config_path -- this project's config file, <DEVBIN_DIR>/config.yaml: THE ONE
+# PLACE its path is written (issue Id7232c1), for the dispatcher and every
+# handler that reads or names it. Returns 1, printing nothing, where DEVBIN_DIR
+# is not set, so a caller says what that means for it. Pure.
+config_path() {
+  [ -n "${DEVBIN_DIR:-}" ] || return 1
+  printf '%s\n' "$DEVBIN_DIR/config.yaml"
+}
+
+# config_shown -- config_path as a message names it, through path_shown:
+# bin/.devbin/config.yaml in a project. Returns 1, printing nothing, where
+# config_path does. Pure.
+config_shown() {
+  local p
+  p="$(config_path)" || return 1
+  path_shown "$p"
+}
+
 # path_tidy <var> -- the path in <var> with every run of / as one and a
 # trailing / dropped, / itself kept: how find_walk reads a depth and
 # cargo_tree_outside_why reads a target, and the one place a path's slashes

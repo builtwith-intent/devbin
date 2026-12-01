@@ -291,13 +291,14 @@ cfg_load() {
 # that must go on after a failure, as doctor must, says so where it calls
 # this.
 cfg_load_project() {
-  local cfg="${DEVBIN_DIR:?run me through bin/devbin}/config.yaml" cost="${2:+ -- $2}"
+  local cfg cost="${2:+ -- $2}"
+  cfg="$(config_path)" || die "$1: DEVBIN_DIR is not set (run me through bin/devbin)"
   if [ ! -f "$cfg" ]; then
-    warn "$1: no config at $(path_shown "$cfg") (try: ${DEVBIN_INVOKE:-bin/devbin} install)$cost"
+    warn "$1: no config at $(config_shown) (try: ${DEVBIN_INVOKE:-bin/devbin} install)$cost"
     return 1
   fi
   cfg_load "$cfg" >/dev/null && return 0
-  warn "$1: could not load $(path_shown "$cfg") (the error above says why)$cost"
+  warn "$1: could not load $(config_shown) (the error above says why)$cost"
   return 1
 }
 

@@ -216,14 +216,14 @@ while IFS= read -r v; do
 done <<<"$OFFERED"
 if [ -n "$verbs_bad" ] || { cfg_release_declared verbs && [ -z "$OFFERED" ]; }; then
   cfg_validate || true
-  die "release: release.verbs in $DEVBIN_DIR/config.yaml does not validate (above), so which verbs this project offers cannot be read"
+  die "release: release.verbs in $(config_shown) does not validate (above), so which verbs this project offers cannot be read"
 fi
 
 # A VERB THIS PROJECT SWITCHED OFF IS REFUSED HERE, before its arguments are
 # read and before anything else is: no validation, no git, no gh (ST0008 WP-08).
 if ! offered "$verb"; then
   offers="${OFFERED//$'\n'/, }"
-  warn "release: $verb is not available here: release.verbs offers ${offers:-no verb} ($DEVBIN_DIR/config.yaml)"
+  warn "release: $verb is not available here: release.verbs offers ${offers:-no verb} ($(config_shown))"
   # code-2: a verb release.verbs leaves out is not available here, which is
   # what 2 means from the dispatcher for a command.
   exit 2
@@ -365,9 +365,9 @@ check_declaration() {
   local key shape value from IFS=$' \t\n' i kw vw
   local -a keys=() values=() froms=()
   if ! cfg_validate; then
-    die "release check: $DEVBIN_DIR/config.yaml does not validate (above)"
+    die "release check: $(config_shown) does not validate (above)"
   fi
-  printf 'release: declaration (%s)\n' "$DEVBIN_DIR/config.yaml"
+  printf 'release: declaration (%s)\n' "$(config_shown)"
   while read -r shape key _; do
     [ -n "$shape" ] || continue
     if cfg_release_declared "$key"; then from=declared; else from=default; fi
@@ -1166,7 +1166,7 @@ gates_leg_verb() {
 # which leg_config_lines and release_list_at each load in a subshell of their
 # own, so this run's config stays as it is.
 config_text_at() {
-  git -C "$PROJECT_ROOT" show "$1:$(path_shown "$DEVBIN_DIR")/config.yaml" 2>/dev/null
+  git -C "$PROJECT_ROOT" show "$1:$(config_shown)" 2>/dev/null
 }
 
 # release_list_at <commit> <key> -- the release list <key>, legs or gates, as
@@ -2835,7 +2835,7 @@ cut_run() {
   # of a call, would reach every gate as an environment variable.
   unset RELEASE_GATES_WHY
   release_one_repository release
-  cfg_validate || die "release: $DEVBIN_DIR/config.yaml does not validate (above)"
+  cfg_validate || die "release: $(config_shown) does not validate (above)"
   select_notes
   # Each read with its status, as every read below is (issue 0304): a cut runs
   # with errexit off, so a read that fails unchecked would go on empty.
@@ -5379,7 +5379,7 @@ snapshot_build() {
   # THE KEYS, every one the sha depends on but the commit's own tree.
   list="$(cfg_release_get snapshot.list)"
   if [ -z "$list" ]; then
-    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $DEVBIN_DIR/config.yaml ($(devbin_guide "$PROJECT_ROOT" configuration.md#release)); nothing written"
+    SNAPSHOT_WHY="release.snapshot.list is not declared, so nothing says what ships -- declare it in $(config_shown) ($(devbin_guide "$PROJECT_ROOT" configuration.md#release)); nothing written"
     return 1
   fi
   author="$(cfg_release_get snapshot.author)"
@@ -6129,7 +6129,7 @@ case "$verb" in
   notes)
     # Validated first, as `check` is: a malformed release: block must never be
     # read as its defaults and regenerate views from the wrong provider.
-    cfg_validate || die "release notes: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release notes: $(config_shown) does not validate (above)"
     select_notes
     if [ -n "$body_version" ]; then
       print_notes_body "$body_version"
@@ -6140,20 +6140,20 @@ case "$verb" in
   status)
     # Validated first, as `check` and `notes` are: a malformed release: block
     # read as its defaults would report a different project's release.
-    cfg_validate || die "release status: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release status: $(config_shown) does not validate (above)"
     select_notes
     status_report "$version" || exit 1
     ;;
   attach)
     # Validated first, as every verb is: the assets keys are refused outside
     # object: local, and a malformed block would name another run.
-    cfg_validate || die "release attach: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release attach: $(config_shown) does not validate (above)"
     attach_verb "$version" "$from" || exit 1
     ;;
   snapshot)
     # Validated first, as every verb is: a key the snapshot reads beside one it
     # needs is refused, and a malformed block would name another list.
-    cfg_validate || die "release snapshot: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release snapshot: $(config_shown) does not validate (above)"
     snapshot_verb
     ;;
   cut)
@@ -6190,7 +6190,7 @@ case "$verb" in
   gates)
     # Validated first, as every verb is: a malformed block would name another
     # list of gates.
-    cfg_validate || die "release gates: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release gates: $(config_shown) does not validate (above)"
     if [ -n "$leg_host" ]; then
       gates_leg_verb "$leg_host" || exit 1
     else
@@ -6202,7 +6202,7 @@ case "$verb" in
   target)
     # Validated first, as every verb is: a malformed block would name another
     # tag or candidate.
-    cfg_validate || die "release target: $DEVBIN_DIR/config.yaml does not validate (above)"
+    cfg_validate || die "release target: $(config_shown) does not validate (above)"
     target_verb
     ;;
 esac

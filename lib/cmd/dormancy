@@ -128,7 +128,7 @@ _dormancy_declared() {
     option-run)
       key="commands.test.options.rust.run"
       run="$(cfg_get "$key")"
-      _dd_src="$key in $(devbin_dir_shown)/config.yaml"
+      _dd_src="$key in $(config_shown)"
       ;;
     catalogue)
       key="the catalogue's command line for 'test rust'"

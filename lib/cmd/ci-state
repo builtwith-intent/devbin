@@ -922,7 +922,7 @@ cistate_settings() {
   cfg_load_project ci-state || exit 1
   # Validation holds release.ci.workflow to a file name in .github/workflows/,
   # which gh names a workflow by and the paths-ignore read opens.
-  cfg_validate || die "ci-state: $DEVBIN_DIR/config.yaml does not validate (above)"
+  cfg_validate || die "ci-state: $(config_shown) does not validate (above)"
   CS_WORKFLOW="$(cfg_release_get ci.workflow)" || exit 1
   CS_SUMMARY="$(cfg_release_get ci.summary)" || exit 1
 }

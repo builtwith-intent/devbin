@@ -1048,7 +1048,7 @@ YAML
     )"
     run devbin_run "$proj" release attach v1.0.0
     [ "$status" -eq 1 ] || fail "verbs $items: release attach exited $status, want 1: $output"
-    assert_output_contains "release.verbs in $proj/bin/.devbin/config.yaml does not validate (above)"
+    assert_output_contains "release.verbs in bin/.devbin/config.yaml does not validate (above)"
     assert_output_contains "$want"
     refute_output_contains "is not available here"
   done <<'EOF2'

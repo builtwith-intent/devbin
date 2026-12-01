@@ -571,7 +571,7 @@ print_help() {
   if [ -z "$cmds" ]; then
     printf '\nNo commands are active in this project.\n'
     printf 'Declare one in %s, or drop a handler into %s/cmd/.\n' \
-      "$(devbin_dir_shown)/config.yaml" "$(devbin_dir_shown)"
+      "$(config_shown)" "$(devbin_dir_shown)"
     return 0
   fi
 

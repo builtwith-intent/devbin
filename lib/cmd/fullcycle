@@ -38,7 +38,7 @@ set -euo pipefail
 # deleted.
 # A config that is there and does not load stops the cycle (issue I8bff6c2):
 # this discarded the failure and read the empty cache on, the shape above.
-if [ -n "${DEVBIN_DIR:-}" ] && [ -f "$DEVBIN_DIR/config.yaml" ]; then
+if config_path >/dev/null && [ -f "$(config_path)" ]; then
   cfg_load_project fullcycle "nothing was run" || exit 1
 fi
 

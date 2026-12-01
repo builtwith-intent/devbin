@@ -213,7 +213,7 @@ cfg_load_project macos || exit 1
 . "$DEVBIN_LIB/release.macos"
 # Validated whole, as the release core validates it, so a pair rule such as
 # macos.kind_value's holds here too and not only in doctor.
-cfg_validate || die "macos: $DEVBIN_DIR/config.yaml does not validate (above)"
+cfg_validate || die "macos: $(config_shown) does not validate (above)"
 # release.unread, read once at this entry as a cut reads it (issue 0355): the
 # clean-tree reads below (read_head_state, through git_head_identity) leave
 # its paths out, which nothing a release builds or checks reads, so a peer's
@@ -349,7 +349,7 @@ require_declared() {
   local missing=""
   [ -n "$APP_SRC" ] || missing+=", macos.app (the .app bundle the build leaves)"
   [ -n "$APP_BUNDLE_ID" ] || missing+=", macos.bundle_id (the bundle id it is signed as)"
-  [ -z "$missing" ] || die "macos: $DEVBIN_DIR/config.yaml declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ -z "$missing" ] || die "macos: $(config_shown) declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
   case "$APP_NAME" in
     *.app) ;;
     *) die "macos: macos.app is $APP_SRC, which is not a .app bundle's path" ;;
@@ -1281,8 +1281,8 @@ require_binaries() {
     ent="$(bin_entitlements "$label")"
     [ -z "$ent" ] || [ -f "$ent" ] || wrong+=$'\n'"  macos.binaries.$label.entitlements is $ent, and there is no such file"
   done <<<"$(bin_labels)"
-  [ "$n" -gt 0 ] || die "macos: $DEVBIN_DIR/config.yaml declares no macos.binaries -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
-  [ -z "$missing" ] || die "macos: $DEVBIN_DIR/config.yaml declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ "$n" -gt 0 ] || die "macos: $(config_shown) declares no macos.binaries -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
+  [ -z "$missing" ] || die "macos: $(config_shown) declares no ${missing#, } -- see ${DEVBIN_INVOKE:-bin/devbin} help macos"
   [ -z "$wrong" ] || die "macos: the binaries cannot be released:$wrong"
 }
 
@@ -1336,7 +1336,7 @@ cmd_doctor() {
   local ok=1 t bins
   bins="$(bin_labels)"
   printf 'platform: %s\n' "$platform"
-  printf '\ndeclaration (macos: in %s):\n' "$DEVBIN_DIR/config.yaml"
+  printf '\ndeclaration (macos: in %s):\n' "$(config_shown)"
   if [ -n "$APP_SRC" ]; then
     printf '  %-21s %s (%s)\n' "app" "$APP_SRC" "$([ -d "$APP_SRC" ] && printf present || printf 'not built yet')"
   elif [ -n "$bins" ]; then
@@ -1890,7 +1890,7 @@ cmd_leg() {
   [ -z "$APP_SRC" ] || app=yes
   if [ -n "$(bin_labels)" ] && [ "$(cfg_release_get object)" = local ]; then bins=yes; fi
   [ "$app" = yes ] || [ "$bins" = yes ] ||
-    die "macos: $DEVBIN_DIR/config.yaml declares no macos.app, and no macos.binaries under release.object local -- the macOS stage has nothing to sign"
+    die "macos: $(config_shown) declares no macos.app, and no macos.binaries under release.object local -- the macOS stage has nothing to sign"
   if [ "$app" = yes ]; then "$launcher" macos app-sign || exit; fi
   if [ "$bins" = yes ]; then "$launcher" macos bin-sign || exit; fi
   out="$(mktemp -d)" || die "macos: could not make a dir for the notarisations' output -- nothing submitted"

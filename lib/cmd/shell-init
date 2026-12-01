@@ -45,7 +45,7 @@ set -euo pipefail
 # runs shellcheck from PROJECT_ROOT -- so it resolved outside the repository and
 # left `check lint` red on a clean tree.
 # shellcheck source=lib/helpers
-. "$DEVBIN_LIB/helpers"
+. "${DEVBIN_LIB:?run me through bin/devbin}/helpers"
 # shellcheck source=lib/config
 . "$DEVBIN_LIB/config"
 # shellcheck source=lib/install
@@ -233,7 +233,9 @@ _shell_init_prefix() {
     return 0
   fi
   is_devbin_dev_tree "$PROJECT_ROOT" || return 0
-  [ -f "${DEVBIN_DIR:-}/config.yaml" ] || return 0
+  local cfg
+  cfg="$(config_path)" || return 0
+  [ -f "$cfg" ] || return 0
   # It goes on after a failed load: the shell function is still emitted.
   cfg_load_project shell-init "dvb has no machine-install fallback from it" || return 0
   install_prefix_configured || return 0

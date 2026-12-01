@@ -1403,7 +1403,7 @@ YAML
       run devbin_run "$proj" macos app-sign
       assert_failure
       assert_output_contains "$want"
-      assert_output_contains "macos: $proj/bin/.devbin/config.yaml does not validate (above)"
+      assert_output_contains "macos: bin/.devbin/config.yaml does not validate (above)"
     fi
   done <<'EOF2'
 alone|  kind_value: release|macos.kind_value is read only when macos.kind_stamp is declared
@@ -1747,7 +1747,7 @@ $BIN_APP|$ID_APP"
   run macos_in "$proj" bin-sign
   assert_failure
   assert_output_contains "unknown key: macos.binaries.cli.identifer"
-  assert_output_contains "macos: $proj/bin/.devbin/config.yaml does not validate (above)"
+  assert_output_contains "macos: bin/.devbin/config.yaml does not validate (above)"
 }
 
 @test "0323: bin-notarize submits every signed binary in one archive under the notary profile, then has Gatekeeper assess each, and a profile the keychain does not hold stops it before any is assessed" {

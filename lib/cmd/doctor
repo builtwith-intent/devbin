@@ -102,7 +102,8 @@ _DOCTOR_CFG=""
 
 # check_config -- present, parses, and validates against the schema.
 check_config() {
-  local file="$DEVBIN_DIR/config.yaml" line errors
+  local file line errors
+  file="$(config_path)" || die "doctor: DEVBIN_DIR is not set (run me through bin/devbin)"
   if [ ! -f "$file" ]; then
     _fail "config: no config.yaml at $file"
     _detail "fix: devbin install --into $PROJECT_ROOT"

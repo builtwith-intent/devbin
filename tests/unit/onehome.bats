@@ -679,3 +679,10 @@ $out"
   # is a second test, and -x is true for a directory.
   assert_one_home lib/helpers:is_handler '\[ -x "\$(1" \]$|[{]?[A-Za-z_]+[}]?/cmd/)'
 }
+
+# bats test_tags=treescan
+@test "Id7232c1: this project's config path is written in config_path alone, and a message names it through config_shown" {
+  # DEVBIN_DIR, with or without a default, then /config.yaml, or a shown form
+  # of DEVBIN_DIR with /config.yaml after it: a second spelling of the path.
+  assert_one_home lib/helpers:config_path 'DEVBIN_DIR(:[-?][^}]*)?[}]?"?/config\.yaml|_shown( "\$DEVBIN_DIR")?\)/config\.yaml'
+}
