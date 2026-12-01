@@ -647,3 +647,8 @@ $out"
 @test "Ie20bc4c: a DMARC report's container magic is held in _dmarc_container alone, which the unpacker and the report test both ask" {
   assert_one_home lib/cmd/infra.d/mail.d/dmarc:_dmarc_container '504b|1f8b'
 }
+
+# bats test_tags=treescan
+@test "Ifed08fd: a dotted key is rendered as nested YAML in _infra_init_emit_awk alone, for infra init's defaults and each domain" {
+  assert_one_home lib/infra.init:_infra_init_emit_awk 'index\(top, "\."\)'
+}
