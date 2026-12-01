@@ -637,3 +637,8 @@ $out"
 @test "I7f15948: the name shown for an infra profile with none is given by infra_profile_name alone, for show and check" {
   assert_one_home lib/infra:infra_profile_name '\(unnamed\)'
 }
+
+# bats test_tags=treescan
+@test "Ic794f81: the files an infra profile is searched for are listed by infra_profile_candidates alone, which the search walks and a miss prints" {
+  assert_one_home lib/infra:infra_profile_candidates '\{PROJECT_ROOT:-\.\}/infra\.yaml'
+}

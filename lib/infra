@@ -46,13 +46,32 @@ infra_machine_profile() {
   printf '%s/devbin/infra.yaml\n' "${d%/}"
 }
 
-# infra_profile_paths -- the search order, one per line, most specific first.
-# Printed rather than returned so a failure can name EVERY path it tried: an
-# error naming only the last place looked sends the reader to the wrong file.
+# infra_profile_candidates -- the files the search looks at when no profile
+# is named, most specific first, one a line as `<path><TAB><as shown>`:
+# <project root>/infra.yaml, then this machine's profile. A machine profile
+# with no home to place it is a line with no path, shown with why it was not
+# looked for. THE ONE ORDER (issue Ic794f81): infra_resolve_profile walks the
+# paths, and infra_profile_paths prints what a miss tried.
+infra_profile_candidates() {
+  local machine
+  printf '%s\t%s\n' "${PROJECT_ROOT:-.}/infra.yaml" "${PROJECT_ROOT:-.}/infra.yaml"
+  if machine="$(infra_machine_profile)"; then
+    printf '%s\t%s\n' "$machine" "$machine"
+  else
+    printf '\t%s\n' "\$XDG_CONFIG_HOME/devbin/infra.yaml (not looked for: neither XDG_CONFIG_HOME nor HOME is an absolute path)"
+  fi
+}
+
+# infra_profile_paths -- the search order, one per line, most specific first:
+# DEVBIN_INFRA_PROFILE, then each candidate as shown. Printed rather than
+# returned so a failure can name EVERY path it tried: an error naming only the
+# last place looked sends the reader to the wrong file.
 infra_profile_paths() {
+  local line
   printf '%s\n' "\$DEVBIN_INFRA_PROFILE${DEVBIN_INFRA_PROFILE:+ ($DEVBIN_INFRA_PROFILE)}"
-  printf '%s\n' "${PROJECT_ROOT:-.}/infra.yaml"
-  infra_machine_profile || printf '%s\n' "\$XDG_CONFIG_HOME/devbin/infra.yaml (not looked for: neither XDG_CONFIG_HOME nor HOME is an absolute path)"
+  while IFS= read -r line; do
+    [ -z "$line" ] || printf '%s\n' "${line#*$'\t'}"
+  done <<<"$(infra_profile_candidates)"
 }
 
 # infra_resolve_profile [<explicit>] -- echo the profile path, or die naming
@@ -65,7 +84,7 @@ infra_profile_paths() {
 # so a typo in the variable checked a DIFFERENT profile and nothing said so,
 # while the same intent spelled as --profile was refused by name.
 infra_resolve_profile() {
-  local explicit="${1:-}" p machine=""
+  local explicit="${1:-}" p line
   if [ -n "$explicit" ]; then
     [ -f "$explicit" ] || die "infra: no profile at $explicit (named with --profile)"
     printf '%s\n' "$explicit"
@@ -76,10 +95,13 @@ infra_resolve_profile() {
     printf '%s\n' "$DEVBIN_INFRA_PROFILE"
     return 0
   fi
-  machine="$(infra_machine_profile)" || machine=""
-  for p in "${PROJECT_ROOT:-.}/infra.yaml" ${machine:+"$machine"}; do
-    [ -f "$p" ] && { printf '%s\n' "$p"; return 0; }
-  done
+  while IFS= read -r line; do
+    p="${line%%$'\t'*}"
+    if [ -n "$p" ] && [ -f "$p" ]; then
+      printf '%s\n' "$p"
+      return 0
+    fi
+  done <<<"$(infra_profile_candidates)"
   {
     printf 'infra: no profile found. Tried, in order:\n'
     infra_profile_paths | sed 's/^/  /'
