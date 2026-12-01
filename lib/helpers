@@ -4540,6 +4540,22 @@ version_identity() {
 # it was without it.
 unset RELEASE_UNREAD
 
+# paths_at_commit <repo> <commit> <path>... -- for each <path>, one line: the
+# path, a tab, and the object <commit> holds at it, or nothing after the tab
+# where <commit> holds none. THE ONE READ of whether an input path has an object
+# at a commit (issue I234e19f), which decides whether a cache key exists: the
+# key reads the objects (cache_key), and doctor names the paths with none
+# (check_cache_inputs). git's own words for a fault other than a missing path
+# reach stderr. The caller checks first that <commit> can be read.
+paths_at_commit() {
+  local repo="$1" commit="$2" p oid
+  shift 2
+  for p in "$@"; do
+    oid="$(git_readonly -C "$repo" rev-parse -q --verify "$commit:$p")" || oid=""
+    printf '%s\t%s\n' "$p" "$oid"
+  done
+}
+
 # paths_status <repo> [<path>...] -- git's porcelain lines for the <path>s in
 # <repo> that differ from HEAD, changed, staged or untracked, and nothing when
 # none; with no <path>, the whole tree. rc 1 when git cannot say. THE ONE PLAIN

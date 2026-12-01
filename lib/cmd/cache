@@ -228,7 +228,7 @@ cache_settings() {
 # it is the sha256 of, one a line. Refuses when any line, or the sha256 of them,
 # cannot be had, so no caller is handed a key that is not one.
 cache_key() {
-  local art="$1" commit="$2" head="$3" p oid lines="" inputs dirty tool word arch key
+  local art="$1" commit="$2" head="$3" p oid lines="" inputs dirty tool word arch key held
   local -a paths=()
   inputs="$(cfg_build_input_paths "$art")"
   [ -n "$inputs" ] || refuse "build.artefacts.$art reads no input path: declare build.inputs or its own inputs"
@@ -239,11 +239,14 @@ cache_key() {
     refuse "the commit ${commit:0:12} cannot be read in this repository (git's own words above, where it had any), so no input can be read at it"
   while IFS= read -r p; do
     [ -n "$p" ] || continue
-    oid="$(git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "$commit:$p")" ||
-      refuse "the commit ${commit:0:12} holds no input path '$p' (git's own words above, where it had any)"
-    lines+="$p"$'\t'"$oid"$'\n'
     paths+=("$p")
   done <<<"$inputs"
+  held="$(paths_at_commit "$PROJECT_ROOT" "$commit" "${paths[@]}")"
+  while IFS=$'\t' read -r p oid; do
+    [ -n "$oid" ] ||
+      refuse "the commit ${commit:0:12} holds no input path '$p' (git's own words above, where it had any)"
+    lines+="$p"$'\t'"$oid"$'\n'
+  done <<<"$held"
   if [ "$head" = yes ]; then
     dirty="$(paths_status "$PROJECT_ROOT" "${paths[@]}")" ||
       refuse "git could not say whether the input paths are clean"

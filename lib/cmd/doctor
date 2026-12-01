@@ -1614,7 +1614,7 @@ check_macos_cache() {
 # wrong; a note where there is no commit to read the paths at yet. An empty path
 # is config validation's to refuse, and is not asked here.
 check_cache_inputs() {
-  local p
+  local p oid
   local -a declared=() missing=()
   # shellcheck disable=SC2119  # the bare call IS the point: every declared path.
   while IFS= read -r p; do
@@ -1626,9 +1626,9 @@ check_cache_inputs() {
     _note "cache: no commit to read the input paths at, so no artefact has a key until there is one"
     return 0
   fi
-  for p in "${declared[@]}"; do
-    git_readonly -C "$PROJECT_ROOT" rev-parse -q --verify "HEAD:$p" >/dev/null 2>&1 || missing+=("$p")
-  done
+  while IFS=$'\t' read -r p oid; do
+    [ -n "$oid" ] || missing+=("$p")
+  done <<<"$(paths_at_commit "$PROJECT_ROOT" HEAD "${declared[@]}" 2>/dev/null)"
   if [ "${#missing[@]}" -eq 0 ]; then
     _pass "cache: every declared input path is held at HEAD"
     return 0

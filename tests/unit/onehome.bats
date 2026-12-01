@@ -737,3 +737,8 @@ $out"
   # Two of the names side by side, as a list, a sentence or a page writes them.
   assert_one_home lib/helpers 'deps(/`?,? `?| )_build'
 }
+
+# bats test_tags=treescan
+@test "I234e19f: whether an input path has an object at a commit is asked in paths_at_commit alone, for the cache key and doctor" {
+  assert_one_home lib/helpers:paths_at_commit 'rev-parse -q --verify "[^"]*:\$p"'
+}
