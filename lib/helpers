@@ -6463,6 +6463,83 @@ use_rehash_note() {
   return 0
 }
 
+# THE SWITCH'S COMMAND LAYER, ONCE (issue I4126128). devbin's switch
+# (lib/cmd/use) and a tool's (tool_use, lib/tool) point, report, refuse a
+# shadow and refuse `use brew` through the functions below, so the two say one
+# thing in one way. Each takes what differs, a link's path, a tree's line or a
+# tool's name, and names the verb as DEVBIN_INVOKE does.
+
+# use_link_place <path> -- refuse a file standing at the link's place <path>:
+# it is no choice the switch made, and replacing it would delete what someone
+# put there.
+use_link_place() {
+  if [ -e "$1" ] && [ ! -L "$1" ]; then
+    die "$1 is not a link, so it is no choice ${DEVBIN_INVOKE:-bin/devbin} use made -- move it aside, then run this again"
+  fi
+  return 0
+}
+
+# use_link_point <path> <target> -- point the link at <path> to <target>. An
+# existing link is removed and made anew, never written through: `ln -sf` onto
+# a link that names a directory would make the link inside that directory.
+use_link_point() {
+  use_link_place "$1"
+  mkdir -p "${1%/*}" || die "cannot create ${1%/*} for the link"
+  if [ -L "$1" ]; then rm -f "$1" || die "cannot remove the link $1"; fi
+  ln -s "$2" "$1" || die "cannot write the link $1"
+}
+
+# use_report_link <path> <line> [<tree words>] -- the report for a link: the
+# tree it names, `the dev tree` where it leads into a checkout, then that
+# tree's line.
+use_report_link() {
+  printf 'use: the link %s names%s\n  %s\n' "$1" "${3:+ $3}" "$2"
+}
+
+# use_report_brew <name> <line> -- the report for no link where Homebrew's copy
+# answers. <name> is the link's, or empty where the switch has one link.
+use_report_brew() {
+  printf 'use: no link%s, so brew\n  %s\n' "${1:+ for $1}" "$2"
+}
+
+# use_report_no_brew <name> <why> <fix> -- the report for no link where no
+# Homebrew copy answers: why, then its remedy.
+use_report_no_brew() {
+  printf 'use: no link%s, so brew, and %s\n  %s\n' "${1:+ for $1}" "$2" "$3"
+}
+
+# use_shadow_refusal <word> <path> <why> -- warn that the link at <path> is
+# not what a login shell runs. With <word>, the tree just chosen, it says the
+# link was pointed and stays so, and how to go on (issue 0275).
+use_shadow_refusal() {
+  if [ -n "$1" ]; then
+    warn "use $1 pointed the link $2, and it stays pointed, but a login shell does not run it
+       $3
+       fix PATH as that says, or run ${DEVBIN_INVOKE:-bin/devbin} use brew"
+  else
+    warn "$3"
+  fi
+}
+
+# use_brew_leaves <path> <why> -- refuse `use brew` for what stands at a link's
+# place that it will not remove: a file (<why> empty), or a link into no tree of
+# the tool, <why> the state's words and the tool's tree named.
+use_brew_leaves() {
+  if [ -z "$2" ]; then
+    die "$1 is not a link, so it is no choice ${DEVBIN_INVOKE:-bin/devbin} use made -- use brew leaves it: remove it by hand"
+  fi
+  die "$2, so use brew leaves it: remove it by hand"
+}
+
+# use_no_brew_refusal <name> <whys> <served> <fixes> -- refuse `use brew`,
+# removing nothing, when no Homebrew <name> would answer once the links are
+# gone (T5): why, each link and the tree it serves, and the remedies.
+use_no_brew_refusal() {
+  die "use brew removes nothing: no Homebrew $1 would answer once the link is gone
+       $2$3
+       $4, then run ${DEVBIN_INVOKE:-bin/devbin} use brew again, or stay on dev or opt"
+}
+
 # _use_or_list <name>... -- the names as prose: `a`, `a or b`, `a, b or c`.
 _use_or_list() {
   local out="$1"

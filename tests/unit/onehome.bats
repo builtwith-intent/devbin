@@ -762,3 +762,8 @@ $out"
   # A fallback for the exported file, or the key's default written as a word.
   assert_one_home lib/helpers:project_version_file 'DEVBIN_VERSION_FILE:-|version_from VERSION$'
 }
+
+# bats test_tags=treescan
+@test "I4126128: the switch's report, its shadow refusal, its refusals at a link's place and use brew's refusal are worded in lib/helpers alone, for devbin and a tool" {
+  assert_one_home lib/helpers 'use: the link %s names|use: no link|removes nothing: no Homebrew|and it stays pointed, but a login shell|so it is no choice [^ ]+ use made|so use brew leaves it'
+}

@@ -659,18 +659,17 @@ _tool_use_report() {
     p="$(tool_link_path "$name")" || p="$name"
     case "$state" in
       "dev "*)
-        printf 'use: the link %s names the dev tree\n  %s\n' "$p" "$(tool_copy_line "$PROJECT_ROOT/$from" || printf '%s prints no version line' "$from")"
+        use_report_link "$p" "$(tool_copy_line "$PROJECT_ROOT/$from" || printf '%s prints no version line' "$from")" "the dev tree"
         ;;
       "at "*)
         root="${state#at }"
-        printf 'use: the link %s names\n  %s\n' "$p" "$(_tool_link_tree_line "$root" "$name" || printf '%s, which records no version line' "$(_tool_state_words "$state")")"
+        use_report_link "$p" "$(_tool_link_tree_line "$root" "$name" || printf '%s, which records no version line' "$(_tool_state_words "$state")")"
         ;;
       none)
         if brew="$(tool_brew_root "$formula")"; then
-          printf 'use: no link for %s, so brew\n  %s\n' "$name" "$(_tool_link_tree_line "$brew" "$name" || printf 'brew at %s, which records no version line' "$brew")"
+          use_report_brew "$name" "$(_tool_link_tree_line "$brew" "$name" || printf 'brew at %s, which records no version line' "$brew")"
         else
-          printf 'use: no link for %s, so brew, and %s\n' "$name" "$(tool_brew_none_why "$formula")"
-          printf '  %s, or run bin/devbin use dev or opt in this checkout\n' "$(tool_brew_unplaced_fix "$formula")"
+          use_report_no_brew "$name" "$(tool_brew_none_why "$formula")" "$(tool_brew_unplaced_fix "$formula"), or run ${DEVBIN_INVOKE:-bin/devbin} use dev or opt in this checkout"
           rc=1
         fi
         ;;
@@ -759,13 +758,7 @@ _tool_use_shadowed() {
     [ -n "$name" ] || continue
     why="$(tool_link_shadow "$formula" "$name")"
     [ -n "$why" ] || continue
-    if [ -n "$2" ]; then
-      warn "use $2 pointed the link $(tool_link_path "$name"), and it stays pointed, but a login shell does not run it
-       $why
-       fix PATH as that says, or run bin/devbin use brew"
-    else
-      warn "$why"
-    fi
+    use_shadow_refusal "$2" "$(tool_link_path "$name")" "$why"
     rc=1
   done <<<"$1"
   return "$rc"
@@ -814,9 +807,7 @@ _tool_use_point_set() {
 _tool_use_place() {
   local p
   p="$(tool_link_path "$1")" || die "there is no home directory to keep the link in"
-  if [ -e "$p" ] && [ ! -L "$p" ]; then
-    die "$p is not a link, so it is no choice bin/devbin use made -- move it aside, then run this again"
-  fi
+  use_link_place "$p"
   printf '%s\n' "$p"
 }
 
@@ -826,9 +817,7 @@ _tool_use_place() {
 _tool_use_point() {
   local p
   p="$(_tool_use_place "$1")" || exit $?
-  mkdir -p "${p%/*}" || die "cannot create ${p%/*} for the link"
-  if [ -L "$p" ]; then rm -f "$p" || die "cannot remove the link $p"; fi
-  ln -s "$2" "$p" || die "cannot write the link $p"
+  use_link_point "$p" "$2"
 }
 
 # _tool_use_brew <links> -- remove the tool's whole link set, once each link
@@ -849,14 +838,14 @@ _tool_use_brew() {
     [ -n "$name" ] || continue
     p="$(tool_link_path "$name")" || die "there is no home directory to look for the link in"
     if [ -e "$p" ] && [ ! -L "$p" ]; then
-      die "$p is not a link, so it is no choice bin/devbin use made -- use brew leaves it: remove it by hand"
+      use_brew_leaves "$p" ""
     fi
     [ -L "$p" ] || continue
     state="$(tool_switch_state "$name" "$from")"
     case "$state" in
       "dev "* | "at "*) ;;
-      *) die "${state#bad }
-       it is not a link into a tree of $formula, so use brew leaves it: remove it by hand" ;;
+      *) use_brew_leaves "$p" "${state#bad }
+       it is not a link into a tree of $formula" ;;
     esac
     gone+=("$p")
     served+=$'\n'"       the link $p stays, serving $(_tool_state_words "$state")"
@@ -881,9 +870,7 @@ _tool_use_brew() {
   if [ -n "$first" ]; then
     printf -v whyl '%s\n       ' "${whys[@]}"
     printf -v fixl '%s; ' "${fixes[@]}"
-    die "use brew removes nothing: no Homebrew $first would answer once the link is gone
-       ${whyl%$'\n       '}$served
-       ${fixl%; }, then run bin/devbin use brew again, or stay on dev or opt"
+    use_no_brew_refusal "$first" "${whyl%$'\n       '}" "$served" "${fixl%; }"
   fi
   [ "${#gone[@]}" -eq 0 ] || rm -f -- "${gone[@]}" || die "cannot remove the links: ${gone[*]}"
 }
