@@ -1,0 +1,16 @@
+{
+  "id": "01M8RETT1PWB6Z7EY7M6SH1MG7",
+  "ts": "2026-12-01T09:26:36.860Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "Audit of ~/Devel/scratch/devbin-cc done (20261130/audit84: audit.out, cited.tsv, dir-hits.txt). 14 dirs, 2334 MB, hold only fixtures and probe repos; their 161 commits are cited only by test output quoting fixture shas, and are kept in devbin-cc's cited-archive.git (archive.sh verified). HELD until the 0.1.38 cut's END: run audit84/clear.sh (dry), then clear.sh --apply, then archive this todo."
+  }
+}

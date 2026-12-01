@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-01 08:20Z
+heartbeat_at: 2026-12-01 09:26Z
 status: active
-focus: "Queue done: 46 units landed (run9, run10), 46 issues closed; devbin has no open issue. Left: TODO 82 (make_unreadable nit), TODO 84 (scratch citation audit)."
+focus: "Folded for fold 26. Queue done: 47 units landed, 47 issues closed, devbin has no open issue. Left: TODO 84's clear, held until the 0.1.38 cut's END."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- After the issues: audit the older entries in ~/Devel/scratch/devbin-cc for citations (every spelling, canon text, commit messages, peers' scratch), then clear the uncited through a script file (vc's ruling, fold 25).
+- Audit of ~/Devel/scratch/devbin-cc done (20261130/audit84: audit.out, cited.tsv, dir-hits.txt). 14 dirs, 2334 MB, hold only fixtures and probe repos; their 161 commits are cited only by test output quoting fixture shas, and are kept in devbin-cc's cited-archive.git (archive.sh verified). HELD until the 0.1.38 cut's END: run audit84/clear.sh (dry), then clear.sh --apply, then archive this todo. (edited)
 
 ## Holds
 
