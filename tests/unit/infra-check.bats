@@ -1745,3 +1745,24 @@ YAML
   [ "$(row_detail alpha.example wildcard.a)" = "declares wildcard A 192.0.2.7 and *.alpha.example carries NO A record" ] ||
     fail "the declared wildcard value behind a CNAME is not drift, whole: $(row_detail alpha.example wildcard.a)\n$output"
 }
+
+@test "Id4d1667: two domains whose MX hosts differ only in case, and in a root dot, carry one form, as DNS reads one name" {
+  cat >"$PROF" <<'YAML'
+version: 1
+name: t
+defaults:
+  mail: google
+  ttl: 300
+domains:
+  alpha:
+    name: alpha.example
+  beta:
+    name: beta.example
+YAML
+  zone 'alpha.example MX 300 1 SMTP.Google.com.'
+  zone 'alpha.example TXT 300 "v=spf1 include:_spf.google.com ~all"'
+  zone 'beta.example MX 300 1 smtp.google.com'
+  zone 'beta.example TXT 300 "v=spf1 include:_spf.google.com ~all"'
+  check
+  refute_output_contains "DIFFERENT MX forms"
+}
