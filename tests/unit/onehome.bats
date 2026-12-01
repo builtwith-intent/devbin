@@ -489,8 +489,10 @@ $out"
 }
 
 # bats test_tags=treescan
-@test "I819eb96: a SHA256SUMS line is parsed, and its faults worded, in release_sums_lines alone" {
-  assert_one_home lib/release.steps:release_sums_lines '\{64\}\)?\\ \\ |is not .<sha256>  <name>.'
+@test "I819eb96, I77680a5: a '<sha256>  <name>' line is parsed, and its faults worded, in sums_lines alone" {
+  # A sha256 followed by its separator, written as a regex: the release's form
+  # (\ \ ) and the form cache read for itself ( [ *]).
+  assert_one_home lib/helpers:sums_lines '\{64\}\)?(\\ | \[)|is not .<sha256>  <name>.'
 }
 
 # bats test_tags=treescan
@@ -594,7 +596,9 @@ $out"
 
 # bats test_tags=treescan
 @test "Ied21981: a manifest's body is parsed in _two_space_to_tab alone, which lib/tool reads through tool_manifest_entries" {
-  assert_one_home lib/install:_two_space_to_tab "awk '/\\^#/ \\{ next \\}"
+  # The body's comment lines are dropped here, and the rest read by sums_lines
+  # (lib/helpers; issue I77680a5).
+  assert_one_home lib/install:_two_space_to_tab '== "#"\*'
 }
 
 # bats test_tags=treescan

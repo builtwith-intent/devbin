@@ -1815,6 +1815,32 @@ sha256_files() {
   sha256_run "$@"
 }
 
+# sums_lines <names-var> <shas-var> <bad-var> <text> -- the one parser of a
+# `<sha256>  <name>` line, as sha256_run writes it and a sha256 check reads it
+# (issues I819eb96 and I77680a5). Each line of <text> that is not empty gives
+# its name and sha, appended to the arrays <names-var> and <shas-var> in step.
+# Each fault is appended to <bad-var> in the words every reader prints: a line
+# in another form, and a name given twice, since which sum is the file's is not
+# knowable. A release's SHA256SUMS (release_sums_agree, formula's sums_problem
+# and sums_of), a cache entry's (cache_entry_verifies) and install's manifest
+# rows (_two_space_to_tab) are read here. Pure.
+sums_lines() {
+  local -n _sl_names="$1" _sl_shas="$2" _sl_bad="$3"
+  local _sl_line _sl_n
+  while IFS= read -r _sl_line; do
+    [ -n "$_sl_line" ] || continue
+    if [[ ! "$_sl_line" =~ ^([0-9a-f]{64})\ \ (.+)$ ]]; then
+      _sl_bad+=("a line of it is not '<sha256>  <name>': $_sl_line")
+      continue
+    fi
+    for _sl_n in ${_sl_names[@]+"${_sl_names[@]}"}; do
+      [ "$_sl_n" != "${BASH_REMATCH[2]}" ] || _sl_bad+=("it names ${BASH_REMATCH[2]} twice")
+    done
+    _sl_names+=("${BASH_REMATCH[2]}")
+    _sl_shas+=("${BASH_REMATCH[1]}")
+  done <<<"$4"
+}
+
 # sha256_stdin -- SHA256 of stdin, bare hex, no trailing path field.
 #
 # `sha256_files` deliberately refuses an empty argument list rather than falling

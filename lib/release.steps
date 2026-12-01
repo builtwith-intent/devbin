@@ -2124,31 +2124,6 @@ release_sums_text() {
   done <<<"$pairs"
 }
 
-# release_sums_lines <names-var> <shas-var> <bad-var> <text> -- the SHA256SUMS
-# <text> read back, the one parser of what release_sums_text writes (issue
-# I819eb96): each line that is not empty is `<sha256>  <name>`, its name and
-# sha appended to the arrays <names-var> and <shas-var> in step, and each
-# fault appended to <bad-var> in the words every reader prints: a line that is
-# not that form, and a name given twice, since which sum is the asset's is not
-# knowable. formula's sums_problem and sums_of, and release_sums_agree, ask
-# it. Pure.
-release_sums_lines() {
-  local -n _rsl_names="$1" _rsl_shas="$2" _rsl_bad="$3"
-  local _rsl_line _rsl_n
-  while IFS= read -r _rsl_line; do
-    [ -n "$_rsl_line" ] || continue
-    if [[ ! "$_rsl_line" =~ ^([0-9a-f]{64})\ \ (.+)$ ]]; then
-      _rsl_bad+=("a line of it is not '<sha256>  <name>': $_rsl_line")
-      continue
-    fi
-    for _rsl_n in ${_rsl_names[@]+"${_rsl_names[@]}"}; do
-      [ "$_rsl_n" != "${BASH_REMATCH[2]}" ] || _rsl_bad+=("it names ${BASH_REMATCH[2]} twice")
-    done
-    _rsl_names+=("${BASH_REMATCH[2]}")
-    _rsl_shas+=("${BASH_REMATCH[1]}")
-  done <<<"$4"
-}
-
 # release_sums_agree <assets> <sums> -- whether <sums>, SHA256SUMS's text, names
 # exactly the release object's OTHER assets, each at the digest GitHub lists for
 # it. <assets> is release_object_assets'. `already<TAB><detail>`, or
@@ -2159,7 +2134,7 @@ release_sums_lines() {
 release_sums_agree() {
   local name state digest i at bad="" n=0 fault
   local -a sn=() ss=() seen=() faults=()
-  release_sums_lines sn ss faults "$2"
+  sums_lines sn ss faults "$2"
   for fault in ${faults[@]+"${faults[@]}"}; do bad+="; $fault"; done
   for i in "${!sn[@]}"; do seen+=(no); done
   while IFS=$'\t' read -r name state digest; do

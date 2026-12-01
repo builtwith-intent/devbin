@@ -1690,7 +1690,8 @@ EOF
   devbin_install --into "$target" --name demo
   assert_success
   printf '# an older library\n' >"$target/bin/.devbin/lib/retired"
-  printf 'deadbeef  bin/.devbin/lib/retired\n' >>"$target/bin/.devbin/manifest.sha256"
+  # A sum of sha256's form that matches no file, so the file reads as edited.
+  printf '%064d  bin/.devbin/lib/retired\n' 0 >>"$target/bin/.devbin/manifest.sha256"
   run devbin_run "$target" upgrade
   assert_success
   assert_output_contains "released   bin/.devbin/lib/retired"
@@ -1714,7 +1715,8 @@ EOF
   assert_success
   printf '\n# edited in place\n' >>"$target/bin/.devbin/lib/helpers"
   printf '# an older library\n' >"$target/bin/.devbin/lib/retired"
-  printf 'deadbeef  bin/.devbin/lib/retired\n' >>"$target/bin/.devbin/manifest.sha256"
+  # A sum of sha256's form that matches no file, so the file reads as edited.
+  printf '%064d  bin/.devbin/lib/retired\n' 0 >>"$target/bin/.devbin/manifest.sha256"
   run devbin_run "$target" upgrade
   assert_success
   # The summary line keeps its shape: fleet parses it across devbin versions.

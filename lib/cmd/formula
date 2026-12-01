@@ -585,10 +585,10 @@ render_source() {
 # sums_problem <text> -- why the sums file's <text> cannot be read, or nothing.
 # Pure. Each line is `<sha256>  <name>`, the form a sha256 check reads, and a
 # name it gives twice is refused, since which sum is the asset's is not knowable.
-# The lines are read by release_sums_lines, the one parser (issue I819eb96).
+# The lines are read by sums_lines (lib/helpers), the one parser (issue I819eb96).
 sums_problem() {
   local -a names=() shas=() bad=()
-  release_sums_lines names shas bad "$1"
+  sums_lines names shas bad "$1"
   [ "${#bad[@]}" -eq 0 ] || printf '%s\n' "${bad[0]}"
 }
 
@@ -597,7 +597,7 @@ sums_problem() {
 sums_of() {
   local i
   local -a names=() shas=() bad=()
-  release_sums_lines names shas bad "$1"
+  sums_lines names shas bad "$1"
   for i in "${!names[@]}"; do
     [ "${names[$i]}" = "$2" ] || continue
     printf '%s\n' "${shas[$i]}"

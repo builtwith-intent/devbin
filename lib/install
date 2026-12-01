@@ -1311,13 +1311,27 @@ vendored_source_root() {
 # _two_space_to_tab -- filter: `<sum>  <path>` lines to `<sum><TAB><path>`,
 # comments dropped.
 #
-# One implementation, because both the manifest FILE and the raw output of
-# sha256_files carry the same shape and both get read the same way. The path
-# is every byte after the first two spaces, as written: rejoined from awk's
-# fields, a name holding two spaces in a row came back with one (issue
-# Ied21981), and lib/tool kept its own parser that read it right.
+# One filter, because both the manifest FILE and the raw output of
+# sha256_files carry the same shape and both get read the same way. The lines
+# are read by sums_lines (lib/helpers), the one parser of that shape (issue
+# I77680a5), so the path is every byte after the first two spaces, as written
+# (issue Ied21981), and lib/tool reads it through tool_manifest_entries. rc 1
+# when the read fails, and rc 1 naming each fault on stderr when a line is in
+# another form or a path is given twice: such a manifest cannot say which sum
+# is the file's.
 _two_space_to_tab() {
-  awk '/^#/ { next } { i = index($0, "  "); if (i > 1 && length($0) > i + 1) printf "%s\t%s\n", substr($0, 1, i - 1), substr($0, i + 2) }'
+  local text line rows="" i fault
+  local -a names=() shas=() faults=()
+  text="$(cat)" || return 1
+  while IFS= read -r line; do
+    [[ "$line" == "#"* ]] || rows+="$line"$'\n'
+  done <<<"$text"
+  sums_lines names shas faults "$rows"
+  for fault in ${faults[@]+"${faults[@]}"}; do warn "the checksum rows: $fault"; done
+  [ "${#faults[@]}" -eq 0 ] || return 1
+  for i in "${!names[@]}"; do
+    printf '%s\t%s\n' "${shas[$i]}" "${names[$i]}"
+  done
 }
 
 # manifest_write <dstroot> <srcroot> <version> [preserve] [kind] -- checksum every
