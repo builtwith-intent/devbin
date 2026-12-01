@@ -1,0 +1,15 @@
+{
+  "id": "01M8RB2VDNR1M357VPG2SMN0JB",
+  "ts": "2026-12-01T08:21:04.053Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Ie8e7bed-2: lib/cmd/release's 'release: <verb> is not available here' warn asks cc's not_available_here (on main as a96f2da5); releasecore asserts and a onehome arm; one short Desk run; END to vc."
+  }
+}

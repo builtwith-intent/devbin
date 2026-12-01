@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-01 07:34Z
+heartbeat_at: 2026-12-01 08:21Z
 status: active
-focus: "Four-issue stack landed and closed; holding Ie8e7bed-2 until not_available_here is on main."
+focus: "Building Ie8e7bed-2: release's switched-off verb refusal through not_available_here."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Ie8e7bed-2: lib/cmd/release's 'release: <verb> is not available here' warn asks cc's not_available_here (on main as a96f2da5); releasecore asserts and a onehome arm; one short Desk run; END to vc.
 
 ## Holds
 
-- Ie8e7bed-2 (vc ruling): lib/cmd/release:226's 'release: <verb> is not available here' asks cc's not_available_here, as its own XS unit with probes releasecore :1071 and :1558 and a onehome arm. Released when not_available_here is on main (cc's resolve, help and scaffold part landed); then build it on main. Ie8e7bed closes when both units have landed.
+_(none)_
 
 ## Watch-outs
 
