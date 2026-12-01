@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-01 05:36Z
+heartbeat_at: 2026-12-01 08:20Z
 status: active
-focus: "Folded for fold 25. 31 units banked; first after the bounce is one Desk ask for their proof chain, then I8bff6c2."
+focus: "Queue done: 46 units landed (run9, run10), 46 issues closed; devbin has no open issue. Left: TODO 82 (make_unreadable nit), TODO 84 (scratch citation audit)."
 claims: []
 ---
 
@@ -18,7 +18,6 @@ _(none)_
 ## TODO
 
 - Next change to make_unreadable (tests/lib/test_helper.bash): its skip and fail text says 'a mode-000 file' when the path is a directory (dc's nit on Ic8fe2c2, 2026-11-30). Not worth a unit on its own.
-- cc's stack: one commit each in scratch 20261130/wt7, banked at refs/bank/cc/<id>, on main b95cf66d. FIRST after the bounce: one Desk ask for the proof chain of the 31 banked units (tip refs/bank/cc/I4cb7845 = 35053ea5), so they land now. Then I8bff6c2 (in wt7's tree and 20261130/I8bff6c2/wip.diff; change shellinit.bats arm 38's 'could not be read' to 'could not load', rerun, commit, bank; dc reads its bin/devbin, release, macos, formula and ci-state hunks), Ic8a9aee on hv's choice A, then I4168a90 I23f94d4 Id7232c1 I985f69a Ibdb44a3 I4126128 I4dbfe53 I1d15819 I234e19f If2b6e1b Ic64d464 Ia5e185f. dc builds I847845a, I77680a5, I72a8056 and Ia243bed (vc's ruling), and cc reads dc's lib/helpers hunks. Notes: 20261130/progress.md. (edited)
 - After the issues: audit the older entries in ~/Devel/scratch/devbin-cc for citations (every spelling, canon text, commit messages, peers' scratch), then clear the uncited through a script file (vc's ruling, fold 25).
 
 ## Holds
