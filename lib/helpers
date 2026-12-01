@@ -5276,6 +5276,24 @@ manifest_path() { printf '%s\n' "$1/$DEVBIN_MANIFEST_REL"; }
 # devbin's own manifest (tool_manifest_field, with devbin's path).
 manifest_field() { tool_manifest_field "$1" "$DEVBIN_MANIFEST_REL" "$2"; }
 
+# manifest_header_line <key> <value> -- one header line of a manifest,
+# `# <key>: <value>`, as tool_manifest_field below reads it: THE ONE WRITER of
+# the form (issue I4dbfe53), for devbin's manifest (manifest_write, lib/install),
+# a tool's (_tool_publish_manifest, lib/tool) and the keg's the formula writes
+# (assets_ruby, lib/cmd/formula). Pure.
+manifest_header_line() { printf '# %s: %s\n' "$1" "$2"; }
+
+# tool_manifest_header <tool> <version> <source_commit> <managed_by> <line> --
+# T3's five keys, in T3's order, through manifest_header_line: the header of
+# every tool's install manifest, devbin's own install among them. Pure.
+tool_manifest_header() {
+  manifest_header_line tool "$1"
+  manifest_header_line version "$2"
+  manifest_header_line source_commit "$3"
+  manifest_header_line managed_by "$4"
+  manifest_header_line line "$5"
+}
+
 # tool_manifest_field <root> <manifest> <field> -- read one `# <field>: <value>`
 # header line of the manifest at <root>/<manifest>, a tool's own path from its
 # root (T3); rc 1, printing nothing, when there is none.

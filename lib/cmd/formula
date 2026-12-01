@@ -681,7 +681,7 @@ publish_ruby() {
 # refused every render. Each element has a line of its own, and the array ends
 # with the trailing comma Homebrew's style asks of a multi-line one.
 assets_ruby() {
-  local n
+  local n h
   printf '%s\n' 'if buildpath.basename.to_s == "bin"' '  (libexec/"bin").mkpath' \
     '  cp_r Dir["*"], libexec/"bin", preserve: true, dereference_root: false' 'else' \
     '  libexec.mkpath' '  cp_r Dir["*"], libexec, preserve: true' 'end'
@@ -692,11 +692,11 @@ assets_ruby() {
   printf '  (libexec/f).file? && !(libexec/f).symlink? && f != "%s"\n' "$F_MANIFEST"
   printf 'end\n'
   printf '%s\n' 'lines = ['
-  printf '  "# tool: %s",\n' "$F_NAME"
-  printf '  "# version: %s",\n' "$1"
-  printf '  "# source_commit: %s",\n' "$2"
-  printf '%s\n' '  "# managed_by: brew",'
-  printf '  "# line: %s",\n' "$(tool_line "$F_NAME" "$1" brew "$2")"
+  # T3's header, from its one writer (tool_manifest_header, lib/helpers), each
+  # line quoted as one element of the array.
+  while IFS= read -r h; do
+    printf '  "%s",\n' "$h"
+  done <<<"$(tool_manifest_header "$F_NAME" "$1" "$2" brew "$(tool_line "$F_NAME" "$1" brew "$2")")"
   printf '%s\n' ']'
   # Each sum is taken before the string is built: Homebrew's style refuses a
   # call inside an interpolation (its Homebrew/SimpleInterpolation).

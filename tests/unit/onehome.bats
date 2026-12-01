@@ -750,3 +750,9 @@ $out"
   # under a project, with its own remedies, and is not T2's.
   assert_one_home lib/helpers:tool_installed_refusal 'is already (installed|published) at \$[[:alnum:]_]+"$'
 }
+
+# bats test_tags=treescan
+@test "I4dbfe53: a manifest's header line is written in manifest_header_line alone, for devbin's manifest, a tool's and the keg's the formula writes" {
+  # A quoted `# <key>: ` that opens a header line, in a format or as a literal.
+  assert_one_home lib/helpers:manifest_header_line "'[^']*\"?# (%s|devbin_version|kind|tool|version|source|source_commit|source_tree|managed_by|line|ancestry): "
+}

@@ -530,8 +530,8 @@ _tool_publish_manifest() {
   sums="$(_sha256_of_set "$p" "$8")" || return 1
   mkdir -p "$(dirname "$p/$m")" || return 1
   {
-    printf '# tool: %s\n# version: %s\n# source_commit: %s\n# managed_by: %s\n# line: %s\n' "$3" "$4" "$5" "$6" "$7"
-    [ -z "${9:-}" ] || printf '# source_tree: %s\n' "$9"
+    tool_manifest_header "$3" "$4" "$5" "$6" "$7"
+    [ -z "${9:-}" ] || manifest_header_line source_tree "$9"
     while IFS= read -r row; do
       [ -n "$row" ] && printf '%s  %s\n' "${row%%$'\t'*}" "${row#*$'\t'}"
     done <<<"$sums"

@@ -1280,7 +1280,7 @@ manifest_write() {
     printf '# devbin manifest -- written by: devbin install. Read by: devbin upgrade, devbin doctor.\n'
     printf '# Every line below is a file devbin owns. An edit to one is DETECTED, not overwritten.\n'
     printf '# Files not listed here -- config.yaml, cmd/, help/, howto/ -- belong to the project.\n'
-    printf '# devbin_version: %s\n' "$version"
+    manifest_header_line devbin_version "$version"
     # `kind` is written ONLY for an install tree, and its absence is what marks a
     # project. An install is otherwise distinguished from a project by which
     # files are MISSING -- no config.yaml, no cmd/ -- and a reader who has to infer
@@ -1292,7 +1292,7 @@ manifest_write() {
     # it, since a non-final command in an AND-list is exempt. The note stays
     # because a comment claiming a break that does not happen is the defect this
     # project catalogues.
-    if [ -n "$kind" ]; then printf '# kind: %s\n' "$kind"; fi
+    if [ -n "$kind" ]; then manifest_header_line kind "$kind"; fi
     # An install also carries the keys every tool's install manifest carries,
     # under the names docs/dev-opt-brew.md fixes (T3, issue 0213): `tool` and
     # `version` beside devbin's own, and `managed_by` always, `devbin` for an
@@ -1301,20 +1301,21 @@ manifest_write() {
     # `managed_by` to tell opt from brew. And `line`, the version line the
     # install prints (T4), from the same rules and the same stamp as
     # devbin_tree_line reads it with (tree_word_of, install_line).
+    # `source_commit` is among T3's keys for an install, and on its own for a
+    # project.
     if [ "$kind" = install ]; then
-      printf '# tool: devbin\n'
-      printf '# version: %s\n' "$version"
-      printf '# managed_by: %s\n' "${managed:-devbin}"
-      printf '# line: %s\n' "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
+      tool_manifest_header "$DEVBIN_SELF" "$version" "$stamp" "${managed:-devbin}" \
+        "$(install_line "$DEVBIN_SELF" "$version" "$(tree_word_of "${managed:-devbin}" devbin "$DEVBIN_SELF")" "$stamp")"
+    else
+      manifest_header_line source_commit "$stamp"
     fi
     # The KIND of source, never its place -- see manifest_source (issue 0153).
-    printf '# source: %s\n' "$token"
-    printf '# source_commit: %s\n' "$stamp"
+    manifest_header_line source "$token"
     # An install only: see install_ancestry. A consumer never writes one, because
     # a consumer has no history to vouch for -- it received a commit, it did not
     # publish one.
     while IFS= read -r line; do
-      [ -n "$line" ] && printf '# ancestry: %s\n' "$line"
+      [ -n "$line" ] && manifest_header_line ancestry "$line"
     done <<EOF
 $ancestry
 EOF
