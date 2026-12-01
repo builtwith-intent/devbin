@@ -627,3 +627,8 @@ $out"
 @test "Iaacd0f6: a profile's domains are walked in infra_domain_pairs alone, which the validator and infra show both read" {
   assert_one_home lib/infra:infra_domain_pairs '\$\(cfg_list domains\)'
 }
+
+# bats test_tags=treescan
+@test "Id9803f7: an infra profile is loaded and validated in infra_load_profile alone, which infra, infra profiles and infra init each call" {
+  assert_one_home lib/infra:infra_load_profile '_DEVBIN_INFRA_FILE='
+}

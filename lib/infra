@@ -182,6 +182,22 @@ infra_assert_written_keys_visible() {
   return 1
 }
 
+# infra_load_profile <file> -- load the infra profile at <file> into the config
+# cache and validate it (infra_validate_profile). Status 0; 2 when it does not
+# load, cfg_load's words on stderr; 1 when it loads and does not validate, the
+# validator's words on stderr. THE ONE LOAD (issue Id9803f7): `infra`, `infra
+# profiles` and `infra init` each loaded, set _DEVBIN_INFRA_FILE by hand and
+# validated, and until issue 0121 profiles did not validate.
+#
+# _DEVBIN_INFRA_FILE is read from cfg_load's own record of the file, for the
+# one question the cache cannot answer: was a key WRITTEN? A valueless key
+# makes no cache row, and reads as one nobody typed.
+infra_load_profile() {
+  cfg_load "$1" >/dev/null || return 2
+  _DEVBIN_INFRA_FILE="$_DEVBIN_CFG_FILE"
+  infra_validate_profile
+}
+
 # infra_validate_profile -- PARSE-TIME rules only. Errors accumulate so one run
 # reports every fault rather than the first; a validator that stops at fault one
 # turns a five-minute fix into five runs.

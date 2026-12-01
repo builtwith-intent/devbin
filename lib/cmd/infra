@@ -118,12 +118,8 @@ case "$verb" in
 esac
 
 profile="$(infra_resolve_profile "$explicit")" || exit 1
-cfg_load "$profile"
-# The raw path, for the one question cfg_* structurally cannot answer: was a key
-# WRITTEN? A valueless key produces no cache row and is indistinguishable from
-# one nobody typed.
-_DEVBIN_INFRA_FILE="$profile"
-infra_validate_profile || die "infra: the PROFILE is malformed. Nothing was checked against the live estate -- fix the profile first."
+# Loaded and validated by infra_load_profile, the one load (lib/infra).
+infra_load_profile "$profile" || die "infra: the PROFILE is malformed. Nothing was checked against the live estate -- fix the profile first."
 
 case "$verb" in
   show)

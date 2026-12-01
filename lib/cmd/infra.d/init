@@ -110,11 +110,7 @@ profile="$(infra_init_render "$name" "$pairs" "$proposal")"
 scratch="$(mktemp "${TMPDIR:-/tmp}/devbin-infra-init.XXXXXX")"
 trap 'rm -f "$scratch"' EXIT
 printf '%s\n' "$profile" >"$scratch"
-(
-  cfg_load "$scratch" >/dev/null
-  _DEVBIN_INFRA_FILE="$scratch"
-  infra_validate_profile 2>/dev/null
-) || die "infra init: the generated profile does not load or validate. This is a devbin defect; nothing was printed."
+(infra_load_profile "$scratch" 2>/dev/null) || die "infra init: the generated profile does not load or validate. This is a devbin defect; nothing was printed."
 
 printf '%s\n' "$profile"
 
