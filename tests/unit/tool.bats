@@ -1583,3 +1583,18 @@ $output"
   assert_failure
   assert_output_contains "$want"
 }
+
+@test "I864d4b7: doctor words an opt tree's edited file as it words the project's, a CR byte named, and points no tree at the project's line endings row" {
+  local proj opt="$DEVBIN_TEST_TMPDIR/opt-demo" root
+  proj="$(stamp_project)" || fail "the fixture's project could not be made"
+  run devbin_run "$proj" install
+  assert_success
+  run devbin_run "$proj" use opt
+  assert_success
+  root="$(cd -P "$opt" && pwd -P)"
+  printf '# drift\r\n' >>"$opt/bin/demo-cli"
+  run devbin_run "$proj" doctor
+  assert_output_contains "FAIL  demo tree: the opt install at $root does not match its manifest"
+  assert_output_contains "edited:  bin/demo-cli (it carries CR bytes: CRLF line endings)"
+  refute_output_contains "see line endings below"
+}

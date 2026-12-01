@@ -389,27 +389,19 @@ check_manifest() {
       modified)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files have been edited in place"
         bad=$((bad + 1))
-        # A FILE CHECKED OUT CRLF READS AS EDITED, so its cause is said beside
-        # it, and check_line_endings names it with the remedy (ST0008). A
-        # read error here goes unsaid: a file devbin cannot read is
-        # `unreadable`, not `modified`, failed below, and check_line_endings
-        # notes it as unchecked.
-        if [ -n "$(cr_files "$PROJECT_ROOT" "$rel" 2>/dev/null)" ]; then
-          _detail "edited:  $rel (it carries CR bytes: CRLF line endings, see line endings below)"
-        else
-          _detail "edited:  $rel"
-        fi
+        # check_line_endings names a CRLF file with its remedy (ST0008).
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel" ", see line endings below")"
         ;;
       missing)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files are missing"
         bad=$((bad + 1))
-        _detail "missing: $rel"
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel")"
         ;;
       unreadable)
         [ "$bad" -eq 0 ] && _fail "manifest: vendored files cannot be read"
         bad=$((bad + 1))
         unread=$((unread + 1))
-        _detail "unreadable: $rel"
+        _detail "$(_manifest_state_said "$PROJECT_ROOT" "$state" "$rel")"
         ;;
     esac
   done <<EOF
@@ -1385,6 +1377,28 @@ _check_tool_trees() {
   return 0
 }
 
+# _manifest_state_said <root> <state> <path> [<more>] -- the detail line for a
+# file of the tree at <root> whose manifest check gave <state>: edited,
+# missing or unreadable. THE ONE WORDING of those states (issue I864d4b7),
+# for the project's vendored runtime (check_manifest) and for an opt or brew
+# tree (_tree_body_row). An edited file that carries CR bytes says so, since
+# a file checked out CRLF reads as edited; <more> follows that note, where a
+# row has more to say of it. A read error goes unsaid: a file devbin cannot
+# read is `unreadable`, not `modified`.
+_manifest_state_said() {
+  case "$2" in
+    modified)
+      if [ -n "$(cr_files "$1" "$3" 2>/dev/null)" ]; then
+        printf 'edited:  %s (it carries CR bytes: CRLF line endings%s)\n' "$3" "${4:-}"
+      else
+        printf 'edited:  %s\n' "$3"
+      fi
+      ;;
+    missing) printf 'missing: %s\n' "$3" ;;
+    unreadable) printf 'unreadable: %s\n' "$3" ;;
+  esac
+}
+
 # _tree_body_row <label> <word> <root> <manifest> <states> <fix> -- the row for
 # the files of the <word> tree, opt or brew, at <root> against <manifest>, read
 # from <states>, the `<state><TAB><path>` lines its manifest check gave (T3):
@@ -1402,9 +1416,7 @@ _tree_body_row() {
   fi
   while IFS=$'\t' read -r state rel; do
     case "$state" in
-      modified) bad+=("edited:  $rel") ;;
-      missing) bad+=("missing: $rel") ;;
-      unreadable) bad+=("unreadable: $rel") ;;
+      modified | missing | unreadable) bad+=("$(_manifest_state_said "$root" "$state" "$rel")") ;;
     esac
   done <<<"$states"
   if [ "${#bad[@]}" -gt 0 ]; then

@@ -617,3 +617,8 @@ $out"
   # install's own two files.
   assert_one_home lib/install:publish_install 'copy_vendored ' lib/install lib/cmd/install
 }
+
+# bats test_tags=treescan
+@test "I864d4b7: the words for manifest_check's states are written in _manifest_state_said alone, for the project and an opt or brew tree" {
+  assert_one_home lib/cmd/doctor:_manifest_state_said '(edited|missing|unreadable): +(%s|\$rel)'
+}
