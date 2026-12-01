@@ -1741,7 +1741,9 @@ note_referent() {
 #   3. **It assumes wall ~= summed + overhead, which holds only while test
 #      binaries run SEQUENTIALLY.** Parallelise them and wall drops BELOW summed,
 #      and a ratio under 1 does not mean a quiet apparatus -- it means the model
-#      stopped applying. So sub-1 reports UNDEFINED, never a comfortable number.
+#      stopped applying. So sub-1 reports UNDEFINED, never a comfortable number:
+#      a wall more than 1 s below the summed time, since the wall is whole
+#      seconds and a sequential run can read up to 1 s short (issue Ia69fc7f).
 #      That gives the meter a free self-check: it detects its own obsolescence,
 #      and it announces it to the one person who will never read a note about a
 #      ratio -- whoever changed the runner underneath it.
@@ -1802,10 +1804,14 @@ print_run_overhead() {
   awk -v w="$wall" -v s="$summed" -v suites="$suites" '
     BEGIN {
       if (s <= 0) exit 0
-      if (w < s) {
+      if (w + 1 < s) {
         printf "overhead: UNDEFINED -- wall %ds is BELOW the %ss the runner reports for %s, so the binaries are not running sequentially and this meter'"'"'s model does not hold.\n", w, s, suites
       } else {
-        printf "overhead: %.2fx -- %ds of GATE wall against %ss of reported test time across %s. The wall covers everything this gate ran, tests or not.\n", w / s, w, s, suites
+        # The wall is whole seconds, so the true wall is in [w, w + 1): a wall
+        # less than 1 s below s holds a ratio of 1, and reads as 1.00x.
+        r = w / s
+        if (r < 1) r = 1
+        printf "overhead: %.2fx -- %ds of GATE wall against %ss of reported test time across %s. The wall covers everything this gate ran, tests or not.\n", r, w, s, suites
       }
     }'
 }

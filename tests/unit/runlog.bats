@@ -2760,6 +2760,27 @@ asks_through_catalogue() {
   refute_output_contains "reporting zero time"
 }
 
+@test "Ia69fc7f: a whole-second wall less than 1 s below the runner's time reads 1.00x, and one more than 1 s below is UNDEFINED" {
+  # A fixed clock, so the wall is the same whole number on every run.
+  local now=1000 wall=15
+  date() { printf '%s\n' "$now"; }
+  DEVBIN_RUN_T0=$((now - wall))
+  printf 'test result: ok. 3 passed; finished in %s.27s\n' "$wall" >run.log
+
+  run print_run_overhead run.log
+
+  assert_success
+  assert_output_contains "overhead: 1.00x -- ${wall}s of GATE wall against ${wall}.27s"
+  refute_output_contains UNDEFINED
+
+  printf 'test result: ok. 3 passed; finished in %s.27s\n' "$((wall + 1))" >run.log
+
+  run print_run_overhead run.log
+
+  assert_success
+  assert_output_contains "overhead: UNDEFINED -- wall ${wall}s is BELOW the $((wall + 1)).27s"
+}
+
 # --- a run-log directory ignores itself (issue 0157) ------------------------
 
 # git_fixture <proj> -- make <proj> a repository with everything committed, so
