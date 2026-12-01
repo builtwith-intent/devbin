@@ -536,9 +536,16 @@ make_unreadable() {
   done
   for f in "$@"; do
     [ -r "$f" ] || continue
-    [[ -z "${CI:-}" ]] || fail "this CI runner reads a mode-000 file ($f), so the unreadable case cannot be built: run the job as a user that cannot"
-    skip "running with permissions that read a mode-000 file: the unreadable case was NOT checked"
+    [[ -z "${CI:-}" ]] || fail "this CI runner reads $(_unreadable_what "$f") ($f), so the unreadable case cannot be built: run the job as a user that cannot"
+    skip "running with permissions that read $(_unreadable_what "$f"): the unreadable case was NOT checked"
   done
+}
+
+# _unreadable_what <path> -- what make_unreadable made of <path>, as its skip
+# and its failure name it: `a mode-000 directory` for a directory, and `a
+# mode-000 file` for anything else. It reads only whether <path> is a directory.
+_unreadable_what() {
+  if [ -d "$1" ]; then printf 'a mode-000 directory\n'; else printf 'a mode-000 file\n'; fi
 }
 
 # make_immutable <file>... -- each file given macOS's `uchg` flag, cleared by

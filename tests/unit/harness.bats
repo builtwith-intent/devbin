@@ -531,3 +531,11 @@ YAML
   fi
   [ "$own" -gt 0 ] || fail "the scan read none of brew_keg's own lines, so it sees no keg being built: $output"
 }
+
+@test "I0f2b7f6: make_unreadable's skip and failure name a directory as a mode-000 directory, and a file as a mode-000 file" {
+  local d="$BATS_TEST_TMPDIR/I0f2b7f6"
+  mkdir -p "$d/dir"
+  : >"$d/file"
+  [ "$(_unreadable_what "$d/dir")" = "a mode-000 directory" ] || fail "a directory reads: $(_unreadable_what "$d/dir")"
+  [ "$(_unreadable_what "$d/file")" = "a mode-000 file" ] || fail "a file reads: $(_unreadable_what "$d/file")"
+}
