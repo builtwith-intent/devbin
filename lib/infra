@@ -182,6 +182,12 @@ infra_assert_written_keys_visible() {
   return 1
 }
 
+# infra_profile_name -- the loaded profile's name:, as `show` and `check` print
+# it, or `(unnamed)` where it has none (issue I7f15948).
+infra_profile_name() {
+  cfg_get name '(unnamed)'
+}
+
 # infra_load_profile <file> -- load the infra profile at <file> into the config
 # cache and validate it (infra_validate_profile). Status 0; 2 when it does not
 # load, cfg_load's words on stderr; 1 when it loads and does not validate, the

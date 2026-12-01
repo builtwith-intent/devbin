@@ -632,3 +632,8 @@ $out"
 @test "Id9803f7: an infra profile is loaded and validated in infra_load_profile alone, which infra, infra profiles and infra init each call" {
   assert_one_home lib/infra:infra_load_profile '_DEVBIN_INFRA_FILE='
 }
+
+# bats test_tags=treescan
+@test "I7f15948: the name shown for an infra profile with none is given by infra_profile_name alone, for show and check" {
+  assert_one_home lib/infra:infra_profile_name '\(unnamed\)'
+}
