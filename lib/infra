@@ -223,6 +223,39 @@ infra_domain_pairs() {
   return 0
 }
 
+# infra_fqdn_key <fqdn> -- the form two FQDNs are compared in: lower case, as
+# DNS compares names, with one trailing dot dropped. Pure.
+infra_fqdn_key() {
+  local f="${1,,}"
+  printf '%s\n' "${f%.}"
+}
+
+# infra_fqdn_dupes -- THE ONE CHECK THAT EACH FQDN HAS ONE ENTRY (issue
+# I1f00713). Reads `<fqdn><TAB><claim>` lines on stdin. For each FQDN that
+# more than one line names, compared by infra_fqdn_key, it prints one
+# `<key><TAB><claim>` line for each line that names it: the FQDNs in the
+# order first named, and the lines of one FQDN together. Nothing when each is
+# named once. The validator, `infra profiles` and `infra init` each asked
+# this themselves, and only init folded case, so `Example.com` and
+# `example.com` under two handles passed validation, and `check` read both
+# against the same records.
+infra_fqdn_dupes() {
+  local fqdn claim key
+  local -a order=()
+  local -A n=() claims=()
+  while IFS=$'\t' read -r fqdn claim; do
+    [ -n "$fqdn" ] || continue
+    key="$(infra_fqdn_key "$fqdn")"
+    [ -n "${n[$key]:-}" ] || order+=("$key")
+    n[$key]=$((${n[$key]:-0} + 1))
+    claims[$key]+="$key"$'\t'"$claim"$'\n'
+  done
+  for key in ${order[@]+"${order[@]}"}; do
+    [ "${n[$key]}" -lt 2 ] || printf '%s' "${claims[$key]}"
+  done
+  return 0
+}
+
 # SC2016 is suppressed for THIS function too, with its OWN directive rather
 # than sharing the one below. A `disable` comment binds to the NEXT command,
 # so dropping a function between that comment and the function it documents
@@ -292,7 +325,7 @@ infra_sender_pair_complete() {
 # pushed since before they landed.
 # shellcheck disable=SC2016
 infra_validate_profile() {
-  local rc=0 handle fqdn other sender seen="" warn_out=""
+  local rc=0 handle fqdn sender seen="" warn_out="" dupes
   # Visibility BEFORE content: a key that never reached the cache cannot be
   # validated by any rule below, and the rules below would report it as absent.
   infra_assert_written_keys_visible "$_DEVBIN_INFRA_FILE" || rc=1
@@ -312,22 +345,7 @@ infra_validate_profile() {
       printf 'infra: domain `%s` has no `name:` field -- the FQDN is a field, not the key.\n' "$handle" >&2
       rc=1; continue
     fi
-    # UNIQUENESS. The guarantee the format used to give for free. Two handles on
-    # one FQDN can carry contradictory expectations that `check` would evaluate
-    # against the same live records, so one goes green and one goes red on the
-    # same domain and ordering decides which the operator reads. A profile that
-    # cannot be self-consistent is worse than one that fails to parse.
-    # A lookup that fails refuses too: this runs under `||`, so errexit is off,
-    # and an empty answer from a lookup that never ran would pass the domain.
-    if ! other="$(awk -v f="$fqdn" -F'\t' '$2==f {print $1; exit}' <<<"$seen")"; then
-      printf 'infra: could not check whether `%s` is named by a second handle.\n' "$fqdn" >&2
-      rc=1
-    elif [ -n "$other" ]; then
-      printf 'infra: `%s` is named by two handles, `%s` and `%s`. One entry per domain.\n' \
-        "$fqdn" "$other" "$handle" >&2
-      rc=1
-    fi
-    seen="$seen$handle	$fqdn
+    seen="$seen$fqdn	$handle
 "
     infra_handle_matches_name "$handle" "$fqdn" || \
       warn_out="$warn_out  handle \`$handle\` does not look derived from \`$fqdn\`
@@ -361,6 +379,26 @@ infra_validate_profile() {
       infra_sender_pair_complete "$sender" || rc=1
     done
   done <<<"$(infra_domain_pairs)"
+  # UNIQUENESS, by infra_fqdn_dupes, which compares names as DNS does. The
+  # guarantee the format used to give for free. Two handles on one FQDN can
+  # carry contradictory expectations that `check` would evaluate against the
+  # same live records, so one goes green and one goes red on the same domain
+  # and ordering decides which the operator reads. A profile that cannot be
+  # self-consistent is worse than one that fails to parse.
+  dupes="$(infra_fqdn_dupes <<<"$seen")"
+  if [ -n "$dupes" ]; then
+    awk -F'\t' '
+      function say(   i, l) {
+        if (n == 0) return
+        if (n == 2) { print "infra: `" k "` is named by two handles, `" h[1] "` and `" h[2] "`. One entry per domain."; return }
+        l = "`" h[1] "`"; for (i = 2; i <= n; i++) l = l ", `" h[i] "`"
+        print "infra: `" k "` is named by " n " handles: " l ". One entry per domain."
+      }
+      $1 != k { say(); k = $1; n = 0 }
+      { h[++n] = $2 }
+      END { say() }' <<<"$dupes" >&2
+    rc=1
+  fi
   [ -n "$warn_out" ] && printf 'infra: handles worth a second look (not an error):\n%s' "$warn_out" >&2
   return $rc
 }

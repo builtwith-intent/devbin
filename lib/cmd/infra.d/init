@@ -73,7 +73,8 @@ done
 [ "${#domains[@]}" -gt 0 ] || die "infra init: no domains given. Nothing was measured."
 
 pairs="$(infra_init_handles "${domains[@]}")"
-dup="$(printf '%s\n' "$pairs" | cut -f2 | LC_ALL=C sort | uniq -d)"
+# One entry per domain, by infra_fqdn_dupes, the check the validator makes.
+dup="$(awk -F'\t' '{ print $2 "\t" $1 }' <<<"$pairs" | infra_fqdn_dupes | cut -f1)"
 dup="${dup%%$'\n'*}"
 [ -z "$dup" ] || die "infra init: \`$dup\` is named twice. One entry per domain."
 dup="$(printf '%s\n' "$pairs" | cut -f1 | LC_ALL=C sort | uniq -d)"

@@ -125,7 +125,9 @@ EOF
 # THE INPUT IS SORTED, NOT THE OUTPUT. Sorting awk's output re-orders LINES,
 # and each record here is several lines -- which put the "claimed by 2 profiles"
 # header BELOW the profiles it introduces. Caught on the first red drive.
-dupes="$(printf '%s' "$pairs" | LC_ALL=C sort | awk -F'\t' '
+# infra_fqdn_dupes keeps the FQDNs more than one profile names, compared as
+# DNS compares them (issue I1f00713): Example.com and example.com are one.
+dupes="$(printf '%s' "$pairs" | LC_ALL=C sort | infra_fqdn_dupes | awk -F'\t' '
   NF >= 3 { seen[$1] = seen[$1] "\n    " $2 " (as " $3 ")"; if (!($1 in n)) order[++k] = $1; n[$1]++ }
   END { for (i = 1; i <= k; i++) { d = order[i]; if (n[d] > 1) printf "  %s claimed by %d profiles:%s\n", d, n[d], seen[d] } }
 ')"

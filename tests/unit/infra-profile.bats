@@ -1349,3 +1349,29 @@ Y
   assert_output_contains "beta/infra.yaml does not validate (above)"
   refute_output_contains "no domain claimed twice"
 }
+
+@test "I1f00713: two handles naming one FQDN in different case, or with a trailing dot, is an ERROR, as DNS reads them as one name" {
+  cat > "$PROFILE_DIR/dupcase.yaml" <<'Y'
+version: 1
+name: dupcase
+domains:
+  alpha:
+    name: Alpha.example
+  shop:
+    name: alpha.example.
+Y
+  run env DEVBIN_LIB="$DEVBIN_HOME/lib" HOME="$BATS_TEST_TMPDIR/home" \
+    PROJECT_ROOT="$BATS_TEST_TMPDIR/proj" "$INFRA" show --profile "$PROFILE_DIR/dupcase.yaml"
+  assert_failure
+  # shellcheck disable=SC2016 # the backticks are the message's own, so the text is literal
+  assert_output_contains 'infra: `alpha.example` is named by two handles, `alpha` and `shop`. One entry per domain.'
+}
+
+@test "I1f00713: infra profiles refuses one domain claimed by two profiles in different case, as the validator does" {
+  local -a claimers=(alpha beta)
+  mkprofile alpha x=X.example
+  mkprofile beta x=x.example
+  runprofiles "$PROFILE_DIR/estate"
+  assert_failure
+  assert_output_contains "x.example claimed by ${#claimers[@]} profiles:"
+}
