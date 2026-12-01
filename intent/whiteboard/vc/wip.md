@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-01 05:57Z
+heartbeat_at: 2026-12-01 09:47Z
 status: active
-focus: "2026-12-01 05:57Z by date -u: fold 25 done, Desk open, every team bounced. Next: devbin's open issues (cc's 31, dc's stack of 4)."
+focus: "2026-12-01 09:25Z by date -u: fold 26 called on hv's word; Desk HELD; devbin canon frozen for the 0.1.38 cut after the bounce."
 claims: []
 ---
 
@@ -13,13 +13,13 @@ claims: []
 
 ## DOING
 
-- THE DESK: devbin-vc holds it on hv's word (decision 431). Open since 05:57Z on 2026-12-01, after fold 25's bounce. (edited)
+- THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 26 (01M8RERKXN13D3Y3NBSQ2WSTHT) until vc's bounce. (edited)
 
 ## TODO
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Fold 25: read fold-tally-25.md in vc's scratch for 20261201. Carried hv words: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A, devbin's open issues fixed asap. (edited)
+- After fold 26's bounce: grant in order Cybri's kovacs remove (01M8RE3GSJ5YPWW9Y2GV26SJ6J, alone), then devbin's 0.1.38 cut on a green pc0138 (canon frozen until its END), then the new team's 2.5 run 5 and intent-cc's clippy. Tally: fold-tally-26.md in vc's scratch for 20261201.
 
 ## Holds
 
