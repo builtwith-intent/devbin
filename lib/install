@@ -267,7 +267,7 @@ tree_dirty_paths() {
       [ -n "$p" ] && scope+=("$p")
     done <<<"$scope_lines"
   fi
-  out="$(git_readonly -C "$root" status --porcelain -- ${scope[@]+"${scope[@]}"} 2>/dev/null)" || return 2
+  out="$(paths_status "$root" ${scope[@]+"${scope[@]}"})" || return 2
   state="$(seam_state_of "$root")"
   if [ "$state" != committed ]; then
     out="${out:+$out
@@ -901,120 +901,9 @@ cr_files() {
 # its body readers are below. The dispatcher reads header lines, and sources
 # this file only to ask manifest_readable in a tree with no config.
 
-# seam_git_verdict <status-porcelain> <ls-files-v> -- the state those two outputs
-# describe: committed, DIRTY, not watched or not tracked. Pure, so every line
-# shape is tested on strings rather than on a repository built to produce it.
-#
-# THE ORDER IS THE STRONGEST THING GIT CAN SAY FIRST. A changed, added, deleted
-# or untracked path is a fact about the bytes: DIRTY. A path marked
-# assume-unchanged (a lowercase tag) or skip-worktree (`S`) is one git was told
-# not to read, so its silence certifies nothing: not watched. An ignored path
-# (`!!`) is runtime bytes a clone does not get: not tracked. Only when none of
-# these appears is it committed. DIRTY was once checked LAST, so one ignored
-# `.DS_Store` beside a real edit hid the edit.
-#
-# EVERY LINE IS READ, NOT ONLY THE FIRST. A test built with one offending file
-# puts it first by construction; the arms carry it on a later line as well.
-seam_git_verdict() {
-  local status="$1" tags="$2" line dirty="" ignored="" blind=""
-  while IFS= read -r line; do
-    case "$line" in
-      '') ;;
-      '!! '*) ignored=yes ;;
-      *) dirty=yes ;;
-    esac
-  done <<LINES
-$status
-LINES
-  while IFS= read -r line; do
-    case "$line" in
-      [a-z]' '* | 'S '*) blind=yes ;;
-    esac
-  done <<LINES
-$tags
-LINES
-  if [ -n "$dirty" ]; then
-    printf 'DIRTY\n'
-  elif [ -n "$blind" ]; then
-    printf 'not watched\n'
-  elif [ -n "$ignored" ]; then
-    printf 'not tracked\n'
-  else
-    printf 'committed\n'
-  fi
-}
-
-# seam_git_state <repo> [--may-be-gone <path>]... <path>... -- is devbin's half,
-# at these paths (absolute, or relative to <repo>), committed in <repo>? One of
-# committed, DIRTY, not watched, not tracked, UNREADABLE.
-#
-# THE ONE ANSWER TO THAT QUESTION (issue 0056). `install` stamps a vendor's
-# provenance with it (source_commit_of), and a caller that reports on many trees
-# reads each one with it. They were two implementations, and they already
-# disagreed: the report had been hardened and the stamp had not, so `install`
-# could record a clean sha over bytes the report called DIRTY.
-#
-# AN EMPTY `git status` MEANS COMMITTED ONLY WHEN GIT WAS LOOKING, so:
-#   - untracked files are listed whatever the repository says
-#     (`--untracked-files=all`), and ignored ones too (`--ignored=matching`);
-#   - a submodule's own `ignore` setting is overridden (`--ignore-submodules=none`);
-#   - assume-unchanged and skip-worktree marks are read (`ls-files -v`);
-#   - a SYMLINK anywhere in the paths is not tracked, because git records the
-#     link's text and never the bytes behind it, which are what a digest reads
-#     and what runs;
-#   - a path that does not exist is UNREADABLE: the caller named the half, and a
-#     half that is not there cannot be committed;
-#   - EXCEPT ONE THE CALLER NAMES WITH --may-be-gone (issue 0154). Where something
-#     is there it is read like every other path; where nothing is, git is still
-#     asked about it, so a deletion git has not been told of is DIRTY and one it
-#     has changes nothing. An install that has lost its manifest is the case: its
-#     seam is the launcher and the lib, and a census that called the absent
-#     manifest UNREADABLE failed on a question git could answer.
-#
-# The paths are DIRECTORY pathspecs where they are directories, so a vendored
-# file deleted and not committed still shows (see vendored_scope).
-seam_git_state() {
-  local repo="$1" p links out tags
-  local -a paths=() gone=()
-  shift
-  while [ "$#" -gt 0 ]; do
-    if [ "$1" = --may-be-gone ]; then
-      [ "$#" -ge 2 ] || { printf 'UNREADABLE\n'; return 0; }
-      case "$2" in /*) p="$2" ;; *) p="$repo/$2" ;; esac
-      if [ -e "$p" ] || [ -L "$p" ]; then paths+=("$2"); else gone+=("$2"); fi
-      shift 2
-    else
-      paths+=("$1")
-      shift
-    fi
-  done
-  [ "${#paths[@]}" -gt 0 ] || { printf 'UNREADABLE\n'; return 0; }
-  for p in "${paths[@]}"; do
-    # A relative path is a pathspec from <repo>, which is where git reads it.
-    case "$p" in /*) ;; *) p="$repo/$p" ;; esac
-    if [ -L "$p" ]; then
-      printf 'not tracked\n'
-      return 0
-    fi
-    [ -e "$p" ] || { printf 'UNREADABLE\n'; return 0; }
-    if [ -d "$p" ]; then
-      # find's status is read and its text hidden (issue 0139): UNREADABLE is
-      # the seam's own answer for a cell it cannot vouch for, and says so.
-      # find-status: read -- UNREADABLE names the cell, so find's text is hidden.
-      links="$(find_walk "$p" -type l -print 2>/dev/null)" || { printf 'UNREADABLE\n'; return 0; }
-      [ -z "$links" ] || { printf 'not tracked\n'; return 0; }
-    fi
-  done
-  out="$(git_readonly -C "$repo" status --porcelain --untracked-files=all \
-    --ignored=matching --ignore-submodules=none -- "${paths[@]}" ${gone[@]+"${gone[@]}"} 2>/dev/null)" ||
-    { printf 'UNREADABLE\n'; return 0; }
-  tags="$(git_readonly -C "$repo" ls-files -v -- "${paths[@]}" ${gone[@]+"${gone[@]}"} 2>/dev/null)" ||
-    { printf 'UNREADABLE\n'; return 0; }
-  seam_git_verdict "$out" "$tags"
-}
-
-# seam_state_of <srcroot> -- seam_git_state over devbin's half of a SOURCE, as
-# vendored_scope locates it: the whole tree when the half cannot be located.
+# seam_state_of <srcroot> -- seam_git_state (lib/helpers) over devbin's half of
+# a SOURCE, as vendored_scope locates it: the whole tree when the half cannot
+# be located.
 #
 # THE ONE QUESTION BEHIND BOTH THE PUBLISH GATE AND THE STAMP (issue 0056). The
 # stamp was hardened and the gate was not, so a checkout holding an ignored

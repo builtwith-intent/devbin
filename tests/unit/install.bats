@@ -1378,6 +1378,21 @@ mkseamsrc() {
   [[ "$got" == "$(git -C "$src" rev-parse HEAD) +dirty"* ]] || fail "under an inherited GIT_DIR the stamp reads '$got'"
 }
 
+@test "Ibdb44a3: an ignored file in devbin's lib/ makes the dev line +dirty, as the stamp records it" {
+  local d
+  d="$(mkdevsrc)"
+  printf '.DS_Store\n' >"$d/.gitignore"
+  git -C "$d" add .gitignore
+  git -C "$d" -c user.email=t@t -c user.name=t commit -q -m ignore
+  run devbin_tree_line "$d"
+  assert_success
+  assert_output_matches '\(dev, [0-9a-f]{12}\)$'
+  : >"$d/lib/.DS_Store"
+  run devbin_tree_line "$d"
+  assert_success
+  assert_output_matches '\(dev, [0-9a-f]{12}\+dirty\)$'
+}
+
 @test "0056: seam_git_verdict reads every line, and DIRTY outranks the silences" {
   # Pure: each shape as a string, and each offending line placed LATER than an
   # innocent one, because a fixture with one offending file puts it first.

@@ -245,7 +245,7 @@ cache_key() {
     paths+=("$p")
   done <<<"$inputs"
   if [ "$head" = yes ]; then
-    dirty="$(git_readonly -C "$PROJECT_ROOT" status --porcelain=v1 --untracked-files=all -- "${paths[@]}" 2>/dev/null)" ||
+    dirty="$(paths_status "$PROJECT_ROOT" "${paths[@]}")" ||
       refuse "git could not say whether the input paths are clean"
     [ -z "$dirty" ] || refuse "an input path has uncommitted changes, so it is no commit's object and has no key: ${dirty%%$'\n'*}"
   fi

@@ -4540,6 +4540,140 @@ version_identity() {
 # it was without it.
 unset RELEASE_UNREAD
 
+# paths_status <repo> [<path>...] -- git's porcelain lines for the <path>s in
+# <repo> that differ from HEAD, changed, staged or untracked, and nothing when
+# none; with no <path>, the whole tree. rc 1 when git cannot say. THE ONE PLAIN
+# STATUS RULE (issue Ibdb44a3) for devbin's dev line (devbin_tree_line), the
+# publish gate (tree_dirty_paths), a tool's build (tool_build_state) and a
+# cache key at HEAD (cache_key):
+#   - each path is a LITERAL pathspec, so a path holding `*`, `?` or `[` names
+#     itself and matches no other path, as a key that reads the literal path
+#     needs;
+#   - untracked files are listed whatever the repository says
+#     (`--untracked-files=all`), since `status.showUntrackedFiles=no` would
+#     read a new file under a path as clean.
+# Whether a set of bytes is exactly the committed bytes, an ignored file or a
+# mark git was told to keep included, is seam_git_state's question, below.
+paths_status() {
+  local repo="$1" p
+  local -a spec=()
+  shift
+  for p in "$@"; do spec+=(":(literal)$p"); done
+  git_readonly -C "$repo" status --porcelain=v1 --untracked-files=all -- ${spec[@]+"${spec[@]}"} 2>/dev/null
+}
+
+# seam_git_verdict <status-porcelain> <ls-files-v> -- the state those two outputs
+# describe: committed, DIRTY, not watched or not tracked. Pure, so every line
+# shape is tested on strings rather than on a repository built to produce it.
+#
+# THE ORDER IS THE STRONGEST THING GIT CAN SAY FIRST. A changed, added, deleted
+# or untracked path is a fact about the bytes: DIRTY. A path marked
+# assume-unchanged (a lowercase tag) or skip-worktree (`S`) is one git was told
+# not to read, so its silence certifies nothing: not watched. An ignored path
+# (`!!`) is runtime bytes a clone does not get: not tracked. Only when none of
+# these appears is it committed. DIRTY was once checked LAST, so one ignored
+# `.DS_Store` beside a real edit hid the edit.
+#
+# EVERY LINE IS READ, NOT ONLY THE FIRST. A test built with one offending file
+# puts it first by construction; the arms carry it on a later line as well.
+seam_git_verdict() {
+  local _sgv_status="$1" tags="$2" line dirty="" ignored="" blind=""
+  while IFS= read -r line; do
+    case "$line" in
+      '') ;;
+      '!! '*) ignored=yes ;;
+      *) dirty=yes ;;
+    esac
+  done <<LINES
+$_sgv_status
+LINES
+  while IFS= read -r line; do
+    case "$line" in
+      [a-z]' '* | 'S '*) blind=yes ;;
+    esac
+  done <<LINES
+$tags
+LINES
+  if [ -n "$dirty" ]; then
+    printf 'DIRTY\n'
+  elif [ -n "$blind" ]; then
+    printf 'not watched\n'
+  elif [ -n "$ignored" ]; then
+    printf 'not tracked\n'
+  else
+    printf 'committed\n'
+  fi
+}
+
+# seam_git_state <repo> [--may-be-gone <path>]... <path>... -- is devbin's half,
+# at these paths (absolute, or relative to <repo>), committed in <repo>? One of
+# committed, DIRTY, not watched, not tracked, UNREADABLE.
+#
+# THE ONE ANSWER TO THAT QUESTION (issue 0056). `install` stamps a vendor's
+# provenance with it (source_commit_of), and a caller that reports on many trees
+# reads each one with it. They were two implementations, and they already
+# disagreed: the report had been hardened and the stamp had not, so `install`
+# could record a clean sha over bytes the report called DIRTY.
+#
+# AN EMPTY `git status` MEANS COMMITTED ONLY WHEN GIT WAS LOOKING, so:
+#   - untracked files are listed whatever the repository says
+#     (`--untracked-files=all`), and ignored ones too (`--ignored=matching`);
+#   - a submodule's own `ignore` setting is overridden (`--ignore-submodules=none`);
+#   - assume-unchanged and skip-worktree marks are read (`ls-files -v`);
+#   - a SYMLINK anywhere in the paths is not tracked, because git records the
+#     link's text and never the bytes behind it, which are what a digest reads
+#     and what runs;
+#   - a path that does not exist is UNREADABLE: the caller named the half, and a
+#     half that is not there cannot be committed;
+#   - EXCEPT ONE THE CALLER NAMES WITH --may-be-gone (issue 0154). Where something
+#     is there it is read like every other path; where nothing is, git is still
+#     asked about it, so a deletion git has not been told of is DIRTY and one it
+#     has changes nothing. An install that has lost its manifest is the case: its
+#     seam is the launcher and the lib, and a census that called the absent
+#     manifest UNREADABLE failed on a question git could answer.
+#
+# The paths are DIRECTORY pathspecs where they are directories, so a vendored
+# file deleted and not committed still shows (see vendored_scope).
+seam_git_state() {
+  local repo="$1" p links out tags
+  local -a _sgs_paths=() _sgs_gone=()
+  shift
+  while [ "$#" -gt 0 ]; do
+    if [ "$1" = --may-be-gone ]; then
+      [ "$#" -ge 2 ] || { printf 'UNREADABLE\n'; return 0; }
+      case "$2" in /*) p="$2" ;; *) p="$repo/$2" ;; esac
+      if [ -e "$p" ] || [ -L "$p" ]; then _sgs_paths+=("$2"); else _sgs_gone+=("$2"); fi
+      shift 2
+    else
+      _sgs_paths+=("$1")
+      shift
+    fi
+  done
+  [ "${#_sgs_paths[@]}" -gt 0 ] || { printf 'UNREADABLE\n'; return 0; }
+  for p in "${_sgs_paths[@]}"; do
+    # A relative path is a pathspec from <repo>, which is where git reads it.
+    case "$p" in /*) ;; *) p="$repo/$p" ;; esac
+    if [ -L "$p" ]; then
+      printf 'not tracked\n'
+      return 0
+    fi
+    [ -e "$p" ] || { printf 'UNREADABLE\n'; return 0; }
+    if [ -d "$p" ]; then
+      # find's status is read and its text hidden (issue 0139): UNREADABLE is
+      # the seam's own answer for a cell it cannot vouch for, and says so.
+      # find-status: read -- UNREADABLE names the cell, so find's text is hidden.
+      links="$(find_walk "$p" -type l -print 2>/dev/null)" || { printf 'UNREADABLE\n'; return 0; }
+      [ -z "$links" ] || { printf 'not tracked\n'; return 0; }
+    fi
+  done
+  out="$(git_readonly -C "$repo" status --porcelain --untracked-files=all \
+    --ignored=matching --ignore-submodules=none -- "${_sgs_paths[@]}" ${_sgs_gone[@]+"${_sgs_gone[@]}"} 2>/dev/null)" ||
+    { printf 'UNREADABLE\n'; return 0; }
+  tags="$(git_readonly -C "$repo" ls-files -v -- "${_sgs_paths[@]}" ${_sgs_gone[@]+"${_sgs_gone[@]}"} 2>/dev/null)" ||
+    { printf 'UNREADABLE\n'; return 0; }
+  seam_git_verdict "$out" "$tags"
+}
+
 # unread_pathspec <array> <in|out> -- git pathspec arguments for RELEASE_UNREAD,
 # into the caller's array, THE ONE RULE for whether a path lies under the list:
 # git's own, a path matching an entry or lying below it a whole segment at a
@@ -5283,18 +5417,21 @@ publish_prefix_refusal() {
 # In brew and opt it is install_line's, from the manifest's version and stamp,
 # so it is the `line` that the manifest records (T3).
 devbin_tree_line() {
-  local root="$1" tree ver sha dirty="" state
+  local root="$1" tree ver sha dirty=""
   tree="$(devbin_tree "$root")"
   case "$tree" in
     dev)
       ver="$(read_version "$root/VERSION" 2>/dev/null || true)"
       sha="$(git_head_sha "$root" full)"
       if [ "$sha" != unknown ]; then
-        if ! state="$(git_readonly -C "$root" status --porcelain -- bin/devbin lib 2>/dev/null)"; then
-          sha=unknown
-        elif [ -n "$state" ]; then
-          dirty=+dirty
-        fi
+        # The seam's question, as the stamp asks it (seam_state_of): an ignored
+        # file or a mark git was told to keep makes the runtime set differ
+        # from its commit too (issue Ibdb44a3).
+        case "$(seam_git_state "$root" bin/devbin lib)" in
+          committed) ;;
+          UNREADABLE) sha=unknown ;;
+          *) dirty=+dirty ;;
+        esac
       fi
       ;;
     *)

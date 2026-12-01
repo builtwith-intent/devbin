@@ -64,12 +64,12 @@ _tool_build_from() {
 # record.
 tool_build_state() {
   local paths p
-  local -a spec=()
+  local -a list=()
   paths="$(tool_build_paths)" || return 1
   while IFS= read -r p; do
-    [ -n "$p" ] && spec+=(":(literal)$p")
+    [ -n "$p" ] && list+=("$p")
   done <<<"$paths"
-  git_readonly -C "$PROJECT_ROOT" status --porcelain --untracked-files=all -- ${spec[@]+"${spec[@]}"} 2>/dev/null
+  paths_status "$PROJECT_ROOT" ${list[@]+"${list[@]}"}
 }
 
 # tool_build_dirty -- whether the build's inputs differ from HEAD, one word:

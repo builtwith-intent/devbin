@@ -715,3 +715,14 @@ $out"
   # The name closing a quoted path; the pages name it in backticks, to a reader.
   assert_one_home lib/helpers 'manifest\.sha256"'
 }
+
+# bats test_tags=treescan
+@test "Ibdb44a3: whether a set of paths differs from HEAD is asked of paths_status alone, by the dev line, the publish gate, a tool's build and a cache key" {
+  # A plain status, with or without its untracked rule, then its pathspecs:
+  # each reader once spelled its own. The four readers' files are the roots;
+  # other status readers ask other questions (release, fullcycle, formula).
+  assert_one_home lib/helpers:paths_status 'status --porcelain(=v1)? (--untracked-files=all )?--( |$)' \
+    lib/helpers lib/install lib/tool lib/cmd/cache
+  # The dev line asks the seam's question, as the stamp does.
+  assert_one_home lib/helpers:devbin_tree_line 'seam_git_state "\$root" bin/devbin lib' lib/helpers
+}
