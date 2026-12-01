@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-11-30 18:14Z
-status: active
-focus: "2026-11-30 18:14Z by date -u: folded for hv's compact (fold 23); the Desk is held. Next session: tally fold-tally-23.md, unhold, bounce every team; land Cybri on its green chain; devbin-cc phase A and dc part 1 go on; pushes wait for hv."
+heartbeat_at: 2026-12-01 03:43Z
+status: paused
+focus: "2026-12-01 03:43Z by date -u: closed for hv's move. Desk HELD 01M8QV0K7A0ZDE0RSXP27CPGZN. Next: fold-tally-24.md in vc's scratch, its Next session list."
 claims: []
 ---
 
@@ -19,6 +19,7 @@ claims: []
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
+- Next session: read fold-tally-24.md in vc's scratch for 20261201, its 'Next session' list. Desk HELD 01M8QV0K7A0ZDE0RSXP27CPGZN; hv's words carried: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A. (edited)
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8QV5HX0SQWKGC838GFM6WFK",
+  "ts": "2026-12-01T03:42:55.393Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Next session: read fold-tally-24.md in vc's scratch for 20261201, its 'Next session' list. Desk HELD 01M8QV0K7A0ZDE0RSXP27CPGZN; hv's words carried: AE 3 and 5 GO, Cybri (a) to confirm in cybri-vc's window, Ic8a9aee A, the new team's Q1 to Q7 A."
+  }
+}
