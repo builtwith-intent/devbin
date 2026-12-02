@@ -6,6 +6,38 @@ All notable changes to devbin are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and devbin aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.39] - 2026-12-02
+
+### Added
+
+#### reaches every project
+
+- **`bin/devbin ci [--ref <ref>] [--macos] [--wait [<seconds>]]` starts `release.ci.workflow` on a branch or tag by `workflow_dispatch`, and prints the run it started (issue `I811bd27`).** With `--wait` it reads that run's verdict through `ci-state`, for at most `release.ci.wait` or the seconds given. It exits 0 when the run started or ended green, 1 when the run failed, 3 when the run was still going at the bound, and 4 when the run could not be started, found or read. `--macos` passes the workflow's `macos` input as true. It refuses under `release.ci.query: -` and under a query of the project's own. `bin/devbin help ci` gives the details.
+- **`ci-state --fires` has a new answer, `dispatch` (issue `I811bd27`).** It means that a push of the ref starts no run and the workflow's `on:` declares `workflow_dispatch`.
+
+### Changed
+
+#### a script or a config may get a different result
+
+- **A cut starts its candidate's run by dispatch where `ci-state --fires` answers `dispatch` (issue `I811bd27`).** It pushes the candidate's branch, then starts `release.ci.workflow` on it with no input, through the code that `bin/devbin ci` uses, and reads that run as before. Where the answer is `fires`, the cut pushes and reads the run that the push starts, as before. Where the answer is `quiet`, pre-flight refuses the cut, and the refusal now names the first fix: add `workflow_dispatch` to the workflow's `on:`. A cut run again after a stop asks the trigger at its legs step.
+- **`release check` says how the next cut's candidate gets its run: by its push or by a dispatch (issue `I811bd27`).**
+- **`server`, `iex`, `cli` and `repl` answer `-h` and `--help` as `help <command>` does, and start no tool (issue `I951f46a`).** Before, `bin/devbin server --help` passed the flag to mix, which started mix.
+
+#### devbin's own tree
+
+- **devbin's `tests.yml` runs on a push of a `v*` tag and on `workflow_dispatch` only (issue `I811bd27`).** A push to a branch, `main` included, starts no run, so the board-only `paths-ignore` filter is gone. The tag filter is `release.tag` with `{version}` as `*`, and `ci-workflow.bats` holds the two equal. Ubuntu, ShellCheck and WSL run on every run.
+- **The macOS job runs only on a dispatch that asks for it, and a candidate neither runs nor waits for it (issues `Ie737547` and `I811bd27`).** The cut's local gates, on the Mac that cuts, are the release's macOS leg, and they prove the bash 3.2 refusal against that Mac's own `/bin/bash`. `bin/devbin ci --macos` asks for the macOS job between releases.
+- **devbin's tree is upgraded to Intent 3.6.1.**
+- **The docs, the help pages and the workflow's comments describe the new triggers and `bin/devbin ci` (issue `I811bd27`).**
+
+### Fixed
+
+#### reaches every project
+
+- **A cut's dirty-tree check keeps a rename's source path with its new path, whichever status column says R or C (issue `Ifc7c3e3`).** Before, a rename on the worktree side, as after `git add -N`, lost its pair, and its source path showed as a separate dirty path. `status_paths`, new in `lib/helpers`, reads the pairs.
+
+Full note: [RELEASES/0.1.39.md](RELEASES/0.1.39.md)
+
 ## [0.1.38] - 2026-12-02
 
 ### Added
