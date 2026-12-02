@@ -1,0 +1,15 @@
+{
+  "id": "01M8V5G2QW757N3E811885HTCD",
+  "ts": "2026-12-02T10:41:09.372Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-02 10:40Z by date -u: 'go on 0.1.39'. Development of devbin 0.1.39 starts. It carries I951f46a (landed), dc's landed changes and issue I811bd27 (CI on v* tags and workflow_dispatch only, bin/devbin ci, the cut starts its candidate's run itself, one tag list swept to every project; decision 444). cc builds the code with its callers in dc's files; dc writes the docs and reads cc's changes; slots come from gladstone-desk. The cut still needs hv's word."
+  }
+}

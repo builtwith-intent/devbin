@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I811bd27a2d67368e",
+  "origin": "01M8V5FYETHME1MDNN631MXMGV",
+  "realised": true,
+  "slug": "ci-runs-only-on-release-tags-and-on-demand-bin-d",
+  "title": "CI runs only on release tags and on demand (bin/devbin ci)",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-02",
+  "reporter": "Matthew Sinclair",
+  "body": "hv's ruling, devbin vc decision 444 (2026-12-02 07:30Z by date -u), started by hv's \"go on 0.1.39\" in devbin-vc's window (read by 2026-12-02 10:40Z by date -u).\n\n## What is wrong\n\nCI starts a run on each push to main and to candidate/**. Most of those runs give nothing that a release needs, and red mains in other projects are noise.\n\n## What to do\n\n1. tests.yml runs only on a `v*` tag push and on workflow_dispatch. A branch push starts no run.\n2. A `bin/devbin ci` verb starts a workflow_dispatch run on a ref and can wait for its verdict.\n3. The cut keeps its CI proof before the tag: it starts the candidate's run itself (through the same code as `bin/devbin ci`) and reads that run's verdict. A cut never tags with no CI verdict on the candidate.\n4. The tag list (the `v*` filter) is held in one place in devbin and swept to every project with the CI files.\n5. macOS stays on demand. macOS release artefacts are built, signed and notarised on rhadamanth (each project's own work where it ships macOS binaries).\n6. Docs and tests that describe the old triggers agree with the new ones (docs/releasing.md, tests/unit/ci-workflow.bats, the comments in tests.yml, config.reference.yaml).\n\n## Done when\n\nThe rules above hold in devbin 0.1.39, its tests prove them, and the sweep carries them to each project.\n"
+}
