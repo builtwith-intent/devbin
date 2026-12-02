@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ifc7c3e3bf3591389",
+  "origin": "01M8TC0ZWV4TRXDYXJM8K8E4WQ",
+  "realised": true,
+  "slug": "release-dirt-loses-a-worktree-side-rename-s-sour",
+  "title": "release_dirt loses a worktree-side rename's source path",
+  "status": "open",
+  "severity": "medium",
+  "created": "2026-12-02",
+  "reporter": "Matthew Sinclair",
+  "body": "`release_dirt` in `lib/release.steps` reads the source path of a rename only when the X (index) column of `git status --porcelain` is R or C. A rename on the worktree side (`\" R\"`, for example after `git add -N`) loses its pair, and its source path prints as a separate dirty path.\n\n- Found by Laksa dc's critic pass of devbin's vendored lib on 2026-12-01. devbin-vc confirmed it at devbin HEAD.\n- Laksa's own deploy-dirt reader reads both columns.\n- Fix: read both columns. Put the pairing in one shared helper beside `nul_read` in devbin's lib, and make `release_dirt` call it.\n- Size: S.\n"
+}

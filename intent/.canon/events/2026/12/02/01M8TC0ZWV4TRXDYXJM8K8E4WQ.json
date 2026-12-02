@@ -1,0 +1,15 @@
+{
+  "id": "01M8TC0ZWV4TRXDYXJM8K8E4WQ",
+  "ts": "2026-12-02T03:16:00.544Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifc7c3e3bf3591389"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "release_dirt loses a worktree-side rename's source path"
+  }
+}

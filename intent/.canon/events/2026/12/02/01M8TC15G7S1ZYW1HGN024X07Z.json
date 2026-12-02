@@ -1,0 +1,15 @@
+{
+  "id": "01M8TC15G7S1ZYW1HGN024X07Z",
+  "ts": "2026-12-02T03:16:06.280Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv 2026-12-01, first-hand in vc's window (read by 15:59:37Z by date -u): after a release, devbin, Molt and Intent push to local and upstream only, then send redacted-sc the tag and sha; redacted-sc pushes the client sandbox, the third remote. Records never name the client."
+  }
+}

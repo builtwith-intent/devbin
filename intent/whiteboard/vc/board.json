@@ -7748,7 +7748,7 @@
       "node": "vc",
       "kind": "decision",
       "seq": 437,
-      "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for the papillon team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
+      "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for the redacted team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
       "state": "live",
       "recorded_at": "2026-12-01T09:59:52.380Z"
     },
@@ -7791,6 +7791,22 @@
       "text": "hv 2026-12-02 03:13Z by date -u, in vc's window: 'land u0139m'. A release candidate runs Ubuntu, ShellCheck and WSL; macOS CI runs on workflow_dispatch only, and the cut's local gates on rhadamanth are the release's macOS leg (issue Ie737547). Supersedes decision 81's 'whole matrix' for candidates and decision 32's macOS-on-candidates.",
       "state": "live",
       "recorded_at": "2026-12-02T03:13:15.584Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 442,
+      "text": "hv 2026-12-01, first-hand in vc's window (read by 15:59:37Z by date -u): after a release, devbin, Molt and Intent push to local and upstream only, then send redacted-sc the tag and sha; redacted-sc pushes the client sandbox, the third remote. Records never name the client.",
+      "state": "live",
+      "recorded_at": "2026-12-02T03:16:06.280Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 443,
+      "text": "hv 2026-12-01, first-hand in intent-vc's window (before 17:18Z), carried estate-wide: before any release that changes a UI (help page, command output, a page), put a local build in front of hv to try.",
+      "state": "live",
+      "recorded_at": "2026-12-02T03:16:06.486Z"
     }
   ],
   "sent": [
