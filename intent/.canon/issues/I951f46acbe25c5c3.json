@@ -9,5 +9,5 @@
   "severity": "medium",
   "created": "2026-12-02",
   "reporter": "Matthew Sinclair",
-  "body": "`bin/devbin server --help` does not print help. devbin passes `--help` to mix, which starts mix. On an estate with a Desk, this is a run outside any slot. `bin/devbin cli --help` does the same.\n\n- Cause: devbin's dispatcher sends `-h` and `--help` to the help page only for a command that is not offered. An offered command reads the flag itself, and `server` and `cli` pass it on to mix.\n- Found by redacted on 2026-12-01. devbin-vc confirmed it at devbin HEAD.\n- Fix: send `<verb> --help` and `<verb> -h` to `help <verb>` for every verb, before any handler runs.\n- Workaround: `bin/devbin help server`.\n- Size: S.\n"
+  "body": "`bin/devbin server --help` does not print help. devbin passes `--help` to mix, which starts mix. On an estate with a Desk, this is a run outside any slot. `bin/devbin cli --help` does the same.\n\n- Cause: devbin's dispatcher sends `-h` and `--help` to the help page only for a command that is not offered. An offered command reads the flag itself, and `server` and `cli` pass it on to mix.\n- Found by another estate's session on 2026-12-01. devbin-vc confirmed it at devbin HEAD.\n- Fix: send `<verb> --help` and `<verb> -h` to `help <verb>` for every verb, before any handler runs.\n- Workaround: `bin/devbin help server`.\n- Size: S.\n"
 }

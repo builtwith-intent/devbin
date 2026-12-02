@@ -1,0 +1,16 @@
+{
+  "id": "01M8TC4TEATF1H1YX3YZXSDG3D",
+  "ts": "2026-12-02T03:18:06.026Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 442,
+    "text": "hv 2026-12-01, first-hand in vc's window (read by 15:59:37Z by date -u): after a release, devbin, Molt and Intent push to local and upstream only, then send the client-facing sc seat the tag and sha; that seat pushes the client sandbox, the third remote. Records never name the client."
+  }
+}

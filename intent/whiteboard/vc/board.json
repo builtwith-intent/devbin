@@ -7748,9 +7748,10 @@
       "node": "vc",
       "kind": "decision",
       "seq": 437,
-      "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for the redacted team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
+      "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for another team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
       "state": "live",
-      "recorded_at": "2026-12-01T09:59:52.380Z"
+      "recorded_at": "2026-12-01T09:59:52.380Z",
+      "edited_at": "2026-12-02T03:18:05.536Z"
     },
     {
       "node": "vc",
@@ -7796,9 +7797,10 @@
       "node": "vc",
       "kind": "decision",
       "seq": 442,
-      "text": "hv 2026-12-01, first-hand in vc's window (read by 15:59:37Z by date -u): after a release, devbin, Molt and Intent push to local and upstream only, then send redacted-sc the tag and sha; redacted-sc pushes the client sandbox, the third remote. Records never name the client.",
+      "text": "hv 2026-12-01, first-hand in vc's window (read by 15:59:37Z by date -u): after a release, devbin, Molt and Intent push to local and upstream only, then send the client-facing sc seat the tag and sha; that seat pushes the client sandbox, the third remote. Records never name the client.",
       "state": "live",
-      "recorded_at": "2026-12-02T03:16:06.280Z"
+      "recorded_at": "2026-12-02T03:16:06.280Z",
+      "edited_at": "2026-12-02T03:18:06.026Z"
     },
     {
       "node": "vc",

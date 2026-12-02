@@ -1,0 +1,16 @@
+{
+  "id": "01M8TC4SYZDE32Y77CZF40CRS8",
+  "ts": "2026-12-02T03:18:05.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 437,
+    "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for another team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it."
+  }
+}
