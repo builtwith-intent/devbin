@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-02 19:41Z
+heartbeat_at: 2026-12-02 19:54Z
 status: active
-focus: "2026-12-02 19:41Z by date -u: devbin v0.1.39 released (19c2e5b7, local and upstream). Open: dc hold 56 waits for hv's yes in dc's window; cc checks refs/bank/cc/0326-6-wip."
+focus: "2026-12-02 19:54Z by date -u: fold 35. devbin v0.1.39 released and pushed (main d4795909). Open: brew upgrade after Molt's cut; dc hold 56 for hv's yes."
 claims: []
 ---
 
@@ -19,6 +19,8 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
+- brew devbin on rhadamanth stays 0.1.38 until gladstone-desk says Molt's 1.5.3 cut is done (molt-vc's ask, 2026-12-02). Then hv runs: brew upgrade devbin; bin/devbin use brew in ~/Devel/prj/Devbin; devbin --version reads 0.1.39 (brew, 19c2e5b732c3).
+- dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule). Carry to the morning.
 
 ## Holds
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8W55MBB3HFKVNFSKSP98E2Q",
+  "ts": "2026-12-02T19:54:41.387Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "brew devbin on rhadamanth stays 0.1.38 until gladstone-desk says Molt's 1.5.3 cut is done (molt-vc's ask, 2026-12-02). Then hv runs: brew upgrade devbin; bin/devbin use brew in ~/Devel/prj/Devbin; devbin --version reads 0.1.39 (brew, 19c2e5b732c3)."
+  }
+}
