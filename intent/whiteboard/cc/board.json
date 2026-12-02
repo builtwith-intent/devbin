@@ -1935,6 +1935,14 @@
       "state": "archived",
       "archived_at": "2026-12-02T07:32:30.132Z",
       "recorded_at": "2026-12-02T03:55:51.899Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 46,
+      "text": "I951f46a's bank ref refs/bank/cc/I951f46a, branch cc/i951f46a and the demo dir 20261202/i951/demo stay until 0.1.39 is cut (vc). Released when the v0.1.39 tag exists; then remove them by script.",
+      "state": "live",
+      "recorded_at": "2026-12-02T07:32:52.449Z"
     }
   ],
   "sent": [

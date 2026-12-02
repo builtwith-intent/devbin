@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- I951f46a's bank ref refs/bank/cc/I951f46a, branch cc/i951f46a and the demo dir 20261202/i951/demo stay until 0.1.39 is cut (vc). Released when the v0.1.39 tag exists; then remove them by script.
 
 ## Watch-outs
 
