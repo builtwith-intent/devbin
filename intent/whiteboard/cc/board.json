@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c",
-    "heartbeat_at": "2026-12-01T09:26:43.063Z",
+    "heartbeat_at": "2026-12-02T03:18:45.050Z",
     "status": "active",
-    "focus": "Folded for fold 26. Queue done: 47 units landed, 47 issues closed, devbin has no open issue. Left: TODO 84's clear, held until the 0.1.38 cut's END.",
+    "focus": "Close-out for 0.1.38: TODO 84 done, TODO 82 already landed as I0f2b7f6. Building I951f46a (dispatcher --help routing); dc builds Ifc7c3e3. Scope A or B is with vc.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1922,7 +1922,8 @@
       "kind": "todo",
       "seq": 84,
       "text": "Audit of ~/Devel/scratch/devbin-cc done (20261130/audit84: audit.out, cited.tsv, dir-hits.txt). 14 dirs, 2334 MB, hold only fixtures and probe repos; their 161 commits are cited only by test output quoting fixture shas, and are kept in devbin-cc's cited-archive.git (archive.sh verified). HELD until the 0.1.38 cut's END: run audit84/clear.sh (dry), then clear.sh --apply, then archive this todo.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-02T03:17:26.914Z",
       "recorded_at": "2026-12-01T05:37:04.724Z",
       "edited_at": "2026-12-01T09:26:36.859Z"
     }
