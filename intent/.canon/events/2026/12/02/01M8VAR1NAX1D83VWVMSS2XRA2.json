@@ -1,0 +1,15 @@
+{
+  "id": "01M8VAR1NAX1D83VWVMSS2XRA2",
+  "ts": "2026-12-02T12:12:53.290Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-02 12:12Z by date -u, hv's words: 'A on I4676b67'. Option A, in vc's wording: issue I4676b67 (run_gate and run_gate_seal: an option to seal a zero-exit run with no counts green, Laksa's ask) rides devbin 0.1.39, size S. Default stays red; a non-zero exit is always red; the caller gives the reason; the caught key is named as a caller key or gets a gate_caught predicate. cc builds it with its tests; dc adds the note's entry on top of e4021f6f; the pre-cut run waits for its landing. The cut still needs hv's word."
+  }
+}
