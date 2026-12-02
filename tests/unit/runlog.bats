@@ -1078,6 +1078,77 @@ _I4676_REASON="the lint examined no source files (if intended: pass --allow-empt
   [ ! -e ran ] || fail "a refused --empty-reason ran the command"
 }
 
+# A RUN WITH NO COUNT IS RED UNDER --require-count (issue I4676b67). By default
+# a zero-exit run devbin cannot count seals green: a grammar with no counter,
+# and a counter that found no count. A runner that only ever counts says so,
+# and each such run is then promoted, with the tool's exit kept in the seal.
+
+@test "I4676b67: under --require-count a grammar with no counter seals red with the tool's exit 0 kept, and --allow-empty does not pass it" {
+  run run_gate --suffix demo --grammar generic --out-dir logs --require-count -- bash -c 'printf "some chatter\n"'
+  [ "$status" = 1 ] || fail "the run ended $status, not 1: $output"
+  assert_output_contains "PROMOTED TO FAILED (demo): devbin has no counter for the generic grammar"
+  assert_output_contains '"verdict":"red","exit":0,'
+  assert_file_contains "$(seal_of logs demo)" "devbin has no counter for the generic grammar"
+  run run_gate --suffix demo2 --grammar generic --out-dir logs --require-count --allow-empty -- bash -c 'printf "some chatter\n"'
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (demo2): devbin has no counter"
+}
+
+@test "I4676b67: under --require-count a run whose counter found no count seals red with the tool's exit 0 kept, and --allow-empty passes it" {
+  run run_gate --suffix demo --grammar shell --out-dir logs --require-count -- bash -c 'printf "no plan here\n"'
+  [ "$status" = 1 ] || fail "the run ended $status, not 1: $output"
+  assert_output_contains "PROMOTED TO FAILED (demo): the run exited 0 and its output has no count for the shell grammar"
+  assert_output_contains '"verdict":"red","exit":0,'
+  assert_file_contains "$(seal_of logs demo)" "its output has no count for the shell grammar"
+  run run_gate --suffix demo2 --grammar shell --out-dir logs --require-count --allow-empty -- bash -c 'printf "no plan here\n"'
+  assert_success
+  assert_output_contains "nothing was counted (--allow-empty)"
+  refute_output_contains "PROMOTED TO FAILED"
+}
+
+@test "I4676b67: without --require-count both runs with no count stay green, as before" {
+  run run_gate --suffix demo --grammar generic --out-dir logs -- bash -c 'printf "some chatter\n"'
+  assert_success
+  refute_output_contains "PROMOTED TO FAILED"
+  run run_gate --suffix demo2 --grammar shell --out-dir logs -- bash -c 'printf "no plan here\n"'
+  assert_success
+  refute_output_contains "PROMOTED TO FAILED"
+}
+
+@test "I4676b67: under --require-count a non-zero exit keeps its own verdict and exit, and a counted run stays green" {
+  local g
+  for g in generic shell; do
+    run run_gate --suffix "red$g" --grammar "$g" --out-dir logs --require-count -- bash -c 'printf "compile error\n"; exit 3'
+    assert_exit_code 3
+    refute_output_contains "PROMOTED TO FAILED"
+  done
+  run run_gate --suffix demo --grammar shell --out-dir logs --require-count -- bash -c 'printf "1..1\nok 1 alpha\n"'
+  assert_success
+  refute_output_contains "PROMOTED TO FAILED"
+  # A count of zero is still the zero-count promotion, in its own words.
+  run run_gate --suffix demo2 --grammar shell --out-dir logs --require-count -- bash -c 'printf "1..0\n"'
+  assert_failure
+  assert_output_contains "$_I4676_DEFAULT_REASON"
+}
+
+@test "I4676b67: under --require-count the caller's --empty-reason is the reason for both runs with no count" {
+  local g
+  for g in generic shell; do
+    run run_gate --suffix "why$g" --grammar "$g" --out-dir logs --require-count --empty-reason "$_I4676_REASON" -- bash -c 'printf "nothing to count\n"'
+    assert_failure
+    assert_output_contains "PROMOTED TO FAILED (why$g): $_I4676_REASON"
+    refute_output_contains "nothing says"
+    assert_file_contains "$(seal_of logs "why$g")" "$_I4676_REASON"
+  done
+}
+
+@test "I4676b67: a runner that declines run_gate gives --require-count to run_gate_open, and run_gate_seal promotes a run with no count" {
+  run declined_gate --suffix own --grammar generic --out-dir logs --require-count -- bash -c 'printf "some chatter\n"'
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (own): devbin has no counter for the generic grammar"
+  assert_file_contains "$(seal_of logs own)" "devbin has no counter"
+}
+
 # ============================================================================
 # THE SEAL LINE -- devbin-seal/1
 # ============================================================================
@@ -3300,6 +3371,24 @@ declined_gate() {
   assert_output_contains "open [] set"
   assert_output_contains "caught [TERM]"
   refute_output_contains "not reached"
+}
+
+@test "I4676b67: under --require-count a run a signal ended is sealed by the signal, never promoted for having no count" {
+  run bash -c "set -uo pipefail
+    export PROJECT_ROOT='$DEVBIN_TEST_TMPDIR'
+    cd \"\$PROJECT_ROOT\"
+    . '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'
+    init_colors off
+    f() {
+      local -A gate=()
+      run_gate_open gate --suffix own --grammar generic --require-count --out-dir logs -- true
+      kill -s TERM \$BASHPID
+      run_gate_seal gate 0 0
+    }
+    f"
+  [ "$status" = 143 ] || fail "the run ended $status, not 143: $output"
+  refute_output_contains "PROMOTED TO FAILED"
+  assert_file_contains "$(seal_of "$DEVBIN_TEST_TMPDIR/logs" own)" "ENDED BY SIGTERM"
 }
 
 @test "I4676b67: the comment above run_gate_open names caught as a key the caller reads" {

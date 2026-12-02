@@ -2510,9 +2510,13 @@ option_seal_from() {
 #   --purge-only       purge without running anything; exits 0
 #   --no-color         disable colour (NO_COLOR is honoured regardless)
 #   --allow-empty      a run that counted zero tests is intended, so not promoted
+#   --require-count    a zero-exit run with no count is promoted too: one whose
+#                      grammar has no counter, and one whose counter found no
+#                      count, unless --allow-empty (issue I4676b67)
 #   --empty-reason <text>
-#                      the reason a run that counted zero is promoted with, in
-#                      the caller's words (default: devbin's, for a test run)
+#                      the reason a run that counted zero, or under
+#                      --require-count counted nothing, is promoted with, in
+#                      the caller's words (default: devbin's own)
 #
 # This is what lets a gate be fully DECLARED: `check compile` needs a
 # command line, a grammar and a log suffix, and nothing else. The corpus wrote
@@ -2791,7 +2795,7 @@ run_gate_open() {
   shift
   local n_args=$#
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
-  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0 empty_reason=""
+  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0 empty_reason="" require_count=0
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -2832,10 +2836,18 @@ run_gate_open() {
       # An empty run is normally a false green (issue 0006). This says it was
       # intended -- a suite genuinely filtered to nothing, on purpose.
       --allow-empty) allow_empty=1 ;;
-      # The reason a zero count is promoted with (issue I4676b67). devbin's own
-      # says "tests" and names `grammar: generic`, which is wrong for a gate
-      # that counts what it examined, and for a runner that gives --grammar
-      # itself. The caller's words, said once, replace the whole reason.
+      # A RUN WITH NO COUNT IS RED, on the caller's word (issue I4676b67). By
+      # default a zero-exit run that devbin cannot count is green: a grammar
+      # with no counter, or a counter that found no count, is how a compile or
+      # a lint that counts nothing looks, and failing it failed every clean
+      # compile. A runner that only ever runs tests or examines files says so
+      # with this option, and such a run is then promoted to red.
+      --require-count) require_count=1 ;;
+      # The reason a zero count, or under --require-count no count, is promoted
+      # with (issue I4676b67). devbin's own says "tests" and names `grammar:
+      # generic`, which is wrong for a gate that counts what it examined, and
+      # for a runner that gives --grammar itself. The caller's words, said
+      # once, replace the whole reason.
       --empty-reason)
         shift
         empty_reason="${1:-}"
@@ -2941,6 +2953,7 @@ run_gate_open() {
   _rg_state["label"]="$label" _rg_state["suffix"]="$suffix" _rg_state["grammar"]="$grammar"
   _rg_state["out_dir"]="$out_dir" _rg_state["keep_log"]="$keep_log" _rg_state["purge"]="$purge"
   _rg_state["allow_empty"]="$allow_empty" _rg_state["progress"]="$progress" _rg_state["empty_reason"]="$empty_reason"
+  _rg_state["require_count"]="$require_count"
   _rg_state["errexit_was_on"]="$errexit_was_on" _rg_state["run_log"]="$log" _rg_state["errors"]="$errors"
   # SIGPIPE IS IGNORED IN THIS SHELL FROM HERE TO THE CLOSE (issue 0360), and
   # each element of the pipeline puts it back at the default for itself, so
@@ -3021,6 +3034,7 @@ run_gate_seal() {
   local label="${_rg_state[label]}" suffix="${_rg_state[suffix]}" grammar="${_rg_state[grammar]}"
   local out_dir="${_rg_state[out_dir]}" keep_log="${_rg_state[keep_log]}" purge="${_rg_state[purge]}"
   local allow_empty="${_rg_state[allow_empty]}" progress="${_rg_state[progress]}" empty_reason="${_rg_state[empty_reason]}"
+  local require_count="${_rg_state[require_count]:-0}"
   local errexit_was_on="${_rg_state[errexit_was_on]}" log="${_rg_state[run_log]}" errors="${_rg_state[errors]}"
   local rc=0 counter="" executed=0 count_rc=0 count_why="" shown_count=""
   local code="" split="" seal="" seal_log="" verdict="" refused=0
@@ -3121,7 +3135,28 @@ run_gate_seal() {
         note_promotion "$log" "${label:-$suffix}" "$empty_reason"
         rc=1
       fi
+    elif [ -z "$executed" ] && [ "$require_count" = 1 ]; then
+      # NO COUNT UNDER --require-count (issue I4676b67): the counter found no
+      # trailer, so nothing says the run counted anything. --allow-empty
+      # passes it, as it passes a count of zero.
+      if [ "$allow_empty" = 1 ]; then
+        printf '%snothing was counted (--allow-empty)%s\n' "${dim:-}" "${reset:-}"
+      else
+        [ -n "$empty_reason" ] ||
+          empty_reason="the run exited 0 and its output has no count for the $grammar grammar, so nothing says it ran anything -- check the filter (if intended: pass --allow-empty)"
+        note_promotion "$log" "${label:-$suffix}" "$empty_reason"
+        rc=1
+      fi
     fi
+  elif [ "$rc" -eq 0 ] && [ "$require_count" = 1 ]; then
+    # NO COUNTER UNDER --require-count (issue I4676b67): devbin cannot count
+    # this grammar, so nothing says the run did anything, and the caller has
+    # said a run with no count is red. --allow-empty does not pass it: it
+    # accepts a count of nothing, and here there is no count to accept.
+    [ -n "$empty_reason" ] ||
+      empty_reason="devbin has no counter for the $grammar grammar, and this gate requires a count, so nothing says the run did anything"
+    note_promotion "$log" "${label:-$suffix}" "$empty_reason"
+    rc=1
   elif [ "$count_rc" -ne 0 ]; then
     # A red run's counter that failed: the promotion, which names the failure
     # on a run its tool called green, does not run here, so this says why the
