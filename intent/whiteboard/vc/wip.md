@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-01 18:25Z
+heartbeat_at: 2026-12-02 03:47Z
 status: active
-focus: "2026-12-01 18:24Z by date -u: overnight. devbin 0.1.38 re-cut at 59f3776f (ci.wait 75m, note 2 Dec) waits; grant 01M8SDG2 at cybri chain 6 END, not before 20:00Z. Every other team globalfolded and released (fold 30). Resume steps: scratch fold-tally-30.md last line."
+focus: "2026-12-02 03:48Z by date -u: fold 31, Desk held for hv at work. 0.1.38 released; main pushed. Open: cc's I951f46a (help routing) lands at the bounce; Cybri chain 8 asked, not granted; the client-facing sc seat gets the v0.1.38 tag and sha when it runs. Tally: scratch 20261202/fold-tally-31.md."
 claims: []
 ---
 
