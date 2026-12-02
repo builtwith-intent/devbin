@@ -1,0 +1,15 @@
+{
+  "id": "01M8V5KQX5YAXC08SZXZQJPHW9",
+  "ts": "2026-12-02T10:43:09.349Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I811bd27 (0.1.39): CI on v* tags and on demand, bin/devbin ci, the cut dispatches its candidate's run. Banked at refs/bank/cc/I811bd27 = 695aa3c5 (four commits on b893dbc1, dc's 8eba7daa among them). Desk proof green (01M8V6W3 then 01M8VAA7); vc lands it. Then retire worktree 20261202/i811/wt by the four checks."
+  }
+}
