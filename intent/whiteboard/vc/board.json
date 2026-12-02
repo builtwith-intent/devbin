@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-12-01T11:56:28.530Z",
+    "heartbeat_at": "2026-12-01T18:25:00.178Z",
     "status": "active",
-    "focus": "2026-12-01 11:54Z by date -u: fold 27 called on hv's word; Desk HELD; devbin's 0.1.38 rehearsal runs to its END, then the cut on hv's driver approval.",
+    "focus": "2026-12-01 18:24Z by date -u: overnight. devbin 0.1.38 re-cut at 59f3776f (ci.wait 75m, note 2 Dec) waits; grant 01M8SDG2 at cybri chain 6 END, not before 20:00Z. Every other team globalfolded and released (fold 30). Resume steps: scratch fold-tally-30.md last line.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6303,10 +6303,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 26 (01M8RERKXN13D3Y3NBSQ2WSTHT) until vc's bounce.",
+      "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 28 (01M8RV2N5MNZGR05XXFEE8D9BH, 2026-12-01 13:01Z by date -u); after the fold every team holds for hv's move; no bounce until hv says. Tally: devbin-vc scratch 20261201/fold-tally-28.md.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-12-01T09:26:25.908Z"
+      "edited_at": "2026-12-01T13:01:42.844Z"
     },
     {
       "node": "vc",
@@ -7740,7 +7740,8 @@
       "kind": "todo",
       "seq": 239,
       "text": "After fold 26's bounce: grant in order Cybri's kovacs remove (01M8RE3GSJ5YPWW9Y2GV26SJ6J, alone), then devbin's 0.1.38 cut on a green pc0138 (canon frozen until its END), then the new team's 2.5 run 5 and intent-cc's clippy. Tally: fold-tally-26.md in vc's scratch for 20261201.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-01T13:01:44.816Z",
       "recorded_at": "2026-12-01T09:26:30.296Z"
     },
     {
@@ -7774,6 +7775,22 @@
       "text": "hv, read by 2026-12-01 11:29Z by date -u, in vc's window: \"the rehearsal driver is approved in dc's window\". devbin-dc starts run-r0138.sh (79203121) for ask 01M8RKTH4M4ATPMKDF39BJAS23. It waits for the Desk's grant, alone, after Intent's 3.6.0 final booking.",
       "state": "live",
       "recorded_at": "2026-12-01T11:29:04.531Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 240,
+      "text": "0.1.38 cut 01M8RGWC RED at 12:55Z (legs timeout: macOS CI runner fault on shard 2, shard 1 slow; local gates green at 23e8a1bc; kovacs leg unread, lock held). Canon frozen, HEAD = unpushed release commit 23e8a1bc, no tag. hv to choose A resume or B reset+re-cut; either needs a new kovacs notice and ACK, and a start before 20:00Z. Queued under the hold: 01M8RTXB, 01M8RTZK, 01M8RV3S.",
+      "state": "live",
+      "recorded_at": "2026-12-01T13:01:46.169Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 441,
+      "text": "hv 2026-12-02 03:13Z by date -u, in vc's window: 'land u0139m'. A release candidate runs Ubuntu, ShellCheck and WSL; macOS CI runs on workflow_dispatch only, and the cut's local gates on rhadamanth are the release's macOS leg (issue Ie737547). Supersedes decision 81's 'whole matrix' for candidates and decision 32's macOS-on-candidates.",
+      "state": "live",
+      "recorded_at": "2026-12-02T03:13:15.584Z"
     }
   ],
   "sent": [

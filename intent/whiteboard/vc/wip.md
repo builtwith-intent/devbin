@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-01 11:56Z
+heartbeat_at: 2026-12-01 18:25Z
 status: active
-focus: "2026-12-01 11:54Z by date -u: fold 27 called on hv's word; Desk HELD; devbin's 0.1.38 rehearsal runs to its END, then the cut on hv's driver approval."
+focus: "2026-12-01 18:24Z by date -u: overnight. devbin 0.1.38 re-cut at 59f3776f (ci.wait 75m, note 2 Dec) waits; grant 01M8SDG2 at cybri chain 6 END, not before 20:00Z. Every other team globalfolded and released (fold 30). Resume steps: scratch fold-tally-30.md last line."
 claims: []
 ---
 
@@ -13,13 +13,13 @@ claims: []
 
 ## DOING
 
-- THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 26 (01M8RERKXN13D3Y3NBSQ2WSTHT) until vc's bounce. (edited)
+- THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 28 (01M8RV2N5MNZGR05XXFEE8D9BH, 2026-12-01 13:01Z by date -u); after the fold every team holds for hv's move; no bounce until hv says. Tally: devbin-vc scratch 20261201/fold-tally-28.md. (edited)
 
 ## TODO
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- After fold 26's bounce: grant in order Cybri's kovacs remove (01M8RE3GSJ5YPWW9Y2GV26SJ6J, alone), then devbin's 0.1.38 cut on a green pc0138 (canon frozen until its END), then the new team's 2.5 run 5 and intent-cc's clippy. Tally: fold-tally-26.md in vc's scratch for 20261201.
+- 0.1.38 cut 01M8RGWC RED at 12:55Z (legs timeout: macOS CI runner fault on shard 2, shard 1 slow; local gates green at 23e8a1bc; kovacs leg unread, lock held). Canon frozen, HEAD = unpushed release commit 23e8a1bc, no tag. hv to choose A resume or B reset+re-cut; either needs a new kovacs notice and ACK, and a start before 20:00Z. Queued under the hold: 01M8RTXB, 01M8RTZK, 01M8RV3S.
 
 ## Holds
 
@@ -63,6 +63,7 @@ _(none)_
 - hv, read by 2026-12-01 10:53Z by date -u, in vc's window: "A on rehearsal, A on the subagent cleanup". (1) devbin 0.1.38: rehearse the kovacs leg (release gates --leg kovacs, r0138 kit) before the cut. (2) Intent STb142f54's v1 subagent cleanup goes to rhadamanth-sysadm, gyges-sysadm and kovacs-sysadm now.
 - hv, read by 2026-12-01 10:57Z by date -u, in vc's window: "yes on the rmdir". On intent-vc's ask, rmdir ~/.local/share/intent/agents on rhadamanth, gyges and kovacs, routed to the three sysadms.
 - hv, read by 2026-12-01 11:29Z by date -u, in vc's window: "the rehearsal driver is approved in dc's window". devbin-dc starts run-r0138.sh (79203121) for ask 01M8RKTH4M4ATPMKDF39BJAS23. It waits for the Desk's grant, alone, after Intent's 3.6.0 final booking.
+- hv 2026-12-02 03:13Z by date -u, in vc's window: 'land u0139m'. A release candidate runs Ubuntu, ShellCheck and WSL; macOS CI runs on workflow_dispatch only, and the cut's local gates on rhadamanth are the release's macOS leg (issue Ie737547). Supersedes decision 81's 'whole matrix' for candidates and decision 32's macOS-on-candidates.
 
 ---
 
