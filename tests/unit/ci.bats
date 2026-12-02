@@ -88,26 +88,26 @@ dispatched() { cat "$DEVBIN_TEST_TMPDIR/gh.dispatched" 2>/dev/null || true; }
   assert_output_contains "ci: pending: "
 }
 
-@test "I811bd27-7: ci refuses with exit 2, saying why, when the dispatch fails, its run is never listed, HEAD is detached, or the query is not the built-in" {
+@test "I811bd27-7: ci refuses with exit 4, saying why, when the dispatch fails, its run is never listed, HEAD is detached, or the query is not the built-in" {
   printf 'HTTP 422: Workflow does not have workflow_dispatch trigger\n' >"$DEVBIN_TEST_TMPDIR/gh.fail.workflow.run"
   ci
-  [ "$status" -eq 2 ] || fail "a refused dispatch exited $status: $output"
+  [ "$status" -eq 4 ] || fail "a refused dispatch exited $status: $output"
   assert_output_contains "gh workflow run tests.yml --ref main failed"
   rm -f "$DEVBIN_TEST_TMPDIR/gh.fail.workflow.run"
 
   FIND=0 ci
-  [ "$status" -eq 2 ] || fail "a run never listed exited $status: $output"
+  [ "$status" -eq 4 ] || fail "a run never listed exited $status: $output"
   assert_output_contains "its run was not found within 0s"
 
   git -C "$PROJ" checkout -q --detach
   ci
-  [ "$status" -eq 2 ] || fail "a detached HEAD exited $status: $output"
+  [ "$status" -eq 4 ] || fail "a detached HEAD exited $status: $output"
   assert_output_contains "HEAD is detached, so there is no current branch to run on -- pass --ref <ref>"
 
   rm -f "$DEVBIN_TEST_TMPDIR/gh.dispatched"
   use_config -
   ci --ref main
-  [ "$status" -eq 2 ] || fail "ci.query - exited $status: $output"
+  [ "$status" -eq 4 ] || fail "ci.query - exited $status: $output"
   assert_output_contains "release.ci.query is -, the opt-out"
   [ -z "$(dispatched)" ] || fail "a refused ci dispatched: $(dispatched)"
 }

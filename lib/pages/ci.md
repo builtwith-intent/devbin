@@ -27,10 +27,10 @@ A newer dispatch on the same ref cancels a run an older one started, as devbin's
 
     0   the run started and was found; with --wait, it ended green
     1   with --wait: the run ended and failed
-    2   the run could not be started, found or read, or ci refused
     3   with --wait: the run was still going at the bound
+    4   the run could not be started, found or read, or ci refused
 
-It refuses, exit 2, where `release.ci.query` is `-`, the opt-out, or a query of the project's own, since the runs such a query reads come from a workflow devbin does not know. It refuses too where `gh` is not installed, and where the config does not validate.
+It never exits 2, the code devbin gives a command it does not know. It refuses, exit 4, where `release.ci.query` is `-`, the opt-out, or a query of the project's own, since the runs such a query reads come from a workflow devbin does not know. It refuses too where `gh` is not installed, and where the config does not validate.
 
 ## The macOS leg
 

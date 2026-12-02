@@ -17,8 +17,9 @@
 # release core's: green, failed, pending, none or unknown.
 #
 # EXIT: 0 when the run started (and, with --wait, ended green); 1 when it ended
-# failed; 2 when it could not be started, found or read; 3 when it was still
-# going at the bound.
+# failed; 3 when it was still going at the bound; 4 when it could not be
+# started, found or read, a usage error among them. Never 2, the dispatcher's
+# code for a command it does not know.
 set -euo pipefail
 
 : "${DEVBIN_LIB:?run me through the devbin dispatcher}"
@@ -52,15 +53,15 @@ usage: $DEVBIN_INVOKE ci [--ref <ref>] [--macos] [--wait [<seconds>]]
   --wait [<secs>]    read the run's verdict until it ends, at most <secs>, or
                      release.ci.wait when no number is given
 
-  Exit 0 started (with --wait, green), 1 failed, 2 could not start, find or
-  read it, 3 still going at the bound.
+  Exit 0 started (with --wait, green), 1 failed, 3 still going at the bound,
+  4 could not start, find or read it.
 EOF
 }
 
-# ci_refuse <why> -- a refusal that is no verdict: exit 2.
+# ci_refuse <why> -- a refusal that is no verdict: exit 4.
 ci_refuse() {
   printf '%s: ci: %s\n' "$DEVBIN_NAME" "$1" >&2
-  exit 2
+  exit 4
 }
 
 # ci_ids <rows> -- the ids of release_dispatch_runs' rows, space-separated. Pure.
@@ -135,15 +136,15 @@ main() {
     esac
   done
 
-  cfg_load_project ci || exit 2
+  cfg_load_project ci || exit 4
   cfg_validate || ci_refuse "$(config_shown) does not validate (above)"
-  q="$(cfg_release_get ci.query)" || exit 2
+  q="$(cfg_release_get ci.query)" || exit 4
   if is_no_default "$q"; then
     ci_refuse "release.ci.query is -, the opt-out, so this project reads no CI"
   elif ! cfg_ci_query_is_builtin "$q"; then
     ci_refuse "release.ci.query is '$q', not the built-in $_DEVBIN_CI_BUILTIN_QUERY, so the workflow its runs come from is not known here"
   fi
-  CI_WORKFLOW="$(cfg_release_get ci.workflow)" || exit 2
+  CI_WORKFLOW="$(cfg_release_get ci.workflow)" || exit 4
   CI_REPO="$(release_repo_declared)" || ci_refuse "$CI_REPO"
   command -v gh >/dev/null 2>&1 || ci_refuse "gh is not installed, so no run can be started"
   if [ -z "$CI_REF" ]; then
@@ -176,7 +177,7 @@ main() {
     green) exit 0 ;;
     failed) exit 1 ;;
     pending | none) exit 3 ;;
-    *) exit 2 ;;
+    *) exit 4 ;;
   esac
 }
 

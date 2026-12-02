@@ -2491,7 +2491,7 @@ $output"
   gh_dispatch_run 43 "$r" candidate/v1.0.1 completed success 2026-01-01T00:05:00Z tests.yml
   DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" v1.0.1 --yes
   assert_success
-  assert_state legs done
+  assert_state legs "done"
   [ "$(grep -c '^tests.yml candidate/v1.0.1$' "$DEVBIN_TEST_TMPDIR/gh.dispatched")" -eq 2 ] ||
     fail "the resumed cut did not start the run again: $(cat "$DEVBIN_TEST_TMPDIR/gh.dispatched")"
   [[ "$(row_of legs)" == *"candidate: run 43"* ]] || fail "the legs row does not name the dispatched run: $(row_of legs)"
