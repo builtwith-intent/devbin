@@ -1,0 +1,15 @@
+{
+  "id": "01M8TE9Z6VHAPYN17GT1MR17WV",
+  "ts": "2026-12-02T03:55:51.899Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I951f46a: Desk run green (649 arms), rebased onto main after hv's rewrite and banked at refs/bank/cc/I951f46a. Held until vc lands it after fold 31's bounce, or asks cc to run helpers.bats and help.bats whole at the rebased tip first (dc's Ifc7c3e3 landed under it)."
+  }
+}

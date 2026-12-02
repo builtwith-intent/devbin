@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 03:18Z
+heartbeat_at: 2026-12-02 03:55Z
 status: active
-focus: "Close-out for 0.1.38: TODO 84 done, TODO 82 already landed as I0f2b7f6. Building I951f46a (dispatcher --help routing); dc builds Ifc7c3e3. Scope A or B is with vc."
+focus: "Fold 31: I951f46a proved green on the Desk, rebased and banked; landing waits for the bounce. TODO 82 and 84 done. No other open item in cc's remit."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- I951f46a: Desk run green (649 arms), rebased onto main after hv's rewrite and banked at refs/bank/cc/I951f46a. Held until vc lands it after fold 31's bounce, or asks cc to run helpers.bats and help.bats whole at the rebased tip first (dc's Ifc7c3e3 landed under it).
 
 ## Watch-outs
 
