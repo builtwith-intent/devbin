@@ -101,6 +101,7 @@ release          opt-in  -           -          Ship      @builtin | Cut a relea
 publish          opt-in  -           -          Ship      - | Publish a release artifact
 macos            opt-in  -           -          Ship      @builtin | Sign, notarise and verify a macOS app, and attach it to the release at its tag
 formula          opt-in  -           -          Ship      @builtin | Render the Homebrew formula from a release, and publish it to the tap
+ci               any     -           -          Ship      @builtin | Start the CI workflow on a branch or tag by dispatch, and read its verdict
 ci-state         any     -           -          Ship      @builtin | Read CI's verdict on a commit: green, failed, pending, none or unknown
 which            opt-in  -           -          Install   - | Report which binary or build a name resolves to
 infra            any     -           -          Infra     @builtin | Profile and check this estate's DNS and mail configuration

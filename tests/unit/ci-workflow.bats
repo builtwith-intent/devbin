@@ -90,10 +90,6 @@ job_gate() { job_block "$1" | sed -n 's/^    if: //p'; }
 # same expression as the job's own condition.
 summary_required_expr() { job_block test-summary | sed -n 's/^      MACOS_REQUIRED: //p'; }
 
-# summary_linux_expr -- test-summary's LINUX_REQUIRED, which must be the same
-# expression as the Ubuntu job's own condition (0357).
-summary_linux_expr() { job_block test-summary | sed -n 's/^      LINUX_REQUIRED: //p'; }
-
 # summary_script -- the Test Summary step's shell, dedented to column 0.
 #
 # The script is the last thing in the file, so this takes everything after its
@@ -110,10 +106,9 @@ summary_script() {
   ' <<<"$block"
 }
 
-# run_summary <linux> <macos> <shellcheck> <macos required> [<linux required>]
-# -- the REAL summary script, executed on one combination of job results.
-# Ubuntu is required unless a fifth word says otherwise, as on every push but
-# a release commit's to main (0357).
+# run_summary <linux> <macos> <shellcheck> <macos required> -- the REAL
+# summary script, executed on one combination of job results. Ubuntu is
+# required on every run (I811bd27).
 #
 # This is why 0108 moved the decision out of ${{ }} and into env: an inline
 # expression can only ever be text-matched, and the case that matters -- a
@@ -124,7 +119,7 @@ run_summary() {
   [ -n "$script" ] || fail "the summary script extractor returned nothing"
   tmp="$DEVBIN_TEST_TMPDIR/summary.sh"
   printf '%s\n' "$script" >"$tmp"
-  LINUX="$1" MACOS="$2" SHELLCHECK="$3" MACOS_REQUIRED="$4" LINUX_REQUIRED="${5-true}" bash "$tmp"
+  LINUX="$1" MACOS="$2" SHELLCHECK="$3" MACOS_REQUIRED="$4" bash "$tmp"
 }
 
 @test "the Ubuntu and macOS gate lists are each exactly check's active options minus critic, lint among them (0293, 0357)" {
@@ -320,42 +315,41 @@ $lines"
 # observation does not exist yet. These arms catch the file drifting away from
 # 0108. They say nothing about how a runner behaves.
 
-@test "the workflow runs on a candidate branch and on demand, as well as on a push to main (0108) (0240)" {
-  local on_block
+@test "I811bd27-1: the workflow runs on a release tag and on demand only: on: holds push and workflow_dispatch, and push holds one tag filter, release.tag with {version} as *" {
+  # No branch push starts a run, and no pull request: a cut starts its
+  # candidate's run itself, by dispatch. THE FILTER'S ONE HOME IS release.tag,
+  # as this project resolves it, so a tag template changed without this file,
+  # or the other way round, goes red.
+  local on_block events push_body tpl want
   on_block="$(top_block on)"
   [ -n "$on_block" ] || fail "no on: block in $WORKFLOW"
-  # main, and a release's candidate, which a cut pushes before anything is
-  # tagged (0240).
-  grep -qF "    branches: [main, 'candidate/**']" <<<"$on_block" || fail "on.push does not carry branches: [main, 'candidate/**']"
-  grep -q '^  workflow_dispatch:$' <<<"$on_block" || fail "no workflow_dispatch trigger -- macOS could not be run on demand"
+  events="$(sed -n 's/^  \([a-z_][a-z_]*\):.*/\1/p' <<<"$on_block" | sort | tr '\n' ' ')"
+  [ "$events" = "push workflow_dispatch " ] || fail "on: names the events [$events], not push and workflow_dispatch alone"
+  push_body="$(awk '/^  push:$/ { on = 1; next } on && /^  [a-z_]/ { exit } on && !/^ *#/ && NF { print }' <<<"$on_block")"
+  # shellcheck source=lib/helpers
+  . "$DEVBIN_LIB_DIR/helpers"
+  # shellcheck source=lib/config
+  . "$DEVBIN_LIB_DIR/config"
+  cfg_load "$DEVBIN_ORIGINAL_PWD/bin/.devbin/config.yaml"
+  tpl="$(cfg_release_get tag)" || fail "release.tag cannot be read"
+  [[ "$tpl" == *"{version}"* ]] || fail "release.tag [$tpl] holds no {version}"
+  want="${tpl//\{version\}/*}"
+  [ "$push_body" = "    tags: ['$want']" ] || fail "on.push is not the one tag filter ['$want'] that release.tag [$tpl] makes: [$push_body]"
 }
 
-@test "no tag starts a run: on.push holds no tag filter, and no line of the workflow names the candidate-verdict job (ST0011 WP-04)" {
-  # The tag is pushed only once every leg is green, the candidate's run among
-  # them, on the commit it names, so a run of its own would give that verdict
-  # again, and a job asking the candidate for it has nothing left to skip.
-  # on.push is read and held present first, so a block that could not be read
-  # is no absence of a filter.
-  local on_block rc out
-  on_block="$(top_block on)"
-  [ -n "$on_block" ] || fail "no on: block in $WORKFLOW"
-  grep -q '^  push:$' <<<"$on_block" || fail "could not read on.push in $WORKFLOW"
-  # tags-ignore is a tag filter too: every tag it does not name starts a run.
-  ! grep -qE '^    tags(-ignore)?:' <<<"$on_block" ||
-    fail "on.push carries a tag filter, so a release tag starts a run:
-$(grep -E '^    tags' <<<"$on_block")"
-  # grep's status is read: 1 is no line found, and an error is no pass.
-  rc=0
-  out="$(grep -nF 'candidate-verdict' "$WORKFLOW")" || rc=$?
-  [ "$rc" -eq 1 ] || fail "the workflow still names the candidate-verdict job, or could not be read (status $rc): $out"
-}
-
-@test "the macOS job runs on demand only, never on a push to main (0108) or a candidate (Ie737547)" {
-  local cond
+@test "I811bd27-2: the macOS job runs only on a dispatch whose macos input is true, and the input is a boolean that defaults to false (0108) (Ie737547)" {
+  # A cut's candidate run is a dispatch that passes no input, so the default
+  # keeps macOS off it (Ie737547), and a tag's push carries no inputs at all.
+  local cond on_block input
   cond="$(job_gate test-macos)"
-  [ -n "$cond" ] || fail "the macOS job has no if: -- it runs on every push, which is the defect 0108 closed"
-  [ "$cond" = "\${{ github.event_name == 'workflow_dispatch' }}" ] \
-    || fail "the macOS condition is not the one 0108 and Ie737547 set: $cond"
+  [ -n "$cond" ] || fail "the macOS job has no if: -- it runs on every run, which is the defect 0108 closed"
+  [ "$cond" = "\${{ github.event_name == 'workflow_dispatch' && inputs.macos == true }}" ] \
+    || fail "the macOS condition is not the one I811bd27 set: $cond"
+  on_block="$(top_block on)"
+  input="$(awk '/^      macos:$/ { on = 1; next } on && !/^        / { exit } on { print }' <<<"$on_block")"
+  [ -n "$input" ] || fail "workflow_dispatch declares no macos input"
+  grep -qx '        type: boolean' <<<"$input" || fail "the macos input is not a boolean: [$input]"
+  grep -qx '        default: false' <<<"$input" || fail "the macos input does not default to false: [$input]"
 }
 
 @test "Test Summary requires macOS on exactly the expression the job runs it on (0108)" {
@@ -371,90 +365,26 @@ $(grep -E '^    tags' <<<"$on_block")"
   [ "$cond" = "$req" ] || fail "the job runs macOS on [$cond] and the summary requires it on [$req]"
 }
 
-@test "a release's candidate runs Ubuntu and WSL and not macOS: the push filter and the WSL condition name the branch release.publish.candidate's default makes, and Test Summary does not require macOS there (0240) (Ie737547)" {
-  # A cut pushes its candidate, the release commit, to the
-  # candidate branch and tags nothing until CI is green there, and the tag
-  # starts no run. macOS is not in the candidate's run (Ie737547): the cut's
-  # local gates on its macOS machine are the release's macOS leg. The
-  # prefix is read from the config's own default, so a default renamed without
-  # the workflow, or the other way round, goes red.
-  # shellcheck source=lib/helpers
-  . "$DEVBIN_LIB_DIR/helpers"
-  # shellcheck source=lib/config
-  . "$DEVBIN_LIB_DIR/config"
-  local tpl prefix on_block job cond
-  tpl="$(_cfg_table_default release publish.candidate scalar)" || fail "the release schema has no scalar publish.candidate"
-  prefix="${tpl%%"{tag}"*}"
-  [ -n "$prefix" ] && [ "$prefix" != "$tpl" ] || fail "publish.candidate's default [$tpl] opens with no fixed prefix before {tag}"
-  on_block="$(top_block on)"
-  [ -n "$on_block" ] || fail "no on: block in $WORKFLOW"
-  grep -qF "'$prefix**'" <<<"$on_block" || fail "on.push does not run on '$prefix**', where a cut pushes its candidate"
-  cond="$(job_gate test-wsl)"
-  [[ "$cond" == *"startsWith(github.ref, 'refs/heads/$prefix')"* ]] || fail "test-wsl does not run on a candidate: [$cond]"
-  for cond in "$(job_gate test-macos)" "$(summary_required_expr)"; do
-    [ -n "$cond" ] || fail "the macOS job or Test Summary has no macOS condition to read"
-    [[ "$cond" != *"$prefix"* ]] || fail "macOS runs or is required on a candidate: [$cond]"
-  done
-  # And on a candidate, where macOS is not asked for, its skip is a pass.
-  _expect_summary pass "" success skipped success false
-}
-
-@test "the ShellCheck job is ungated, and the Ubuntu job runs on every push but a release commit's to main, which its candidate proved (0108, 0357)" {
-  # THE OTHER HALF OF THE RULE -- "Ubuntu stays on push" -- and the likeliest
-  # copy error once this file is the shape other projects start from: pasting
-  # the macOS condition onto a Linux job. A push would then run nothing at all,
-  # and Test Summary would pass on two skips it was never asked about. The next
-  # reader of this file is every project that copies it. The one push the
-  # Ubuntu job sits out is the release commit's to main: a cut pushes main
-  # only once that same commit has run the whole matrix green as its candidate.
-  local gate want
-  # THE EXTRACTOR IS EXERCISED BEFORE ITS SILENCE IS READ. ShellCheck's arm
-  # asserts an ABSENCE, so a job_gate that had stopped matching -- a mistyped
-  # pattern, a change of indentation in the workflow -- would answer empty and
-  # pass it on a gated job. The macOS job is the positive control: it is gated,
-  # and the same extractor must say so here (IN-AG-RED-CONTROL-001: an absence
-  # asserted with no proof the probe can hit).
+@test "I811bd27-3: ShellCheck, Ubuntu and WSL run on every run, and Test Summary needs Ubuntu on every run and macOS only where it was asked for" {
+  # Every run is a release tag's or a dispatch, a cut's candidate among them,
+  # so no job but macOS sits one out.
+  local job gate
+  # THE EXTRACTOR IS EXERCISED BEFORE ITS SILENCE IS READ: the macOS job is
+  # gated, and job_gate must say so, or its silence below means nothing
+  # (IN-AG-RED-CONTROL-001).
   [ -n "$(job_gate test-macos)" ] \
     || fail "job_gate found no condition on test-macos, so its silence on the jobs below means nothing"
-  [ -n "$(job_block shellcheck)" ] || fail "no shellcheck job in $WORKFLOW"
-  gate="$(job_gate shellcheck)"
-  [ -z "$gate" ] || fail "shellcheck is gated on [$gate], so a push to main would not run it"
-  # The Ubuntu job's gate, whole, so it can widen to nothing else: a push, to
-  # main, whose head commit is a release commit.
-  want="\${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')) }}"
-  gate="$(job_gate test-linux)"
-  [ "$gate" = "$want" ] || fail "the Ubuntu job is gated on [$gate], not on the release commit's push to main alone"
-}
-
-@test "0357-6: Test Summary requires Ubuntu on exactly the expression the job runs it on, and that expression's release commit is the one the cut makes" {
-  local cond req
-  cond="$(job_gate test-linux)"
-  req="$(summary_linux_expr)"
-  [ -n "$cond" ] || fail "the Ubuntu job has no if:"
-  [ -n "$req" ] || fail "test-summary declares no LINUX_REQUIRED"
-  [ "$cond" = "$req" ] || fail "the job runs Ubuntu on [$cond] and the summary requires it on [$req]"
-  # THE SUBJECT IS THE CUT'S: lib/cmd/release commits the release commit as
-  # `release: <tag>`, so a message that starts `release:` is that commit.
-  grep -qF -- '-m "release: $tag"' "$DEVBIN_LIB_DIR/cmd/release" ||
-    fail "lib/cmd/release no longer commits the release commit as 'release: <tag>', which the Ubuntu job's gate reads"
-}
-
-@test "0357-6: the summary passes a skipped Ubuntu leg only where it was not asked for, and refuses a Ubuntu requirement that is neither true nor false" {
-  # The release commit's push to main: Ubuntu was not asked for, and its skip
-  # is the design.
-  _expect_summary pass "" skipped skipped success false false
-  _expect_summary pass "" success skipped success false false
-  # Asked for, as on every other push, a skip is a missing verdict.
-  _expect_summary fail " test-linux" skipped skipped success false true
-  # Not asked for, a red or a leg that never started is still refused.
-  _expect_summary fail " test-linux" failure skipped success false false
-  _expect_summary fail " test-linux" "" skipped success false false
-  run run_summary skipped skipped success false ""
-  assert_failure
-  assert_output_contains "test-linux required is '', which is neither true nor false"
-  run run_summary skipped skipped success false maybe
-  assert_failure
-  assert_output_contains "test-linux required is 'maybe', which is neither true nor false"
+  for job in shellcheck test-linux test-wsl; do
+    [ -n "$(job_block "$job")" ] || fail "no $job job in $WORKFLOW"
+    gate="$(job_gate "$job")"
+    [ -z "$gate" ] || fail "$job is gated on [$gate], so a run would skip it"
+  done
+  [[ "$(job_block test-summary)" != *LINUX_REQUIRED* ]] || fail "Test Summary still declares LINUX_REQUIRED"
+  # A candidate's dispatch: macOS not asked for, its skip a pass.
+  _expect_summary pass "" success skipped success false
+  # Ubuntu is asked for on every run, so its skip is a missing verdict.
+  _expect_summary fail " test-linux" skipped skipped success false
+  _expect_summary fail " test-linux" skipped success success true
 }
 
 @test "Test Summary reports a failed leg and stays quiet on a superseded run (0108)" {
@@ -485,7 +415,7 @@ $(grep -E '^    tags' <<<"$on_block")"
   [ -n "$env_block" ] || fail "test-summary declares no env block"
   script="$(summary_script)"
   [ -n "$script" ] || fail "the summary script extractor returned nothing"
-  for name in LINUX MACOS SHELLCHECK LINUX_REQUIRED MACOS_REQUIRED; do
+  for name in LINUX MACOS SHELLCHECK MACOS_REQUIRED; do
     grep -q "^      $name: " <<<"$env_block" || fail "test-summary's env does not declare $name"
     # THE NAME MUST END WHERE THE NAME ENDS. `grep "\$MACOS"` is satisfied by
     # $MACOS_REQUIRED, so this loop reported all four names as read even with
@@ -646,31 +576,6 @@ checkout_versions() {
   [ "$tests_v" = "$release_v" ] || fail "tests.yml is at v$tests_v and release.yml at v$release_v"
 }
 
-# NAMED FOR WHAT IT ASSERTS, not for what the repository does. This arm read
-# "a push that moves only a board starts no run" once, which is a claim about
-# GitHub's behaviour that nothing here tests -- and which the repository
-# contradicted while every assertion below stayed green. An arm's title is what
-# a later reader carries away; it does not get to outrun the assertions under
-# it.
-@test "on.push ignores the board AND the canon store (0110)" {
-  local on_block
-  on_block="$(top_block on)"
-  [ -n "$on_block" ] || fail "no on: block in $WORKFLOW"
-  grep -q '^    paths-ignore:$' <<<"$on_block" || fail "on.push declares no paths-ignore, so a board-only push runs the suite"
-  grep -q "^      - 'intent/whiteboard/\*\*'$" <<<"$on_block" \
-    || fail "the board path is not under paths-ignore"
-  # BOTH PATHS, OR THE FILTER DOES NOTHING. GitHub skips a push only when
-  # EVERY changed path matches, and `intent wb` writes a canon event beside
-  # the board view it renders -- so a board write touches both trees and the
-  # board line ALONE cannot suppress any board write. Measured using tests.yml
-  # run head SHAs as the real boundaries (which is GitHub's own two-dot diff):
-  # the board line alone suppressed no push, and with this one beside it some
-  # were. The workflow itself justifies the pair by what no job READS, because a
-  # hit rate in a comment decays and does not transfer between projects.
-  grep -q "^      - 'intent/\.canon/\*\*'$" <<<"$on_block" \
-    || fail "the canon store is not under paths-ignore, so every board write still starts a run"
-}
-
 @test "superseded runs are cancelled, and the group separates events that share a ref (0108)" {
   local block group part
   block="$(top_block concurrency)"
@@ -700,14 +605,6 @@ checkout_versions() {
 #
 # As with 0108's arms, these hold what the workflow SAYS. Whether a Windows
 # runner does it is the job's first run, read job by job (AC-6.3).
-
-@test "the WSL job runs on a candidate and on demand only (ST0008) (Ie737547)" {
-  local wsl
-  wsl="$(job_gate test-wsl)"
-  [ -n "$wsl" ] || fail "the WSL job has no if: -- it runs on every push, at twice Linux's minutes"
-  [ "$wsl" = "\${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}" ] \
-    || fail "the WSL condition is not the one ST0008 set: $wsl"
-}
 
 @test "Test Summary does not need the WSL job, so it blocks nothing (ST0008)" {
   local needs

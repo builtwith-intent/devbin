@@ -577,6 +577,7 @@ check_trigger() {
   line="$(release_fires_read "$ref" "$sha" "${paths[@]}")" || rc=$?
   case "$rc" in
     0) printf 'release: a push of %s at %s starts release.ci.workflow%s: %s\n' "$ref" "${sha:0:12}" "$premise" "$line" ;;
+    4) printf 'release: the cut pushes %s and starts release.ci.workflow on it by dispatch%s: %s\n' "$ref" "$premise" "$line" ;;
     3) printf 'release: trigger not asked: %s\n' "$line" ;;
     *)
       warn "release check: $line"
@@ -1542,9 +1543,20 @@ _leg_candidate_verdict() {
 # before this push are read first (_leg_candidate_earlier), and every later
 # read passes them over, naming them. A query of the project's own is handed
 # none, and LEG_CAND_BEFORE above is what it has.
-LEG_CAND_BEFORE="" LEG_CAND_PASSED="" LEGS_CAND_PUSHED=no
+#
+# AND WHERE THE PUSH STARTS NO RUN, THE CUT STARTS IT (issue I811bd27). The
+# trigger read before anything was pushed (release_fires_read, at pre-flight or,
+# in the publish shape, once the snapshot is made) answered dispatch: a push of
+# the candidate's branch starts nothing, and the workflow declares
+# workflow_dispatch. So once the candidate is pushed and read back, its run is
+# started on that ref through release_ci_dispatch, the code `bin/devbin ci`
+# runs, with no input, so a workflow's on-demand legs (devbin's macOS) stay off.
+# The run is then read by the ref as a push's run is. A dispatch that fails is
+# the leg's failed, and one that does not answer its unknown: no tag without a
+# verdict on the candidate.
+LEG_CAND_BEFORE="" LEG_CAND_PASSED="" LEGS_CAND_PUSHED=no CUT_CAND_DISPATCH=""
 _leg_candidate_start() {
-  local v rc=0 held
+  local v rc=0 held how_rc=0
   v="$(_leg_at_start candidate)"
   if [ "${v%%$'\t'*}" = green ]; then
     printf '%s\n' "$v"
@@ -1557,6 +1569,13 @@ _leg_candidate_start() {
     fi
   fi
   _leg_candidate_earlier
+  # A resumed cut asks no trigger at pre-flight, the tree rule's paths being a
+  # new cut's: its legs step asks here, at the release commit, with no paths.
+  if [ -z "$CUT_CAND_DISPATCH" ]; then
+    CUT_CAND_DISPATCH=no
+    release_fires_read "$LEG_REF" "$LEG_SHA" >/dev/null || how_rc=$?
+    [ "$how_rc" -ne 4 ] || CUT_CAND_DISPATCH=yes
+  fi
   LEGS_CAND_PUSHED=trying
   cut_call_rc --reads "git ls-remote $LEG_CAND_SHOWN refs/heads/$LEG_REF reads it" "the candidate push to $LEG_CAND_SHOWN" \
     _leg_cand_git push -q -- "$LEG_CAND_SHA:refs/heads/$LEG_REF" >&2 || rc=$?
@@ -1585,7 +1604,45 @@ _leg_candidate_start() {
     printf 'unknown\tthe candidate was pushed to %s and %s reads back %s, not %s\n' "$LEG_CAND_SHOWN" "$LEG_REF" "${held:-nothing}" "${LEG_CAND_SHA:0:12}"
     return 0
   fi
+  if [ "$CUT_CAND_DISPATCH" = yes ]; then
+    _leg_candidate_dispatch || return 0
+    printf 'pending\t%s pushed to %s on %s, and its run started by dispatch; that run is read by that ref\n' "${LEG_CAND_SHA:0:12}" "$LEG_REF" "$LEG_CAND_SHOWN"
+    return 0
+  fi
   printf 'pending\t%s pushed to %s on %s; its run is read by that ref\n' "${LEG_CAND_SHA:0:12}" "$LEG_REF" "$LEG_CAND_SHOWN"
+}
+
+# _leg_candidate_dispatch -- the candidate's run started on LEG_REF by
+# release_ci_dispatch, on the repository and workflow the built-in query reads
+# its runs from (release_repo_declared, release.ci.workflow), as one bounded
+# call (cut_call_rc). 0, naming it in CUT_OUTWARD, when gh started it; else 1,
+# printing the leg's answer: failed for a dispatch refused or a setting that
+# cannot be read, unknown for one that did not answer, whose run the reads
+# after it may still find.
+_leg_candidate_dispatch() {
+  local repo wf rc=0
+  if ! repo="$(release_repo_declared)"; then
+    printf 'failed\tthe candidate was pushed, and its run cannot be started by dispatch: %s\n' "$repo"
+    return 1
+  fi
+  if ! wf="$(cfg_release_get ci.workflow)"; then
+    printf 'failed\tthe candidate was pushed, and its run cannot be started by dispatch: release.ci.workflow cannot be read\n'
+    return 1
+  fi
+  cut_call_rc --reads "gh run list --workflow $wf --branch $LEG_REF reads it" "the dispatch of $wf on $LEG_REF" \
+    release_ci_dispatch "$repo" "$wf" "$LEG_REF" >&2 || rc=$?
+  case "$rc" in
+    0)
+      CUT_OUTWARD+=", started $wf on $LEG_REF by dispatch"
+      return 0
+      ;;
+    124)
+      CUT_OUTWARD+=", tried to start $wf on $LEG_REF by dispatch, which did not answer"
+      printf 'unknown\t%s\n' "$(one_line "$CUT_CALL_WHY")"
+      ;;
+    *) printf 'failed\t%s\n' "$(one_line "$CUT_CALL_WHY")" ;;
+  esac
+  return 1
 }
 
 # _leg_candidate_earlier -- with the built-in query, the ids of the runs already
@@ -2593,15 +2650,18 @@ cut_candidate_ref() {
   return 1
 }
 
-# The three ways out of a candidate whose push would start no run the cut
-# could read, which every refusal of one names (ST0011 WP-02c).
-_RELEASE_FIRES_EXITS="fix the workflow's push trigger so a push of the candidate's branch starts it, declare release.ci.query: - to cut with no candidate, or declare a query of your own, which reads its own trigger"
+# The ways out of a candidate whose push would start no run the cut could
+# read, which every refusal of one names (ST0011 WP-02c), the first the fix
+# (issue I811bd27).
+_RELEASE_FIRES_EXITS="add workflow_dispatch to the workflow's on: (the cut then starts the candidate's run itself, as bin/devbin ci does), or a push trigger that a push of the candidate's branch starts; or declare release.ci.query: - to cut with no candidate, or a query of your own, which reads its own trigger"
 
 # release_fires_read <ref> <sha> [<path>...] -- whether a push of the branch
 # <ref> starts release.ci.workflow, as committed at <sha>, given the files the
 # push's commit changes (ST0011 WP-02c), asked of the built-in query's own
 # reader, `ci-state --fires`, as one line and a status: 0 when it fires, the
-# reader's reason; 1 when it does not, or the reader could not say, which
+# reader's reason; 4 when the push starts no run and the workflow declares
+# workflow_dispatch, the reader's reason, so the cut starts the run itself
+# by dispatch (issue I811bd27); 1 when it does neither, or the reader could not say, which
 # never reads as fires, with the reader's word and reason and the three ways
 # out; 3 when the query is not the built-in, which reads its own trigger and is
 # not asked, saying so. THE ONE ASK OF THE TRIGGER: a cut's pre-flight, a
@@ -2632,6 +2692,10 @@ release_fires_read() {
   if [ "${line%%$'\t'*}" = fires ]; then
     printf '%s\n' "${line#*$'\t'}"
     return 0
+  fi
+  if [ "${line%%$'\t'*}" = dispatch ]; then
+    printf '%s\n' "${line#*$'\t'}"
+    return 4
   fi
   printf 'a push of %s at %s starts no run the cut could read: ci-state --fires answers %s, %s -- %s\n' \
     "$ref" "${sha:0:12}" "${line%%$'\t'*}" "${line#*$'\t'}" "$_RELEASE_FIRES_EXITS"
@@ -2672,10 +2736,11 @@ cut_snapshot_trigger() {
   fi
   mapfile -t -d '' paths <"$listing"
   fires_line="$(release_fires_read "$cand_ref" "$commit" "${paths[@]}")" || fires_rc=$?
-  # Fires, or a query of the project's own: anything else is no run the cut
-  # could read, which is never read as fires.
+  # Fires, a dispatch the legs step makes, or a query of the project's own:
+  # anything else is no run the cut could read, which is never read as fires.
   case "$fires_rc" in
-    0 | 3) ;;
+    0 | 3) CUT_CAND_DISPATCH=no ;;
+    4) CUT_CAND_DISPATCH=yes ;;
     *) cut_fail legs "the snapshot's push, read at the release commit ${commit:0:12} with the files ${snap:0:12} changes: $fires_line -- nothing pushed" ;;
   esac
 }
@@ -3445,10 +3510,11 @@ cut_run() {
       mapfile -t fires_paths <<<"$owned"
     fi
     fires_line="$(release_fires_read "$cand_ref" "$commit" "${fires_paths[@]}")" || fires_rc=$?
-    # Fires, or a query of the project's own: anything else is no run the cut
-    # could read, which is never read as fires.
+    # Fires, a dispatch the legs step makes, or a query of the project's own:
+    # anything else is no run the cut could read, which is never read as fires.
     case "$fires_rc" in
-      0 | 3) ;;
+      0 | 3) CUT_CAND_DISPATCH=no ;;
+      4) CUT_CAND_DISPATCH=yes ;;
       *) refusals+=("$fires_line") ;;
     esac
   fi

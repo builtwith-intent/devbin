@@ -1,50 +1,20 @@
 name: Devbin Tests
 
 on:
+  # A RELEASE TAG AND ON DEMAND ONLY (issue I811bd27). No branch push starts a
+  # run. The tag filter is release.tag with {version} as *, and
+  # tests/unit/ci-workflow.bats holds it to that. A cut starts its candidate's
+  # run itself, by workflow_dispatch on candidate/<tag>, through the code of
+  # `bin/devbin ci`, and reads that run before anything is tagged.
   push:
-    # main, and a release's candidate (issue 0240). A cut pushes its candidate,
-    # the release commit, to candidate/<tag> and reads CI on it before
-    # anything is tagged, so a candidate runs Ubuntu, ShellCheck and WSL (the
-    # jobs' conditions below). macOS runs on demand only (issue Ie737547):
-    # the cut's local gates on its macOS machine are the release's macOS leg.
-    # The prefix is release.publish.candidate's default, and
-    # tests/unit/ci-workflow.bats holds this filter and those conditions to it.
-    #
-    # NO TAG STARTS A RUN (ST0011 WP-04). The tag is pushed only once every leg
-    # is green, the candidate's run among them, on the very commit it names, so
-    # a run of its own would give the same verdict again. release.yml, which
-    # makes the release object, still runs on it. A
-    # project that copies this file and whose cut has no candidate, declaring
-    # no release.ci.query, keeps a tag filter here: its cut reads no CI before
-    # the tag, so a run on the tag is the only one its release gets.
-    branches: [main, 'candidate/**']
-    # A PUSH THAT ONLY MOVES COORDINATION STATE STARTS NOTHING (issue 0110).
-    # JUSTIFIED BY WHAT NO JOB READS, not by a hit rate: nothing in this
-    # workflow opens intent/whiteboard/ or intent/.canon/, so a push touching
-    # only those has nothing here to verify. That stays true as commit habits
-    # change and it transfers to every project unaltered, which a percentage
-    # does not -- the percentage this comment used to carry was wrong three
-    # separate ways at once (see RELEASES/0.1.6.md).
-    #
-    # BOTH PATHS, OR THE FILTER DOES NOTHING. GitHub skips a push only when
-    # EVERY changed path matches an entry here, and `intent wb` writes a canon
-    # event beside the board view it renders -- so a board write touches both
-    # trees and the intent/whiteboard/ line ALONE suppresses nothing a board
-    # write does. Measured over fourteen days of pushes: 0 of 32 skipped with
-    # the intent/whiteboard/ line, 6 of 32 with the canon line beside it.
-    #
-    # The consequence is in docs/releasing.md: a board-only push has no run of
-    # its own, so "CI is green on the pushed commit" reads on the last run.
-    paths-ignore:
-      - 'intent/whiteboard/**'
-      - 'intent/.canon/**'
-  pull_request:
-    branches: [main]
-  # ON DEMAND. The macOS leg no longer runs on a push (issue 0108), so this is
-  # how it is asked for between releases:
-  #
-  #   gh workflow run tests.yml --ref main
+    tags: ['v*']
+  # ON DEMAND: `bin/devbin ci --ref <ref>`, with --macos for the macOS leg.
   workflow_dispatch:
+    inputs:
+      macos:
+        description: Run the macOS leg (issue Ie737547 keeps it off a cut's candidate)
+        type: boolean
+        default: false
 
 # SUPERSEDED RUNS ARE CANCELLED (issue 0108).
 #
@@ -64,14 +34,8 @@ concurrency:
 jobs:
   test-linux:
     name: Test on Ubuntu, shard ${{ matrix.shard }} of ${{ strategy.job-total }}
-    # NOT ON THE PUSH TO main OF A RELEASE COMMIT (issue 0357). A cut pushes
-    # main only once its candidate, the release commit itself, has run its
-    # matrix green, so the same commit run again on Ubuntu proves nothing
-    # new and gates nothing. The release commit is the one whose subject
-    # lib/cmd/release writes, `release: <tag>`. Test Summary repeats this
-    # expression as LINUX_REQUIRED, and tests/unit/ci-workflow.bats holds the
-    # two equal and pins what they say. Shell Script Analysis still runs.
-    if: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')) }}
+    # ON EVERY RUN: a release tag and every dispatch (issue I811bd27). Test
+    # Summary needs it green on each.
     runs-on: ubuntu-latest
     # THE SUITE IN SHARDS (issue 0357): each leg of this matrix runs one shard
     # of tests/unit's files, dealt out by their measured times in
@@ -164,7 +128,7 @@ jobs:
     # THE COST, stated because it is real: drift on this runner -- the image,
     # Homebrew -- surfaces only at a dispatch. docs/releasing.md says when to
     # run this leg on demand.
-    if: ${{ github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.macos == true }}
     runs-on: macos-latest
     # IN SHARDS, AS ON UBUNTU (issue 0357), and more of them: this runner has
     # three CPUs and the suite is bound by them, so no job count shortens it
@@ -279,7 +243,6 @@ jobs:
     # have. WSL 1 would count for devbin, the intent CLI and the critic gate,
     # and not for intentd's file watching or WSL 2's kernel.
     name: Test in WSL ${{ matrix.wsl }} (Ubuntu 26.04)
-    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}
     runs-on: windows-latest
     strategy:
       matrix:
@@ -467,8 +430,7 @@ jobs:
       LINUX: ${{ needs.test-linux.result }}
       MACOS: ${{ needs.test-macos.result }}
       SHELLCHECK: ${{ needs.shellcheck.result }}
-      LINUX_REQUIRED: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')) }}
-      MACOS_REQUIRED: ${{ github.event_name == 'workflow_dispatch' }}
+      MACOS_REQUIRED: ${{ github.event_name == 'workflow_dispatch' && inputs.macos == true }}
     steps:
       - name: Summary
         run: |
@@ -500,7 +462,6 @@ jobs:
           echo "test-linux     = '$LINUX'"
           echo "test-macos     = '$MACOS'"
           echo "shellcheck     = '$SHELLCHECK'"
-          echo "linux required = '$LINUX_REQUIRED'"
           echo "macos required = '$MACOS_REQUIRED'"
           failed=""
           notrun=""
@@ -544,7 +505,7 @@ jobs:
                 ;;
             esac
           }
-          need test-linux "$LINUX" "$LINUX_REQUIRED"
+          need test-linux "$LINUX" true
           need shellcheck "$SHELLCHECK" true
           need test-macos "$MACOS" "$MACOS_REQUIRED"
           if [ -n "$notrun" ]; then

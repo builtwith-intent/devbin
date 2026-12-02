@@ -191,7 +191,7 @@ echo "prompt=\${GH_PROMPT_DISABLED-unset} \$*" >>"$DEVBIN_TEST_TMPDIR/gh.env"
 if [ "\$1" = release ] && [ -f "$DEVBIN_TEST_TMPDIR/gh.hang.\$2" ]; then sleep 60; fi
 # RUNS, ARTIFACTS AND RELEASE ASSETS are gh-more's (ST0008 WP-08), beside this.
 case "\$1 \$2" in
-  "run list" | "run view" | "run download" | "release upload" | "release download")
+  "run list" | "run view" | "run download" | "release upload" | "release download" | "workflow run")
     L="$DEVBIN_LIB_DIR" T="$DEVBIN_TEST_TMPDIR" exec bash "$DEVBIN_TEST_TMPDIR/stubs/gh-more" "\$@"
     ;;
   "release view")
@@ -323,7 +323,8 @@ if [ "$cmd" != api ]; then
   shift
 fi
 case "$cmd" in
-  "run list") allowed="--repo --json --jq --limit --workflow --branch --commit" ;;
+  "run list") allowed="--repo --json --jq --limit --workflow --branch --commit --event" ;;
+  "workflow run") allowed="--repo --ref --field" ;;
   "run view") allowed="--repo --json --jq" ;;
   "run download") allowed="--repo --dir" ;;
   "release view") allowed="--repo --json --jq" ;;
@@ -332,7 +333,9 @@ case "$cmd" in
   api) allowed="--hostname --paginate --jq" ;;
   *) die "stub: gh $cmd is not emulated" ;;
 esac
-repo="" json="" jq="" limit=20 wf="" branch="" commit="" dir="" pattern="" output="" clobber=no paginate=no
+repo="" json="" jq="" limit=20 wf="" branch="" commit="" event="" ref=""
+fieldargs=()
+dir="" pattern="" output="" clobber=no paginate=no
 pos=()
 while [ $# -gt 0 ]; do
   flag="$1"
@@ -342,6 +345,9 @@ while [ $# -gt 0 ]; do
     -L) flag=--limit ;;
     -b) flag=--branch ;;
     -c) flag=--commit ;;
+    -e) flag=--event ;;
+    -f | -F) flag=--field ;;
+    -r) flag=--ref ;;
     -D) flag=--dir ;;
     -p) flag=--pattern ;;
     -O) flag=--output ;;
@@ -358,6 +364,9 @@ while [ $# -gt 0 ]; do
     --workflow) wf="$2"; shift 2 ;;
     --branch) branch="$2"; shift 2 ;;
     --commit) commit="$2"; shift 2 ;;
+    --event) event="$2"; shift 2 ;;
+    --ref) ref="$2"; shift 2 ;;
+    --field) fieldargs+=("$2"); shift 2 ;;
     --dir) dir="$2"; shift 2 ;;
     --pattern) [ -z "$pattern" ] || die "stub: one --pattern only"; pattern="$2"; shift 2 ;;
     --output) output="$2"; shift 2 ;;
@@ -374,7 +383,7 @@ else
 fi
 # A run list or view that fails, after its flags are read, as gh reads them first.
 case "$cmd" in
-  "run list" | "run view") [ ! -e "$T/gh.fail.${cmd/ /.}" ] || die "$(cat "$T/gh.fail.${cmd/ /.}")" ;;
+  "run list" | "run view" | "workflow run") [ ! -e "$T/gh.fail.${cmd/ /.}" ] || die "$(cat "$T/gh.fail.${cmd/ /.}")" ;;
 esac
 # fields <allowed>... -- refuse a requested --json field gh does not have.
 fields() {
@@ -406,12 +415,26 @@ case "$cmd" in
     fi
     runs='[]'
     [ ! -e "$T/gh.runs.json" ] || runs="$(cat "$T/gh.runs.json")"
-    out="$(jq --arg wf "$wf" --arg b "$branch" --arg c "$commit" --argjson lim "$limit" --arg f "$json" '
-      [.[] | select(($wf == "" or .workflow == $wf) and ($b == "" or .headBranch == $b) and ($c == "" or .headSha == $c))]
+    out="$(jq --arg wf "$wf" --arg b "$branch" --arg c "$commit" --arg e "$event" --argjson lim "$limit" --arg f "$json" '
+      [.[] | select(($wf == "" or .workflow == $wf) and ($b == "" or .headBranch == $b) and ($c == "" or .headSha == $c) and ($e == "" or .event == $e))]
       | sort_by(.createdAt) | reverse | .[:$lim]
       | map(with_entries(select(.key as $k | ($f | split(",")) | index($k))))' <<<"$runs")" ||
       die "stub: gh.runs.json is not a JSON list of runs"
     emit "$out"
+    ;;
+  "workflow run")
+    # A DISPATCH: gh.dispatched gets `<workflow> <ref> <field>...`, and the run
+    # an arm put in gh.dispatch.run.json, if any, joins gh.runs.json, as GitHub
+    # lists a dispatched run a moment later.
+    [ "${#pos[@]}" -eq 1 ] || die "stub: gh workflow run takes one workflow"
+    [ -n "$ref" ] || die "stub: gh workflow run without --ref would run on the default branch"
+    printf '%s %s%s\n' "${pos[0]}" "$ref" "${fieldargs[*]+ ${fieldargs[*]}}" >>"$T/gh.dispatched" || die "stub: gh.dispatched not written"
+    if [ -e "$T/gh.dispatch.run.json" ]; then
+      runs='[]'
+      [ ! -e "$T/gh.runs.json" ] || runs="$(cat "$T/gh.runs.json")"
+      jq --slurpfile r "$T/gh.dispatch.run.json" '. + $r' <<<"$runs" >"$T/gh.runs.json" || die "stub: the dispatched run did not join gh.runs.json"
+      rm -f "$T/gh.dispatch.run.json"
+    fi
     ;;
   "run view")
     fields jobs
@@ -535,17 +558,27 @@ gh_calls() {
   grep -c -- "$1" "$DEVBIN_TEST_TMPDIR/gh.calls" || [ $? -eq 1 ]
 }
 
-# gh_run <id> <sha> <branch> <status> <conclusion> <created> [workflow] -- a run
-# of <workflow> (default linux-release.yml) joins gh.runs.json. A <branch> of
+# gh_run <id> <sha> <branch> <status> <conclusion> <created> [workflow] [event]
+# -- a run of <workflow> (default linux-release.yml), started by <event>
+# (default push), joins gh.runs.json. A <branch> of
 # `null` is a head branch GitHub holds as null, and a <conclusion> of - is the
 # empty one gh gives a run still going.
 gh_run() {
   local runs="$DEVBIN_TEST_TMPDIR/gh.runs.json"
   [ -f "$runs" ] || printf '[]\n' >"$runs"
-  jq --argjson id "$1" --arg sha "$2" --arg b "$3" --arg s "$4" --arg c "$5" --arg t "$6" --arg wf "${7:-linux-release.yml}" \
-    '. + [{databaseId: $id, headSha: $sha, headBranch: (if $b == "null" then null else $b end), status: $s, conclusion: (if $c == "-" then "" else $c end), createdAt: $t, event: "push", attempt: 1, workflow: $wf}]' \
+  jq --argjson id "$1" --arg sha "$2" --arg b "$3" --arg s "$4" --arg c "$5" --arg t "$6" --arg wf "${7:-linux-release.yml}" --arg e "${8:-push}" \
+    '. + [{databaseId: $id, headSha: $sha, headBranch: (if $b == "null" then null else $b end), status: $s, conclusion: (if $c == "-" then "" else $c end), createdAt: $t, event: $e, attempt: 1, workflow: $wf}]' \
     "$runs" >"$runs.new"
   mv "$runs.new" "$runs"
+}
+
+# gh_dispatch_run <id> <sha> <branch> <status> <conclusion> <created> <workflow>
+# -- the run the next `gh workflow run` starts: it joins gh.runs.json, started
+# by workflow_dispatch, when that call is made (issue I811bd27).
+gh_dispatch_run() {
+  jq -n --argjson id "$1" --arg sha "$2" --arg b "$3" --arg s "$4" --arg c "$5" --arg t "$6" --arg wf "$7" \
+    '{databaseId: $id, headSha: $sha, headBranch: $b, status: $s, conclusion: (if $c == "-" then "" else $c end), createdAt: $t, event: "workflow_dispatch", attempt: 1, workflow: $wf}' \
+    >"$DEVBIN_TEST_TMPDIR/gh.dispatch.run.json"
 }
 
 # gh_jobs <id> <name> <status> <conclusion> -- a job of run <id> joins

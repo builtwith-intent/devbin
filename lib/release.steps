@@ -52,6 +52,10 @@
 #   release_candidate_pick <repo> <lines>        that remote, of each remote's push urls (pure)
 #   release_candidate_ref <template> <tag>       the candidate's branch for a tag (pure)
 #   release_gh <repo> <group> <verb> [args...]   every gh call the release core makes
+#   release_ci_dispatch <repo> <workflow> <ref> [<input>=<value>...]
+#                                                a workflow_dispatch run of <workflow> started on <ref>
+#   release_dispatch_runs <repo> <workflow> <ref> <limit>
+#                                                the workflow_dispatch runs of <workflow> on <ref>, newest first
 #   release_read_object <object> <tag> <declared-repo> <declared-remote>
 #                                                the object step's postcondition
 #   release_read_object_content <repo> <tag> <title> <body-file>
@@ -1810,6 +1814,33 @@ release_gh() {
   else
     GH_PROMPT_DISABLED=1 gh "$group" "$verb" --repo "$repo" "$@" </dev/null
   fi
+}
+
+# release_ci_dispatch <repo> <workflow> <ref> [<input>=<value>...] -- a
+# workflow_dispatch run of the workflow file <workflow> started on the branch
+# or tag <ref> of <repo>, each <input>=<value> passed as one of its inputs
+# (issue I811bd27). THE ONE DISPATCH: `bin/devbin ci` and a cut whose
+# candidate push starts no run (release_fires_read answers dispatch) each start
+# their run here. gh says what it did, or why not, and its status is the
+# answer; the run it starts is found by its caller, by ref and commit, as every
+# other run is read.
+release_ci_dispatch() {
+  local repo="$1" wf="$2" ref="$3" kv
+  local -a fields=()
+  shift 3
+  for kv in "$@"; do fields+=(-f "$kv"); done
+  release_gh "$repo" workflow run "$wf" --ref "$ref" "${fields[@]}"
+}
+
+# release_dispatch_runs <repo> <workflow> <ref> <limit> -- the workflow_dispatch
+# runs of the workflow file <workflow> on the branch or tag <ref>, at most
+# <limit>, newest first, `<id><TAB><head-sha>` a line: the runs `bin/devbin ci`
+# reads before and after its dispatch, so the one it started is the id that
+# was not there before. Asked by ref and event, which release_runs_list, the
+# lister of one commit's runs, cannot be. gh's words on stderr, its status.
+release_dispatch_runs() {
+  release_gh "$1" run list --workflow "$2" --branch "$3" --event workflow_dispatch --limit "$4" \
+    --json databaseId,headSha --jq '.[] | [(.databaseId | tostring), .headSha] | @tsv'
 }
 
 # release_read_object <object> <tag> <declared-repo> <declared-remote> --

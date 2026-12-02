@@ -564,13 +564,16 @@ fires_line() {
 
 # AT-3.11
 @test "--fires answers quiet, naming why, for branches nothing of which matches, no push trigger, a branches-ignore entry that matches, and tags alone (WP03, AC-3.1)" {
-  # setup's workflow pushes main alone.
-  sha="$(git -C "$PROJ" rev-parse HEAD)"
+  # A push of main alone, and no workflow_dispatch (setup's declares one,
+  # which answers dispatch: I811bd27-8).
+  sha="$(trigger 'on:' '  push:' '    branches: [main]')"
   fires candidate/v1.2.3 "$sha"
   assert_success
   [ "$output" = "$(fires_line quiet "$sha" "its push branches (main) match no candidate/v1.2.3 -- add 'candidate/**' to them")" ] ||
     fail "answered: $output"
-  sha="$(trigger 'on:' '  workflow_dispatch:')"
+  # A trigger of another event, and no workflow_dispatch: a dispatch would
+  # answer dispatch (I811bd27-8).
+  sha="$(trigger 'on:' '  pull_request:')"
   fires candidate/v1.2.3 "$sha"
   [ "$output" = "$(fires_line quiet "$sha" "it has no push trigger, so no push starts it")" ] || fail "answered: $output"
   sha="$(trigger 'on:' '  push:' "    branches-ignore: ['candidate/**']")"
@@ -581,6 +584,28 @@ fires_line() {
   fires candidate/v1.2.3 "$sha"
   [ "$output" = "$(fires_line quiet "$sha" "its push trigger filters tags alone, so no branch push starts it -- add 'candidate/**' as a branches entry")" ] ||
     fail "answered: $output"
+}
+
+@test "I811bd27-8: --fires answers dispatch where a push of the ref starts no run and on: declares workflow_dispatch, in each form on: takes, and fires where the push starts one" {
+  local tags_why="its push trigger filters tags alone, so no branch push starts it"
+  # devbin's own on: block from 0.1.39: a release tag's push, and on demand.
+  sha="$(trigger 'on:' '  push:' "    tags: ['v*']" '  workflow_dispatch:' '    inputs:' '      macos:' '        type: boolean' '        default: false')"
+  fires candidate/v1.2.3 "$sha"
+  assert_success
+  [ "$output" = "$(fires_line dispatch "$sha" "a push of candidate/v1.2.3 starts no run ($tags_why), and its on: declares workflow_dispatch, so the run is started by dispatch")" ] ||
+    fail "answered: $output"
+  # No push trigger at all, the event written as one word and as a list.
+  for on in 'on: workflow_dispatch' 'on: [workflow_dispatch]'; do
+    sha="$(trigger "$on")"
+    fires candidate/v1.2.3 "$sha"
+    [ "$output" = "$(fires_line dispatch "$sha" "a push of candidate/v1.2.3 starts no run (it has no push trigger, so no push starts it), and its on: declares workflow_dispatch, so the run is started by dispatch")" ] ||
+      fail "on [$on] answered: $output"
+  done
+  # A push that starts a run is fires, a dispatch declared beside it or not:
+  # the cut then pushes and reads, and starts nothing itself.
+  sha="$(trigger 'on: [push, workflow_dispatch]')"
+  fires candidate/v1.2.3 "$sha"
+  [ "$output" = "$(fires_line fires "$sha" "its push trigger filters no branch")" ] || fail "answered: $output"
 }
 
 # AT-3.10, AT-3.11
@@ -655,7 +680,7 @@ fires_line() {
 }
 
 # AT-3.10
-@test "devbin's own workflow fires on the candidate branch its release pushes (WP03, AC-3.1)" {
+@test "devbin's own workflow answers dispatch on the candidate branch its release pushes: no branch push starts it, and the cut starts its run by dispatch (WP03, AC-3.1) (I811bd27)" {
   # shellcheck source=lib/helpers
   . "$DEVBIN_LIB_DIR/helpers"
   # shellcheck source=lib/config
@@ -672,7 +697,7 @@ fires_line() {
   sha="$(git -C "$PROJ" rev-parse HEAD)"
   fires "$ref" "$sha"
   assert_success
-  [ "${output%%$'\t'*}" = fires ] || fail "devbin's $wf does not fire on $ref: $output"
+  [ "${output%%$'\t'*}" = dispatch ] || fail "devbin's $wf does not answer dispatch on $ref: $output"
 }
 
 # AT-3.14

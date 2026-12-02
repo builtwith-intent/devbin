@@ -2461,6 +2461,43 @@ $output"
   assert_released "$proj"
 }
 
+# A WORKFLOW NO BRANCH PUSH STARTS, run by dispatch (issue I811bd27): the cut
+# pushes its candidate, then starts the run on it through release_ci_dispatch,
+# with no input, and reads that run by the ref as a push's run is read.
+@test "I811bd27-9: where a push of the candidate starts no run and the workflow declares workflow_dispatch, release check says the cut dispatches, and a cut, new or resumed, starts the run on the candidate with no input and tags on its green" {
+  local r
+  proj="$(cut_project "  gates:
+    - probe
+  ci:
+    wait: 3s")"
+  mkdir -p "$proj/.github/workflows"
+  printf '%s\n' 'name: Tests' 'on:' '  push:' "    tags: ['v*']" '  workflow_dispatch:' 'jobs:' '  t:' '    runs-on: ubuntu-latest' \
+    '    steps:' '      - run: "true"' >"$proj/.github/workflows/tests.yml"
+  git -C "$proj" add -A
+  git -C "$proj" commit -qm "the workflow, on a tag and on demand"
+  git -C "$proj" push -q origin main
+  run release_in "$proj" check
+  assert_success
+  assert_output_contains "release: the cut pushes candidate/v1.0.0 and starts release.ci.workflow on it by dispatch"
+  # A new cut: the candidate is pushed and its run started, and no run is
+  # listed within ci.wait, so it stops at the legs, nothing tagged.
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at legs
+  [ "$(cat "$DEVBIN_TEST_TMPDIR/gh.dispatched")" = "tests.yml candidate/v1.0.1" ] ||
+    fail "the cut did not start tests.yml on its candidate, with no input: $(cat "$DEVBIN_TEST_TMPDIR/gh.dispatched" 2>&1)"
+  # Resumed, it asks the trigger at its legs step, starts the run again, and
+  # that run, green at the release commit on the candidate's branch, tags it.
+  r="$(git -C "$proj" rev-parse HEAD)"
+  gh_dispatch_run 43 "$r" candidate/v1.0.1 completed success 2026-01-01T00:05:00Z tests.yml
+  DEVBIN_RELEASE_POLL_SECONDS=1 run release_in "$proj" v1.0.1 --yes
+  assert_success
+  assert_state legs done
+  [ "$(grep -c '^tests.yml candidate/v1.0.1$' "$DEVBIN_TEST_TMPDIR/gh.dispatched")" -eq 2 ] ||
+    fail "the resumed cut did not start the run again: $(cat "$DEVBIN_TEST_TMPDIR/gh.dispatched")"
+  [[ "$(row_of legs)" == *"candidate: run 43"* ]] || fail "the legs row does not name the dispatched run: $(row_of legs)"
+  assert_released "$proj"
+}
+
 @test "a candidate's green stands while the local gates run on past ci.wait: a query that stops answering after it cannot time the cut out (ST0011 WP02b)" {
   proj="$(ci_project "$(ci_query_decl 1s)")"
   # The local gates outlast ci.wait.
