@@ -1,0 +1,16 @@
+{
+  "id": "01M8RV48HF2R5V6HGHHEMKCZ6M",
+  "ts": "2026-12-01T13:01:27.471Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 84,
+    "text": "0.1.38 CUT, RED TWICE at the legs step on GitHub capacity, no code defect. Waiting for hv's word through devbin-vc. Canon's HEAD is the release commit 23e8a1bc 'release: v0.1.38', NOT pushed, no tag; the candidate branch is deleted. Legs at 23e8a1bc: local GREEN (sealed, tmp/release/20261201-1208.GATES.errors); kovacs GREEN (tmp/release/legs/kovacs/20261201-1231.GATES.errors). Cut 1 (c0138, 12:08Z): CI run 46643402448 red, macOS shard 2 exit 56 and shard 1 past the 45m bound. Resume (c0138a, 16:10:17Z to 16:32:36Z, exit 1): CI run 46688106623 red, all 4 macOS shards cancelled with 0 steps ('not acquired by Runner of type hosted'). Another resume needs a new kit (c0138a's runs/ exists), a new kovacs notice and ACK, a new Desk ask and grant, and a start before 20:00Z. No push by dc."
+  }
+}
