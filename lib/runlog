@@ -2509,6 +2509,10 @@ option_seal_from() {
 #   --purge            after the run, delete prior runs of this suffix
 #   --purge-only       purge without running anything; exits 0
 #   --no-color         disable colour (NO_COLOR is honoured regardless)
+#   --allow-empty      a run that counted zero tests is intended, so not promoted
+#   --empty-reason <text>
+#                      the reason a run that counted zero is promoted with, in
+#                      the caller's words (default: devbin's, for a test run)
 #
 # This is what lets a gate be fully DECLARED: `check compile` needs a
 # command line, a grammar and a log suffix, and nothing else. The corpus wrote
@@ -2768,10 +2772,15 @@ gate_signal_close() {
 # argument, never a global: a signal's note runs in whichever function is
 # running when the signal comes, and reaches the array there by its name, so
 # the caller declares it local, and never as _rg_state, the steps' own name
-# for it. Its keys are the steps' own, but for two the caller reads: shift,
-# how many arguments were options, and done, set where --purge-only left
-# nothing to run. The seal's status is the run's, read with || as above, since
-# a failing seal under the caller's errexit would end the caller there.
+# for it. Its keys are the steps' own, but for three the caller reads: shift,
+# how many arguments were options; done, set where --purge-only left nothing
+# to run; and caught, empty, or the name of the signal (INT, TERM or HUP) that
+# came while the run was open, which run_gate_open writes and the signal's
+# note sets. A caller reads caught to skip its own work between the pipeline
+# and the seal on a run a signal ended: the seal seals that run red with the
+# signal named, whatever exit the caller gives it, and sends the signal on.
+# The seal's status is the run's, read with || as above, since a failing
+# seal under the caller's errexit would end the caller there.
 
 # run_gate_open <state> [<option>...] -- <command>... -- the open of a gated
 # run, run_gate's options and all: the log opened, the invocation recorded,
@@ -2782,7 +2791,7 @@ run_gate_open() {
   shift
   local n_args=$#
   local label="" suffix="" grammar=generic out_dir="tmp/gate" source=""
-  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0
+  local keep_log=1 purge=0 purge_only=0 want_color=auto allow_empty=0 empty_reason=""
 
   while [ $# -gt 0 ]; do
     case "$1" in
@@ -2823,6 +2832,19 @@ run_gate_open() {
       # An empty run is normally a false green (issue 0006). This says it was
       # intended -- a suite genuinely filtered to nothing, on purpose.
       --allow-empty) allow_empty=1 ;;
+      # The reason a zero count is promoted with (issue I4676b67). devbin's own
+      # says "tests" and names `grammar: generic`, which is wrong for a gate
+      # that counts what it examined, and for a runner that gives --grammar
+      # itself. The caller's words, said once, replace the whole reason.
+      --empty-reason)
+        shift
+        empty_reason="${1:-}"
+        [ -n "$empty_reason" ] || die "run_gate: --empty-reason needs text"
+        ;;
+      --empty-reason=*)
+        empty_reason="${1#*=}"
+        [ -n "$empty_reason" ] || die "run_gate: --empty-reason needs text"
+        ;;
       --)
         shift
         break
@@ -2918,7 +2940,7 @@ run_gate_open() {
   gate_heartbeat_start "$log" "$label" "$progress"
   _rg_state["label"]="$label" _rg_state["suffix"]="$suffix" _rg_state["grammar"]="$grammar"
   _rg_state["out_dir"]="$out_dir" _rg_state["keep_log"]="$keep_log" _rg_state["purge"]="$purge"
-  _rg_state["allow_empty"]="$allow_empty" _rg_state["progress"]="$progress"
+  _rg_state["allow_empty"]="$allow_empty" _rg_state["progress"]="$progress" _rg_state["empty_reason"]="$empty_reason"
   _rg_state["errexit_was_on"]="$errexit_was_on" _rg_state["run_log"]="$log" _rg_state["errors"]="$errors"
   # SIGPIPE IS IGNORED IN THIS SHELL FROM HERE TO THE CLOSE (issue 0360), and
   # each element of the pipeline puts it back at the default for itself, so
@@ -2998,7 +3020,7 @@ run_gate_seal() {
   local -n _rg_state="$1"
   local label="${_rg_state[label]}" suffix="${_rg_state[suffix]}" grammar="${_rg_state[grammar]}"
   local out_dir="${_rg_state[out_dir]}" keep_log="${_rg_state[keep_log]}" purge="${_rg_state[purge]}"
-  local allow_empty="${_rg_state[allow_empty]}" progress="${_rg_state[progress]}"
+  local allow_empty="${_rg_state[allow_empty]}" progress="${_rg_state[progress]}" empty_reason="${_rg_state[empty_reason]}"
   local errexit_was_on="${_rg_state[errexit_was_on]}" log="${_rg_state[run_log]}" errors="${_rg_state[errors]}"
   local rc=0 counter="" executed=0 count_rc=0 count_why="" shown_count=""
   local code="" split="" seal="" seal_log="" verdict="" refused=0
@@ -3093,8 +3115,10 @@ run_gate_seal() {
         # from any gate's command line -- before that split existed, advising
         # it sent users to their own tool's unknown-argument error);
         # `grammar: generic` says this gate is never a counted run at all.
-        note_promotion "$log" "${label:-$suffix}" \
-          "0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config)"
+        # A caller that gave --empty-reason gives the whole reason instead.
+        [ -n "$empty_reason" ] ||
+          empty_reason="0 tests executed -- check the filter (if intended: pass --allow-empty, or declare 'grammar: generic' on this option in config)"
+        note_promotion "$log" "${label:-$suffix}" "$empty_reason"
         rc=1
       fi
     fi

@@ -1014,6 +1014,70 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   refute_output_contains "PROMOTED TO FAILED"
 }
 
+# The caller's reason for a zero-count promotion (issue I4676b67). devbin's own
+# says "tests" and names `grammar: generic`, which is wrong for a gate that
+# counts what it examined, and for a runner that gives --grammar itself.
+_I4676_DEFAULT_REASON="0 tests executed -- check the filter"
+_I4676_REASON="the lint examined no source files (if intended: pass --allow-empty)"
+
+@test "I4676b67: --empty-reason gives a zero-count promotion the caller's words, in the output and the seal, in place of devbin's" {
+  printf '1..0\n' >tap.log
+  run run_gate --suffix demo --grammar shell --out-dir logs --empty-reason "$_I4676_REASON" -- cat tap.log
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (demo): $_I4676_REASON"
+  refute_output_contains "$_I4676_DEFAULT_REASON"
+  assert_file_contains "$(seal_of logs demo)" "$_I4676_REASON"
+  refute_file_contains "$(seal_of logs demo)" "$_I4676_DEFAULT_REASON"
+
+  # The = form says the same.
+  run run_gate --suffix demo2 --grammar shell --out-dir logs "--empty-reason=$_I4676_REASON" -- cat tap.log
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (demo2): $_I4676_REASON"
+}
+
+@test "I4676b67: a runner that declines run_gate gives its reason to run_gate_open, and run_gate_seal promotes with it" {
+  printf '1..0\n' >tap.log
+  run declined_gate --suffix own --grammar shell --out-dir logs --empty-reason "$_I4676_REASON" -- cat tap.log
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (own): $_I4676_REASON"
+  assert_file_contains "$(seal_of logs own)" "$_I4676_REASON"
+}
+
+@test "I4676b67: with no --empty-reason the zero-count promotion keeps devbin's words, and --allow-empty still passes it" {
+  printf '1..0\n' >tap.log
+  run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.log
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (demo): $_I4676_DEFAULT_REASON"
+  run run_gate --suffix demo2 --grammar shell --out-dir logs --allow-empty --empty-reason "$_I4676_REASON" -- cat tap.log
+  assert_success
+  refute_output_contains "$_I4676_REASON"
+}
+
+@test "I4676b67: the caller's reason moves no verdict: a non-zero exit stays red without it, and a counted run stays green" {
+  run run_gate --suffix demo --grammar shell --out-dir logs --empty-reason "$_I4676_REASON" -- \
+    bash -c 'printf "1..0\n"; exit 3'
+  assert_exit_code 3
+  refute_output_contains "$_I4676_REASON"
+  run run_gate --suffix demo2 --grammar shell --out-dir logs --empty-reason "$_I4676_REASON" -- \
+    bash -c 'printf "1..1\nok 1 alpha\n"'
+  assert_success
+  refute_output_contains "$_I4676_REASON"
+}
+
+@test "I4676b67: --empty-reason with no text is refused, and nothing runs" {
+  run run_gate --suffix demo --grammar shell --out-dir logs --empty-reason= -- bash -c 'touch ran'
+  assert_failure
+  assert_output_contains "run_gate: --empty-reason needs text"
+  run run_gate --suffix demo --grammar shell --out-dir logs --empty-reason "" -- bash -c 'touch ran'
+  assert_failure
+  assert_output_contains "run_gate: --empty-reason needs text"
+  # Last on the line, it has no word to take.
+  run run_gate --suffix demo --grammar shell --out-dir logs --empty-reason
+  assert_failure
+  assert_output_contains "run_gate: --empty-reason needs text"
+  [ ! -e ran ] || fail "a refused --empty-reason ran the command"
+}
+
 # ============================================================================
 # THE SEAL LINE -- devbin-seal/1
 # ============================================================================
@@ -3214,6 +3278,36 @@ declined_gate() {
   grep -q $'^143\tprobe\t' "$d/ledger" || fail "no ledger row for the run: [$(cat "$d/ledger" 2>&1)]"
   grep -qs 'ENDED BY SIGTERM' "$d"/logs/*.PROBE.errors || fail "the seal does not name the signal: $(cat "$d"/logs/*.PROBE.errors 2>&1)"
   grep -qx "the caller's TERM handler ran" "$d/rec" || fail "the caller's handler was not put back and sent the signal: $(cat "$d/rec" 2>&1)"
+}
+
+@test "I4676b67: run_gate_open writes caught empty, a signal while the run is open sets it to the signal's name for the caller to read, and the seal still ends the run by it" {
+  run bash -c "set -uo pipefail
+    export PROJECT_ROOT='$DEVBIN_TEST_TMPDIR'
+    cd \"\$PROJECT_ROOT\"
+    . '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'
+    init_colors off
+    f() {
+      local -A gate=()
+      run_gate_open gate --suffix own --out-dir logs -- true
+      printf 'open [%s] %s\n' \"\${gate[caught]}\" \"\${gate[caught]+set}\"
+      kill -s TERM \$BASHPID
+      printf 'caught [%s]\n' \"\${gate[caught]}\"
+      run_gate_seal gate 0 0
+      printf 'not reached\n'
+    }
+    f"
+  [ "$status" = 143 ] || fail "the run ended $status, not 143: $output"
+  assert_output_contains "open [] set"
+  assert_output_contains "caught [TERM]"
+  refute_output_contains "not reached"
+}
+
+@test "I4676b67: the comment above run_gate_open names caught as a key the caller reads" {
+  local block
+  block="$(awk '/^# THE STATE IS THE CALLER/,/^run_gate_open\(\) \{$/' "$DEVBIN_LIB_DIR/runlog")"
+  [ -n "$block" ] || fail "the comment on the gated run's state was not found in lib/runlog"
+  grep -q 'caller reads' <<<"$block" || fail "the comment names no key the caller reads"
+  grep -qE '(^|[ ;])caught,' <<<"$block" || fail "the comment does not name caught among the caller's keys: $block"
 }
 
 # ============================================================================
