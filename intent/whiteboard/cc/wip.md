@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 06:21Z
+heartbeat_at: 2026-12-02 07:32Z
 status: active
-focus: "Fold 31: I951f46a proved green on the Desk, rebased and banked; landing waits for the bounce. TODO 82 and 84 done. No other open item in cc's remit."
+focus: "Fold 32 bounce: I951f46a landed by vc; worktree retired, hold 45 archived. Holding, close-out only, until hv moves the Desk."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- I951f46a: Desk run green (649 arms), rebased onto main after hv's rewrite and banked at refs/bank/cc/I951f46a. Held until vc lands it after fold 31's bounce, or asks cc to run helpers.bats and help.bats whole at the rebased tip first (dc's Ifc7c3e3 landed under it).
+_(none)_
 
 ## Watch-outs
 
