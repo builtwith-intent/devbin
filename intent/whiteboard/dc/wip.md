@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-01 11:56Z
+heartbeat_at: 2026-12-02 03:19Z
 status: active
-focus: "0.1.38: r0138 is green. The cut waits for hv's approval of its driver's start in dc's window, as todo 84 says."
+focus: "0.1.38 released at 2026-12-02 03:01Z (tag v0.1.38 at 56fabd99, local and upstream; tag and sha sent to vc). u0139m landed as bd3c2fe8 (macOS on demand only, issue Ie737547), and the Intent 3.6.1 upgrade as 24eae13b, neither pushed. Now building Ifc7c3e3 (release_dirt's rename pair) for 0.1.39."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- 0.1.38 CUT, after r0138 is green and on hv's approval of the cut driver's start in dc's window (devbin-vc puts it to hv at r0138's green). Kit: ~/Devel/scratch/devbin-dc/c0138, run-c0138.sh sha256 914940a6...794c (read and accepted by devbin-vc), ask 01M8RGWCDAXM5CS9BST46E97DC already filed (lanes bats, cargo, heavy alone), tip 808a1b7e. Start command: bash ~/Devel/scratch/devbin-dc/c0138/run-c0138.sh 01M8RGWCDAXM5CS9BST46E97DC 808a1b7e91c29483ca4b57c560412392eed59096, in the background. devbin-vc relays c0138/MSG-kovacs-sysadm.txt (289f1c03...a140) to kovacs-sysadm at the START. The cut publishes (candidate, tag, release object, formula publish): hv chose it with A. The driver refuses a start after 20:00Z (the note is dated 2026-12-01, +04). (edited)
+_(none)_
 
 ## Holds
 
