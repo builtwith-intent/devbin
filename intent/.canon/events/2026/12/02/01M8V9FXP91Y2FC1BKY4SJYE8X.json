@@ -1,0 +1,15 @@
+{
+  "id": "01M8V9FXP91Y2FC1BKY4SJYE8X",
+  "ts": "2026-12-02T11:50:58.505Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "0.1.39, after vc lands refs/bank/cc/I811bd27 (45191259, carries dc's docs 8eba7daa): bank on main a one-line fix to lib/pages/release.md ('a dispatch that fails is a red leg' -> 'a dispatch that fails, or does not answer, stops the run there, as a refused push does'), and the 0.1.39 note as its own unit (draft: ~/Devel/scratch/devbin-dc/i811-kit/0.1.39.md.draft; check date and the unshipped-names list; release notes, release check 2 of 2). Treescan and lint at that tip. help, release, releasecore and machinepointer go on the pre-cut list (vc 11:10Z)."
+  }
+}

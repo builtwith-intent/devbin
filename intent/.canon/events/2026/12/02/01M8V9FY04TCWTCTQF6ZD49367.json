@@ -1,0 +1,15 @@
+{
+  "id": "01M8V9FY04TCWTCTQF6ZD49367",
+  "ts": "2026-12-02T11:50:58.820Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings), its own commit before the pre-cut run. Released when hv says yes in dc's own window; a relayed word does not release it."
+  }
+}

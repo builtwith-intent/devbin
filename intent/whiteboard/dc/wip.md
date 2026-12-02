@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-02 06:21Z
+heartbeat_at: 2026-12-02 11:50Z
 status: active
-focus: "Folded for order 32. 0.1.38 released (tag v0.1.38). Landed for 0.1.39: macOS CI on demand only (Ie737547), release_dirt's rename pair (Ifc7c3e3), Intent 3.6.1 upgrade. Holding for the bounce."
+focus: "Folded for order 33. 0.1.39: dc's I811bd27 docs ride cc's bank, joint run held with the Desk. Then the release.md line and the note. Upgrade waits for hv in dc's window. Holding."
 claims: []
 ---
 
@@ -17,11 +17,12 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- 0.1.39, after vc lands refs/bank/cc/I811bd27 (45191259, carries dc's docs 8eba7daa): bank on main a one-line fix to lib/pages/release.md ('a dispatch that fails is a red leg' -> 'a dispatch that fails, or does not answer, stops the run there, as a refused push does'), and the 0.1.39 note as its own unit (draft: ~/Devel/scratch/devbin-dc/i811-kit/0.1.39.md.draft; check date and the unshipped-names list; release notes, release check 2 of 2). Treescan and lint at that tip. help, release, releasecore and machinepointer go on the pre-cut list (vc 11:10Z).
+- Remove worktree ~/Devel/scratch/devbin-dc/i811 once 45191259 is on main (checks in /in-whiteboard Folding).
 
 ## Holds
 
-_(none)_
+- CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings), its own commit before the pre-cut run. Released when hv says yes in dc's own window; a relayed word does not release it.
 
 ## Watch-outs
 
