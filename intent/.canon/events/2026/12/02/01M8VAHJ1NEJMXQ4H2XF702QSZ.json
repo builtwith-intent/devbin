@@ -1,0 +1,16 @@
+{
+  "id": "01M8VAHJ1NEJMXQ4H2XF702QSZ",
+  "ts": "2026-12-02T12:09:20.694Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 40,
+    "text": "devbin 0.1.39 (fold 33). Released when the v0.1.39 tag exists. Done: (a) I811bd27 landed on main at 694fde69 (four commits, tree equals cc's tested 695aa3c5). Open: (b) dc banks the lib/pages/release.md line and RELEASES/0.1.39.md on main; (c) hv's A or B on I4676b67 (Laksa's seal option; vc recommends A, S); (d) the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes in dc's window; (e) the pre-cut run at the tip on a Desk slot, with dc's four readers; (f) the cut needs hv's word (decision 446 narrowed); (g) after the cut, send each project's vc the new on: block and bin/devbin ci."
+  }
+}
