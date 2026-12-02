@@ -1,0 +1,15 @@
+{
+  "id": "01M8TRBDK9W9FAK3ZPRXTF1N3T",
+  "ts": "2026-12-02T06:51:25.161Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Mirror pack hold (rhadamanth-sysadm ask, on hv's word in its window, 06:51:06Z): no git push to local or archive (~/Dropbox/Repositories) estate-wide until rhadamanth-sysadm sends DONE with counts. Released by: DONE received, then vc releases and tells the teams."
+  }
+}
