@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-02 14:11Z
+heartbeat_at: 2026-12-02 19:40Z
 status: active
-focus: "2026-12-02 14:11Z by date -u: folded for order 34. 0.1.39 pre-cut pc0139 closed green; the re-cut waits for hv's move. Holding; only board commits to main until the tag."
+focus: "2026-12-02 19:41Z by date -u: v0.1.39 is tagged; pc0139's tree and proof dir are retired. Hold 56 waits for hv's yes in dc's window."
 claims: []
 ---
 
@@ -17,11 +17,11 @@ _(none)_
 
 ## TODO
 
-- 0.1.39 pre-cut pc0139 at 8cb757e6 is closed green. The re-cut waits until hv is back from the move (vc, 2026-12-02 14:09Z); main = 069b8f83. Hold: only board commits to main until the tag. Check the note's date line (2026-12-02) at the re-cut. After the cut: retire pc0139's tree and the pc0139-proof dir. (edited)
+_(none)_
 
 ## Holds
 
-- CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings), its own commit before the pre-cut run. Released when hv says yes in dc's own window; a relayed word does not release it.
+- CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings), its own commit. v0.1.39 is tagged (19c2e5b7), so it may run now. Released when hv says yes in dc's own window; a relayed word does not release it. (edited)
 
 ## Watch-outs
 
