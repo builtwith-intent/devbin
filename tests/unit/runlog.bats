@@ -1004,16 +1004,6 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   assert_output_contains "pass --allow-empty"
 }
 
-# shellcheck disable=SC2030 # run sets lines in this test's own subshell, as it does in each test
-@test "a gate that FAILED is left alone -- the promotion is only for zero exits" {
-  # rc is already red and write_errors_file tails the log. Promoting here would
-  # overwrite a compile failure's evidence with a misleading "no tests ran".
-  run run_gate --suffix demo --grammar shell --out-dir logs -- \
-    bash -c 'printf "compile error\n"; exit 1'
-  assert_exit_code 1
-  refute_output_contains "PROMOTED TO FAILED"
-}
-
 # The caller's reason for a zero-count promotion (issue I4676b67). devbin's own
 # says "tests" and names `grammar: generic`, which is wrong for a gate that
 # counts what it examined, and for a runner that gives --grammar itself.
@@ -1147,6 +1137,16 @@ _I4676_REASON="the lint examined no source files (if intended: pass --allow-empt
   assert_failure
   assert_output_contains "PROMOTED TO FAILED (own): devbin has no counter for the generic grammar"
   assert_file_contains "$(seal_of logs own)" "devbin has no counter"
+}
+
+# shellcheck disable=SC2030 # run sets lines in this test's own subshell, as it does in each test
+@test "a gate that FAILED is left alone -- the promotion is only for zero exits" {
+  # rc is already red and write_errors_file tails the log. Promoting here would
+  # overwrite a compile failure's evidence with a misleading "no tests ran".
+  run run_gate --suffix demo --grammar shell --out-dir logs -- \
+    bash -c 'printf "compile error\n"; exit 1'
+  assert_exit_code 1
+  refute_output_contains "PROMOTED TO FAILED"
 }
 
 # ============================================================================
