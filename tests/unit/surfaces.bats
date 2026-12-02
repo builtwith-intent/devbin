@@ -617,6 +617,7 @@ content|3|resolves, but nothing here runs it
 publish|3|resolves, but nothing here runs it
 macos|1|macos: unknown subcommand 'all'
 formula|1|formula has no verb 'all'
+ci|4|'all' is not an option of ci
 ci-state|1|'all' is not a full commit sha
 cache|7|'all' is not a cache verb
 which|3|resolves, but nothing here runs it
