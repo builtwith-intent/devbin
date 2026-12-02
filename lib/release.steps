@@ -545,7 +545,8 @@ release_lock_own_aside() {
 
 # release_dirt [all|out|in] -- every dirty path in the working tree, one per
 # line: staged, modified, deleted, and untracked but not ignored, which the
-# tree rule counts as dirt too. A rename or copy is both of its paths.
+# tree rule counts as dirt too. A rename or copy is both of its paths, in
+# either column of git's status (status_paths, issue Ifc7c3e3).
 #
 # THE SCOPE IS RELEASE_UNREAD'S (issue 0355), through unread_pathspec, the one
 # rule for a path under the list: `out` leaves the listed paths out, as each
@@ -557,7 +558,8 @@ release_lock_own_aside() {
 #
 # READ WITH -z, so a path holding a space or a quote is the path and not git's
 # quoting of it: the owned-set test compares these with notes_paths' spelling.
-# The status is git's, read with its records by nul_read (issue 0342).
+# The status is git's, read with its records by status_paths through nul_read
+# (issue 0342).
 #
 # WITHOUT THE OPTIONAL LOCK, AND NOTHING ELSE (issue 0094): `release check` is
 # read-only, and a plain `git status` rewrites a stale index under that lock. Not
@@ -569,8 +571,8 @@ release_lock_own_aside() {
 # and release_commit's all name the one repository at the project root
 # (ST0011).
 release_dirt() {
-  local scope="${1:-all}" entry second=no rc=0
-  local -a entries=() spec=()
+  local scope="${1:-all}"
+  local -a spec=()
   case "$scope" in
     all) ;;
     out) unread_pathspec spec out ;;
@@ -580,17 +582,7 @@ release_dirt() {
       ;;
     *) die "devbin defect: release_dirt was asked for the scope '$scope', not all, out or in" ;;
   esac
-  nul_read entries git --no-optional-locks status --porcelain=v1 -z --untracked-files=all ${spec[@]+"${spec[@]}"} || rc=$?
-  for entry in ${entries[@]+"${entries[@]}"}; do
-    if [ "$second" = yes ]; then
-      printf '%s\n' "$entry"
-      second=no
-      continue
-    fi
-    printf '%s\n' "${entry:3}"
-    case "${entry:0:1}" in R | C) second=yes ;; esac
-  done
-  return "$rc"
+  status_paths git --no-optional-locks status --porcelain=v1 -z --untracked-files=all ${spec[@]+"${spec[@]}"}
 }
 
 # release_outside <paths> <owned> -- the lines of <paths> that are not lines of

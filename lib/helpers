@@ -3242,6 +3242,31 @@ nul_read() {
   return "$_nr_rc"
 }
 
+# status_paths <command> [<arg>...] -- every path that <command>'s `git status
+# --porcelain=v1 -z` names, one per line, and <command>'s own status, read
+# whole by nul_read. A rename or a copy is both of its paths, its new path and
+# then its source, which git writes as the next record. EITHER COLUMN SAYS SO
+# (issue Ifc7c3e3): X, the index's, for a staged rename, and Y, the work
+# tree's, for one git finds there, eg after `git add -N`. Read from X alone, a
+# work-tree rename lost its pair and its source read as a dirty path of its
+# own. The one reader of status records here: a caller that names dirty paths
+# asks this, and never splits a record itself.
+status_paths() {
+  local _sp_rec _sp_source=no _sp_rc=0
+  local -a _sp_recs=()
+  nul_read _sp_recs "$@" || _sp_rc=$?
+  for _sp_rec in ${_sp_recs[@]+"${_sp_recs[@]}"}; do
+    if [ "$_sp_source" = yes ]; then
+      printf '%s\n' "$_sp_rec"
+      _sp_source=no
+      continue
+    fi
+    printf '%s\n' "${_sp_rec:3}"
+    case "${_sp_rec:0:2}" in [RC]? | ?[RC]) _sp_source=yes ;; esac
+  done
+  return "$_sp_rc"
+}
+
 # find_list <array> <find operands and expression> -- find_walk, sorted, read
 # into an array (issue 0145): every path find prints, read whole into the
 # named array in the C locale's order, and find_walk's status

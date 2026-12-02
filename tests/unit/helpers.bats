@@ -1791,6 +1791,86 @@ $got"
     fail "no line said the status never came: $(<"$DEVBIN_TEST_TMPDIR/orphan.err")"
 }
 
+# _spt_repo -- a repository whose status holds a rename in each column: a
+# staged rename (X) of staged.txt, a work-tree rename (Y) of work.txt by
+# `git add -N`, a modified kept.txt, and an untracked new.txt. Prints its path.
+_spt_repo() {
+  local r="$DEVBIN_TEST_TMPDIR/spt"
+  mkdir -p "$r"
+  git -C "$r" init -q
+  printf 'staged one\nstaged two\nstaged three\n' >"$r/staged.txt"
+  printf 'work one\nwork two\nwork three\n' >"$r/work.txt"
+  printf 'kept\n' >"$r/kept.txt"
+  git -C "$r" add -A
+  git -C "$r" -c user.email=dev@test -c user.name=dev -c maintenance.auto=false -c gc.auto=0 commit -q -m first
+  git -C "$r" mv staged.txt staged-moved.txt
+  mv "$r/work.txt" "$r/work-moved.txt"
+  git -C "$r" add -N work-moved.txt
+  printf 'kept, changed\n' >"$r/kept.txt"
+  printf 'new\n' >"$r/new.txt"
+  echo "$r"
+}
+
+@test "status_paths names both paths of a rename in either column of git's status, and every other dirty path once (Ifc7c3e3)" {
+  local r raw
+  r="$(_spt_repo)"
+  # THE CONTROL: git writes the work-tree rename in the Y column, and the
+  # staged one in X, or this arm proves nothing about either.
+  raw="$(git -C "$r" status --porcelain=v1 -z --untracked-files=all | tr '\0' '\n')"
+  grep -qxF ' R work-moved.txt' <<<"$raw" || fail "control: git wrote no work-tree rename here: $raw"
+  grep -qxF 'R  staged-moved.txt' <<<"$raw" || fail "control: git wrote no staged rename here: $raw"
+  run status_paths git -C "$r" --no-optional-locks status --porcelain=v1 -z --untracked-files=all
+  assert_success
+  [ "$(LC_ALL=C sort <<<"$output")" = "$(printf '%s\n' kept.txt new.txt staged-moved.txt staged.txt work-moved.txt work.txt)" ] ||
+    fail "status_paths named [$output]"
+  # Each source follows its new path, as git writes the pair.
+  local -a lines=()
+  local i pair
+  mapfile -t lines <<<"$output"
+  for pair in work-moved.txt:work.txt staged-moved.txt:staged.txt; do
+    for i in "${!lines[@]}"; do
+      [ "${lines[i]}" = "${pair%%:*}" ] || continue
+      [ "${lines[i + 1]:-}" = "${pair#*:}" ] || fail "${pair#*:} does not follow ${pair%%:*}: $output"
+    done
+  done
+}
+
+@test "status_paths returns the command's own status, and nul_read's 2 when it has no command (Ifc7c3e3)" {
+  _spt_fail() {
+    printf 'R  b\0a\0'
+    return 3
+  }
+  run status_paths _spt_fail
+  [ "$status" -eq 3 ] || fail "status_paths gave status $status for a command that failed at 3: $output"
+  assert_output "$(printf '%s\n' b a)"
+  run status_paths
+  [ "$status" -eq 2 ] || fail "status_paths with no command gave status $status: $output"
+}
+
+@test "release_dirt names a work-tree rename's source once, as its pair, and not as a path of its own (Ifc7c3e3)" {
+  local r
+  r="$(_spt_repo)"
+  # shellcheck source=lib/release.notes
+  . "$DEVBIN_LIB_DIR/release.notes"
+  # shellcheck source=lib/release.steps
+  . "$DEVBIN_LIB_DIR/release.steps"
+  cd "$r"
+  run release_dirt
+  assert_success
+  [ "$(LC_ALL=C sort <<<"$output")" = "$(printf '%s\n' kept.txt new.txt staged-moved.txt staged.txt work-moved.txt work.txt)" ] ||
+    fail "release_dirt named [$output]"
+}
+
+# bats test_tags=treescan
+@test "every git status read with -z under lib/ and bin/ goes through status_paths, the one reader of its records (Ifc7c3e3)" {
+  local hits bad
+  hits="$(grep -rnE 'status[^|]*--porcelain[^|]* -z' "$DEVBIN_HOME/lib" "$DEVBIN_HOME/bin" | grep -vE ':[0-9]+:[[:space:]]*#')" || true
+  [ -n "$hits" ] || fail "found no git status -z read under lib/ or bin/; the pattern or the tree has changed"
+  bad="$(grep -vF 'status_paths ' <<<"$hits")" || true
+  [ -z "$bad" ] || fail "a git status -z read that does not go through status_paths:
+$bad"
+}
+
 @test "cargo_target_dirs returns 1 when its sort fails, never an empty list at 0 (0139)" {
   # Driven with a failing sort, the list came back
   # empty at status 0, which the artefact check reads as no tree and
