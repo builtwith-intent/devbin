@@ -311,7 +311,7 @@ $lines"
 }
 
 # ============================================================================
-# 0108 -- macOS on a candidate and on demand, and superseded runs cancelled
+# 0108 -- macOS on demand only (Ie737547), and superseded runs cancelled
 # ============================================================================
 #
 # WHAT THESE ARMS DO NOT COVER, said here so a green cannot read wider than it
@@ -350,12 +350,12 @@ $(grep -E '^    tags' <<<"$on_block")"
   [ "$rc" -eq 1 ] || fail "the workflow still names the candidate-verdict job, or could not be read (status $rc): $out"
 }
 
-@test "the macOS job is gated on a candidate branch and on demand, never on a push to main (0108) (0240)" {
+@test "the macOS job runs on demand only, never on a push to main (0108) or a candidate (Ie737547)" {
   local cond
   cond="$(job_gate test-macos)"
   [ -n "$cond" ] || fail "the macOS job has no if: -- it runs on every push, which is the defect 0108 closed"
-  [ "$cond" = "\${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}" ] \
-    || fail "the macOS condition is not the one 0108 and 0240 set: $cond"
+  [ "$cond" = "\${{ github.event_name == 'workflow_dispatch' }}" ] \
+    || fail "the macOS condition is not the one 0108 and Ie737547 set: $cond"
 }
 
 @test "Test Summary requires macOS on exactly the expression the job runs it on (0108)" {
@@ -371,10 +371,11 @@ $(grep -E '^    tags' <<<"$on_block")"
   [ "$cond" = "$req" ] || fail "the job runs macOS on [$cond] and the summary requires it on [$req]"
 }
 
-@test "a release's candidate runs the whole matrix: the push filter and the macOS, WSL and summary conditions name the branch release.publish.candidate's default makes (0240)" {
+@test "a release's candidate runs Ubuntu and WSL and not macOS: the push filter and the WSL condition name the branch release.publish.candidate's default makes, and Test Summary does not require macOS there (0240) (Ie737547)" {
   # A cut pushes its candidate, the release commit, to the
-  # candidate branch and tags nothing until CI is green there, so the
-  # candidate's run is the release's whole matrix, and the tag starts none. The
+  # candidate branch and tags nothing until CI is green there, and the tag
+  # starts no run. macOS is not in the candidate's run (Ie737547): the cut's
+  # local gates on its macOS machine are the release's macOS leg. The
   # prefix is read from the config's own default, so a default renamed without
   # the workflow, or the other way round, goes red.
   # shellcheck source=lib/helpers
@@ -388,14 +389,14 @@ $(grep -E '^    tags' <<<"$on_block")"
   on_block="$(top_block on)"
   [ -n "$on_block" ] || fail "no on: block in $WORKFLOW"
   grep -qF "'$prefix**'" <<<"$on_block" || fail "on.push does not run on '$prefix**', where a cut pushes its candidate"
-  for job in test-macos test-wsl; do
-    cond="$(job_gate "$job")"
-    [[ "$cond" == *"startsWith(github.ref, 'refs/heads/$prefix')"* ]] || fail "$job does not run on a candidate: [$cond]"
+  cond="$(job_gate test-wsl)"
+  [[ "$cond" == *"startsWith(github.ref, 'refs/heads/$prefix')"* ]] || fail "test-wsl does not run on a candidate: [$cond]"
+  for cond in "$(job_gate test-macos)" "$(summary_required_expr)"; do
+    [ -n "$cond" ] || fail "the macOS job or Test Summary has no macOS condition to read"
+    [[ "$cond" != *"$prefix"* ]] || fail "macOS runs or is required on a candidate: [$cond]"
   done
-  [[ "$(summary_required_expr)" == *"startsWith(github.ref, 'refs/heads/$prefix')"* ]] ||
-    fail "Test Summary does not require macOS on a candidate: [$(summary_required_expr)]"
-  # And on a candidate a skipped macOS leg is no pass.
-  _expect_summary fail " test-macos" success skipped success true
+  # And on a candidate, where macOS is not asked for, its skip is a pass.
+  _expect_summary pass "" success skipped success false
 }
 
 @test "the ShellCheck job is ungated, and the Ubuntu job runs on every push but a release commit's to main, which its candidate proved (0108, 0357)" {
@@ -531,9 +532,8 @@ _expect_summary() {
 @test "the summary requires macOS exactly where the workflow asked for it (0108)" {
   # A push to main: the leg was not asked for, and its skip is the design.
   _expect_summary pass "" success skipped success false
-  # A CANDIDATE WHOSE macOS LEG DID NOT RUN. This is the one false green 0108
-  # could ship: a missing verdict wearing a pass, on the only run that carries
-  # the bash 3.2 refusal proof and the critic gate.
+  # A DISPATCH WHOSE macOS LEG DID NOT RUN. This is the one false green 0108
+  # could ship: a missing verdict wearing a pass, on a run that asked for it.
   _expect_summary fail " test-macos" success skipped success true
   _expect_summary pass "" success success success true
   _expect_summary pass "" success success success false
@@ -701,13 +701,12 @@ checkout_versions() {
 # As with 0108's arms, these hold what the workflow SAYS. Whether a Windows
 # runner does it is the job's first run, read job by job (AC-6.3).
 
-@test "the WSL job runs on exactly the macOS leg's expression (ST0008)" {
-  local wsl mac
+@test "the WSL job runs on a candidate and on demand only (ST0008) (Ie737547)" {
+  local wsl
   wsl="$(job_gate test-wsl)"
-  mac="$(job_gate test-macos)"
-  [ -n "$mac" ] || fail "the macOS job has no if:, so there is nothing to hold the WSL job to"
   [ -n "$wsl" ] || fail "the WSL job has no if: -- it runs on every push, at twice Linux's minutes"
-  [ "$wsl" = "$mac" ] || fail "the WSL job runs on [$wsl] and the macOS job on [$mac]"
+  [ "$wsl" = "\${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}" ] \
+    || fail "the WSL condition is not the one ST0008 set: $wsl"
 }
 
 @test "Test Summary does not need the WSL job, so it blocks nothing (ST0008)" {

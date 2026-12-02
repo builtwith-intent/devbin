@@ -1,0 +1,15 @@
+{
+  "id": "01M8TB828WJHC35ZR40TAP68J6",
+  "ts": "2026-12-02T03:02:23.776Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ie73754797a154998"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A release candidate waits for GitHub's macOS runners, which the local gates already cover"
+  }
+}

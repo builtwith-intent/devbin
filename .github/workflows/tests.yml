@@ -4,15 +4,16 @@ on:
   push:
     # main, and a release's candidate (issue 0240). A cut pushes its candidate,
     # the release commit, to candidate/<tag> and reads CI on it before
-    # anything is tagged, so a candidate runs the whole
-    # matrix, macOS and WSL included (the jobs' conditions below). The prefix
-    # is release.publish.candidate's default, and tests/unit/ci-workflow.bats
-    # holds this filter and those conditions to it.
+    # anything is tagged, so a candidate runs Ubuntu, ShellCheck and WSL (the
+    # jobs' conditions below). macOS runs on demand only (issue Ie737547):
+    # the cut's local gates on its macOS machine are the release's macOS leg.
+    # The prefix is release.publish.candidate's default, and
+    # tests/unit/ci-workflow.bats holds this filter and those conditions to it.
     #
     # NO TAG STARTS A RUN (ST0011 WP-04). The tag is pushed only once every leg
     # is green, the candidate's run among them, on the very commit it names, so
-    # a run of its own would give the same verdict again, at about an hour of
-    # macOS. release.yml, which makes the release object, still runs on it. A
+    # a run of its own would give the same verdict again. release.yml, which
+    # makes the release object, still runs on it. A
     # project that copies this file and whose cut has no candidate, declaring
     # no release.ci.query, keeps a tag filter here: its cut reads no CI before
     # the tag, so a run on the tag is the only one its release gets.
@@ -64,8 +65,8 @@ jobs:
   test-linux:
     name: Test on Ubuntu, shard ${{ matrix.shard }} of ${{ strategy.job-total }}
     # NOT ON THE PUSH TO main OF A RELEASE COMMIT (issue 0357). A cut pushes
-    # main only once its candidate, the release commit itself, has run this
-    # whole matrix green, so the same commit run again on Ubuntu proves nothing
+    # main only once its candidate, the release commit itself, has run its
+    # matrix green, so the same commit run again on Ubuntu proves nothing
     # new and gates nothing. The release commit is the one whose subject
     # lib/cmd/release writes, `release: <tag>`. Test Summary repeats this
     # expression as LINUX_REQUIRED, and tests/unit/ci-workflow.bats holds the
@@ -134,35 +135,36 @@ jobs:
 
   test-macos:
     name: Test on macOS (bash >= 5 floor), shard ${{ matrix.shard }} of ${{ strategy.job-total }}
-    # ON A RELEASE'S CANDIDATES AND ON DEMAND, NEVER ON A PUSH TO main (issues
-    # 0108 and 0240). A macOS minute costs ten times a Linux one, so this job
-    # does not run on every push.
+    # ON DEMAND ONLY: never on a push to main (issue 0108), and not on a
+    # release's candidate (issue Ie737547). A macOS minute costs ten times a
+    # Linux one, so this job does not run on every push.
+    #
+    # NOT ON A CANDIDATE (issue Ie737547). The cut's local gates run check
+    # all, test all and doctor on the machine that cuts, which is macOS on
+    # arm64, so they are the release's macOS leg. That suite runs the floor's
+    # refusal test in dispatch.bats against the machine's own /bin/bash 3.2. A
+    # candidate that waited for this job also waited for GitHub's macOS runners:
+    # on 2026-12-01 four runs of one release's candidate stopped red there,
+    # when no runner took a shard or a shard ran past release.ci.wait, and none
+    # of them found a defect.
     #
     # Test Summary repeats this expression, and tests/unit/ci-workflow.bats holds
     # the two equal AND pins what they say -- two copies agreeing on something
-    # wrong would skip macOS on a release and then accept the skip, which is a
-    # guard failing in the same direction as the bug it guards.
+    # wrong would skip macOS where it was asked for and then accept the skip,
+    # which is a guard failing in the same direction as the bug it guards.
     #
-    # A RELEASE'S CANDIDATE (issue 0240), the release commit a cut pushes to
-    # candidate/<tag> before anything is tagged: CI green there is what lets
-    # the cut tag and push it, so it is the release's whole matrix,
-    # and the tag starts no run of its own (ST0011 WP-04). Asked by the
-    # branch's prefix, which on.push above names too.
-    #
-    # AND IT TAKES THE LEG OFF PULL REQUESTS TOO, which is worth saying out loud
-    # because nothing else here would say it: a pull_request's ref is
-    # refs/pull/N/merge, which is no candidate's branch, so the condition is
-    # false and the leg skips. Devbin never sees one -- this repository works without
-    # branches -- but this file is the shape Intent, Utilz, Molt and another project
-    # copy, and there a pull request is the normal way work arrives. A project
-    # that wants macOS on pull requests adds that event here deliberately,
-    # rather than discovering the gap after a merge.
+    # AND IT TAKES THE LEG OFF PULL REQUESTS TOO: a pull_request is no
+    # workflow_dispatch, so the condition is false and the leg skips. Devbin
+    # never sees one -- this repository works without branches -- but this
+    # file is the shape Intent, Utilz, Molt and another project copy, and there
+    # a pull request is the normal way work arrives. A project that wants macOS
+    # on pull requests adds that event here deliberately, rather than
+    # discovering the gap after a merge.
     #
     # THE COST, stated because it is real: drift on this runner -- the image,
-    # Homebrew -- now surfaces at a candidate or a dispatch rather
-    # than on the next push. docs/releasing.md says to run this leg on demand
-    # before a cut when the macOS side has been quiet.
-    if: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}
+    # Homebrew -- surfaces only at a dispatch. docs/releasing.md says when to
+    # run this leg on demand.
+    if: ${{ github.event_name == 'workflow_dispatch' }}
     runs-on: macos-latest
     # IN SHARDS, AS ON UBUNTU (issue 0357), and more of them: this runner has
     # three CPUs and the suite is bound by them, so no job count shortens it
@@ -264,9 +266,8 @@ jobs:
 
   test-wsl:
     # THE SUITE AND THE SMOKE LIST INSIDE WSL, ON A WINDOWS RUNNER (ST0008).
-    # On a release's candidates and on demand only, on exactly the macOS leg's
-    # expression: a Windows minute costs twice a Linux one, and
-    # tests/unit/ci-workflow.bats holds the two expressions equal.
+    # On a release's candidates and on demand only: a Windows minute costs
+    # twice a Linux one, and tests/unit/ci-workflow.bats pins the expression.
     #
     # IT BLOCKS NOTHING FOR NOW, by choice, so it is
     # deliberately absent from Test Summary's needs below, and
@@ -459,15 +460,15 @@ jobs:
     # THE DECISION'S INPUTS COME THROUGH env RATHER THAN INLINE ${{ }}, so that
     # the script below is a script: tests/unit/ci-workflow.bats extracts it and
     # RUNS it on each combination of results. An inline expression can only be
-    # text-matched by a test, and the case that matters -- a release's
-    # candidate whose macOS leg was skipped -- is exactly the one no text match
-    # can catch.
+    # text-matched by a test, and the case that matters -- a dispatch
+    # whose macOS leg was skipped -- is exactly the one no text match can
+    # catch.
     env:
       LINUX: ${{ needs.test-linux.result }}
       MACOS: ${{ needs.test-macos.result }}
       SHELLCHECK: ${{ needs.shellcheck.result }}
       LINUX_REQUIRED: ${{ !(github.event_name == 'push' && github.ref == 'refs/heads/main' && startsWith(github.event.head_commit.message, 'release:')) }}
-      MACOS_REQUIRED: ${{ github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/heads/candidate/') }}
+      MACOS_REQUIRED: ${{ github.event_name == 'workflow_dispatch' }}
     steps:
       - name: Summary
         run: |
@@ -516,8 +517,8 @@ jobs:
             esac
           }
           # need <leg> <result> <required> -- A SKIPPED LEG IS A PASS ONLY WHERE
-          # IT WAS NOT ASKED FOR: macOS on a push to main, and Ubuntu on the
-          # push to main of a release commit, which its candidate's run has
+          # IT WAS NOT ASKED FOR: macOS on any event but a dispatch, and Ubuntu
+          # on the push to main of a release commit, which its candidate's run has
           # already proved (issue 0357). Asked for, a skip is a missing verdict
           # wearing a pass. An EMPTY result -- a job that never started -- is
           # never acceptable, on any event.

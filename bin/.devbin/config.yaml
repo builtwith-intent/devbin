@@ -89,16 +89,14 @@ release:
   # tests.yml.
   ci:
     summary: Test Summary
-    # A candidate runs the whole matrix, macOS and WSL beside Ubuntu, the
-    # suite in shards on Ubuntu and macOS (issue 0357). The first sharded
-    # candidate went green in 1312s and kovacs in 1037s from its own start,
-    # where the whole suite on macOS had taken about 70 minutes. The first
-    # macOS shard runs its part of the suite and then the gates, and on the
-    # candidates of 0.1.37 and 0.1.38 it took 31 to 46 minutes on its runner,
-    # after up to 10 minutes in GitHub's queue, and GitHub cancels a job that
-    # no runner takes in about 15 minutes. 75m covers the slowest of these, 46
-    # and 15, with room to spare. A cut stopped at ci.wait tags nothing, and
-    # running it again reads CI again.
+    # A candidate runs Ubuntu, in shards (issue 0357), ShellCheck and WSL.
+    # macOS runs on demand only (issue Ie737547): the local gates on the
+    # machine that cuts are the release's macOS leg. On the 0.1.38 candidate
+    # the slowest Ubuntu shard took 22 minutes from the push, the local gates
+    # about 15 and kovacs about 23 from their own starts. 75m covers these and
+    # a wait in GitHub's queue, which cancels a job no runner takes in about
+    # 15 minutes. A cut stopped at ci.wait tags nothing, and running it again
+    # reads CI again.
     wait: 75m
   object: ci
   repo: matthewsinclair/devbin
