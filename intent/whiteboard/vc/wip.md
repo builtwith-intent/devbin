@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-02 14:11Z
+heartbeat_at: 2026-12-02 19:41Z
 status: active
-focus: "2026-12-02 14:10Z by date -u: fold 34. devbin 0.1.39 re-cut waits for hv's move (hold 40); main 069b8f83 local, upstream 5968cbc5. The Desk is gladstone-desk's."
+focus: "2026-12-02 19:41Z by date -u: devbin v0.1.39 released (19c2e5b7, local and upstream). Open: dc hold 56 waits for hv's yes in dc's window; cc checks refs/bank/cc/0326-6-wip."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- devbin 0.1.39 (2026-12-02 14:09Z by date -u). Released when the v0.1.39 tag exists. Main 069b8f83 (local, not pushed; upstream at 5968cbc5): I811bd27, I4676b67 (opt-in red, decision 448), dc's note, and the surfaces.bats ci row. Pre-cut pc0139 green at 8cb757e6. The first cut went red before the tag (surfaces.bats: no ci row); hv reset its release commit. Open: the re-cut, on hv's word (decision 448), after hv's move: vc asks the Desk for a heavy slot, starts it from vc's session, hv runs ~/Devel/scratch/devbin-vc/20261202/cut0139/cut-hv.sh in their own tab (it refuses unless main is 069b8f83 plus board-only commits); notice to kovacs-sysadm; then tag and sha to the client-facing sc seat, the new on: block and bin/devbin ci to each vc, cc's hold 46 and its bank refs. Canon outside the board trees stays frozen until then. The Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes in dc's window. (edited)
+_(none)_
 
 ## Watch-outs
 
