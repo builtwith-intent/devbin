@@ -76,17 +76,18 @@ release:
   # run, and goes on without it.
   legs:
     - kovacs
-  # CI GREEN BEFORE ANYTHING IS TAGGED (issue 0240): the cut asks the built-in
-  # ci-state, ci.query's default (ST0011 WP-02c), about the release commit on
-  # its candidate branch, whose push runs the whole matrix, macOS and WSL
-  # included, and tags nothing until it reads green, asking first, at
-  # pre-flight, whether that push starts tests.yml at all. A run still going at
-  # ci.wait stops the cut with nothing tagged, and running it again reads CI
-  # again. A tag starts no run of tests.yml (ST0011 WP-04), so nothing waits on
-  # one. The query reads release.repo below and tests.yml, the default
-  # workflow; its summary is the job the WSL leg's red does not reach, since
-  # that leg blocks nothing, and ci-state.bats holds the name to the job's in
-  # tests.yml.
+  # CI GREEN BEFORE ANYTHING IS TAGGED (issue 0240): the cut pushes the
+  # release commit to its candidate branch, dispatches tests.yml on it (no
+  # push to a branch starts a run, issue I811bd27), and asks the built-in
+  # ci-state, ci.query's default (ST0011 WP-02c), about that run. It tags
+  # nothing until it reads green, and asks first, at pre-flight, whether the
+  # candidate gets a run at all (ci-state --fires answers dispatch). A run
+  # still going at ci.wait stops the cut with nothing tagged, and running it
+  # again reads CI again. The tag's push starts one more run of tests.yml,
+  # which gates nothing. The query reads release.repo below and tests.yml, the
+  # default workflow; its summary is the job the WSL leg's red does not reach,
+  # since that leg blocks nothing, and ci-state.bats holds the name to the
+  # job's in tests.yml.
   ci:
     summary: Test Summary
     # A candidate runs Ubuntu, in shards (issue 0357), ShellCheck and WSL.

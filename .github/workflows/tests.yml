@@ -18,11 +18,13 @@ on:
 
 # SUPERSEDED RUNS ARE CANCELLED (issue 0108).
 #
-# THE EVENT IS PART OF THE KEY, which is not decoration: a push to main and a
-# workflow_dispatch on main share a ref, so a group keyed on the ref alone would
-# let a push cancel an on-demand macOS run after its ten-times minutes had
-# already been spent, and let a dispatch cancel a push's run. A candidate carries
-# its own ref, so a release's run is never cancelled by a push to main.
+# THE EVENT IS PART OF THE KEY, which is not decoration: a tag's push and a
+# workflow_dispatch on that tag share a ref, so a group keyed on the ref alone
+# would let a dispatch cancel the tag's run, or the tag's push cancel an
+# on-demand macOS run after its ten-times minutes had already been spent. A
+# newer dispatch on one ref cancels the run an older one started, so a second
+# `bin/devbin ci` on a branch replaces the first. A candidate carries its own
+# ref, so a release's run is never cancelled by a dispatch on main.
 #
 # WHAT THIS ADDS is narrower than it reads: GitHub already replaces a PENDING
 # run in the same group. `cancel-in-progress` adds the one that is RUNNING,
@@ -99,9 +101,11 @@ jobs:
 
   test-macos:
     name: Test on macOS (bash >= 5 floor), shard ${{ matrix.shard }} of ${{ strategy.job-total }}
-    # ON DEMAND ONLY: never on a push to main (issue 0108), and not on a
-    # release's candidate (issue Ie737547). A macOS minute costs ten times a
-    # Linux one, so this job does not run on every push.
+    # ON DEMAND ONLY: on a dispatch whose macos input is true, as `bin/devbin
+    # ci --macos` sends it. Never on a tag's push (issue I811bd27), and not on
+    # a release's candidate, whose dispatch sends no input (issue Ie737547). A
+    # macOS minute costs ten times a Linux one, so this job does not run on
+    # every run.
     #
     # NOT ON A CANDIDATE (issue Ie737547). The cut's local gates run check
     # all, test all and doctor on the machine that cuts, which is macOS on
@@ -117,17 +121,17 @@ jobs:
     # wrong would skip macOS where it was asked for and then accept the skip,
     # which is a guard failing in the same direction as the bug it guards.
     #
-    # AND IT TAKES THE LEG OFF PULL REQUESTS TOO: a pull_request is no
-    # workflow_dispatch, so the condition is false and the leg skips. Devbin
-    # never sees one -- this repository works without branches -- but this
-    # file is the shape Intent, Utilz, Molt and another project copy, and there
-    # a pull request is the normal way work arrives. A project that wants macOS
-    # on pull requests adds that event here deliberately, rather than
-    # discovering the gap after a merge.
+    # A PROJECT THAT ADDS pull_request TO on: GETS NO macOS LEG THERE: a
+    # pull_request is no workflow_dispatch, so the condition is false and the
+    # leg skips. Devbin's on: has no pull_request, but this file is the shape
+    # Intent, Utilz, Molt and another project copy, and there a pull request is
+    # the normal way work arrives. A project that wants macOS on pull requests
+    # adds that event here deliberately, rather than discovering the gap after
+    # a merge.
     #
     # THE COST, stated because it is real: drift on this runner -- the image,
-    # Homebrew -- surfaces only at a dispatch. docs/releasing.md says when to
-    # run this leg on demand.
+    # Homebrew -- surfaces only at a dispatch that asks for macOS.
+    # docs/releasing.md says when to ask for it.
     if: ${{ github.event_name == 'workflow_dispatch' && inputs.macos == true }}
     runs-on: macos-latest
     # IN SHARDS, AS ON UBUNTU (issue 0357), and more of them: this runner has
@@ -223,15 +227,17 @@ jobs:
       # devbin's own lint gate, `check lint`: one corpus rule and one verdict,
       # shell-gate's, which also fails on a file it cannot read (issue 0139).
       # This job held a copy of both, and the copy dropped such a file and
-      # stayed green (issue I273307a). It stays a job of its own because it
-      # runs on every push, where the Ubuntu job skips a release commit.
+      # stayed green (issue I273307a). It stays a job of its own: one verdict
+      # for the lint gate, which Test Summary asks for on every run.
       - name: Run ShellCheck
         run: bin/devbin check lint
 
   test-wsl:
     # THE SUITE AND THE SMOKE LIST INSIDE WSL, ON A WINDOWS RUNNER (ST0008).
-    # On a release's candidates and on demand only: a Windows minute costs
-    # twice a Linux one, and tests/unit/ci-workflow.bats pins the expression.
+    # On every run, a release tag's and each dispatch's, a cut's candidate
+    # among them (issue I811bd27). It carries no condition of its own, since
+    # the workflow runs on nothing else. A Windows minute costs twice a Linux
+    # one.
     #
     # IT BLOCKS NOTHING FOR NOW, by choice, so it is
     # deliberately absent from Test Summary's needs below, and
@@ -411,8 +417,8 @@ jobs:
     needs: [test-linux, test-macos, shellcheck]
     # NOT always(), AND THE DIFFERENCE IS NEW. Cancelling superseded runs makes
     # a cancelled run an ordinary event rather than a rare one, and always()
-    # would print a FAILED line into the log of every push that overtook
-    # another. A verdict that is red in ordinary operation is one people stop
+    # would print a FAILED line into the log of every run that a newer
+    # dispatch on its ref overtook. A verdict that is red in ordinary operation is one people stop
     # reading, which is the failure this whole job exists to avoid.
     #
     # `cancelled()` asks about the RUN, not a job, so a cancelled or failed LEG
@@ -478,9 +484,9 @@ jobs:
             esac
           }
           # need <leg> <result> <required> -- A SKIPPED LEG IS A PASS ONLY WHERE
-          # IT WAS NOT ASKED FOR: macOS on any event but a dispatch, and Ubuntu
-          # on the push to main of a release commit, which its candidate's run has
-          # already proved (issue 0357). Asked for, a skip is a missing verdict
+          # IT WAS NOT ASKED FOR: macOS on any run but a dispatch whose macos
+          # input is true. Ubuntu and ShellCheck are asked for on every run
+          # (issue I811bd27). Asked for, a skip is a missing verdict
           # wearing a pass. An EMPTY result -- a job that never started -- is
           # never acceptable, on any event.
           # AN UNRECOGNISED REQUIREMENT REFUSES rather than falling through to

@@ -155,6 +155,7 @@ Always offered:
 | `howto`     | List, search and print instructions written for LLMs: devbin's own and the project's |
 | `version`   | Show, set, bump, sync and check the project version                                  |
 | `ci-state`  | Read CI's verdict on a commit: green, failed, pending, none or unknown               |
+| `ci`        | Start the CI workflow on a branch or tag by dispatch, and read its verdict           |
 | `infra`     | Profile and check this estate's DNS and mail configuration                           |
 
 `build` is listed in every project and runs nothing until the project says what it builds: `commands.build.run`, options under `commands.build.options`, or a handler, at `bin/.devbin/cmd/build` or mapped with `commands.build.handler`. devbin ships the name only, and doctor notes it as offered with nothing to run until then. A declared language also gives `check` options for elixir and rust, and `fmt` options for elixir, rust and swift.
@@ -162,6 +163,8 @@ Always offered:
 `cache` keeps what a project's build handler builds under a key made from the inputs its `build:` block declares ([configuration](docs/configuration.md)), so a handler that runs `bin/devbin cache get` before it builds and `cache put` after pulls an artefact whose inputs have not changed instead of building it again; `bin/devbin cache --help` gives its answers.
 
 `ci-state` reads CI's verdict on one commit through `gh`, in the release core's own words, so it is the query a release names as `release.ci.query`: `bin/devbin ci-state <sha>` prints `<verdict><TAB><detail>`, and `release.ci.workflow` and `release.ci.summary` say which workflow's runs count and whose verdict a run's is ([configuration](docs/configuration.md#release), `bin/devbin help ci-state`).
+
+`ci` starts `release.ci.workflow` on a branch or tag by `workflow_dispatch` and prints the run it started; `--wait` reads that run's verdict through `ci-state`, and `--macos` asks for the macOS leg. devbin's own CI runs only on a release tag and on a dispatch, so this is how a commit between releases gets a run, and a cut starts its candidate's run the same way (`bin/devbin help ci`).
 
 Offered when the project declares the language. `test`, `clean` and `deps` have an option for each language they serve, so each appears once the project declares any one of those:
 

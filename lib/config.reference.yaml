@@ -20,9 +20,9 @@
 # An unknown key is an error, not a warning. A BOOLEAN key -- `enabled`,
 # `in_all`, `takes_args`, an option's `flag` -- takes `true`, `yes` or `1`,
 # or `false`, `no` or `0`, and nothing else: `enabled: off` is neither, and
-# only `devbin doctor` and the `release`, `macos`, `cache` and `ci-state` verbs
-# say so, because no other command validates the file. Run doctor after editing
-# it.
+# only `devbin doctor` and the `release`, `macos`, `cache`, `ci-state` and `ci`
+# verbs say so, because no other command validates the file. Run doctor after
+# editing it.
 
 # --- project identity ------------------------------------------------------
 
@@ -662,7 +662,7 @@ release:
     max: 12G                 # the size the gates' DEVBIN_GATE_CACHE is held to, on this machine and on each host in legs: one holding more is emptied before the gates start, and so is one on a disk with less than this free, so that run builds cold; a whole number of M or G above 0
   ci:                        # the candidate's CI, which every cut reads before it tags: query: "-" opts out, and a cut has no candidate
     query: bin/devbin ci-state  # the built-in query (bin/devbin help ci-state), or any command run as `<query> <sha>` with DEVBIN_RELEASE_TAG set to the ref the run is read by, a cut's candidate branch (read it as ${DEVBIN_RELEASE_TAG:-}; unset, as when run by hand, every run on the sha): that ref's runs only, `none` until one exists; first line `<verdict>[TAB<detail>]`, verdict green, failed, pending, none or unknown
-    workflow: tests.yml    # the workflow file in .github/workflows whose runs bin/devbin ci-state reads
+    workflow: tests.yml    # the workflow file in .github/workflows whose runs bin/devbin ci-state reads, and which bin/devbin ci and a cut's dispatch start (where ci-state --fires answers dispatch)
     # summary: Test Summary # the job whose verdict is its run's, for bin/devbin ci-state; undeclared: the run's own conclusion
     wait: 60m              # each leg's deadline, from its own start, for every leg but the local gates, which run to their end
   object: local              # local | ci | none -- who makes the release object
@@ -680,7 +680,7 @@ release:
     - attach
     - snapshot               # release snapshot <vX.Y.Z | --commit <rev>> <new-dir>
     - gates                  # release gates: release.gates in place under one seal, the record a cut's legs step reads
-    - target                 # release target [--ref <ref>]: the release's target as the tree declares it, for a workflow the candidate's push starts
+    - target                 # release target [--ref <ref>]: the release's target as the tree declares it, for a workflow run on the candidate, by its push or by a dispatch
   # assets:                  # object: local only -- what release attach, and a cut's object step, attach to the release object
   #   workflow: assets.yml   # the workflow in .github/workflows whose earliest successful run at the release commit, on the candidate's branch or at the tag, built them; declaring it turns the attach on
   #   wait: 30m              # how long the attach waits for that run to be listed and to finish
@@ -691,7 +691,7 @@ release:
   # publish:                 # where snapshots are published
   #   url: https://example.com/owner/name.git     # the public repository; declaring it makes a cut publish its release as a snapshot there, made on the tip of its publish branch, once every leg is green; no remote a cut pushes to may name it
   #   branch: main           # the public branch each release's snapshot follows; default: release.branch
-  #   candidate: candidate/{tag}                  # the branch a cut pushes its candidate to, and reads CI on, before anything is tagged: the release commit, or under publish.url its snapshot, there; read unless ci.query is -; release target --ref prints the target for it; must hold {tag}
+  #   candidate: candidate/{tag}                  # the branch a cut pushes its candidate to, starts its run on by dispatch where a push starts none, and reads CI on, before anything is tagged: the release commit, or under publish.url its snapshot, there; read unless ci.query is -; release target --ref prints the target for it; must hold {tag}
 
 # The built-in macos: a macOS app's release, on macOS only --
 # sign a staged copy with the Developer ID, notarise, staple, verify, and
