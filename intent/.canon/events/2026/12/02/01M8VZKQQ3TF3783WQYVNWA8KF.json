@@ -1,0 +1,15 @@
+{
+  "id": "01M8VZKQQ3TF3783WQYVNWA8KF",
+  "ts": "2026-12-02T18:17:32.132Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk, read by 2026-12-02 18:17:00Z by date -u (decision 446 (2)): D1 'A: GO now (Recommended)': re-cut v0.1.39 now; vc asks the Desk for the slot (01M8VZKE), hv runs cut-hv.sh before 20:00Z; a red before the tag is reset and goes back to hv. D2 'Accept all (Recommended)': the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade goes after the tag, with hv's yes in devbin-dc's window (dc hold 56 stays held until that yes)."
+  }
+}
