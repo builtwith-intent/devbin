@@ -1,0 +1,15 @@
+{
+  "id": "01M8VAWJ34V2G1THRG9722RVJP",
+  "ts": "2026-12-02T12:15:21.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "0.1.39 pre-cut pc0139 at 8cb757e6 is closed green. The re-cut waits until hv is back from the move (vc, 2026-12-02 14:09Z); main = 069b8f83. Hold: only board commits to main until the tag. Check the note's date line (2026-12-02) at the re-cut. After the cut: retire pc0139's tree and the pc0139-proof dir."
+  }
+}

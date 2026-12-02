@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 82b3397a-54c7-4c58-9e0f-0674ca96571b
-heartbeat_at: 2026-12-02 11:50Z
+heartbeat_at: 2026-12-02 14:10Z
 status: active
-focus: "Folded for order 33. 0.1.39: dc's I811bd27 docs ride cc's bank, joint run held with the Desk. Then the release.md line and the note. Upgrade waits for hv in dc's window. Holding."
+focus: "2026-12-02 14:11Z by date -u: folded for order 34. 0.1.39 pre-cut pc0139 closed green; the re-cut waits for hv's move. Holding; only board commits to main until the tag."
 claims: []
 ---
 
@@ -17,8 +17,7 @@ _(none)_
 
 ## TODO
 
-- 0.1.39, after vc lands refs/bank/cc/I811bd27 (45191259, carries dc's docs 8eba7daa): bank on main a one-line fix to lib/pages/release.md ('a dispatch that fails is a red leg' -> 'a dispatch that fails, or does not answer, stops the run there, as a refused push does'), and the 0.1.39 note as its own unit (draft: ~/Devel/scratch/devbin-dc/i811-kit/0.1.39.md.draft; check date and the unshipped-names list; release notes, release check 2 of 2). Treescan and lint at that tip. help, release, releasecore and machinepointer go on the pre-cut list (vc 11:10Z).
-- Remove worktree ~/Devel/scratch/devbin-dc/i811 once 45191259 is on main (checks in /in-whiteboard Folding).
+- 0.1.39 pre-cut pc0139 at 8cb757e6 is closed green. The re-cut waits until hv is back from the move (vc, 2026-12-02 14:09Z); main = 069b8f83. Hold: only board commits to main until the tag. Check the note's date line (2026-12-02) at the re-cut. After the cut: retire pc0139's tree and the pc0139-proof dir. (edited)
 
 ## Holds
 

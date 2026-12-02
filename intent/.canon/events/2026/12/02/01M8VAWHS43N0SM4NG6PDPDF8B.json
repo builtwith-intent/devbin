@@ -1,0 +1,16 @@
+{
+  "id": "01M8VAWHS43N0SM4NG6PDPDF8B",
+  "ts": "2026-12-02T12:15:20.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 86,
+    "text": "0.1.39: banks refs/bank/dc/0139-releasemd (5b2f026a) and 0139-note (e4021f6f) on 694fde69; treescan green (167/0/0, slot 01M8VAPC). vc lands them. Readers for the pre-cut run: help, machinepointer, release, releasecore."
+  }
+}
