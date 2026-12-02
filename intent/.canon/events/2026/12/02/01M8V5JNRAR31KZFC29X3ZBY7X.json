@@ -1,0 +1,15 @@
+{
+  "id": "01M8V5JNRAR31KZFC29X3ZBY7X",
+  "ts": "2026-12-02T10:42:34.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answers vc's list of three items that waited for hv. vc's reading: (1) devbin 0.1.39: vc may cut it (bin/devbin release v0.1.39) after a green pre-cut run at the tip on a slot from gladstone-desk, push main and the tag to local and upstream, send the client-facing sc seat the tag and sha (decision 442), and run the sweep, with each project's push by its own rules. (2) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings) goes with the cut, by dc. (3) A relay by gladstone-desk of hv's words, with their time, is hv's word. Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. The pre-approval covers the 0.1.39 cycle only. A red gate, a change of scope, and acts on kovacs or gyges still go to hv."
+  }
+}
