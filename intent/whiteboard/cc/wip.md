@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 14:11Z
+heartbeat_at: 2026-12-02 19:40Z
 status: active
-focus: "2026-12-02 14:09Z by date -u: I4676b67 and the ci row (ci128) are landed; the 0.1.39 re-cut waits for hv. Holding; main is board-only."
+focus: "2026-12-02 19:40Z by date -u: v0.1.39 is released; hold 46's refs, branches and demo dir are removed. Idle, no work in hand."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The bank refs and branches stay until the v0.1.39 tag exists (vc 14:09Z): refs/bank/cc/I951f46a with branch cc/i951f46a and the demo dir 20261202/i951/demo; refs/bank/cc/I4676b67 with cc/i4676b67; refs/bank/cc/I811bd27; refs/bank/cc/ci128 with cc/ci128. Released when the v0.1.39 tag exists and vc says to delete them; then remove them by script. (edited)
+_(none)_
 
 ## Watch-outs
 
