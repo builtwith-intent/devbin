@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 12:08Z
+heartbeat_at: 2026-12-02 12:09Z
 status: active
-focus: "2026-12-02 12:08Z by date -u: fold 33. I811bd27 banked at 695aa3c5, Desk proof green; vc lands it. Holding."
+focus: "2026-12-02 12:09Z by date -u: I811bd27 landed by vc (694fde69); worktree retired. Holding."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I811bd27 (0.1.39): CI on v* tags and on demand, bin/devbin ci, the cut dispatches its candidate's run. Banked at refs/bank/cc/I811bd27 = 695aa3c5 (four commits on b893dbc1, dc's 8eba7daa among them). Desk proof green (01M8V6W3 then 01M8VAA7); vc lands it. Then retire worktree 20261202/i811/wt by the four checks. (edited)
+_(none)_
 
 ## TODO
 
