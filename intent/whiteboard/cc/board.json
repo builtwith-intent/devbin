@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c",
-    "heartbeat_at": "2026-12-02T12:09:37.918Z",
+    "heartbeat_at": "2026-12-02T14:09:48.064Z",
     "status": "active",
-    "focus": "2026-12-02 12:09Z by date -u: I811bd27 landed by vc (694fde69); worktree retired. Holding.",
+    "focus": "2026-12-02 14:09Z by date -u: I4676b67 and the ci row (ci128) are landed; the 0.1.39 re-cut waits for hv. Holding; main is board-only.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1940,9 +1940,10 @@
       "node": "cc",
       "kind": "hold",
       "seq": 46,
-      "text": "I951f46a's bank ref refs/bank/cc/I951f46a, branch cc/i951f46a and the demo dir 20261202/i951/demo stay until 0.1.39 is cut (vc). Released when the v0.1.39 tag exists; then remove them by script.",
+      "text": "The bank refs and branches stay until the v0.1.39 tag exists (vc 14:09Z): refs/bank/cc/I951f46a with branch cc/i951f46a and the demo dir 20261202/i951/demo; refs/bank/cc/I4676b67 with cc/i4676b67; refs/bank/cc/I811bd27; refs/bank/cc/ci128 with cc/ci128. Released when the v0.1.39 tag exists and vc says to delete them; then remove them by script.",
       "state": "live",
-      "recorded_at": "2026-12-02T07:32:52.449Z"
+      "recorded_at": "2026-12-02T07:32:52.449Z",
+      "edited_at": "2026-12-02T14:09:47.710Z"
     },
     {
       "node": "cc",
@@ -1953,6 +1954,16 @@
       "archived_at": "2026-12-02T12:09:37.588Z",
       "recorded_at": "2026-12-02T10:43:09.349Z",
       "edited_at": "2026-12-02T12:08:29.102Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 53,
+      "text": "I4676b67 for 0.1.39 (hv's A, then opt-in red, vc decisions 447 and 448). Banked at refs/bank/cc/I4676b67, three commits on 5968cbc5: --empty-reason, caught named as a caller key, --require-count. Desk run 01M8VB6D green but lint; the SC2030 fix is lint-clean off the Desk. vc lands it; dc's pre-cut run proves it. No push.",
+      "state": "archived",
+      "archived_at": "2026-12-02T14:09:47.272Z",
+      "recorded_at": "2026-12-02T12:17:36.411Z",
+      "edited_at": "2026-12-02T12:37:44.102Z"
     }
   ],
   "sent": [

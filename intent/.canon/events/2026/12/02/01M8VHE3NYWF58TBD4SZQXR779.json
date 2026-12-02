@@ -1,0 +1,16 @@
+{
+  "id": "01M8VHE3NYWF58TBD4SZQXR779",
+  "ts": "2026-12-02T14:09:47.710Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 46,
+    "text": "The bank refs and branches stay until the v0.1.39 tag exists (vc 14:09Z): refs/bank/cc/I951f46a with branch cc/i951f46a and the demo dir 20261202/i951/demo; refs/bank/cc/I4676b67 with cc/i4676b67; refs/bank/cc/I811bd27; refs/bank/cc/ci128 with cc/ci128. Released when the v0.1.39 tag exists and vc says to delete them; then remove them by script."
+  }
+}

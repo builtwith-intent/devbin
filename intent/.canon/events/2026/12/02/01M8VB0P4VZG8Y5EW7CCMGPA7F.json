@@ -1,0 +1,15 @@
+{
+  "id": "01M8VB0P4VZG8Y5EW7CCMGPA7F",
+  "ts": "2026-12-02T12:17:36.411Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I4676b67 for 0.1.39 (hv's A, then opt-in red, vc decisions 447 and 448). Banked at refs/bank/cc/I4676b67, three commits on 5968cbc5: --empty-reason, caught named as a caller key, --require-count. Desk run 01M8VB6D green but lint; the SC2030 fix is lint-clean off the Desk. vc lands it; dc's pre-cut run proves it. No push."
+  }
+}
