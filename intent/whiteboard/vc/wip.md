@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- devbin 0.1.39 (fold 33). Released when the v0.1.39 tag exists. Done: (a) I811bd27 landed on main at 694fde69 (four commits, tree equals cc's tested 695aa3c5). Open: (b) dc banks the lib/pages/release.md line and RELEASES/0.1.39.md on main; (c) hv's A or B on I4676b67 (Laksa's seal option; vc recommends A, S); (d) the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes in dc's window; (e) the pre-cut run at the tip on a Desk slot, with dc's four readers; (f) the cut needs hv's word (decision 446 narrowed); (g) after the cut, send each project's vc the new on: block and bin/devbin ci. (edited)
+- devbin 0.1.39 (2026-12-02 14:09Z by date -u). Released when the v0.1.39 tag exists. Main 069b8f83 (local, not pushed; upstream at 5968cbc5): I811bd27, I4676b67 (opt-in red, decision 448), dc's note, and the surfaces.bats ci row. Pre-cut pc0139 green at 8cb757e6. The first cut went red before the tag (surfaces.bats: no ci row); hv reset its release commit. Open: the re-cut, on hv's word (decision 448), after hv's move: vc asks the Desk for a heavy slot, starts it from vc's session, hv runs ~/Devel/scratch/devbin-vc/20261202/cut0139/cut-hv.sh in their own tab (it refuses unless main is 069b8f83 plus board-only commits); notice to kovacs-sysadm; then tag and sha to the client-facing sc seat, the new on: block and bin/devbin ci to each vc, cc's hold 46 and its bank refs. Canon outside the board trees stays frozen until then. The Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes in dc's window. (edited)
 
 ## Watch-outs
 
