@@ -868,8 +868,10 @@ fi
 # usage line (issue 0356: `test mix --help` ran mix's tests with --help handed
 # to the tool), or a declared option's run: line of any other command, with
 # help <command> (issue 0370: a project's `gate rust --help` ran its whole
-# gate). What runs is asked of the route's word, or of the first argument
-# where the route names none, and a project's own handler or command-level
+# gate), or devbin's own run of a surface that gives its words to a tool, with
+# help <command> (issue I951f46a: `server --help` started mix). What runs is
+# asked of the route's word, or of the first argument where the route names
+# none, and a project's own handler or command-level
 # run: line reads its own flag (help_answered, lib/resolve).
 if help_answered "$command" "${word:-${1:-}}" "$@"; then
   if is_gate_command "$command"; then

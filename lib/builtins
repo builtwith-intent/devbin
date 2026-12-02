@@ -192,6 +192,18 @@ _DEVBIN_BUILTIN_NOT_IN_ALL="db.reset"
 # table for the reason _DEVBIN_BUILTIN_NOT_IN_ALL is.
 _DEVBIN_BUILTIN_TAKES_NO_ARGS="check.format check.toolchain check.autotests check.targetdir docs.agents fmt.swift"
 
+# THE SURFACES THAT GIVE THEIR WORDS TO A TOOL (issue I951f46a), one command a
+# word: what devbin runs for each (lib/cmd/server, lib/cmd/cli, lib/cmd/repl,
+# the catalogue's `iex -S mix`) hands every word after the command to mix or
+# iex, and reads none itself. So help_answered (lib/resolve) answers their -h
+# and --help, where `server --help` started mix. Beside the table for the
+# reason _DEVBIN_BUILTIN_NOT_IN_ALL is.
+_DEVBIN_BUILTIN_TOOL_SURFACES="server iex cli repl"
+
+# builtin_gives_words_to_tool <command> -- true when what devbin runs for
+# <command> hands its words to a tool (_DEVBIN_BUILTIN_TOOL_SURFACES).
+builtin_gives_words_to_tool() { _word_in "$1" "$_DEVBIN_BUILTIN_TOOL_SURFACES"; }
+
 # WHAT A BUILT-IN OPTION NEEDS IN THE PROJECT'S TREE (issue 0156), one
 # `<command>.<option> <path>` a line. Where <path> is not there the option is
 # INACTIVE, as one whose language is undeclared is: `all` counts it inactive (or,

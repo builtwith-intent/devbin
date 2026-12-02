@@ -734,6 +734,7 @@ project:
     - rust
 YAML
   )"
+  # shellcheck disable=SC2030 # each test sets PATH in its own subshell
   export PATH="$stubs:$PATH"
   _assert_gate_flags_print_usage "$proj" test "rust --help" "rust -h" "rust a_filter --help" "rust -- --help"
 }
@@ -813,6 +814,63 @@ YAML
   run devbin_run "$proj" mine x --help
   assert_success
   grep -qxF "mine-handler x --help" "$args" || fail "the project's handler was not handed --help: $(cat "$args" 2>&1)"
+}
+
+# A surface devbin runs gives its words to a tool (I951f46a): `server --help`
+# handed --help to mix, which started mix outside any slot. Where devbin's own
+# route runs the surface, devbin answers the flag as help <surface> does, in
+# any position. A project's run: line for the surface keeps its flag, as 0370's
+# arm above holds for a command-level run:.
+@test "I951f46a-1: each surface devbin runs answers -h or --help, in any position, as help <surface> does, and starts no tool" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - elixir
+YAML
+  )"
+  local bin cmd want words
+  local -a argv
+  bin="$(fakebin "$proj" mix)"
+  fakebin "$proj" iex >/dev/null
+  fakebin "$proj" rlwrap >/dev/null
+  # shellcheck disable=SC2031 # each test sets PATH in its own subshell
+  export PATH="$bin:$PATH"
+  [ -n "${_DEVBIN_BUILTIN_TOOL_SURFACES:-}" ] || fail "no surface gives its words to a tool -- this arm would check nothing"
+  for cmd in $_DEVBIN_BUILTIN_TOOL_SURFACES; do
+    run --separate-stderr devbin_run "$proj" help "$cmd"
+    assert_success
+    want="$output"
+    [ -n "$want" ] || fail "help $cmd printed nothing"
+    for words in "--help" "-h" "x --help" "x -h" "--iex --help"; do
+      [ "$cmd" = server ] || [ "$words" != "--iex --help" ] || continue
+      read -r -a argv <<<"$words"
+      run --separate-stderr devbin_run "$proj" "$cmd" "${argv[@]}"
+      [ "$status" -eq 0 ] || fail "$cmd $words exited $status: $stderr"
+      [ "$output" = "$want" ] || fail "$cmd $words printed what help $cmd does not: $output"
+      [ -z "$stderr" ] || fail "$cmd $words wrote to stderr: $stderr"
+    done
+    # THE CONTROL: with no flag, the surface's tool runs.
+    run devbin_run "$proj" "$cmd" x
+    assert_success
+    assert_output_contains "ran:"
+  done
+}
+
+@test "I951f46a-2: a project's run: line for a surface still reads its own -h or --help" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - elixir
+commands:
+  server:
+    run: echo project-server
+YAML
+  )"
+  run devbin_run "$proj" server x --help
+  assert_success
+  assert_output_contains "project-server x --help"
 }
 
 @test "an unknown help flag is refused rather than treated as a topic" {
