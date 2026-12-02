@@ -1,0 +1,15 @@
+{
+  "id": "01M8TTQAK19QVWBXS8DZMKEQ88",
+  "ts": "2026-12-02T07:32:52.449Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I951f46a's bank ref refs/bank/cc/I951f46a, branch cc/i951f46a and the demo dir 20261202/i951/demo stay until 0.1.39 is cut (vc). Released when the v0.1.39 tag exists; then remove them by script."
+  }
+}

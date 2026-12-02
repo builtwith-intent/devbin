@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-02 06:53Z
+heartbeat_at: 2026-12-02 07:53Z
 status: active
-focus: "2026-12-02 06:20Z by date -u: fold 32 for hv's return. Then hv's step 2 (release close-out status) and step 3 (estate mark-to-market, then commit and push where allowed). Tally: scratch 20261202/fold-tally-32.md."
+focus: "2026-12-02 07:53Z by date -u: devbin-vc works devbin only; The Desk passed to gladstone-desk (control released 07:53:16Z). Next for devbin: 0.1.39 with I951f46a and the CI-on-tags change, cut only on hv's word."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- THE DESK: devbin-vc holds it on hv's word (decision 431). HELD since fold 31 (01M8TDS4Y572GGA6EBKKDZMNJ8); fold 32 ordered 2026-12-02 06:20Z by date -u. No run until the bounce. Tally: devbin-vc scratch 20261202/fold-tally-32.md. (edited)
+_(none)_
 
 ## TODO
 
