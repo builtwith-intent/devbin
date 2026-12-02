@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "dfa4c175-e7e5-44cc-836b-a7c0b0461ec7",
-    "heartbeat_at": "2026-12-02T03:47:32.458Z",
+    "heartbeat_at": "2026-12-02T06:20:23.900Z",
     "status": "active",
-    "focus": "2026-12-02 03:48Z by date -u: fold 31, Desk held for hv at work. 0.1.38 released; main pushed. Open: cc's I951f46a (help routing) lands at the bounce; Cybri chain 8 asked, not granted; the client-facing sc seat gets the v0.1.38 tag and sha when it runs. Tally: scratch 20261202/fold-tally-31.md.",
+    "focus": "2026-12-02 06:20Z by date -u: fold 32 for hv's return. Then hv's step 2 (release close-out status) and step 3 (estate mark-to-market, then commit and push where allowed). Tally: scratch 20261202/fold-tally-32.md.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -6303,10 +6303,10 @@
       "node": "vc",
       "kind": "doing",
       "seq": 91,
-      "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). HELD for fold 28 (01M8RV2N5MNZGR05XXFEE8D9BH, 2026-12-01 13:01Z by date -u); after the fold every team holds for hv's move; no bounce until hv says. Tally: devbin-vc scratch 20261201/fold-tally-28.md.",
+      "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). HELD since fold 31 (01M8TDS4Y572GGA6EBKKDZMNJ8); fold 32 ordered 2026-12-02 06:20Z by date -u. No run until the bounce. Tally: devbin-vc scratch 20261202/fold-tally-32.md.",
       "state": "live",
       "recorded_at": "2026-11-24T12:14:14.001Z",
-      "edited_at": "2026-12-01T13:01:42.844Z"
+      "edited_at": "2026-12-02T06:20:23.585Z"
     },
     {
       "node": "vc",
@@ -7782,7 +7782,8 @@
       "kind": "todo",
       "seq": 240,
       "text": "0.1.38 cut 01M8RGWC RED at 12:55Z (legs timeout: macOS CI runner fault on shard 2, shard 1 slow; local gates green at 23e8a1bc; kovacs leg unread, lock held). Canon frozen, HEAD = unpushed release commit 23e8a1bc, no tag. hv to choose A resume or B reset+re-cut; either needs a new kovacs notice and ACK, and a start before 20:00Z. Queued under the hold: 01M8RTXB, 01M8RTZK, 01M8RV3S.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-02T06:20:16.620Z",
       "recorded_at": "2026-12-01T13:01:46.169Z"
     },
     {

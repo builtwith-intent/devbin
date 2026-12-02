@@ -1,0 +1,15 @@
+{
+  "id": "01M8RV4TSS8RJJEKAAJ26WC6QP",
+  "ts": "2026-12-01T13:01:46.169Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "0.1.38 cut 01M8RGWC RED at 12:55Z (legs timeout: macOS CI runner fault on shard 2, shard 1 slow; local gates green at 23e8a1bc; kovacs leg unread, lock held). Canon frozen, HEAD = unpushed release commit 23e8a1bc, no tag. hv to choose A resume or B reset+re-cut; either needs a new kovacs notice and ACK, and a start before 20:00Z. Queued under the hold: 01M8RTXB, 01M8RTZK, 01M8RV3S."
+  }
+}

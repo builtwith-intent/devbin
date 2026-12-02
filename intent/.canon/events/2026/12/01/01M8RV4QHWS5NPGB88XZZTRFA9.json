@@ -1,0 +1,16 @@
+{
+  "id": "01M8RV4QHWS5NPGB88XZZTRFA9",
+  "ts": "2026-12-01T13:01:42.845Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 91,
+    "text": "THE DESK: devbin-vc holds it on hv's word (decision 431). HELD since fold 31 (01M8TDS4Y572GGA6EBKKDZMNJ8); fold 32 ordered 2026-12-02 06:20Z by date -u. No run until the bounce. Tally: devbin-vc scratch 20261202/fold-tally-32.md."
+  }
+}
