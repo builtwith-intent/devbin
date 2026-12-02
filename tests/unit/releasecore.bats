@@ -1576,14 +1576,14 @@ YAML
   assert_success
 }
 
-@test "0352-1: release's page and configuration.md say a workflow the candidate's push starts asks with release target --ref" {
+@test "0352-1: release's page and configuration.md say a workflow run on the candidate, by its push or a dispatch, asks with release target --ref" {
   grep -qxF -- '    bin/devbin release target [--ref <ref>]' "$DEVBIN_HOME/lib/pages/release.md" ||
     fail "release's page does not list release target"
-  grep -qF -- 'A CI workflow the candidate'"'"'s push starts is none of the cut'"'"'s own commands, so it is handed neither variable. It asks with `release target`' "$DEVBIN_HOME/lib/pages/release.md" ||
+  grep -qF -- 'A CI workflow run on the candidate, started by its push or by the cut'"'"'s dispatch, is none of the cut'"'"'s own commands, so it is handed neither variable. It asks with `release target`' "$DEVBIN_HOME/lib/pages/release.md" ||
     fail "release's page does not say a workflow asks with release target"
   grep -qxF -- '    bin/devbin release target --ref "$GITHUB_REF" >>"$GITHUB_ENV"' "$DEVBIN_HOME/lib/pages/release.md" ||
     fail "release's page does not give the workflow's step"
-  grep -qF -- '**A CI workflow the candidate'"'"'s push starts is handed neither, and asks** (issue 0352)' "$DEVBIN_HOME/docs/configuration.md" ||
+  grep -qF -- '**A CI workflow run on the candidate, started by its push or by the cut'"'"'s dispatch, is handed neither, and asks** (issue 0352)' "$DEVBIN_HOME/docs/configuration.md" ||
     fail "configuration.md does not say a workflow asks"
 }
 
