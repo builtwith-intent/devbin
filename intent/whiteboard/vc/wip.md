@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-02 07:53Z
+heartbeat_at: 2026-12-02 11:51Z
 status: active
-focus: "2026-12-02 07:53Z by date -u: devbin-vc works devbin only; The Desk passed to gladstone-desk (control released 07:53:16Z). Next for devbin: 0.1.39 with I951f46a and the CI-on-tags change, cut only on hv's word."
+focus: "2026-12-02 11:50Z by date -u: fold 33. devbin 0.1.39 in build (I811bd27 joint run at 45191259, then land after the bounce); hold for the open steps. The Desk is gladstone-desk's."
 claims: []
 ---
 
@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- devbin 0.1.39 (fold 33, 2026-12-02 11:50Z by date -u). Released when the v0.1.39 tag exists. Open: (a) land cc's 45191259 (I811bd27 code and dc's docs) at the green END of joint run 01M8V6W3, after the bounce; (b) dc then banks the lib/pages/release.md line and RELEASES/0.1.39.md on main; (c) hv's A or B on I4676b67 (Laksa's seal option; vc recommends A, S); (d) the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes in dc's window; (e) the pre-cut run at the tip on a Desk slot, with dc's four readers; (f) the cut needs hv's word (decision 446 narrowed); (g) after the cut, send each project's vc the new on: block and bin/devbin ci.
 
 ## Watch-outs
 
