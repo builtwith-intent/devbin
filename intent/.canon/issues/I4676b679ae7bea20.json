@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I4676b679ae7bea20",
+  "origin": "01M8V5RVBD56VZ6JCRCC38XFH4",
+  "realised": true,
+  "slug": "run-gate-and-run-gate-seal-an-option-to-seal-a-z",
+  "title": "run_gate and run_gate_seal: an option to seal a zero-exit run with no counts green",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-02",
+  "reporter": "Matthew Sinclair",
+  "body": "Asked by laksa-dc (2026-12-02), on hv's word through laksa-vc.\n\n## What is wrong\n\nrun_gate_seal (and run_gate) seal a zero-exit run that has no counts as red. Two honest cases have no counts: an empty split, and a test grammar that has no counter. Laksa keeps its own pre-seal check (laksa_gate_uncounted) to work around this.\n\n## What to do\n\nAdd an option to run_gate and run_gate_seal that seals a zero-exit run with no counts as green, for an empty split and for a grammar with no counter. The default stays as it is: no counts is red. A run that exits non-zero is red whatever the option says.\n\n## Done when\n\nThe option exists, its arms prove both cases and the unchanged default, and Laksa can drop laksa_gate_uncounted.\n"
+}
