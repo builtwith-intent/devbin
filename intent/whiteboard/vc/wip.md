@@ -3,8 +3,8 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: dfa4c175-e7e5-44cc-836b-a7c0b0461ec7
-heartbeat_at: 2026-12-02 19:54Z
-status: active
+heartbeat_at: 2026-12-02 20:00Z
+status: paused
 focus: "2026-12-02 19:54Z by date -u: fold 35. devbin v0.1.39 released and pushed (main d4795909). Open: brew upgrade after Molt's cut; dc hold 56 for hv's yes."
 claims: []
 ---
