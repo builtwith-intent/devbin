@@ -7862,6 +7862,14 @@
       "text": "hv in devbin-vc's window, read by 2026-12-02 12:12Z by date -u, hv's words: 'A on I4676b67'. Option A, in vc's wording: issue I4676b67 (run_gate and run_gate_seal: an option to seal a zero-exit run with no counts green, Laksa's ask) rides devbin 0.1.39, size S. Default stays red; a non-zero exit is always red; the caller gives the reason; the caught key is named as a caller key or gets a gate_caught predicate. cc builds it with its tests; dc adds the note's entry on top of e4021f6f; the pre-cut run waits for its landing. The cut still needs hv's word.",
       "state": "live",
       "recorded_at": "2026-12-02T12:12:53.290Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 448,
+      "text": "hv, read by 2026-12-02 12:17Z by date -u: (1) first-hand in vc's window, on I4676b67's direction (cc found the issue text inverted: devbin already seals a zero-exit run with no counts green, and Laksa's check makes it red): 'Opt-in RED (Recommended)'. In vc's wording: cc adds an opt-in run_gate_open option; under it a grammar with no counter, or a counter with no trailer (unless --allow-empty), seals red with the tool's own exit; the default is unchanged; plus the caller's reason and the caught key named as a caller key. Size S, rides 0.1.39. (2) Relayed by gladstone-desk, hv's words at 12:15:02Z by date -u: 'Devbin: A on I4676b67, Yes, the 0.1.39 release: do it' and 'Pushes: Yes, do it'. vc's reading: devbin-vc pushes devbin's main to local and upstream now, and cuts and releases 0.1.39 after I4676b67 lands and the pre-cut run is green, since hv's A puts I4676b67 in this release (decision 408). After the cut, the client-facing sc seat gets the tag and sha (decision 442). The Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade still waits for hv's yes in dc's window.",
+      "state": "live",
+      "recorded_at": "2026-12-02T12:17:38.902Z"
     }
   ],
   "sent": [
