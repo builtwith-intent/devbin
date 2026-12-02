@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 19:41Z
+heartbeat_at: 2026-12-02 19:54Z
 status: active
-focus: "2026-12-02 19:41Z by date -u: v0.1.39 is released; every cc bank ref and cc branch is removed. Idle, no work in hand."
+focus: "2026-12-02 19:54Z by date -u: folded for order 35. v0.1.39 is released; nothing open. Holding until the bounce."
 claims: []
 ---
 
