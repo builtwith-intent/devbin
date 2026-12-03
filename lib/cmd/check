@@ -45,7 +45,9 @@ set -euo pipefail
 #                                  files; examining none of them is never what
 #                                  was intended. A file of a language whose
 #                                  library arms no rule is one of them (issue
-#                                  Id7344cf): no rule can be asked of it.
+#                                  Id7344cf): no rule can be asked of it. FAILED
+#                                  on no count too (issue I11ab868): nothing
+#                                  then says that a file was examined.
 #
 # WHAT THIS DELIBERATELY DOES NOT CLAIM, because the first version of it claimed
 # exactly this and was wrong in the field within the hour. It does not
@@ -83,9 +85,13 @@ set -euo pipefail
 builtin_check_critic_gateflags() {
   # An explicit corpus is never legitimately empty -- the caller named files and
   # expects them examined -- so let the promotion stand, in this gate's words:
-  # run_gate's own speak of tests and a filter.
+  # run_gate's own speak of tests and a filter. A RUN WITH NO COUNT IS PROMOTED TOO
+  # (issue I11ab868): Intent 3.2.1 changed the line it prints for a run that asked
+  # nothing, so such a run had no count, and sealed green. run_gate gives one
+  # reason for both, so these words are true of a count of zero and of no count
+  # alike; for a zero, the runner's own line above them names the cause.
   if [ $# -gt 0 ]; then
-    printf '%s\n' '--empty-reason=no rule was asked of any file given, so nothing was examined (if intended: pass --allow-empty)'
+    printf '%s\n' --require-count '--empty-reason=no file was counted as examined (if intended: pass --allow-empty)'
     return 0
   fi
   # The default corpus may legitimately hold nothing a critic reads. Whether it

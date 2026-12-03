@@ -903,6 +903,7 @@ YAML
 # any more, over which the arms below were green (Id7344cf). Its armed census,
 # which lib/critic asks first with --format json, arms one rule, so the gate goes
 # on to the run; a language with a census file answers that, at exit CENSUS_RC.
+# A project with an answer file prints that in place of the two lines (I11ab868).
 critic_proj() {
   local proj scan="${1:-none}"
   local -a langs=(elixir)
@@ -930,6 +931,7 @@ case " \$* " in
     exit "\${CENSUS_RC:-0}"
     ;;
 esac
+[ ! -f "$proj/answer" ] || { cat "$proj/answer"; exit 0; }
 files=0
 for a in "\$@"; do [ "\$a" != --files ] || files=\$((files + 1)); done
 [ "\$files" -gt 0 ] || files="\$(git -C "$proj" diff --cached --name-only | grep -c .)"
@@ -956,6 +958,10 @@ lua_census() {
     | {armed: 0, total: length, disabled: [], census: map({rule: ., arming: "declared"})}
     | '"${2:-.}" >"$1/census.lua"
 }
+
+# What check critic says where no file of a corpus that its caller gave was counted
+# as examined: the count is zero, or there is none.
+_CRITIC_UNEXAMINED="no file was counted as examined (if intended: pass --allow-empty)"
 
 @test "check critic on a clean tree is NOT APPLICABLE, and SAYS so" {
   # Green, but never silently: the announcement is the half that was actually
@@ -987,8 +993,7 @@ lua_census() {
   printf 'defmodule X do\nend\n' >"$proj/thing.ex"
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files thing.ex
   assert_failure
-  assert_output_contains "PROMOTED TO FAILED"
-  assert_output_contains "no rule was asked of any file given, so nothing was examined"
+  assert_output_contains "PROMOTED TO FAILED (check critic): $_CRITIC_UNEXAMINED"
 }
 
 @test "a critic that actually scans is judged on its own merits, not waved through" {
@@ -1129,7 +1134,7 @@ assert_zero_unread() {
   refute_output_contains "no tests ran"
 }
 
-@test "Id7344cf: files named to check critic where nothing can be asked of them FAIL, saying that nothing was examined" {
+@test "Id7344cf: files named to check critic where nothing can be asked of them FAIL, saying that none was counted as examined" {
   local proj
   proj="$(critic_proj none lua)"
   lua_census "$proj"
@@ -1137,16 +1142,43 @@ assert_zero_unread() {
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files a.lua
   assert_failure
   assert_output_contains "nothing is enforced for lua"
-  assert_output_contains "PROMOTED TO FAILED"
-  assert_output_contains "no rule was asked of any file given, so nothing was examined"
+  assert_output_contains "PROMOTED TO FAILED (check critic): $_CRITIC_UNEXAMINED"
   # The caller's own --staged is a corpus given, as the files are.
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --staged
   assert_failure
-  assert_output_contains "no rule was asked of any file given, so nothing was examined"
+  assert_output_contains "PROMOTED TO FAILED (check critic): $_CRITIC_UNEXAMINED"
   # THE CONTROL: the way out that the failure gives is one.
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files a.lua --allow-empty
   assert_success
   assert_output_contains "no tests ran (--allow-empty)"
+}
+
+@test "I11ab868: files named to check critic in whose output devbin finds no count FAIL, saying so, and with no arguments the run passes as before" {
+  # The counter reads the runner's two lines. A line that the runner changes is
+  # one it does not read, as Intent 3.2.1's was, so nothing says that a file was
+  # examined.
+  local proj answer="elixir: every file read, no findings"
+  proj="$(critic_proj some)"
+  printf 'defmodule X do\nend\n' >"$proj/thing.ex"
+  printf '%s\n' "$answer" >"$proj/answer"
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files thing.ex
+  assert_failure
+  assert_output_contains "$answer"
+  assert_output_contains "PROMOTED TO FAILED (check critic): $_CRITIC_UNEXAMINED"
+  assert_output_contains '"verdict":"red","exit":0,'
+  assert_output_contains '"examined":null,'
+  # The way out that the failure gives is one.
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files thing.ex --allow-empty
+  assert_success
+  assert_output_contains "nothing was counted (--allow-empty)"
+  refute_output_contains "PROMOTED TO FAILED"
+  # THE CONTROL: the default corpus, which may hold nothing, needs no count.
+  git -C "$proj" add thing.ex
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic
+  assert_success
+  assert_output_contains "$answer"
+  refute_output_contains "PROMOTED TO FAILED"
+  refute_output_contains "nothing was counted"
 }
 
 @test "Id7344cf: check critic refuses an empty rule library as one, and never as a library that declares each of its no rules" {

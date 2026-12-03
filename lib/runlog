@@ -1218,9 +1218,10 @@ END {
 # empty run.
 #
 # `seen` is set by EITHER form, so a critic that printed neither -- a different
-# version, an error path, a tool that did not answer -- returns empty and is
-# never promoted. That is the safe direction this file already commits to: a
-# grammar with no counter is not evidence that nothing ran.
+# version, an error path, a tool that did not answer -- returns empty and is not
+# promoted by default. That is the safe direction this file already commits to: a
+# grammar with no counter is not evidence that nothing ran. `check critic` with
+# arguments requires a count (issue I11ab868), so there it is promoted.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_CRITIC='
 /^no .* rule was asked of any of the [0-9]+ file\(s\) given$/ { seen = 1; next }
