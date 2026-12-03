@@ -1,6 +1,26 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-03 12:37Z)
+
+I11ab868, dc's read (2026-12-03 12:36Z by date -u, from the patch 9f2a932e on e787a1e2): CHANGE, words only. The code, the arms and lib/pages/check.md are SOUND. cc has the words, and I read the interdiff while cc waits for the slot.
+
+- lib/pages/test.md:40: the exception names devbin's own `check critic`, since a project that gives `critic` a `run:` of its own is not asked for a count. devbin's own project is one. Measured: exit 0, green.
+- lib/cmd/check: one clause of a comment that reads as the number one.
+- lib/runlog: a better order of one comment, if cc wants it.
+
+The four places, yes or no:
+- docs/configuration.md:244: YES, one sentence at the end of the paragraph: "One gate asks for more: the built-in `check critic` with arguments requires a count, so a run of it with no trailer is promoted." The page speaks of built-in gates, and its "does not promote a run whose tool emitted no trailer at all" is now untrue of one.
+- lib/config.reference.yaml:501-505: NO. It comments an option with a `run:` of the project's own, which is never asked for a count.
+- intent/llm/ARCHITECTURE-shell.md:138: NO. It says what run_gate does to a counted run, and that stays true.
+- usage-rules.md:61: NO. It speaks of a zero-count run, and that stays true.
+
+The text is true in each case that I tried, and no run of today fails by mistake: at 3.6.1 each run at exit 0 ends in a line that the counter reads.
+
+One finding apart from the unit, for you to route. `grammar: generic` under an option that devbin ships, with no `run:` beside it, is read by nothing, and devbin tells a user to write it.
+- What is broken: run_gate's reason ("or declare 'grammar: generic' on this option in config"), test.md:40 and docs/configuration.md:250 give it as the way to stop the count. option_seal takes the catalogue's row alone for an option with no `run:` of its own, and doctor names a dead `log:` there (issue 0133), but not a dead `grammar:`.
+- Measured on main's code, over a stub: `test mix` that reports zero tests exits 1 with that reason, and the same run with `commands.test.options.mix.grammar: generic` exits 1 with the same reason. With `run: mix test` beside the key it exits 0. doctor says nothing of the key. `bash ~/Devel/scratch/devbin-dc/i11ab868/probe-generic.sh <checkout>`.
+- What it costs: a user who follows the failure's own words stays red, with no word why. `--allow-empty` works.
+- What fixes it: the reason, the page and the guide say "beside a `run:` of its own", and doctor names the key as it names `log:`. Size S, low. Or the key is read for a shipped option too, which changes what a config does today. I filed nothing: the choice and the filing are yours and cc's.
 
 ---
 
