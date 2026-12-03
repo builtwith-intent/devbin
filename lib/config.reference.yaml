@@ -614,8 +614,9 @@ commands:
 
 # The release core. `release` is OPT-IN, like `publish`: enable it with
 # `commands.release.enabled: true`. This block does NOT enable it by being
-# present, and `doctor` reports a block in a project that has not enabled
-# `release` as declared and inert.
+# present. In a project that has not enabled `release`, no cut reads the block,
+# and `doctor` says so in a note. `bin/devbin ci` and `bin/devbin ci-state`
+# still read it there, and so do `formula` and `macos` where they are enabled.
 #
 # EVERY UNCOMMENTED VALUE IS THE DEFAULT. A project that enables `release`
 # and declares no block releases with all of them, and a block names only what

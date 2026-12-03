@@ -137,13 +137,17 @@ check_config() {
   return 0
 }
 
-# check_release -- a release: block that nothing reads (ST0007).
+# check_release -- a release: block in a project that has not enabled
+# `release` (ST0007).
 #
 # `release` is opt-in, and a release: block does not enable it by being
-# present: that would be a second activation route for one row. So a block in
-# a project that has not enabled `release` configures nothing, and inert
-# configuration otherwise says nothing. A note, not a failure: declaring the
-# block before enabling the command is a legitimate order to adopt in.
+# present: that would be a second activation route for one row. So no cut reads
+# a block in a project that has not enabled `release`, and nothing else says
+# so. Other commands read it there, each its own keys: `ci` and `ci-state`,
+# which every project is offered, and `formula` and `macos` where they are
+# enabled. So the note never says to remove the block (issue Id6edef1). A note,
+# not a failure: declaring the block before enabling the command is a
+# legitimate order to adopt in, and so is declaring it for `ci` alone.
 #
 # A config that does not load returns quietly HERE because check_config, which
 # runs first, already FAILS on it by name; a second report would say the same
@@ -152,8 +156,9 @@ check_release() {
   [ "$_DOCTOR_CFG" = loaded ] || return 0
   [ -n "$(cfg_list release)" ] || return 0
   command_active release && return 0
-  _note "release: a release: block is declared and inert -- release is not enabled here"
-  _detail "enable it with commands.release.enabled: true, or remove the block"
+  _note "release: a release: block is declared and release is not enabled here, so no cut reads it"
+  _detail "bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled"
+  _detail "to enable release, set commands.release.enabled: true"
   return 0
 }
 

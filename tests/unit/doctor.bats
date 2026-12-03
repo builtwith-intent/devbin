@@ -660,26 +660,45 @@ EOF
   assert_output_contains "$base checks, 1 failed"
 }
 
+# release_note -- doctor's note on a release: block where release is not
+# enabled, whole: its line and the two beneath it. The one text of it here, so
+# the words an arm refutes are the words another wants.
+release_note() {
+  printf '%s\n' \
+    '  note  release: a release: block is declared and release is not enabled here, so no cut reads it' \
+    '        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled' \
+    '        to enable release, set commands.release.enabled: true'
+}
+
 # AT-1.4
-@test "doctor reports a release: block in a project that has not enabled release as declared and inert (ST0007 AC-1.2)" {
+@test "doctor notes a release: block in a project that has not enabled release, names what reads it, and never calls it inert or says to remove it (ST0007 AC-1.2, Id6edef1)" {
   proj="$(mkinstalled)"
   printf '\nrelease:\n  object: none\n' >>"$proj/bin/.devbin/config.yaml"
   run devbin_run "$proj" doctor
   assert_success
-  assert_output_contains "release: a release: block is declared and inert"
-  assert_output_contains "commands.release.enabled: true"
+  assert_output_contains "$(release_note)"
+  refute_output_contains inert
+  refute_output_contains "remove the block"
 }
 
 # AT-1.4
 @test "doctor says nothing about release when the block is absent, or when release is enabled (ST0007 AC-1.2)" {
+  local note
+  note="$(release_note)"
   proj="$(mkinstalled)"
   run devbin_run "$proj" doctor
   assert_success
-  refute_output_contains "declared and inert"
-  printf '\ncommands:\n  release:\n    enabled: true\nrelease:\n  object: none\n' >>"$proj/bin/.devbin/config.yaml"
+  refute_output_contains "${note%%$'\n'*}"
+  # THE CONTROL on the words refuted here: doctor prints them once the block is
+  # declared, with release not enabled.
+  printf '\nrelease:\n  object: none\n' >>"$proj/bin/.devbin/config.yaml"
   run devbin_run "$proj" doctor
   assert_success
-  refute_output_contains "declared and inert"
+  assert_output_contains "$note"
+  printf '\ncommands:\n  release:\n    enabled: true\n' >>"$proj/bin/.devbin/config.yaml"
+  run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "${note%%$'\n'*}"
   # THE CONTROLS, because a refutation also passes over a block nobody read:
   # release is offered, so the enable was read, and release check shows the
   # block's own value as declared.
