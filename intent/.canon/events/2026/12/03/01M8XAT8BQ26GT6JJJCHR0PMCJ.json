@@ -1,0 +1,18 @@
+{
+  "id": "01M8XAT8BQ26GT6JJJCHR0PMCJ",
+  "ts": "2026-12-03T06:52:34.551Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.",
+    "recipients": [
+      "dc",
+      "cc"
+    ]
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XAT37EYWVJ89MDVAA5YQN6",
+  "ts": "2026-12-03T06:52:29.294Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, message read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended, no devbin act makes a sweep, a fleet commit or any other commit into Molt, or a wb write to Molt's boards. Released by the Desk's word that the act has ended."
+  }
+}

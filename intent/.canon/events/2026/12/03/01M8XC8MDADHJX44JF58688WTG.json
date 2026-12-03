@@ -1,0 +1,17 @@
+{
+  "id": "01M8XC8MDADHJX44JF58688WTG",
+  "ts": "2026-12-03T07:17:54.218Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

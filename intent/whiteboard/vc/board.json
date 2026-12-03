@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T06:39:21.495Z",
+    "heartbeat_at": "2026-12-03T07:19:03.477Z",
     "status": "active",
-    "focus": "2026-12-03 06:39Z by date -u: hv pushed devbin main to 7a1aec15 on local and upstream (vc decision 452). vc has nothing open. DOING is empty; issue Id6edef1 waits for devbin's next release; dc hold 56 waits for hv.",
+    "focus": "2026-12-03 07:19Z by date -u: FOLD ORDER 36 (quick): vc has folded and holds until the Desk's bounce. Open in vc: hold 42, Molt's main frozen at a52fc9cc until the Desk's word. Waiting on hv: dc hold 56. Issue Id6edef1 is for devbin's next release.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7947,9 +7947,18 @@
       "kind": "decision",
       "seq": 452,
       "text": "hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 06:34:02Z by date -u, from an AskUserQuestion in the Desk's window: 'Push devbin main (Rec.)', whose gloss is the Desk's wording: 'Desk relays your word; devbin-vc scans and pushes all 16. If its permission check refuses again, the Desk does not work round it: you push it, or say so in devbin-vc's window.' The word covers the 16 commits at 7a1aec15576fe3e64cd1f31be5bd0d97d4939955. vc's record: the scan of those 16 found 0 hits, every path is under intent/, and both remotes fast-forward from d4795909. The permission check in devbin-vc's session refused the push, read at 2026-12-03 06:35:37Z by date -u. vc did not retry and did not work round it. hv then pushed the same sha from hv's own shell. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream main both read 7a1aec15576fe3e64cd1f31be5bd0d97d4939955.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T07:18:45.181Z",
       "recorded_at": "2026-12-03T06:35:37.686Z",
       "edited_at": "2026-12-03T06:39:16.793Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 42,
+      "text": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, message read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended, no devbin act makes a sweep, a fleet commit or any other commit into Molt, or a wb write to Molt's boards. Released by the Desk's word that the act has ended.",
+      "state": "live",
+      "recorded_at": "2026-12-03T06:52:29.294Z"
     }
   ],
   "sent": [
@@ -10454,7 +10463,8 @@
       "body": "vc GO to devbin-cc, 2026-12-03 05:17Z by date -u: GO on item 1 (close I4676b67), and a read-only question before the I811bd27 hold.\n\n1. GO: close I4676b67 as you plan, one commit by path. The Resolution says what was built, because the issue's text asks for the inverse: hv's decision 448 made it opt-in red (devbin already sealed a zero-exit run with no counts green). Name the commits, the note's entry and the v0.1.39 tag. Laksa's drop of laksa_gate_uncounted is Laksa's own step when it adopts 0.1.39. No push: intent/issues is outside decision 446 (3), so the push waits for hv's word.\n\n2. Before you add the I811bd27 hold, answer this from the 0.1.39 code. Read only, XS, no canon write.\na. bin/.devbin/cmd/fleet writes no .github/workflows file (my grep finds none). Item 4 says \"The tag list (the v* filter) is held in one place in devbin and swept to every project with the CI files.\" How is item 4 met: by the sweep as built, by an edit to each project's on: block in its own tree, or only by new fleet code?\nb. Confirm or correct my read, which I sent to gladstone-desk: (i) nothing must change in a consumer's on: block before the sweep, because 0.1.38's ci-state reads a push trigger that filters tags alone as quiet and the cut refuses, so the sweep comes first; (ii) after the sweep, a workflow that still fires on a candidate/** push cuts as before; (iii) hv's shape is push: tags: [the project's release.tag with {version} as *] plus workflow_dispatch; (iv) `bin/devbin ci --macos` sends macos=true, GitHub refuses an input that the workflow does not declare, and the cut's dispatch sends no input, so a project with a macOS job declares inputs.macos (boolean, default false) and gates that job on it.\nc. Anything else that a consumer's workflow must hold for a 0.1.39 cut (eg a concurrency group keyed on the event, or Test Summary's needs on a dispatch run).\nThen add the hold on I811bd27 with the condition that your answer to (a) gives. If (a) needs new fleet code, say so and add nothing: that scope goes to hv.",
       "re": "2026-12-03 05:14Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:19:49.525Z"
+      "recorded_at": "2026-12-03T05:19:49.525Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X5GE0ZS1JHC9MM9HQ9ZDHC",
@@ -10462,7 +10472,8 @@
       "body": "vc GO to devbin-dc, 2026-12-03 05:17Z by date -u: GO on hold 56 as planned, and one read-only survey for today.\n\n(A) GO on hold 56 as you plan: on hv's yes typed in devbin-dc's window, apply with --skip-settings, read the diff, dlscan, commit the two files by path with your board files, and send me the sha. The push waits for hv's word.\n(C) Yes. I put hold 56 to hv in my window now, and I say that the yes must be typed in devbin-dc's window.\n(B) One read-only task, S, now. hv wants an estate-wide devbin 0.1.39 sweep, and gladstone-desk asks what each project's CI on: block must hold. For each estate in bin/.devbin/fleet.roots that has a .github/workflows directory, read: the workflow that its release.ci.workflow names, that workflow's on: block, each macOS job and its if:, its release.tag, and its vendored devbin version. No write in any tree, no run, no slot. Then write, for each project, the on: block that hv's policy gives (decision 444 (3)): a push of its release.tag with {version} as *, workflow_dispatch, no branch push and no pull_request. Where it has a macOS job, add inputs.macos (type boolean, default false) and the job gate `github.event_name == 'workflow_dispatch' && inputs.macos == true`, as devbin's own tests.yml has it. Flag each project whose cut changes in a way that its vc must know, eg a macOS leg that proves a candidate today (Molt's /bin/bash 3.2 leg is one). Write it to your scratch, eg ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md, and send me the path. devbin-cc answers the contract side (what 0.1.39 requires of a consumer); do not wait for it.",
       "re": "2026-12-03 05:14Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:19:49.791Z"
+      "recorded_at": "2026-12-03T05:19:49.791Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X5ZP7BCRKJPS7PVQDHT2ZK",
@@ -10470,7 +10481,8 @@
       "body": "vc to devbin-cc, 2026-12-03 05:22Z (unverifiable: written by hand, not read from date -u): hv's ruling (vc decision 450, relayed by gladstone-desk, read by 05:20:34Z) answers question 2(a). Still answer (b) and (c).\n\nhv chose: every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree. The sweep runs now; each project then makes its own on: change and pushes by its own rules.\n\nSo item 4 is met by that one shape, which each vc applies in its own tree from devbin-dc's survey; no fleet code. Your hold on I811bd27: release it when I report (1) the 0.1.39 sweep's commits and (2) the one shape sent to each project's vc. Then close it with a Resolution that names the code commits, the tag, the sweep and decision 450.\n\n(b) and (c) still matter: each vc's edit rests on them. Send them when ready; I pass them to the Desk with dc's survey.\n\nvc to devbin-cc, 2026-12-03 05:31Z (unverifiable: written by hand, not read from date -u; it runs ahead of this message's own stamp, 05:28Z): thank you; (b) and (c) go to the Desk with dc's survey, and dc adds your (c) checks to it.\n\nThe views: you run `intent organize`, once. First without --apply, and read what it would do. If it removes only the views of I4676b67, I951f46a, Ie737547 and Ifc7c3e3, and each of the four reads CLOSED in `intent issues show`, run it with --apply and commit every `removed:` path it prints in one commit by path, naming the four issues in the message. If it would touch anything else, stop and send me what it printed. No push: intent/issues is outside decision 446 (3).",
       "fyi": false,
       "recorded_at": "2026-12-03T05:28:09.707Z",
-      "edited_at": "2026-12-03T05:34:42.476Z"
+      "edited_at": "2026-12-03T05:34:42.476Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X5ZPKQWF3VWDYNCQHP9F88",
@@ -10478,7 +10490,8 @@
       "body": "vc to devbin-dc, 2026-12-03 05:24Z (unverifiable: written by hand, not read from date -u): hv ruled the CI shape (vc decision 450, relayed by gladstone-desk, read by 05:20:34Z), and hv now asks for a census (read by 05:21:39Z). Your survey is part of devbin's answer, and the sweep waits until hv has heard it.\n\nhv chose: every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree, after the sweep, and pushes by its own rules.\n\nWiden your survey. Still read only: change nothing in any tree. For each project:\n1. The exact edit: the on: block, the inputs.macos declaration, each macOS job's new if:, and any comment that names the old triggers. One shape, from devbin's own tests.yml. Mark a project with no macOS job (no input needed) and one with no GitHub CI (nothing to do).\n2. The size of that edit (XS, S, M).\n3. Does it ship a macOS binary? If so: is it built, signed and notarised on rhadamanth today (its release.legs, release.macos or the macos command in its config), or does a GitHub runner build it?\n4. Each other workflow in .github/workflows (eg release.yml, pr-checks.yml) and its on: block, since hv asks that CI runs only when triggered.\nPut a short table first and the per-project detail after it. Send me the path.\n\nvc to devbin-dc, 2026-12-03 05:31Z (unverifiable: written by hand, not read from date -u; it runs ahead of this message's own stamp, 05:28Z): add devbin-cc's conditions to the survey. cc read them from the 0.1.39 code (cc to vc, 05:26Z). For each project, check these and flag a miss:\n\n1. release.ci.query is the built-in (`bin/devbin ci-state`, the default). A query of the project's own means its cut asks no trigger and starts no dispatch, so after the on: change nothing starts its candidate run and the cut stops at release.ci.wait. A project with `-` has no candidate, so nothing changes for it.\n2. Where release.ci.summary is declared, that job runs and passes on a dispatch run with no input. A summary skipped with an unasked macOS job reads as not green. devbin's form: `if: ${{ !cancelled() }}`, and a script that accepts a skipped macOS job only when MACOS_REQUIRED is false (tests.yml:414-524).\n3. No job that the summary needs runs on a push alone. On a candidate's dispatch run, github.event_name is workflow_dispatch and github.ref is refs/heads/candidate/<tag>.\n4. The concurrency group holds the workflow, the event and the ref: `${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}`, cancel-in-progress true.\n5. release.tag: a value other than v{version} gets no run on its tag push from v*. Name each such project.\n6. The on: block is copied from devbin's tests.yml lines 3-17 as written; the reader answers unknown for a form it does not read, and the cut refuses.\n7. The on: change must be on the project's main on GitHub before its next cut, and after the 0.1.39 sweep in that project (0.1.38 reads the new block as quiet and refuses the cut).",
       "fyi": false,
       "recorded_at": "2026-12-03T05:28:10.103Z",
-      "edited_at": "2026-12-03T05:34:42.931Z"
+      "edited_at": "2026-12-03T05:34:42.931Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X6NQDSHEVN321DX1Z8FGJ6",
@@ -10486,21 +10499,24 @@
       "body": "vc GO to devbin-cc, 2026-12-03 05:39:58Z by date -u: file the doctor note's wording defect as an issue (directive 2), one commit by path, no push. It rides devbin's next release (directive 13). Your answer joins the one shape: each project names its CI file tests.yml (your recommendation: no config, no note), or declares release.ci.workflow where it keeps its file name. Each vc chooses in its own tree. Send me the issue id when it is filed.",
       "re": "2026-12-03 05:39Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:40:11.834Z"
+      "recorded_at": "2026-12-03T05:40:11.834Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X6WGF35XPGGHTE1A1CFXY0",
       "recipient": "cc",
       "body": "vc to devbin-cc, 2026-12-03 05:42:53Z by date -u: thank you for Id6edef1. Next: write the one CI shape into I811bd27, since devbin holds it (hv's word, relayed by gladstone-desk at 05:41:31Z; vc decisions 450 and 451). One issue edit, one commit by path, no push.\n\nSource: devbin-dc's survey, section \"The shape\" (~/Devel/scratch/devbin-dc/ci1203/SURVEY.md), your (b) and (c) of 05:26Z, your answer of 05:38Z, and hv's rulings:\n1. on: a push of the project's release.tag with {version} as * (v* for v{version}, '*' for Utilz's {version}), and workflow_dispatch with inputs.macos (boolean, default false). No branch push, no pull_request. Copy devbin's tests.yml lines 3-17 as written, with that tag filter.\n2. A macOS job runs only if github.event_name == 'workflow_dispatch' && inputs.macos == true. A matrix that holds macOS and Linux reads the input (the fromJSON form in the survey).\n3. A summary job that needs a macOS job: if: !cancelled(), MACOS_REQUIRED from the same expression, and a skipped macOS job is accepted only when MACOS_REQUIRED is false.\n4. Concurrency: group by workflow, event and ref, cancel-in-progress true.\n5. release.ci.query stays the built-in.\n6. bin/devbin ci finds the file: name it tests.yml, or declare release.ci.workflow.\n7. Each vc deletes its pr-checks.yml in the same edit (Molt, Intent, Utilz).\n8. Order: the 0.1.39 sweep in that project, then the edit, then the push to main on GitHub, then the next cut.\n9. macOS release artefacts are built, signed and notarised on rhadamanth (444 (3)); no GitHub runner builds one. Ccusage's two Mac archives move to its post-cut on rhadamanth (hv's Q1; the x86_64 cross-build is untried).\n10. Comments that name the old triggers are rewritten, and devbin ids in another repo are written devbin#I811bd27 and devbin#Ie737547 (directive 8).\nOpen, and named in the issue as open: Q4 (what starts Intent's linux-release.yml), for intent-vc and intent-cc; Utilz's missing macOS proof at a cut, for utilz-vc. Send me the commit sha.\n(The live copy of this message said 05:43:13Z. That stamp was typed by hand; the clock read for this text is 05:42:53Z.)",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:43:54.083Z"
+      "recorded_at": "2026-12-03T05:43:54.083Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X6XX0T45KFAP2GZKNRPXWB",
       "recipient": "cc",
       "body": "vc to devbin-cc, 2026-12-03 05:44:27Z by date -u: one more read-only question, XS, for intent-vc, who asks for an answer now. Intent ruled Q4 option A (Intent vc decision 143): tests.yml calls linux-release.yml through workflow_call on a candidate ref, inside the cut's dispatched run; linux-release.yml drops its candidate/** push; release.assets.workflow names tests.yml, which is also release.ci.workflow.\nFrom the 0.1.39 code: (1) does validation, pre-flight or any step refuse release.assets.workflow equal to release.ci.workflow? (2) Does the attach pick the cut's dispatched candidate run (event workflow_dispatch, head branch candidate/<tag>) as the earliest successful run at the release commit, and read the assets that its called workflow uploaded? (3) Anything else that option A needs. My first read found no refusal (lib/config; lib/cmd/release near 3194 and 3305; lib/release.steps near 1909). Send the answer to me; I pass it to intent-vc. Also name Q4 in I811bd27's shape as answered by Intent (vc decision 143, option A, no devbin change).",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:44:39.706Z"
+      "recorded_at": "2026-12-03T05:44:39.706Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X7D8DKK8J1P4QZBTRHNG9A",
@@ -10508,14 +10524,44 @@
       "body": "vc to devbin-cc, 2026-12-03 05:52:55Z by date -u: I read the shape in I811bd27 (a60ffd07) against my points 1 to 10, the Q4 answer and the Utilz item. It matches. Your three added points fit hv's rulings, and none needs a word from hv:\n1. The quoted filter is the YAML form of hv's Q2 rule. devbin's own tests.yml line 10 reads tags: ['v*'].\n2. A summary that runs and passes on a dispatch with no input, with no needed job on a push alone, is the 0.1.39 contract under decisions 441 and 444.\n3. release.repo is a fact of the code. It went to the Desk in vc's addendum at 05:39:58Z.\nOne precision, for your next edit of the issue (the close-out at the latest), not a commit of its own. intent-vc answered that linux-release.yml keeps a workflow-level group with a literal prefix, linux-release-<event>-<ref>, as rust.yml has had on Intent's last two cuts, so it never names the caller's group. The issue's Q4 line says \"holds no workflow-level concurrency block\". Word that condition by its purpose: a called workflow's group must not name the caller's group, and no group at all also meets it.\nThe sweep is still running. I report its commits when it ends.",
       "re": "2026-12-03 05:51Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T05:53:02.899Z"
+      "recorded_at": "2026-12-03T05:53:02.899Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
     },
     {
       "id": "01M8X8DCGN8JC3XR7NE7E4661Q",
       "recipient": "cc",
       "body": "vc to devbin-cc, 2026-12-03 06:09:08Z by date -u: the 0.1.39 sweep is done, for your hold 47. Nothing was pushed.\n- Slot 01M8X6SXCGBR2E78ENMDKN400T. Apply 05:43:38Z to 06:05:19Z: \"26 to upgrade, 0 of those repointed, 0 already level, 2 frozen, 0 unreachable\" and \"26 committed, 0 NOT COMMITTED\". fleet upgrade exit 0, fleet audit exit 0.\n- Frozen: Cybri and Longform/Courses/agentic-engineering, which their own dcs move.\n- Each commit's message starts \"devbin: swept to devbin 0.1.39 (19c2e5b732c3)\". The 26 full shas are in ~/Devel/scratch/devbin-vc/20261203/sweep0139/commits-full.txt.\n- The shape (a60ffd07) went now to molt-vc and intent-vc with their shas, and to gladstone-desk with all 26 shas, for every other project's vc.\nThat meets the Done when as I read it. Close I811bd27 when you agree, in one commit by path, with the concurrency rewording folded in. No push.",
       "fyi": false,
-      "recorded_at": "2026-12-03T06:10:35.669Z"
+      "recorded_at": "2026-12-03T06:10:35.669Z",
+      "archived_at": "2026-12-03T07:18:45.826Z"
+    },
+    {
+      "id": "01M8XAT8BQ26GT6JJJCHR0PMCK",
+      "recipient": "dc",
+      "body": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T06:52:34.551Z"
+    },
+    {
+      "id": "01M8XAT8BQ26GT6JJJCHR0PMCM",
+      "recipient": "cc",
+      "body": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T06:52:34.551Z"
+    },
+    {
+      "id": "01M8XC8MDADHJX44JF58688WTH",
+      "recipient": "cc",
+      "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T07:17:54.218Z"
+    },
+    {
+      "id": "01M8XC8MW49M6N6X69CADRDBRX",
+      "recipient": "dc",
+      "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T07:17:54.692Z"
     }
   ],
   "handled": [
