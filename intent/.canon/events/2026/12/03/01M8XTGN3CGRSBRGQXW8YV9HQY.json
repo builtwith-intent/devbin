@@ -1,0 +1,15 @@
+{
+  "id": "01M8XTGN3CGRSBRGQXW8YV9HQY",
+  "ts": "2026-12-03T11:26:57.132Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv first-hand in devbin-dc's window, between 2026-12-03 11:17Z and 11:22Z by dc's clock reads (dc's message of 11:25Z), hv's word: 'yes'. It answers dc's question, in dc's wording: yes or no on hold 56, the upgrade of devbin's CLAUDE.md and AGENTS.md to Intent 3.6.1. This executes decision 449 D2. Done in ada6c4e7 (the two files, by intent claude upgrade --apply --skip-settings). Its push waits for hv's word."
+  }
+}

@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T10:45:50.294Z",
+    "heartbeat_at": "2026-12-03T11:48:24.818Z",
     "status": "active",
-    "focus": "2026-12-03 10:45Z by date -u: fold 37's bounce is taken. cc builds Id7344cf (check.md, arms, one light slot), dc reads its files, vc lands it. vc's private brief waits for cc's last line. Waiting on hv: dc hold 56.",
+    "focus": "2026-12-03 11:48Z by date -u: Id7344cf is landed at 55a9a346. cc builds I11ab868 (XS), dc reads it, vc lands it. Waiting on hv: the push of main, and the try of check critic's changed output.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7877,7 +7877,8 @@
       "kind": "decision",
       "seq": 449,
       "text": "hv, relayed by gladstone-desk, read by 2026-12-02 18:17:00Z by date -u (decision 446 (2)): D1 'A: GO now (Recommended)': re-cut v0.1.39 now; vc asks the Desk for the slot (01M8VZKE), hv runs cut-hv.sh before 20:00Z; a red before the tag is reset and goes back to hv. D2 'Accept all (Recommended)': the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade goes after the tag, with hv's yes in devbin-dc's window (dc hold 56 stays held until that yes).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:26:58.535Z",
       "recorded_at": "2026-12-02T18:17:32.132Z"
     },
     {
@@ -7894,7 +7895,8 @@
       "kind": "todo",
       "seq": 242,
       "text": "dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:26:57.870Z",
       "recorded_at": "2026-12-02T19:54:41.652Z",
       "edited_at": "2026-12-03T08:13:31.769Z"
     },
@@ -7966,10 +7968,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 245,
-      "text": "Before devbin's next release: hv tries the changed output of Id6edef1 (3aa69565: doctor's note on a release: block where release is not enabled) and I66630c8 (8a1a3ae4: the words of a refused release: key, and the keys that ci, ci-state, formula and macos read are accepted) on the local build, as decision 443 asks. cc's words-base.txt and words.txt in its i66630 scratch hold the old and new rows.",
+      "text": "Before devbin's next release: hv tries the changed output of Id7344cf and I11ab868 on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, and the help pages check and test. cc keeps scratch projects for it (cc hold 52). hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457).",
       "state": "live",
       "recorded_at": "2026-12-03T08:31:53.747Z",
-      "edited_at": "2026-12-03T09:02:13.056Z"
+      "edited_at": "2026-12-03T11:48:19.313Z"
     },
     {
       "node": "vc",
@@ -8007,6 +8009,22 @@
       "archived_at": "2026-12-03T11:19:00.054Z",
       "recorded_at": "2026-12-03T11:18:54.737Z",
       "edited_at": "2026-12-03T11:22:28.621Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 456,
+      "text": "hv first-hand in devbin-dc's window, between 2026-12-03 11:17Z and 11:22Z by dc's clock reads (dc's message of 11:25Z), hv's word: 'yes'. It answers dc's question, in dc's wording: yes or no on hold 56, the upgrade of devbin's CLAUDE.md and AGENTS.md to Intent 3.6.1. This executes decision 449 D2. Done in ada6c4e7 (the two files, by intent claude upgrade --apply --skip-settings). Its push waits for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:26:57.132Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 457,
+      "text": "hv, relayed by gladstone-desk from its dialog (decision 446 (2); the Desk gives its read as 2026-12-03 11:28:19Z or later, and its notes hold the stamp), hv's choice: 'Pass on the words (Recommended)'. The option's wording is the Desk's: hv accepts the two changed texts of Id6edef1 and I66630c8 as described, with no try; premise: no help page or other output is in that release's change; the release itself still needs hv's word; if that release changes other output, that part goes to hv. vc's reading: the two texts are accepted. Id7344cf is in the same release and changes a help page (lib/pages/check.md) and check critic's output, so the premise does not hold for the release as a whole, and Id7344cf's part goes to hv (todo 245).",
+      "state": "live",
+      "recorded_at": "2026-12-03T11:31:20.275Z"
     }
   ],
   "sent": [
@@ -11886,6 +11904,21 @@
       "id": "01M8XJ6BDE5X2XYNNE0AP5VCGA",
       "sender": "cc",
       "handled_at": "2026-12-03T09:02:12.629Z"
+    },
+    {
+      "id": "01M8XTFY75FH3G1QM60ZR75QZH",
+      "sender": "dc",
+      "handled_at": "2026-12-03T11:26:59.243Z"
+    },
+    {
+      "id": "01M8XTT2FAHK6KTEN5PH58RH56",
+      "sender": "dc",
+      "handled_at": "2026-12-03T11:48:23.939Z"
+    },
+    {
+      "id": "01M8XV96MA9HWQ3S16FBCXS4XC",
+      "sender": "cc",
+      "handled_at": "2026-12-03T11:48:24.387Z"
     }
   ]
 }

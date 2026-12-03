@@ -1,0 +1,15 @@
+{
+  "id": "01M8XTRP2KC99XT78GMEY55X92",
+  "ts": "2026-12-03T11:31:20.275Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk from its dialog (decision 446 (2); the Desk gives its read as 2026-12-03 11:28:19Z or later, and its notes hold the stamp), hv's choice: 'Pass on the words (Recommended)'. The option's wording is the Desk's: hv accepts the two changed texts of Id6edef1 and I66630c8 as described, with no try; premise: no help page or other output is in that release's change; the release itself still needs hv's word; if that release changes other output, that part goes to hv. vc's reading: the two texts are accepted. Id7344cf is in the same release and changes a help page (lib/pages/check.md) and check critic's output, so the premise does not hold for the release as a whole, and Id7344cf's part goes to hv (todo 245)."
+  }
+}
