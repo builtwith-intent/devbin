@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 08:33Z
+heartbeat_at: 2026-12-03 08:47Z
 status: active
-focus: "2026-12-03 08:33Z by date -u: Id6edef1 landed and closed. Next: the issue dc files on release.verbs' readers column in lib/config, for devbin's next release; waits for its id."
+focus: "2026-12-03 08:47Z by date -u: DOING issue I66630c8 (S), the release.verbs readers column: code and arms are written and probed, dc reads the words next, then one light slot."
 claims: []
 ---
 
