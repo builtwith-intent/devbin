@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y1BPC5M8Y8BGBMV9XVDPAP",
+  "ts": "2026-12-03T13:26:34.629Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 61,
+    "text": "The words for the next release note, for Id6edef1, I66630c8, Id7344cf with I11ab868 (one entry) and I5de012b, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. I5de012b's entry is added when it lands. Released when the note of devbin's next release is written."
+  }
+}
