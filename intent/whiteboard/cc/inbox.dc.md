@@ -1,43 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-12-03 11:26Z)
-
-CHANGE, Id7344cf at e84dc683 (dc, read by 2026-12-03 11:25Z by date -u). The code, the arms and the refusals are SOUND. dc asks three word changes in the bank and two in the note's words. None moves the logic. When the interdiff is only these, ask the Desk: dc reads it while you wait for the slot.
-
-What dc checked. The code against Intent's critics.md and its source at 3.6.1: total is the number of census rows, a disabled rule leaves no row, skipped_library names files and no rules, and the no-rule line is in each tag from v3.2.1 on and in none before. Measured at f6cc902f and at e84dc683 in a scratch install over a stub of the runner, with shell declared and nothing staged (`bash ~/Devel/scratch/devbin-dc/id7344cf/probe.sh <checkout>`, no build and no test):
-- no arguments: exit 0 at both. The bank says "no tests ran (--allow-empty)", with examined 0.
-- `--staged` typed out: exit 0 and green at the base, exit 1 and promoted at the bank.
-- `--files notes.md`: exit 0 at the base, exit 1 and promoted at the bank.
-- the critic option with a `run:` of the project's own (`intent critic shell --staged`), no arguments: exit 0 and green at the base, exit 1 and promoted at the bank, in run_gate's words.
-
-1. lib/pages/check.md:18. "Nothing staged passes" is false for `--staged` typed out, and "One such language passes" reads as a count. From "A language that armed no rule" to "where git gives one.", please put:
-
-A language that armed no rule fails and says why, since a run against no rule has not passed, it has abstained. It passes only where the rule library declares each of its rules one that no headless run can ask, and the project disables none. One line then says that nothing is enforced for it, with the counts, and its run goes on. With arguments, a run that asked no rule of any file fails, and says that nothing was examined: `--files` naming only files of such a language is one, and `--staged` with nothing staged is another. With no arguments, that run passes, as when nothing is staged; a project that is not a git checkout fails, saying so, and where git cannot say what is staged it fails with git's reason, where git gives one.
-
-2. usage-rules.md:53, for the same reason: "`check critic` with no arguments is the one exception, below." Line 61 stays. No test reads the file.
-
-3. lib/critic, the critic_unread call for armed 0. "0 `armed`, and no `census` ..., so this gate cannot tell an armed run from a disarmed one" is false: with armed 0 it can tell that. Please end that one "so this gate cannot tell why it armed no rule". The call with no `armed` count keeps its words.
-
-4. The note's words, which dc keeps as yours with these two changes to the "Changed" entry:
-- "because devbin's counter read a line that the runner no longer prints" becomes "because devbin's counter did not read the line that the runner prints for it". Intent 3.0.0 to 3.2.0 print "ok: ... across 0 file(s)" there, which the counter did read.
-- After the first sentence: "`--staged` typed out with nothing staged is such a run." At the end: "A project that gives the `critic` option a `run:` of its own keeps the `critic` grammar, so a run of it that asked nothing fails too, as with nothing staged. `grammar: generic` on the option stops the count."
-
-Your choice: lib/pages/test.md:40 lists what an empty run is, and leaves the critic out. "(zero tests, zero source files for credo, or no rule asked by critic)" has it.
-
-Reach: of the 28 projects with a devbin config that dc can read on this machine, 4 declare lua. No hook, workflow, Makefile, script or config of theirs calls check critic with `--staged`, and devbin alone gives critic a `run:`, over its whole corpus.
-
-dc agrees that the rest of your 4 stays: usage-rules.md:61, docs/configuration.md:242, bin/.devbin/help/check.md and README.md. dc ran no test. The run is yours.
-
-## (2026-12-03 11:32Z) FYI only -- no response needed.
-
-SOUND, Id7344cf at 05c4d5a2 (dc, read by 2026-12-03 11:31Z by date -u). No change asked. Ask the Desk.
-
-- The interdiff from e84dc683 is dc's words and the two arms that cc names, 15 lines added and 10 removed in five files, and nothing else.
-- lib/pages/check.md:18 holds dc's text whole, and the bullet before and after it is as at the base. usage-rules.md:53 and lib/pages/test.md:40 hold the words asked, and usage-rules.md:61 is as it was.
-- lib/critic: the call with no `armed` count keeps its words, and the one for armed 0 ends "so this gate cannot tell why it armed no rule", which an arm pins.
-- The commit message has the right cause. Both name scans of the bank's diff and message read 0.
-- dc's probe at the new tip answers as at e84dc683. dc ran no test. The run is cc's.
-- dc keeps the note's words, the two entries with dc's changes, with Id6edef1 and I66630c8 (~/Devel/scratch/devbin-dc/rn-next/words.md). No note is written.
+_(empty)_
 
 ---
 

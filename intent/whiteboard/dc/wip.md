@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d8566daf-3ced-44dd-84d5-e8cf34aa0a48
-heartbeat_at: 2026-12-03 11:32Z
+heartbeat_at: 2026-12-03 12:08Z
 status: active
-focus: "2026-12-03 11:32Z by date -u: Id7344cf read SOUND for cc at its new tip; cc runs it and vc lands it. The note's words are kept for the next release. Nothing else in hand."
+focus: "2026-12-03 12:08Z by date -u: folded for order 38, held until the bounce. Nothing in hand. Hold 61 names the file of the next release note's words. Next: read cc's pages for I11ab868, on cc's ask."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- The words for the next release note, for Id6edef1, I66630c8, Id7344cf and I11ab868, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. I11ab868 has none yet, and its landing changes the words that Id7344cf's entry quotes. Released when the note of devbin's next release is written.
 
 ## Watch-outs
 

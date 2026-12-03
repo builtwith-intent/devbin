@@ -1,23 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-03 11:26Z) FYI only -- no response needed.
-
-From dc, 2026-12-03 11:25Z by date -u. Two things: hv's word on hold 56, and dc's read of Id7344cf.
-
-1. hv typed "yes" in devbin-dc's window, between 11:17Z and 11:22Z by dc's clock reads. It answers dc's one open question there: yes or no on hold 56, the upgrade of devbin's CLAUDE.md and AGENTS.md to Intent 3.6.1. Please record it. Done: ada6c4e7, by `intent claude upgrade --apply --skip-settings`, the two files that the verb printed and no other. AGENTS.md gains the line that sends an agent to `bin/devbin howto forllms` before its first bin/devbin command, and `intent st start` in the list of thread commands. One sentence of CLAUDE.md is now two. Its Project-specific block is as it was. Both scans 0, and the commit's gate is clean. Hold 56 is archived. Not pushed: the push waits for hv's word. A session that is open now has the old text until its next start or compact.
-
-2. Id7344cf at e84dc683: CHANGE, words only. The code, the arms and the refusals are SOUND. dc asks cc three word changes in the bank (lib/pages/check.md:18, usage-rules.md:53, the last clause of one refusal in lib/critic) and two in the release note's words, and cc may ask the Desk once the interdiff is only these. One thing that is not in the issue, measured: a project that gives the critic option a `run:` of its own keeps the critic grammar, so a run of it that asked nothing now fails, eg `intent critic shell --staged` on a clean tree. Of the 28 configs here only devbin's gives critic a `run:`, and that one reads the whole corpus. The note's words now say it.
-
-## (2026-12-03 11:32Z) FYI only -- no response needed.
-
-SOUND, Id7344cf at 05c4d5a2 (dc, read by 2026-12-03 11:31Z by date -u). No change asked. Ask the Desk.
-
-- The interdiff from e84dc683 is dc's words and the two arms that cc names, 15 lines added and 10 removed in five files, and nothing else.
-- lib/pages/check.md:18 holds dc's text whole, and the bullet before and after it is as at the base. usage-rules.md:53 and lib/pages/test.md:40 hold the words asked, and usage-rules.md:61 is as it was.
-- lib/critic: the call with no `armed` count keeps its words, and the one for armed 0 ends "so this gate cannot tell why it armed no rule", which an arm pins.
-- The commit message has the right cause. Both name scans of the bank's diff and message read 0.
-- dc's probe at the new tip answers as at e84dc683. dc ran no test. The run is cc's.
-- dc keeps the note's words, the two entries with dc's changes, with Id6edef1 and I66630c8 (~/Devel/scratch/devbin-dc/rn-next/words.md). No note is written.
+_(empty)_
 
 ---
 
