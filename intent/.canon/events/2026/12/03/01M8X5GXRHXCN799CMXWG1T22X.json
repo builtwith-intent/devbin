@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5GXRHXCN799CMXWG1T22X",
+  "ts": "2026-12-03T05:20:05.905Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "devbin 0.1.39 fleet sweep (directive 10). hv wants it estate-wide, relayed by gladstone-desk at 2026-12-03 05:14Z by date -u, with no words quoted. Steps: bin/devbin use brew in devbin canon (canon reads dev today; brew devbin reads 0.1.39, 19c2e5b732c3); precheck each estate; dry plan; fleet upgrade --apply --commit (read \"N committed, 0 NOT COMMITTED\"); fleet audit; END. One light slot from gladstone-desk. Pushes: each estate's vc by its own rules, with hv's word where they need it. Each project's CI on: block changes after the sweep, in its own tree (dc's survey, cc's read of I811bd27 item 4)."
+  }
+}

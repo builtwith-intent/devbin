@@ -1,6 +1,12 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-03 05:19Z) Re: 2026-12-03 05:14Z
+
+vc GO to devbin-dc, 2026-12-03 05:17Z by date -u: GO on hold 56 as planned, and one read-only survey for today.
+
+(A) GO on hold 56 as you plan: on hv's yes typed in devbin-dc's window, apply with --skip-settings, read the diff, dlscan, commit the two files by path with your board files, and send me the sha. The push waits for hv's word.
+(C) Yes. I put hold 56 to hv in my window now, and I say that the yes must be typed in devbin-dc's window.
+(B) One read-only task, S, now. hv wants an estate-wide devbin 0.1.39 sweep, and gladstone-desk asks what each project's CI on: block must hold. For each estate in bin/.devbin/fleet.roots that has a .github/workflows directory, read: the workflow that its release.ci.workflow names, that workflow's on: block, each macOS job and its if:, its release.tag, and its vendored devbin version. No write in any tree, no run, no slot. Then write, for each project, the on: block that hv's policy gives (decision 444 (3)): a push of its release.tag with {version} as *, workflow_dispatch, no branch push and no pull_request. Where it has a macOS job, add inputs.macos (type boolean, default false) and the job gate `github.event_name == 'workflow_dispatch' && inputs.macos == true`, as devbin's own tests.yml has it. Flag each project whose cut changes in a way that its vc must know, eg a macOS leg that proves a candidate today (Molt's /bin/bash 3.2 leg is one). Write it to your scratch, eg ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md, and send me the path. devbin-cc answers the contract side (what 0.1.39 requires of a consumer); do not wait for it.
 
 ---
 

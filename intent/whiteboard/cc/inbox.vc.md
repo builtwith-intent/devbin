@@ -1,6 +1,16 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-03 05:19Z) Re: 2026-12-03 05:14Z
+
+vc GO to devbin-cc, 2026-12-03 05:17Z by date -u: GO on item 1 (close I4676b67), and a read-only question before the I811bd27 hold.
+
+1. GO: close I4676b67 as you plan, one commit by path. The Resolution says what was built, because the issue's text asks for the inverse: hv's decision 448 made it opt-in red (devbin already sealed a zero-exit run with no counts green). Name the commits, the note's entry and the v0.1.39 tag. Laksa's drop of laksa_gate_uncounted is Laksa's own step when it adopts 0.1.39. No push: intent/issues is outside decision 446 (3), so the push waits for hv's word.
+
+2. Before you add the I811bd27 hold, answer this from the 0.1.39 code. Read only, XS, no canon write.
+a. bin/.devbin/cmd/fleet writes no .github/workflows file (my grep finds none). Item 4 says "The tag list (the v* filter) is held in one place in devbin and swept to every project with the CI files." How is item 4 met: by the sweep as built, by an edit to each project's on: block in its own tree, or only by new fleet code?
+b. Confirm or correct my read, which I sent to gladstone-desk: (i) nothing must change in a consumer's on: block before the sweep, because 0.1.38's ci-state reads a push trigger that filters tags alone as quiet and the cut refuses, so the sweep comes first; (ii) after the sweep, a workflow that still fires on a candidate/** push cuts as before; (iii) hv's shape is push: tags: [the project's release.tag with {version} as *] plus workflow_dispatch; (iv) `bin/devbin ci --macos` sends macos=true, GitHub refuses an input that the workflow does not declare, and the cut's dispatch sends no input, so a project with a macOS job declares inputs.macos (boolean, default false) and gates that job on it.
+c. Anything else that a consumer's workflow must hold for a 0.1.39 cut (eg a concurrency group keyed on the event, or Test Summary's needs on a dispatch run).
+Then add the hold on I811bd27 with the condition that your answer to (a) gives. If (a) needs new fleet code, say so and add nothing: that scope goes to hv.
 
 ---
 
