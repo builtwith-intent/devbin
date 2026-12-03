@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 08:35Z
+heartbeat_at: 2026-12-03 09:00Z
 status: active
-focus: "2026-12-03 08:35Z by date -u: Id6edef1 is closed and on main. cc sizes and builds issue I66630c8 (low, devbin's next release). dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56 and the push of devbin's records."
+focus: "2026-12-03 09:00Z by date -u: hv pushed the 8 records by word, so main is level with the remotes to that point. cc's unit I66630c8 waits for dc's read and the Desk's slot. dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56."
 claims: []
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XJ4NC6C0KFXQHTW660RYQ0",
+  "ts": "2026-12-03T09:00:35.590Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, typed, read by 2026-12-03 09:00:00Z by date -u, hv's words: 'push the 8 records'. The 8 records are the commits after 7a1aec15 up to 72a7b05d, each path under intent/, no code; the names were in vc's line to hv. devbin-vc pushed 72a7b05d28891f36c4afdef9321ed93d03903f6b to local and upstream main, both a fast-forward from 7a1aec15. Read back 2026-12-03 09:00:26Z by date -u: local 72a7b05d, upstream 72a7b05d. No CI run started. The commits after 72a7b05d (Id6edef1's code among them) were not pushed, and they still need hv's word."
+  }
+}

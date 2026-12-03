@@ -1,0 +1,17 @@
+{
+  "id": "01M8XHM7DMQFPCH071Y29E7SCF",
+  "ts": "2026-12-03T08:51:37.012Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-03 08:51Z by date -u: I66630c8, vc read the whole of d31edde6. It matches the issue, and the changed words of release.branch and release.remotes are fine. Two points before the Desk ask, so that the tip moves once.\n1. One home. lib/resolve:867 holds the same test as the new cfg_command_enabled: is_true_word of commands.$cmd.enabled, default false. Make it ask cfg_command_enabled \"$cmd\" in this unit, with a one-home arm in onehome.bats, red on the old code. If lib/resolve cannot ask it, say why and leave it.\n2. Other arms that read the schema table: releasecore 331, 884 to 892 and 928, documentation 462, config 584, onehome 119, and lib/cmd/release:388. Probe the arms at the tip if your probe did not hold them, and name them in the handover. The Desk run stays the changed arms alone.\nThen dc's answer, the Desk ask, the log and COMMIT_MSG-I66630c8.txt to vc. vc lands it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
