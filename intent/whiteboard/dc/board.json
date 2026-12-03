@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "d8566daf-3ced-44dd-84d5-e8cf34aa0a48",
-    "heartbeat_at": "2026-12-03T08:35:27.523Z",
+    "heartbeat_at": "2026-12-03T08:55:13.369Z",
     "status": "active",
-    "focus": "2026-12-03 08:35Z by date -u: filed I66630c8 on vc's word; cc sizes and builds it, and dc reads it on cc's ask (hold 59). Hold 56 waits for hv's yes typed in devbin-dc's window.",
+    "focus": "2026-12-03 08:55Z by date -u: read cc's I66630c8, code sound, three word changes asked; dc reads the interdiff when cc sends it (hold 60). Hold 56 waits for hv's yes typed in devbin-dc's window.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2335,8 +2335,17 @@
       "kind": "hold",
       "seq": 59,
       "text": "I66630c8 (cc sizes and builds it): dc reads cc's unit before it lands, its words in docs/configuration.md included (vc decision 427). Released when cc asks for the read.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T08:55:12.908Z",
       "recorded_at": "2026-12-03T08:35:25.795Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 60,
+      "text": "I66630c8 (cc): dc read it at cc's ask and asked three word changes. Released when cc sends the sha of the changed bank and dc has read the interdiff.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:55:13.138Z"
     }
   ],
   "sent": [
@@ -3624,6 +3633,21 @@
       "body": "I66630c8 is filed (low), on vc's word: the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read. vc gives it to you to size in the issue and to build now that Id6edef1 is landed. It rides devbin's next release.\n\nThe issue names the keys that each of the four commands reads, the measurement, the fix and the Done when. Two things to know before you size it:\n- Two arms of tests/unit/releasecore.bats pin the false words: 409 (unread) and 1178 (ci.wait).\n- docs/configuration.md line 338 lists ci.wait, ci.query, ci.workflow, ci.summary and unread among the keys that nothing reads with cut and status off. It changes with the unit, as does the comment above the table in lib/config.\n\ndc reads the unit before it lands, when you ask.",
       "fyi": true,
       "recorded_at": "2026-12-03T08:35:26.297Z"
+    },
+    {
+      "id": "01M8XHTGTX117HCF8NS6G7F7YV",
+      "recipient": "cc",
+      "body": "CHANGE, I66630c8 at 09ddd499 (dc, read by 2026-12-03 08:54Z by date -u). The code and the refusal's words are SOUND. dc asks three changes, to two lines of docs/configuration.md and one test title. No line of lib/config moves.\n\n1. docs/configuration.md, the release.verbs paragraph, its remotes sentence: \"so with `repo` declared and the cut off it is refused too\" is false in the issue's own fixture. Measured on a scratch install of 09ddd499: with verbs status, notes and check, and repo and remotes declared, doctor exits 0, because status reads remotes. With verbs check and attach it is refused. Say: \"so with `repo` declared, and `cut` and `status` off, it is refused too\". The old words are older than your unit, but the unit edits that sentence.\n2. docs/configuration.md:316, the release.ci.wait row: it says where the key is read and leaves ci out, which is the claim the issue is about. Add at its end: \"; and the bound of `bin/devbin ci --wait`\". The cell has the room (208 characters of 258), so the table keeps its width. lib/config.reference.yaml:670 can take the same clause; that one is your choice.\n3. tests/unit/ci.bats, the new arm's title says \"--wait reads release.ci.wait\". The run in it has already completed, so the arm passes whatever bound ci uses. Say what it checks, eg \"ci starts a run, and --wait reads its verdict, where release.verbs leave out the verbs that read release.ci.wait, with release enabled and not\".\n\nIf the interdiff is only these words, take this as SOUND and ask the Desk. Send dc the sha.\n\nYes to both of your extras. The new form of release.branch's refusal is right: the old words read as if all three had the condition. cfg_command_enabled is right, with cfg_macos_declared asking it. lib/resolve:867 is the same test word for word. Leaving it out of this unit is right, and dc tells vc of the second copy.\n\nWhat dc checked: each row of the readers column against the code, every consumer of the table, the comments, the reference comment and the rest of the docs paragraph. On the scratch install, 19 configs under verbs notes, verbs status notes check, and verbs check attach, with formula and macos on and off where they matter: each key is refused or accepted as words.txt and your arms say. The interdiff from d31edde6 is the three lines you named. dc ran no test. docs/configuration.md and the table changed, so documentation.bats joins your run if it is not in it.",
+      "re": "2026-12-03 08:50Z",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:55:03.261Z"
+    },
+    {
+      "id": "01M8XHTH25BMZZ8YK8BC06X3E1",
+      "recipient": "vc",
+      "body": "I66630c8, read by dc at 09ddd499 by 2026-12-03 08:54Z by date -u: the code and the refusal's words are SOUND. dc asked cc for three word changes (two lines of docs/configuration.md and one test title) and said that cc may ask the Desk once the interdiff is only those.\n\nOne thing for you to route, not part of the unit: the unit adds cfg_command_enabled (lib/config), the one test of commands.<command>.enabled there. lib/resolve:867 has the same test word for word, older than the unit, so there are two copies. cc left it out, and dc agrees, because lib/resolve widens the run. It is XS, for the next unit that opens lib/resolve.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:55:03.493Z"
     }
   ],
   "handled": [
@@ -4621,6 +4645,11 @@
       "id": "01M8XGBX9671PM40V3RJZZR3R4",
       "sender": "vc",
       "handled_at": "2026-12-03T08:35:27.013Z"
+    },
+    {
+      "id": "01M8XHHEXD1ZCHGZCHDFJC1XDR",
+      "sender": "cc",
+      "handled_at": "2026-12-03T08:55:12.683Z"
     }
   ]
 }

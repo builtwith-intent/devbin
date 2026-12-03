@@ -1,0 +1,15 @@
+{
+  "id": "01M8XHTTFJN8FDDXS00HSCHNFW",
+  "ts": "2026-12-03T08:55:13.138Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I66630c8 (cc): dc read it at cc's ask and asked three word changes. Released when cc sends the sha of the changed bank and dc has read the interdiff."
+  }
+}

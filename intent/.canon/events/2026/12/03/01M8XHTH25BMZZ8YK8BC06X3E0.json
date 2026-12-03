@@ -1,0 +1,17 @@
+{
+  "id": "01M8XHTH25BMZZ8YK8BC06X3E0",
+  "ts": "2026-12-03T08:55:03.493Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I66630c8, read by dc at 09ddd499 by 2026-12-03 08:54Z by date -u: the code and the refusal's words are SOUND. dc asked cc for three word changes (two lines of docs/configuration.md and one test title) and said that cc may ask the Desk once the interdiff is only those.\n\nOne thing for you to route, not part of the unit: the unit adds cfg_command_enabled (lib/config), the one test of commands.<command>.enabled there. lib/resolve:867 has the same test word for word, older than the unit, so there are two copies. cc left it out, and dc agrees, because lib/resolve widens the run. It is XS, for the next unit that opens lib/resolve.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
