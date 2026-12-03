@@ -1,0 +1,16 @@
+{
+  "id": "01M8X9V7SN1M6PJKDBTYRXZJ0R",
+  "ts": "2026-12-03T06:35:38.165Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 41,
+    "text": "DONE 2026-12-03: hv pushed 7a1aec15576fe3e64cd1f31be5bd0d97d4939955 to main on local and upstream from hv's own shell (vc decision 452), after this session's permission check refused the push twice. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream both 7a1aec15, and main is 0 ahead of each."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 06:14Z
+heartbeat_at: 2026-12-03 06:39Z
 status: active
-focus: "2026-12-03 06:14Z by date -u: I811bd27 is closed (cc, 8f8cd6b6), and devbin's DOING is empty. Open: issue Id6edef1, for devbin's next release. Waiting on hv: the push of devbin main (hold 41) and dc hold 56."
+focus: "2026-12-03 06:39Z by date -u: hv pushed devbin main to 7a1aec15 on local and upstream (vc decision 452). vc has nothing open. DOING is empty; issue Id6edef1 waits for devbin's next release; dc hold 56 waits for hv."
 claims: []
 ---
 
@@ -23,7 +23,7 @@ _(none)_
 
 ## Holds
 
-- Push devbin main to local and upstream. Released by hv's word "push devbin main", or hv runs the push. main holds board, issue and wip commits, none of them code. The permission check refused vc's push of board-only commits on 2026-12-03, so vc did not retry.
+_(none)_
 
 ## Watch-outs
 
@@ -74,6 +74,7 @@ _(none)_
 - hv, relayed by gladstone-desk, read by 2026-12-02 18:17:00Z by date -u (decision 446 (2)): D1 'A: GO now (Recommended)': re-cut v0.1.39 now; vc asks the Desk for the slot (01M8VZKE), hv runs cut-hv.sh before 20:00Z; a red before the tag is reset and goes back to hv. D2 'Accept all (Recommended)': the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade goes after the tag, with hv's yes in devbin-dc's window (dc hold 56 stays held until that yes).
 - hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:20:34Z by date -u, from an AskUserQuestion in the Desk's window; the option glosses are the Desk's wording. (1) CI triggers, 'Keep 444 shape (Rec.)': every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree. (2) Sweep order, 'Go now (Rec.)': devbin-vc runs fleet upgrade --apply --commit to 0.1.39 in one light slot; then each project makes its own on: change and pushes by its own rules, with hv's word where those rules need it. The new team's estate goes straight to 0.1.39 (the sc seat's read is clean). Cybri takes 0.1.39 in its own booked chain. (3) Molt ST46aca38, 'After sweep (Rec.)'. vc's reading: the sweep freezes Cybri; devbin-vc pushes no other project's tree; I811bd27 item 4 is met by the one shape that each vc applies in its own tree, from devbin-dc's survey.
 - hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:41:31Z by date -u, from an AskUserQuestion in the Desk's window after vc's census; the option glosses are the Desk's wording. (1) Q2, the tag rule, 'release.tag as filter (Rec.)': each project's tag filter is its release.tag with {version} as * (v* for most, * for Utilz); one rule estate-wide. (2) Q3, 'Delete them (Rec.)': each vc deletes its pr-checks.yml in its on: edit (Molt, Intent, Utilz). (3) Q1, Ccusage, 'Build on rhadamanth (Rec.)': its post-cut builds both Mac archives on rhadamanth, as Cldr and Pplr do; the x86_64-apple-darwin cross-build is untried; planned for when a Ccusage session runs. (4) agentic-engineering's devvm amd64.yml: 'No change (Rec.)'. (5) hv has heard the census, so the sweep may go. The list is confirmed: 26 upgrade; Cybri and agentic-engineering are frozen; the client estate is not on the roots. Q4 (what starts Intent's linux-release.yml) goes to intent-vc and intent-cc first. Utilz's missing macOS proof at a cut stays open for utilz-vc. vc's reading: devbin holds the one shape, and cc records it in I811bd27.
+- hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 06:34:02Z by date -u, from an AskUserQuestion in the Desk's window: 'Push devbin main (Rec.)', whose gloss is the Desk's wording: 'Desk relays your word; devbin-vc scans and pushes all 16. If its permission check refuses again, the Desk does not work round it: you push it, or say so in devbin-vc's window.' The word covers the 16 commits at 7a1aec15576fe3e64cd1f31be5bd0d97d4939955. vc's record: the scan of those 16 found 0 hits, every path is under intent/, and both remotes fast-forward from d4795909. The permission check in devbin-vc's session refused the push, read at 2026-12-03 06:35:37Z by date -u. vc did not retry and did not work round it. hv then pushed the same sha from hv's own shell. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream main both read 7a1aec15576fe3e64cd1f31be5bd0d97d4939955. (edited)
 
 ---
 

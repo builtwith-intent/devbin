@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T06:14:18.459Z",
+    "heartbeat_at": "2026-12-03T06:39:21.495Z",
     "status": "active",
-    "focus": "2026-12-03 06:14Z by date -u: I811bd27 is closed (cc, 8f8cd6b6), and devbin's DOING is empty. Open: issue Id6edef1, for devbin's next release. Waiting on hv: the push of devbin main (hold 41) and dc hold 56.",
+    "focus": "2026-12-03 06:39Z by date -u: hv pushed devbin main to 7a1aec15 on local and upstream (vc decision 452). vc has nothing open. DOING is empty; issue Id6edef1 waits for devbin's next release; dc hold 56 waits for hv.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7936,9 +7936,20 @@
       "node": "vc",
       "kind": "hold",
       "seq": 41,
-      "text": "Push devbin main to local and upstream. Released by hv's word \"push devbin main\", or hv runs the push. main holds board, issue and wip commits, none of them code. The permission check refused vc's push of board-only commits on 2026-12-03, so vc did not retry.",
+      "text": "DONE 2026-12-03: hv pushed 7a1aec15576fe3e64cd1f31be5bd0d97d4939955 to main on local and upstream from hv's own shell (vc decision 452), after this session's permission check refused the push twice. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream both 7a1aec15, and main is 0 ahead of each.",
+      "state": "archived",
+      "archived_at": "2026-12-03T06:38:47.033Z",
+      "recorded_at": "2026-12-03T06:11:13.188Z",
+      "edited_at": "2026-12-03T06:39:19.999Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 452,
+      "text": "hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 06:34:02Z by date -u, from an AskUserQuestion in the Desk's window: 'Push devbin main (Rec.)', whose gloss is the Desk's wording: 'Desk relays your word; devbin-vc scans and pushes all 16. If its permission check refuses again, the Desk does not work round it: you push it, or say so in devbin-vc's window.' The word covers the 16 commits at 7a1aec15576fe3e64cd1f31be5bd0d97d4939955. vc's record: the scan of those 16 found 0 hits, every path is under intent/, and both remotes fast-forward from d4795909. The permission check in devbin-vc's session refused the push, read at 2026-12-03 06:35:37Z by date -u. vc did not retry and did not work round it. hv then pushed the same sha from hv's own shell. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream main both read 7a1aec15576fe3e64cd1f31be5bd0d97d4939955.",
       "state": "live",
-      "recorded_at": "2026-12-03T06:11:13.188Z"
+      "recorded_at": "2026-12-03T06:35:37.686Z",
+      "edited_at": "2026-12-03T06:39:16.793Z"
     }
   ],
   "sent": [

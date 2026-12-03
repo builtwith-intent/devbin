@@ -1,0 +1,15 @@
+{
+  "id": "01M8X9V7APB63FR0BFGYVZ1EC7",
+  "ts": "2026-12-03T06:35:37.686Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 06:34:02Z by date -u, from an AskUserQuestion in the Desk's window: 'Push devbin main (Rec.)', whose gloss is the Desk's wording: 'Desk relays your word; devbin-vc scans and pushes all 16. If its permission check refuses again, the Desk does not work round it: you push it, or say so in devbin-vc's window.' The word covers the 16 commits at 7a1aec15576fe3e64cd1f31be5bd0d97d4939955. vc's record: the scan of those 16 found 0 hits, every path is under intent/, and both remotes fast-forward from d4795909. The permission check in devbin-vc's session refused the push, read at 2026-12-03 06:35:37Z by date -u. vc did not retry and did not work round it. hv then pushed the same sha from hv's own shell. Read back at 2026-12-03 06:38:36Z by date -u: local and upstream main both read 7a1aec15576fe3e64cd1f31be5bd0d97d4939955."
+  }
+}
