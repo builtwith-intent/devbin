@@ -111,3 +111,18 @@ dispatched() { cat "$DEVBIN_TEST_TMPDIR/gh.dispatched" 2>/dev/null || true; }
   assert_output_contains "release.ci.query is -, the opt-out"
   [ -z "$(dispatched)" ] || fail "a refused ci dispatched: $(dispatched)"
 }
+
+@test "I66630c8: ci starts a run, and --wait reads its verdict, where release.verbs leave out the verbs that read release.ci.wait, with release enabled and not" {
+  local enabled id=500
+  for enabled in false true; do
+    id=$((id + 1))
+    printf '%s\n' 'project:' '  name: demo' 'commands:' '  release:' "    enabled: $enabled" 'release:' '  repo: acme/demo' \
+      '  verbs:' '    - status' '    - notes' '    - check' '  ci:' '    query: bin/devbin ci-state' '    wait: 90m' \
+      >"$PROJ/bin/.devbin/config.yaml"
+    gh_dispatch_run "$id" "$SHA" main completed success 2026-01-01T00:02:00Z tests.yml
+    ci --wait
+    assert_success
+    assert_output_contains "ci: started tests.yml on main by dispatch: run $id at ${SHA:0:12}"
+    assert_output_contains "ci: green: run $id"
+  done
+}

@@ -230,8 +230,9 @@ option_switched_off() {
 }
 
 # command_switched_off <command> -- true when config switches the command off
-# with `enabled: false`. The one place that key is read for a command (issue
-# Ide32a80).
+# with `enabled: false`. The one place a switch-off is read for a command (issue
+# Ide32a80); whether an opt-in command is switched on is cfg_command_enabled's
+# answer (lib/config).
 command_switched_off() {
   is_false_word "$(cfg_get "commands.$1.enabled" true)"
 }
@@ -864,7 +865,7 @@ command_active() {
   # declared, and `opt-in` says only when the project asks. One column, one
   # question, no second table to drift.
   if [ "$lang" = opt-in ]; then
-    is_true_word "$(cfg_get "commands.$cmd.enabled" false)"
+    cfg_command_enabled "$cmd"
     return
   fi
   project_speaks "$lang"

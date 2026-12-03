@@ -406,7 +406,7 @@ YAML
   unread:\n    - a/../b|release.unread.0: "a/../b" has an empty, . or .. segment
   unread:\n    - /abs/board|release.unread.0: "/abs/board" is absolute
   unread:\n    - .git/hooks|release.unread.0: ".git/hooks" names the repository's own .git
-  verbs:\n    - check\n    - attach\n  unread:\n    - board|release.unread is read only by cut, status and gates
+  verbs:\n    - check\n    - attach\n  unread:\n    - board|release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach
   verbs:\n    - gates\n  unread:\n    - board|
 ROWS
   # THE ONE READER sets the list for this process alone: one per line, and
@@ -1148,10 +1148,11 @@ YAML
 # AT-8.1
 @test "a release key no offered verb reads is refused as unread config, read from the table's readers column (0240)" {
   # With the cut and status off, the keys only they read are refused, and the
-  # ones the table names check or attach as reading are not: ci.query among
-  # them, as the table holds it, though release check asks the trigger only
-  # where a cut is offered. remotes is read by attach only while repo is
-  # undeclared, so with repo declared it is refused too.
+  # ones the table names another reader of are not: check or attach, ci.query
+  # among them, though release check asks the trigger only where a cut is
+  # offered, and ci.wait, which bin/devbin ci reads in every project (I66630c8).
+  # remotes is read by attach and by each command only while repo is undeclared,
+  # so with repo declared it is refused too.
   local block want
   while IFS='|' read -r block want; do
     [ -n "$block" ] || continue
@@ -1175,15 +1176,87 @@ YAML
   gates:\n    - check all|release.gates is read only by cut, status and gates
   derived:\n    - x|release.derived is read only by cut
   after:\n    - y|release.after is read only by cut and status
-  ci:\n    wait: 5m|release.ci.wait is read only by cut
+  ci:\n    wait: 5m|
   ci:\n    query: q|
   title: t|release.title is read only by cut and status
-  branch: main|release.branch is read only by cut, status and snapshot while release.publish.branch is not declared
+  branch: main|release.branch is read only by cut and status, and by snapshot while release.publish.branch is not declared
   object: ci\n  object_wait: 5m|release.object_wait is read only by cut
-  repo: a/b\n  remotes:\n    - origin|release.remotes is read only by cut, status and attach while release.repo is not declared
+  repo: a/b\n  remotes:\n    - origin|release.remotes is read only by cut and status, and by attach, ci and ci-state while release.repo is not declared, and by formula and macos where they are enabled, while release.repo is not declared
   remotes:\n    - origin|
   tag: "{version}"\n  notes:\n    kind: releases\n  object: local\n  repo: a/b\n  assets:\n    workflow: x.yml\n    wait: 5m|
 EOF2
+}
+
+# I66630c8
+@test "I66630c8: a release key that ci, ci-state, formula or macos reads is not refused as unread: formula and macos where each is enabled, the others in every project, and a key none of them reads still is" {
+  # <verbs>|<commands>|<block>|<want>: the verbs release.verbs offers, a commands
+  # block, the rest of the release block, and the refusal, or nothing where the
+  # config must validate.
+  local verbs commands block want
+  while IFS='|' read -r verbs commands block want; do
+    [ -n "$verbs" ] || continue
+    cfg_load_string <<YAML
+project:
+  name: demo
+$(printf '%b' "$commands")
+release:
+  verbs:
+$(printf '%b' "$verbs")
+$(printf '%b' "$block")
+YAML
+    run cfg_validate </dev/null
+    if [ -z "$want" ]; then
+      [ "$status" -eq 0 ] || fail "refused: $verbs / $commands / $block -- $output"
+    else
+      [ "$status" -ne 0 ] || fail "accepted: $verbs / $commands / $block"
+      assert_output_contains "$want"
+    fi
+  done <<'ROWS'
+    - status\n    - notes\n    - check||  ci:\n    wait: 90m|
+    - status\n    - notes\n    - check|commands:\n  release:\n    enabled: true|  ci:\n    wait: 90m|
+    - notes||  ci:\n    query: bin/ci|
+    - notes||  ci:\n    workflow: ci.yml\n    summary: Test Summary|
+    - notes||  repo: a/b|
+    - notes||  remotes:\n    - origin|
+    - notes||  derived:\n    - x|release.derived is read only by cut, and release.verbs offers notes
+    - check\n    - attach||  unread:\n    - board|release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach
+    - check\n    - attach|commands:\n  macos:\n    enabled: false|  unread:\n    - board|release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach
+    - check\n    - attach|commands:\n  macos:\n    enabled: true|  unread:\n    - board|
+    - notes||  tag: "{version}"|release.tag is read only by cut, status, attach, snapshot, gates and target, and by formula and macos where they are enabled, and release.verbs offers notes
+    - notes|commands:\n  formula:\n    enabled: true|  tag: "{version}"|
+    - notes|commands:\n  macos:\n    enabled: true|  tag: "{version}"|
+    - notes||  object: ci|release.object is read only by cut, status, check and attach, and by macos where it is enabled, and release.verbs offers notes
+    - notes|commands:\n  macos:\n    enabled: true|  object: ci|
+ROWS
+  # publish.url needs a snapshot list, which only cut and snapshot read, so no
+  # block is accepted for formula's reading of it alone: its refusal is there
+  # without formula, and gone with it, beside the list's own.
+  local enabled
+  for enabled in false true; do
+    cfg_load_string <<YAML
+project:
+  name: demo
+commands:
+  formula:
+    enabled: $enabled
+release:
+  verbs:
+    - notes
+  snapshot:
+    list: tests/shipped.paths
+    author: "A B <a@b>"
+  publish:
+    url: https://example.com/o/n.git
+YAML
+    run cfg_validate </dev/null
+    [ "$status" -ne 0 ] || fail "a publish.url with only notes offered was accepted, formula enabled: $enabled"
+    assert_output_contains "release.snapshot.list is read only by cut and snapshot, and release.verbs offers notes"
+    if [ "$enabled" = true ]; then
+      refute_output_contains "release.publish.url is read only by"
+    else
+      assert_output_contains "release.publish.url is read only by cut, status, snapshot and attach, and by formula where it is enabled, and release.verbs offers notes"
+    fi
+  done
 }
 
 # ============================================================================
@@ -1248,12 +1321,21 @@ YAML
 }
 
 # AT-8.1
-@test "every row of the release table names its readers, each a verb from release.verbs' own default, and each condition a key of the table" {
-  local shape key readers r v n=0 verbs keys
+@test "every row of the release table names its readers, each a verb from release.verbs' own default or a command of _DEVBIN_RELEASE_COMMANDS that reads the block outside release (I66630c8), and each condition a key of the table" {
+  local shape key readers r v n=0 ncmd=0 verbs keys cmds c
   local -a rs
   verbs=" $(cfg_release_verbs | tr '\n' ' ') "
   keys=" $(awk '/^_DEVBIN_RELEASE_SCHEMA="/ { f = 1; next } f && /^"/ { f = 0 } f && NF >= 3 { printf "%s ", $2 }' "$DEVBIN_LIB_DIR/config") "
   [ "$verbs" != "  " ] || fail "cfg_release_verbs named no verb"
+  # Each command's name and when it reads the block; a command is no verb.
+  cmds=" "
+  while read -r c r; do
+    [ -n "$c" ] || continue
+    case "$r" in always | enabled) ;; *) fail "$c is read when: '$r'" ;; esac
+    ! grep -qwF -- "$c" <<<"$verbs" || fail "$c is a command and a verb of release"
+    cmds+="$c "
+  done <<<"${_DEVBIN_RELEASE_COMMANDS-}"
+  [ "$cmds" != " " ] || fail "_DEVBIN_RELEASE_COMMANDS named no command"
   while read -r shape key readers _; do
     [ -n "$shape" ] || continue
     n=$((n + 1))
@@ -1261,11 +1343,13 @@ YAML
     IFS=',' read -r -a rs <<<"$readers"
     for r in "${rs[@]}"; do
       v="${r%%!*}"
-      [[ "$verbs" == *" $v "* ]] || fail "release.$key: $v, in its readers, is not a verb of release"
+      [[ "$verbs$cmds" == *" $v "* ]] || fail "release.$key: $v, in its readers, is neither a verb of release nor a command of _DEVBIN_RELEASE_COMMANDS"
+      [[ "$cmds" != *" $v "* ]] || ncmd=$((ncmd + 1))
       [ "$r" = "$v" ] || [[ "$keys" == *" ${r#*!} "* ]] || fail "release.$key: ${r#*!}, in its readers, is not a key of the table"
     done
   done <<<"$_DEVBIN_RELEASE_SCHEMA"
   [ "$n" -ge 1 ] || fail "the table read no rows"
+  [ "$ncmd" -ge 1 ] || fail "no row names a command of _DEVBIN_RELEASE_COMMANDS"
 }
 
 # ============================================================================

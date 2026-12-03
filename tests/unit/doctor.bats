@@ -708,6 +708,27 @@ release_note() {
   assert_output_matches 'object +none +declared'
 }
 
+# I66630c8
+@test "I66630c8: doctor passes a project whose release.verbs leave out the verb that reads release.ci.wait, which bin/devbin ci reads, with release enabled and not; a key nothing reads still fails it" {
+  local cfg base
+  proj="$(mkinstalled)"
+  cfg="$proj/bin/.devbin/config.yaml"
+  base="$(cat "$cfg")"
+  # THE CONTROL on the refusal: derived is read by a cut alone, so doctor fails.
+  printf '%s\n%b' "$base" '\nrelease:\n  verbs:\n    - status\n    - notes\n    - check\n  derived:\n    - x\n' >"$cfg"
+  run devbin_run "$proj" doctor
+  assert_failure
+  assert_output_contains "release.derived is read only by cut, and release.verbs offers status, notes, check"
+  printf '%s\n%b' "$base" '\nrelease:\n  verbs:\n    - status\n    - notes\n    - check\n  ci:\n    wait: 90m\n' >"$cfg"
+  run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "is read only by"
+  printf '%s\n%b' "$base" '\ncommands:\n  release:\n    enabled: true\nrelease:\n  verbs:\n    - status\n    - notes\n    - check\n  ci:\n    wait: 90m\n' >"$cfg"
+  run devbin_run "$proj" doctor
+  assert_success
+  refute_output_contains "is read only by"
+}
+
 @test "I3f63962: where release is enabled doctor fails a cache root a cut cannot use, with no build: block; release off, it reads no root, and DEVBIN_GATE_CACHE takes the gates off it" {
   local want="cache: the root rel/cache (declared) is not an absolute path, so release gates, and every cut, refuse: the gates keep their cache below it -- set DEVBIN_CACHE_HOME to an absolute directory this user can write"
   proj="$(mkinstalled)"

@@ -586,6 +586,13 @@ $out"
 }
 
 # bats test_tags=treescan
+@test "I66630c8: whether a project enables an opt-in command is read in cfg_command_enabled alone, for the activation rule, the macOS stage and the check of unread release keys" {
+  # The key read with no default or with false, whatever tests the word: a read
+  # with the default true is a switch-off's (Ide32a80).
+  assert_one_home lib/config:cfg_command_enabled 'cfg_get "?commands[.][^". ]+[.]enabled"?( false)?[)]'
+}
+
+# bats test_tags=treescan
 @test "I685242a: a framework option's summary is a column of _DEVBIN_FRAMEWORK_OPTIONS, and no case names a member again" {
   assert_one_home lib/resolve 'Start the server in IEx rather than plain'
   # A case arm per member was the second list: a member with no arm printed
