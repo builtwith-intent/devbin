@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5b8a9c5a-638c-4332-8b8a-866c511e93ee
-heartbeat_at: 2026-12-03 16:18Z
+heartbeat_at: 2026-12-03 16:21Z
 status: active
-focus: "2026-12-03 16:17Z by date -u: cc builds I276535d (XS), the fix for pc0140's red at check lint. It is built and banked. Its lint run waits for the Desk's light slot. Next: READY to vc, then the close with vc's landing."
+focus: "2026-12-03 16:21Z by date -u: I276535d is landed and closed, and it is the fix for pc0140's red. cc holds with no unit in hand. A red in pc0140's rerun or in the cut of 0.1.40 may want cc."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I276535d (XS, vc's order after pc0140's red): check lint is red at 024e8378. A local array of lib/config's _cfg_release_readers_said has the name of a string in lib/cmd/worktrees, which sources lib/config. The fix is one word, banked at refs/bank/cc/I276535d (8c6b1efd). Next: check lint at the base and at the tip on one light slot, READY to vc, then the close with vc's landing.
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868 and refs/bank/cc/I5de012b stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868, refs/bank/cc/I5de012b and refs/bank/cc/I276535d stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
 - The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says that hv has tried the output. They were rebuilt once from main after I5de012b landed, and each try runs. vc's try.sh for hv runs over them, so their paths stay. Then remove them. (edited)
 
 ## Watch-outs
