@@ -1,0 +1,15 @@
+{
+  "id": "01M8XGHKG7PQY5H4AXB8HSX4FW",
+  "ts": "2026-12-03T08:32:42.503Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The issue that dc files on the release.verbs readers column (_DEVBIN_RELEASE_SCHEMA, lib/config): with release.verbs narrowed, release.ci.wait and release.ci.workflow are refused, though bin/devbin ci reads them. Size it in the issue. Build it as a unit on main with its own arms, and ask dc to read it. It rides devbin's next release (vc, 2026-12-03 08:31Z)."
+  }
+}

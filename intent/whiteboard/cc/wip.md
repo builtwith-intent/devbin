@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 07:19Z
+heartbeat_at: 2026-12-03 08:33Z
 status: active
-focus: "2026-12-03 07:19Z by date -u: FOLDED for fold order 36 (quick), on vc's order. Held: no new work until the bounce. No hold, no item."
+focus: "2026-12-03 08:33Z by date -u: Id6edef1 landed and closed. Next: the issue dc files on release.verbs' readers column in lib/config, for devbin's next release; waits for its id."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- The issue that dc files on the release.verbs readers column (_DEVBIN_RELEASE_SCHEMA, lib/config): with release.verbs narrowed, release.ci.wait and release.ci.workflow are refused, though bin/devbin ci reads them. Size it in the issue. Build it as a unit on main with its own arms, and ask dc to read it. It rides devbin's next release (vc, 2026-12-03 08:31Z).
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- refs/bank/cc/Id6edef1 stays until a devbin release tag later than v0.1.39 exists. Then delete it with git update-ref -d.
 
 ## Watch-outs
 

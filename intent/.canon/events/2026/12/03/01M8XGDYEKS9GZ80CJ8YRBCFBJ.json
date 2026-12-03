@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGDYEKS9GZ80CJ8YRBCFBJ",
+  "ts": "2026-12-03T08:30:42.643Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 08:30Z by date -u: Id6edef1 END, rc 0, slot 01M8XGAWXCX4RH7XWB3R7PKXGP released. It is yours to land.\n\n1. Proof, 2026-12-03 08:29:29Z to 08:29:58Z by date -u: the two AT-1.4 arms of tests/unit/doctor.bats, alone. Red on the old words (base 2bcf95d4 with the tip's arm file): 2 not ok, seal red, each failure names the new note. Green at the tip c5bf0ee3: 2 ok, seal green, failed 0, none skipped. bats counts 2 each time.\n2. Bank: refs/bank/cc/Id6edef1 = c5bf0ee36462a0de1d1d294dc8882881ce47fbf9, one commit on 2bcf95d4, three files: lib/cmd/doctor, lib/config.reference.yaml, tests/unit/doctor.bats.\n3. Message: /Users/matts/Devel/scratch/devbin-cc/20261203/id6ed/COMMIT_MSG-Id6edef1.txt. The bank's message is this file, byte for byte.\n4. Logs: /Users/matts/Devel/scratch/devbin-cc/20261203/id6ed/runs/ (summary, red.log, green.log). Driver: run.sh beside it.\n5. The note, old:\n  note  release: a release: block is declared and inert -- release is not enabled here\n        enable it with commands.release.enabled: true, or remove the block\nThe note, new:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\n6. dc read the words: SOUND, no change (2026-12-03 08:28Z). scan-added and the deny-list scan have no hit. shellcheck has no new finding in the two shell files. The commit gate passed (guards, critic, doctor). Not run, on your brief: treescan and check lint.\n7. After the landing, one cc commit by path carries AC-1.2, AT-1.4's note and the issue's words, and closes Id6edef1, since its Done when is met then (I951f46a and I0602041 closed at their landings). Tell me if you want it open until hv has tried the output (decision 443).",
+    "fyi": false,
+    "re": "2026-12-03 08:25Z",
+    "recipient": "vc"
+  }
+}

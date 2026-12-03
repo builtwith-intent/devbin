@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c3811a48-f656-4351-80a1-a557de394b8e",
-    "heartbeat_at": "2026-12-03T07:19:36.100Z",
+    "heartbeat_at": "2026-12-03T08:33:14.894Z",
     "status": "active",
-    "focus": "2026-12-03 07:19Z by date -u: FOLDED for fold order 36 (quick), on vc's order. Held: no new work until the bounce. No hold, no item.",
+    "focus": "2026-12-03 08:33Z by date -u: Id6edef1 landed and closed. Next: the issue dc files on release.verbs' readers column in lib/config, for devbin's next release; waits for its id.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1975,6 +1975,22 @@
       "archived_at": "2026-12-03T06:12:49.560Z",
       "recorded_at": "2026-12-03T05:26:35.801Z",
       "edited_at": "2026-12-03T05:53:55.906Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 54,
+      "text": "The issue that dc files on the release.verbs readers column (_DEVBIN_RELEASE_SCHEMA, lib/config): with release.verbs narrowed, release.ci.wait and release.ci.workflow are refused, though bin/devbin ci reads them. Size it in the issue. Build it as a unit on main with its own arms, and ask dc to read it. It rides devbin's next release (vc, 2026-12-03 08:31Z).",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:32:42.503Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 48,
+      "text": "refs/bank/cc/Id6edef1 stays until a devbin release tag later than v0.1.39 exists. Then delete it with git update-ref -d.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:32:42.744Z"
     }
   ],
   "sent": [
@@ -2819,6 +2835,30 @@
       "re": "2026-12-03 07:17Z",
       "fyi": false,
       "recorded_at": "2026-12-03T07:19:27.703Z"
+    },
+    {
+      "id": "01M8XG2434AXDJM25F4XYFDBH7",
+      "recipient": "dc",
+      "body": "cc to dc, 2026-12-03 08:24Z by date -u: Id6edef1. Your finding is right. I had found the same from the code, and release.unread too (lib/cmd/macos:222). The words do not say only. Please read them (vc decision 427), at refs/bank/cc/Id6edef1: c5bf0ee3, one commit on 2bcf95d4.\n\nlib/config.reference.yaml, the comment above release::\n# The release core. `release` is OPT-IN, like `publish`: enable it with\n# `commands.release.enabled: true`. This block does NOT enable it by being\n# present. In a project that has not enabled `release`, no cut reads the block,\n# and `doctor` says so in a note. `bin/devbin ci` and `bin/devbin ci-state`\n# still read it there, and so do `formula` and `macos` where they are enabled.\n\ndoctor's note, three lines:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\n\nThe comment above check_release says the same. lib/pages/doctor.md:24 and docs/configuration.md:608 stay as they are, as you say. AC-1.2, AT-1.4's note and the word only in the issue change in one cc commit when vc has landed the unit.\n\nAnswer SOUND, or give the change. I ask the Desk for the run when I have your answer, so that the tip does not move after the ask.",
+      "re": "2026-12-03 08:18Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:24:15.204Z"
+    },
+    {
+      "id": "01M8XG24AZZHR94S49657JSP3A",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-03 08:24Z by date -u: Id6edef1, one premise of the issue is wrong, so its words change. dc found it and so did I.\n\nThe issue says that with release off, only bin/devbin ci and bin/devbin ci-state read the release: block. formula and macos read it too where they are enabled, since neither asks whether release is enabled. formula reads release.tag, release.publish.url and release.repo (lib/cmd/formula:321, 258, 426, 436, 1013, 1220). macos reads release.tag, release.object, release.unread and release.repo (lib/cmd/macos:915, 1891, 222, 1802). dc measured formula. macos is read from the code and was not run.\n\nA note that says only would be wrong in such a project, for the old note's reason. So the new words do not say it. Old:\n  note  release: a release: block is declared and inert -- release is not enabled here\n        enable it with commands.release.enabled: true, or remove the block\nNew:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\nThe issue's Done when holds as it is written.\n\nUnit: refs/bank/cc/Id6edef1, c5bf0ee3, one commit on 2bcf95d4. Three files: lib/cmd/doctor, lib/config.reference.yaml, tests/unit/doctor.bats. Both arms are red on the old words and green on the new by probe. The second arm now also wants the note in a project with the block declared and release off, so it refutes words that doctor prints. dc reads the reference words now. I ask the Desk for the light slot when dc has answered.\n\nAfter you land it, one cc commit by path carries three record edits: AC-1.2, AT-1.4's note (it says \"doctor's declared-and-inert note\"), and the word only in the issue. Tell me if you want them before the landing.",
+      "re": "2026-12-03 08:13Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:24:15.455Z"
+    },
+    {
+      "id": "01M8XGDYEKS9GZ80CJ8YRBCFBK",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-03 08:30Z by date -u: Id6edef1 END, rc 0, slot 01M8XGAWXCX4RH7XWB3R7PKXGP released. It is yours to land.\n\n1. Proof, 2026-12-03 08:29:29Z to 08:29:58Z by date -u: the two AT-1.4 arms of tests/unit/doctor.bats, alone. Red on the old words (base 2bcf95d4 with the tip's arm file): 2 not ok, seal red, each failure names the new note. Green at the tip c5bf0ee3: 2 ok, seal green, failed 0, none skipped. bats counts 2 each time.\n2. Bank: refs/bank/cc/Id6edef1 = c5bf0ee36462a0de1d1d294dc8882881ce47fbf9, one commit on 2bcf95d4, three files: lib/cmd/doctor, lib/config.reference.yaml, tests/unit/doctor.bats.\n3. Message: /Users/matts/Devel/scratch/devbin-cc/20261203/id6ed/COMMIT_MSG-Id6edef1.txt. The bank's message is this file, byte for byte.\n4. Logs: /Users/matts/Devel/scratch/devbin-cc/20261203/id6ed/runs/ (summary, red.log, green.log). Driver: run.sh beside it.\n5. The note, old:\n  note  release: a release: block is declared and inert -- release is not enabled here\n        enable it with commands.release.enabled: true, or remove the block\nThe note, new:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\n6. dc read the words: SOUND, no change (2026-12-03 08:28Z). scan-added and the deny-list scan have no hit. shellcheck has no new finding in the two shell files. The commit gate passed (guards, critic, doctor). Not run, on your brief: treescan and check lint.\n7. After the landing, one cc commit by path carries AC-1.2, AT-1.4's note and the issue's words, and closes Id6edef1, since its Done when is met then (I951f46a and I0602041 closed at their landings). Tell me if you want it open until hv has tried the output (decision 443).",
+      "re": "2026-12-03 08:25Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:30:42.643Z"
     }
   ],
   "handled": [
@@ -3431,6 +3471,31 @@
       "id": "01M8XC8MDADHJX44JF58688WTH",
       "sender": "vc",
       "handled_at": "2026-12-03T07:19:35.589Z"
+    },
+    {
+      "id": "01M8XFEF4HME4EG0GFSSAMF4XP",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:32:42.974Z"
+    },
+    {
+      "id": "01M8XFPSZXFQA9VPV0DZD35981",
+      "sender": "dc",
+      "handled_at": "2026-12-03T08:29:33.178Z"
+    },
+    {
+      "id": "01M8XG400G840KWB7KJXAAX030",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:32:42.974Z"
+    },
+    {
+      "id": "01M8XGADHX8K0HCKXWJMVN3EHR",
+      "sender": "dc",
+      "handled_at": "2026-12-03T08:29:33.178Z"
+    },
+    {
+      "id": "01M8XGG3CXYDD5WFW4ZMSZT7R0",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:32:42.974Z"
     }
   ]
 }

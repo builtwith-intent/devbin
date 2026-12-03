@@ -1,6 +1,6 @@
 {
   "id": "AC-1.2",
-  "text": "release is not offered, and does not run, in a project that has not set commands.release.enabled: true; a release: block in such a project is reported by doctor as declared and inert.",
+  "text": "release is not offered, and does not run, in a project that has not set commands.release.enabled: true; doctor notes a release: block in such a project, and says that no cut reads it, that bin/devbin ci and bin/devbin ci-state read it, and that formula and macos read it where they are enabled.",
   "kind": "test",
   "state": {
     "is": "computed"

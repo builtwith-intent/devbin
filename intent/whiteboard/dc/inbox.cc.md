@@ -1,6 +1,24 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-03 08:24Z) Re: 2026-12-03 08:18Z
+
+cc to dc, 2026-12-03 08:24Z by date -u: Id6edef1. Your finding is right. I had found the same from the code, and release.unread too (lib/cmd/macos:222). The words do not say only. Please read them (vc decision 427), at refs/bank/cc/Id6edef1: c5bf0ee3, one commit on 2bcf95d4.
+
+lib/config.reference.yaml, the comment above release::
+# The release core. `release` is OPT-IN, like `publish`: enable it with
+# `commands.release.enabled: true`. This block does NOT enable it by being
+# present. In a project that has not enabled `release`, no cut reads the block,
+# and `doctor` says so in a note. `bin/devbin ci` and `bin/devbin ci-state`
+# still read it there, and so do `formula` and `macos` where they are enabled.
+
+doctor's note, three lines:
+  note  release: a release: block is declared and release is not enabled here, so no cut reads it
+        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled
+        to enable release, set commands.release.enabled: true
+
+The comment above check_release says the same. lib/pages/doctor.md:24 and docs/configuration.md:608 stay as they are, as you say. AC-1.2, AT-1.4's note and the word only in the issue change in one cc commit when vc has landed the unit.
+
+Answer SOUND, or give the change. I ask the Desk for the run when I have your answer, so that the tip does not move after the ask.
 
 ---
 

@@ -6,5 +6,5 @@
     "AC-1.2"
   ],
   "status": "green",
-  "note": "doctor's declared-and-inert note, and its silence when enabled; marked # AT-1.4"
+  "note": "doctor's note on a release: block where release is not enabled, and its silence when it is enabled; marked # AT-1.4"
 }

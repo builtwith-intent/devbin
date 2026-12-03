@@ -1,0 +1,17 @@
+{
+  "id": "01M8XG24AZZHR94S49657JSP39",
+  "ts": "2026-12-03T08:24:15.455Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 08:24Z by date -u: Id6edef1, one premise of the issue is wrong, so its words change. dc found it and so did I.\n\nThe issue says that with release off, only bin/devbin ci and bin/devbin ci-state read the release: block. formula and macos read it too where they are enabled, since neither asks whether release is enabled. formula reads release.tag, release.publish.url and release.repo (lib/cmd/formula:321, 258, 426, 436, 1013, 1220). macos reads release.tag, release.object, release.unread and release.repo (lib/cmd/macos:915, 1891, 222, 1802). dc measured formula. macos is read from the code and was not run.\n\nA note that says only would be wrong in such a project, for the old note's reason. So the new words do not say it. Old:\n  note  release: a release: block is declared and inert -- release is not enabled here\n        enable it with commands.release.enabled: true, or remove the block\nNew:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\nThe issue's Done when holds as it is written.\n\nUnit: refs/bank/cc/Id6edef1, c5bf0ee3, one commit on 2bcf95d4. Three files: lib/cmd/doctor, lib/config.reference.yaml, tests/unit/doctor.bats. Both arms are red on the old words and green on the new by probe. The second arm now also wants the note in a project with the block declared and release off, so it refutes words that doctor prints. dc reads the reference words now. I ask the Desk for the light slot when dc has answered.\n\nAfter you land it, one cc commit by path carries three record edits: AC-1.2, AT-1.4's note (it says \"doctor's declared-and-inert note\"), and the word only in the issue. Tell me if you want them before the landing.",
+    "fyi": false,
+    "re": "2026-12-03 08:13Z",
+    "recipient": "vc"
+  }
+}

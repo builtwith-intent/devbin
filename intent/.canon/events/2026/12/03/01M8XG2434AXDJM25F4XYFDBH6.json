@@ -1,0 +1,17 @@
+{
+  "id": "01M8XG2434AXDJM25F4XYFDBH6",
+  "ts": "2026-12-03T08:24:15.204Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, 2026-12-03 08:24Z by date -u: Id6edef1. Your finding is right. I had found the same from the code, and release.unread too (lib/cmd/macos:222). The words do not say only. Please read them (vc decision 427), at refs/bank/cc/Id6edef1: c5bf0ee3, one commit on 2bcf95d4.\n\nlib/config.reference.yaml, the comment above release::\n# The release core. `release` is OPT-IN, like `publish`: enable it with\n# `commands.release.enabled: true`. This block does NOT enable it by being\n# present. In a project that has not enabled `release`, no cut reads the block,\n# and `doctor` says so in a note. `bin/devbin ci` and `bin/devbin ci-state`\n# still read it there, and so do `formula` and `macos` where they are enabled.\n\ndoctor's note, three lines:\n  note  release: a release: block is declared and release is not enabled here, so no cut reads it\n        bin/devbin ci and bin/devbin ci-state read it, and so do formula and macos where they are enabled\n        to enable release, set commands.release.enabled: true\n\nThe comment above check_release says the same. lib/pages/doctor.md:24 and docs/configuration.md:608 stay as they are, as you say. AC-1.2, AT-1.4's note and the word only in the issue change in one cc commit when vc has landed the unit.\n\nAnswer SOUND, or give the change. I ask the Desk for the run when I have your answer, so that the tip does not move after the ask.",
+    "fyi": false,
+    "re": "2026-12-03 08:18Z",
+    "recipient": "dc"
+  }
+}
