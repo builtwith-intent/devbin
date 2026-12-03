@@ -1,0 +1,15 @@
+{
+  "id": "01M8XQ5FMZPS7F1023F8SZ0WYS",
+  "ts": "2026-12-03T10:28:25.375Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "vc's private brief of 2026-12-03: cc's clean-up waits for the bounce of fold 37, or for vc's word before it."
+  }
+}

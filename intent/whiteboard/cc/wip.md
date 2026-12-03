@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 10:16Z
+heartbeat_at: 2026-12-03 10:28Z
 status: active
-focus: "2026-12-03 10:16Z by date -u: in hand: vc's private brief of 2026-12-03; Id7344cf is filed (S), and its build waits for vc's word"
+focus: "2026-12-03 10:28Z by date -u: folded (order 37, quick). Id7344cf is banked; vc's private brief of 2026-12-03: cc's part is in. Both wait for vc's bounce."
 claims: []
 ---
 
@@ -22,7 +22,8 @@ _(none)_
 ## Holds
 
 - refs/bank/cc/Id6edef1 and refs/bank/cc/I66630c8 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
-- Id7344cf (S, check critic and lua): the build waits for vc's word.
+- Id7344cf (S) is banked at fold 37 on base f6cc902f. wip.patch and STATE.md are in ~/Devel/scratch/devbin-cc/20261203/id7344. Intent's yes: its critics.md:155 is the contract for the census words, so READY waits for nothing of Intent's. intent-ic's four notes change no code and are in STATE.md. The critic counter's fix is in the same unit, by vc's yes. No arm is written or run. Released by vc's bounce of fold 37.
+- vc's private brief of 2026-12-03: cc's clean-up waits for the bounce of fold 37, or for vc's word before it.
 
 ## Watch-outs
 

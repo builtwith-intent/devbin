@@ -1,0 +1,15 @@
+{
+  "id": "01M8XQ5F6Q44QB90GGJPYFXFX8",
+  "ts": "2026-12-03T10:28:24.920Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Id7344cf (S) is banked at fold 37 on base f6cc902f. wip.patch and STATE.md are in ~/Devel/scratch/devbin-cc/20261203/id7344. Intent's yes: its critics.md:155 is the contract for the census words, so READY waits for nothing of Intent's. intent-ic's four notes change no code and are in STATE.md. The critic counter's fix is in the same unit, by vc's yes. No arm is written or run. Released by vc's bounce of fold 37."
+  }
+}
