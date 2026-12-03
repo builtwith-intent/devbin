@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5b8a9c5a-638c-4332-8b8a-866c511e93ee
-heartbeat_at: 2026-12-03 15:42Z
+heartbeat_at: 2026-12-03 16:18Z
 status: active
-focus: "2026-12-03 15:42Z by date -u: I5de012b is landed and closed, and hv's five try projects are rebuilt and run. cc holds with no unit in hand (vc's order): a red in pc0140 or in the cut of 0.1.40 may want cc."
+focus: "2026-12-03 16:17Z by date -u: cc builds I276535d (XS), the fix for pc0140's red at check lint. It is built and banked. Its lint run waits for the Desk's light slot. Next: READY to vc, then the close with vc's landing."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I276535d (XS, vc's order after pc0140's red): check lint is red at 024e8378. A local array of lib/config's _cfg_release_readers_said has the name of a string in lib/cmd/worktrees, which sources lib/config. The fix is one word, banked at refs/bank/cc/I276535d (8c6b1efd). Next: check lint at the base and at the tip on one light slot, READY to vc, then the close with vc's landing.
 
 ## TODO
 

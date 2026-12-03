@@ -1,0 +1,15 @@
+{
+  "id": "01M8YAXQF44XAXB0QK8T6CASXS",
+  "ts": "2026-12-03T16:13:42.761Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I276535df8d31afc5"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "check lint is red on main: _cfg_release_readers_said in lib/config has an array with the name of a string in lib/cmd/worktrees"
+  }
+}

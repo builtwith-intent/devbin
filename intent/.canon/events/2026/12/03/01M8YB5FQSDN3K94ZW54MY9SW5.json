@@ -1,0 +1,15 @@
+{
+  "id": "01M8YB5FQSDN3K94ZW54MY9SW5",
+  "ts": "2026-12-03T16:17:56.985Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I276535d (XS, vc's order after pc0140's red): check lint is red at 024e8378. A local array of lib/config's _cfg_release_readers_said has the name of a string in lib/cmd/worktrees, which sources lib/config. The fix is one word, banked at refs/bank/cc/I276535d (8c6b1efd). Next: check lint at the base and at the tip on one light slot, READY to vc, then the close with vc's landing."
+  }
+}
