@@ -3035,6 +3035,40 @@ SH
   refute_output_contains "tool args: --allow-empty"
 }
 
+@test "I5de012b: grammar: generic stops a built-in option's empty-run failure beside a run: of its own and nowhere else, as the failure says" {
+  # The failure told its reader to declare the key on the option, and on one that
+  # devbin ships, with no run: of its own, nothing reads it: the run was as red
+  # as before, with the same words.
+  local head=$'project:\n  name: demo\n  languages:\n    - elixir\n' at
+  local words="or declare 'grammar: generic' on this option in config, beside a run: of its own)"
+  proj="$(mkproj demo <<<"$head")"
+  mkdir -p "$proj/fakebin"
+  printf '#!/bin/sh\necho "Result: 0 passed"\n' >"$proj/fakebin/mix"
+  chmod +x "$proj/fakebin/mix"
+
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" test mix
+  assert_failure
+  assert_output_contains "PROMOTED TO FAILED (test mix): "
+  assert_output_contains "$words"
+  assert_output_contains '"verdict":"red","exit":0,"grammar":"mix"'
+
+  # The key alone is not made to act, on the command or on the option.
+  for at in $'    grammar: generic\n' $'    options:\n      mix:\n        grammar: generic\n'; do
+    printf '%scommands:\n  test:\n%s' "$head" "$at" | write_config "$proj"
+    PATH="$proj/fakebin:$PATH" run devbin_run "$proj" test mix
+    assert_failure
+    assert_output_contains "$words"
+    assert_output_contains '"verdict":"red","exit":0,"grammar":"mix"'
+  done
+
+  # Beside a run: it is what the failure says it is, and the row's seal stays.
+  printf '        run: mix test\n' >>"$proj/bin/.devbin/config.yaml"
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" test mix
+  assert_success
+  refute_output_contains "PROMOTED TO FAILED"
+  assert_output_contains '"verdict":"green","exit":0,"grammar":"generic","gate":"MIX"'
+}
+
 # ----------------------------------------------------------------------------
 # THE COMMAND-LEVEL GATE TAKES THE SAME WRAPPER FLAGS (issue 0087)
 # ----------------------------------------------------------------------------

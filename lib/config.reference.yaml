@@ -520,10 +520,10 @@ commands:
         # never exit, so teeing them would buffer the output you are watching
         # and seal nothing.
         #
-        # `log:` IS READ ONLY BESIDE A `run:` -- the option's own, or, on a
-        # command, the command's own line. Anywhere else a handler runs the
-        # command, devbin's or the project's, and seals as it seals, so a
-        # `log:` there is read by nothing, and `bin/devbin doctor` fails it.
+        # `log:` AND `grammar:` ARE READ ONLY BESIDE A `run:` -- the option's
+        # own, or, on a command, the command's own line. Anywhere else a handler
+        # runs the command, devbin's or the project's, and seals as it seals, so
+        # a key there is read by nothing, and `bin/devbin doctor` fails it.
         #
         # DECLINING A SEAL. An override of a CATALOGUE gate's `run:` that says
         # nothing about `log:` inherits the row's suffix and grammar, and an

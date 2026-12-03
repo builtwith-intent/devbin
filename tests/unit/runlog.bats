@@ -993,7 +993,8 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
 
 @test "the promotion reason names escapes every caller can actually reach" {
   # Both routes are real now: gate_split_args carries --allow-empty from any
-  # gate's command line, and `grammar: generic` is the per-gate declaration.
+  # gate's command line, and `grammar: generic` is the per-gate declaration, read
+  # beside a `run:` of the gate's own, which the reason names (I5de012b).
   # The reason once advised only --allow-empty at a time no built-in gate could
   # forward it -- following the advice handed the flag to mix/cargo as an
   # unknown argument.
@@ -1001,6 +1002,7 @@ XC_FIXTURES="$BATS_TEST_DIRNAME/../fixtures/xcodebuild"
   run run_gate --suffix demo --grammar shell --out-dir logs -- cat tap.log
   assert_failure
   assert_output_contains "grammar: generic"
+  assert_output_contains "beside a run: of its own"
   assert_output_contains "pass --allow-empty"
 }
 

@@ -953,6 +953,104 @@ YAML
   assert_output_contains "log: no log: key declared"
 }
 
+@test "I5de012b: doctor fails a grammar: that nothing reads, at option level and at command level, naming each and what runs instead" {
+  # 0133's dead shapes on the other key, with one at command level and one on an
+  # option that a command-level run: runs. One live key stands beside them, so
+  # the count of dead keys is not also the total.
+  local n why
+  local -a dead=(
+    "commands.test.grammar: devbin's own test runs, from lib/cmd/test"
+    "commands.test.options.shell.grammar: devbin's own test shell seals under SHELL whatever this says"
+    "commands.hand.options.one.grammar: the project's handler runs hand one"
+    "commands.media.options.cover.grammar: commands.media.run runs media cover, sealed by commands.media.log and commands.media.grammar"
+  )
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - shell
+commands:
+  test:
+    grammar: generic
+    options:
+      shell:
+        grammar: generic
+      own:
+        run: printf own
+        log: OWN
+        grammar: generic
+  hand:
+    options:
+      one:
+        run: printf one
+        grammar: generic
+  media:
+    run: printf media
+    options:
+      cover:
+        grammar: generic
+YAML
+  )"
+  create_test_command "$proj" hand >/dev/null
+  n="$(grep -c 'grammar:' "$proj/bin/.devbin/config.yaml")"
+  run devbin_run "$proj" doctor
+  assert_failure
+  assert_output_contains "grammar: ${#dead[@]} of $n key(s) read by nothing"
+  for why in "${dead[@]}"; do
+    assert_output_contains "$why"
+  done
+  refute_output_contains "commands.test.options.own.grammar"
+  # THE CONTROL: the log: beside the live one is read, so each key is asked apart.
+  n="$(grep -c 'log:' "$proj/bin/.devbin/config.yaml")"
+  assert_output_contains "log: $n key(s), each where a run reads it"
+}
+
+@test "I5de012b: doctor passes every grammar: a run reads: beside an option's own run:, and on a command's own line" {
+  # The live shapes, and the control for the arm above. `shell` is what an empty
+  # run's failure tells a reader to declare on an option devbin ships.
+  local n
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - shell
+commands:
+  test:
+    options:
+      shell:
+        run: printf suite
+        grammar: generic
+      own:
+        run: printf own
+        log: OWN
+        grammar: generic
+      bare:
+        run: printf bare
+        grammar: generic
+  media:
+    run: printf media
+    log: MEDIA
+    grammar: generic
+  iex:
+    log: IEXLOG
+    grammar: generic
+YAML
+  )"
+  n="$(grep -c 'grammar:' "$proj/bin/.devbin/config.yaml")"
+  run devbin_run "$proj" doctor
+  assert_success
+  assert_output_contains "grammar: $n key(s), each where a run reads it"
+  refute_output_contains "read by nothing"
+
+  write_config "$proj" <<'YAML'
+project:
+  name: demo
+YAML
+  run devbin_run "$proj" doctor
+  assert_success
+  assert_output_contains "grammar: no grammar: key declared"
+}
+
 @test "doctor reports the runtime it is actually using" {
   proj="$(mkinstalled)"
   run devbin_run "$proj" doctor

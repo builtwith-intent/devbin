@@ -1228,8 +1228,8 @@ option_run_tier() {
 #   option, with no row, keeps `log:` opt-in, so an interactive option is not
 #   teed.
 # - every other tier: the catalogue's row alone. devbin's own handler runs a
-#   catalogue option, and config's `log:` beside no `run:` is read by nothing
-#   (issue 0133: doctor names it).
+#   catalogue option, and config's `log:` and `grammar:` beside no `run:` are
+#   read by nothing (issues 0133 and I5de012b: doctor names each).
 #
 # The two variables are the caller's names, handed on to option_seal_from.
 option_seal() {
