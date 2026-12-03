@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d8566daf-3ced-44dd-84d5-e8cf34aa0a48
-heartbeat_at: 2026-12-03 13:51Z
+heartbeat_at: 2026-12-03 14:14Z
 status: active
-focus: "2026-12-03 13:51Z by date -u: I5de012b is SOUND for cc and vc at cc's tip. Waiting for vc's landing of it, to add its entry to the next note's words (hold 61)."
+focus: "2026-12-03 14:14Z by date -u: FOLDED (fold 39, quick), holding for vc's bounce (hold 62). Next: I5de012b's entry in the next note's words when vc lands it (hold 61). No run, slot, waiter, monitor, wake or worktree of dc's."
 claims: []
 ---
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-- The words for the next release note, for Id6edef1, I66630c8, Id7344cf with I11ab868 (one entry) and I5de012b, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. I5de012b's entry is added when it lands. Released when the note of devbin's next release is written. (edited)
+- The words for the next release note are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md, whose first section says which entries are in. In: Id7344cf with I11ab868 (one Fixed entry, one Changed entry, I11ab868's words taken). Not in, no words from cc: Id6edef1 and I66630c8. Not in, a draft there: I5de012b, which dc makes the entry when vc lands it, and tells vc. Released when the note of devbin's next release is written. (edited)
+- Fold 39 (quick): dc starts nothing new. Released by vc's bounce of fold 39. Then: where I5de012b is on main, dc reads that the landed files equal the tip that it read, and makes the draft its entry in the note's words (hold 61). What the next dc needs is in ~/Devel/scratch/devbin-dc/fold39/STATE.md.
 
 ## Watch-outs
 

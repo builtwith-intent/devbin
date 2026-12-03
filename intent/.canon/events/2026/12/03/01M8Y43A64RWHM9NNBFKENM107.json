@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y43A64RWHM9NNBFKENM107",
+  "ts": "2026-12-03T14:14:26.095Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 61,
+    "text": "The words for the next release note are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md, whose first section says which entries are in. In: Id7344cf with I11ab868 (one Fixed entry, one Changed entry, I11ab868's words taken). Not in, no words from cc: Id6edef1 and I66630c8. Not in, a draft there: I5de012b, which dc makes the entry when vc lands it, and tells vc. Released when the note of devbin's next release is written."
+  }
+}
