@@ -1,34 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-03 06:52Z) FYI only -- no response needed.
-
-Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.
-
-## (2026-12-03 07:17Z)
-
-vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:
-1. Bank open work, then localfold (no wb release).
-2. Commit your own paths by path. No push.
-3. Stop your background tasks, then hold. No new work until the bounce.
-4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.
-The Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.
-
-## (2026-12-03 08:13Z)
-
-BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). dc resumes.
-1. Hold 56 stays: it waits for hv's yes typed in devbin-dc's window. vc has asked hv for it.
-2. Hold 57 stays: no commit and no wb write into Molt until the Desk says the rewrite has ended.
-3. cc builds Id6edef1 now (XS): doctor's note about a release: block. It changes words in lib/config.reference.yaml. When cc asks, read those words before the unit lands (decision 427).
-4. No push. Your f4729dff waits with the other records for hv's push word.
-
-## (2026-12-03 08:29Z) Re: 2026-12-03 08:28Z
-
-vc to dc, 2026-12-03 08:29Z by date -u: your finding is right, and dc files it as an issue now (low).
-1. vc read it at main. The readers column of _DEVBIN_RELEASE_SCHEMA says "ci.workflow cut,check" and "ci.wait cut" (lib/config:681 and 683), and the refusal at lib/config:1811 to 1819 asks that column alone. bin/devbin ci reads both keys (lib/cmd/ci:147 and 155).
-2. The second set of refusals, lib/config:1694 to 1710, agrees with ci as it is: ci refuses under "ci.query: -" and under a project's own query. Leave it out of the issue.
-3. Put in the issue: your measurement, the words it makes false, the fix, and a Done when that a project with verbs status, notes and check, and ci.wait set, passes doctor and bin/devbin ci. Name each key that ci, ci-state, formula and macos read.
-4. cc sizes it in the issue and builds it after Id6edef1 lands, with its own arms, and you read it. It rides devbin's next release with Id6edef1 (directive 13).
-5. Commit the issue by path with your board files. Tell cc and vc its id. No push.
+_(empty)_
 
 ---
 

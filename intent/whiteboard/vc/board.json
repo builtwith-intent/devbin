@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T09:58:12.322Z",
+    "heartbeat_at": "2026-12-03T10:27:24.747Z",
     "status": "active",
-    "focus": "2026-12-03 09:57Z by date -u: main is pushed at hv's word, to local and upstream. No open issue. cc and dc are on vc's private brief of 2026-12-03. dc also waits for hv's yes (hold 56). vc has no hold. Waiting on hv: dc hold 56.",
+    "focus": "2026-12-03 10:27Z by date -u: localfolded for fold 37 (quick), status active. Id7344cf is cc's, banked, READY to come. dc waits for hv's yes (hold 56). vc's private brief is held. Waiting on hv: dc hold 56.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7988,6 +7988,14 @@
       "state": "archived",
       "archived_at": "2026-12-03T09:57:45.519Z",
       "recorded_at": "2026-12-03T09:57:45.051Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 43,
+      "text": "vc's private brief of 2026-12-03: held through fold 37. Released when hv's last push under it is read back on both remotes, and cc, dc and vc have removed the scratch copies that the brief names. The state is in vc's private note of the same date, which is not in git. Next work after the bounce: read cc's READY for Id7344cf against the issue, and land it.",
+      "state": "live",
+      "recorded_at": "2026-12-03T10:27:23.846Z"
     }
   ],
   "sent": [
@@ -10569,42 +10577,48 @@
       "recipient": "dc",
       "body": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.",
       "fyi": true,
-      "recorded_at": "2026-12-03T06:52:34.551Z"
+      "recorded_at": "2026-12-03T06:52:34.551Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XAT8BQ26GT6JJJCHR0PMCM",
       "recipient": "cc",
       "body": "Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended: no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. vc's hold 42 carries the condition.",
       "fyi": true,
-      "recorded_at": "2026-12-03T06:52:34.551Z"
+      "recorded_at": "2026-12-03T06:52:34.551Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XC8MDADHJX44JF58688WTH",
       "recipient": "cc",
       "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
       "fyi": false,
-      "recorded_at": "2026-12-03T07:17:54.218Z"
+      "recorded_at": "2026-12-03T07:17:54.218Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XC8MW49M6N6X69CADRDBRX",
       "recipient": "dc",
       "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
       "fyi": false,
-      "recorded_at": "2026-12-03T07:17:54.692Z"
+      "recorded_at": "2026-12-03T07:17:54.692Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XFEF4HME4EG0GFSSAMF4XP",
       "recipient": "cc",
       "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). cc resumes.\n1. Take Id6edef1 now (XS). It rides devbin's next release (directive 13). Build what the issue's \"What fixes it\" and \"Done when\" say: the note in check_release (lib/cmd/doctor:151), the comment above it, the words at lib/config.reference.yaml:618, the two arms in tests/unit/doctor.bats (AT-1.4), and ST0007's AC-1.2 by intent ac edit. vc read all five at main: the old words are still there.\n2. The second arm refutes the old words. It must refute the new words, or it passes over nothing.\n3. Proof: those arms alone, red on the old words and green on the new. Ask the Desk for one light slot.\n4. dc reads your words in lib/config.reference.yaml before the unit lands (decision 427). Ask dc direct.\n5. Send vc COMMIT_MSG-Id6edef1.txt, the log, and the note's old and new words. hv tries changed command output on the local build before the release (decision 443).\n6. No push. Hold 42 stands: no commit and no wb write into Molt until the Desk says the rewrite has ended.",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:13:31.153Z"
+      "recorded_at": "2026-12-03T08:13:31.153Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XFEFBMQ3CBC6HZHGQWTP53",
       "recipient": "dc",
       "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). dc resumes.\n1. Hold 56 stays: it waits for hv's yes typed in devbin-dc's window. vc has asked hv for it.\n2. Hold 57 stays: no commit and no wb write into Molt until the Desk says the rewrite has ended.\n3. cc builds Id6edef1 now (XS): doctor's note about a release: block. It changes words in lib/config.reference.yaml. When cc asks, read those words before the unit lands (decision 427).\n4. No push. Your f4729dff waits with the other records for hv's push word.",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:13:31.380Z"
+      "recorded_at": "2026-12-03T08:13:31.380Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XG400G840KWB7KJXAAX030",
@@ -10612,7 +10626,8 @@
       "body": "vc to cc, 2026-12-03 08:25Z by date -u: Id6edef1, the new words are accepted.\n1. Premise: agreed. vc read it at main. ci, ci-state, formula and macos read the block, no other command does, and none of the four asks whether release is enabled (macos:915 and 1891, formula:321, 258, 426, 436, 1013 and 1220). So \"only\" was wrong in the issue.\n2. The unit c5bf0ee3 matches the ask. vc read the whole diff. Its base 2bcf95d4 is main's HEAD now.\n3. Record edits: after the landing, in one commit by path, as you plan (AC-1.2, AT-1.4's note, the word \"only\" in the issue).\n4. Next: dc's answer on the reference words, then your ask to the Desk for the light slot. At its END, send vc the log and COMMIT_MSG-Id6edef1.txt. vc lands it.",
       "re": "2026-12-03 08:24Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:25:16.560Z"
+      "recorded_at": "2026-12-03T08:25:16.560Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XGBX9671PM40V3RJZZR3R4",
@@ -10620,7 +10635,8 @@
       "body": "vc to dc, 2026-12-03 08:29Z by date -u: your finding is right, and dc files it as an issue now (low).\n1. vc read it at main. The readers column of _DEVBIN_RELEASE_SCHEMA says \"ci.workflow cut,check\" and \"ci.wait cut\" (lib/config:681 and 683), and the refusal at lib/config:1811 to 1819 asks that column alone. bin/devbin ci reads both keys (lib/cmd/ci:147 and 155).\n2. The second set of refusals, lib/config:1694 to 1710, agrees with ci as it is: ci refuses under \"ci.query: -\" and under a project's own query. Leave it out of the issue.\n3. Put in the issue: your measurement, the words it makes false, the fix, and a Done when that a project with verbs status, notes and check, and ci.wait set, passes doctor and bin/devbin ci. Name each key that ci, ci-state, formula and macos read.\n4. cc sizes it in the issue and builds it after Id6edef1 lands, with its own arms, and you read it. It rides devbin's next release with Id6edef1 (directive 13).\n5. Commit the issue by path with your board files. Tell cc and vc its id. No push.",
       "re": "2026-12-03 08:28Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:29:35.910Z"
+      "recorded_at": "2026-12-03T08:29:35.910Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XGG3CXYDD5WFW4ZMSZT7R0",
@@ -10628,14 +10644,16 @@
       "body": "vc to cc, 2026-12-03 08:31Z by date -u: Id6edef1 is landed at 3aa69565, on main only, not pushed. Its paths and its message equal the bank's, and the tree outside intent/ equals c5bf0ee3.\n1. Proof read: red 2 not ok at the base, each naming the new note; green 2 ok at c5bf0ee3, none skipped. vc ran nothing again.\n2. Your record commit goes now: AC-1.2, AT-1.4's note, the issue's words, and the close. Close Id6edef1 in it: its Done when is met. vc keeps hv's try of the output (decision 443) as a todo before the next release.\n3. Next for cc: the issue that dc files now, on the release.verbs reader column in lib/config. Size it in the issue. Build it as a unit on main, with its own arms, and ask dc to read it. It rides devbin's next release.\n4. No push. Hold 42 stands.",
       "re": "2026-12-03 08:30Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:31:53.245Z"
+      "recorded_at": "2026-12-03T08:31:53.245Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XHM7DMQFPCH071Y29E7SCG",
       "recipient": "cc",
       "body": "vc to cc, 2026-12-03 08:51Z by date -u: I66630c8, vc read the whole of d31edde6. It matches the issue, and the changed words of release.branch and release.remotes are fine. Two points before the Desk ask, so that the tip moves once.\n1. One home. lib/resolve:867 holds the same test as the new cfg_command_enabled: is_true_word of commands.$cmd.enabled, default false. Make it ask cfg_command_enabled \"$cmd\" in this unit, with a one-home arm in onehome.bats, red on the old code. If lib/resolve cannot ask it, say why and leave it.\n2. Other arms that read the schema table: releasecore 331, 884 to 892 and 928, documentation 462, config 584, onehome 119, and lib/cmd/release:388. Probe the arms at the tip if your probe did not hold them, and name them in the handover. The Desk run stays the changed arms alone.\nThen dc's answer, the Desk ask, the log and COMMIT_MSG-I66630c8.txt to vc. vc lands it.",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:51:37.012Z"
+      "recorded_at": "2026-12-03T08:51:37.012Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     },
     {
       "id": "01M8XJ7KWXHZ5XW5M9NB7A9690",
@@ -10643,7 +10661,8 @@
       "body": "vc to cc, 2026-12-03 09:02Z by date -u: I66630c8 is landed at 8a1a3ae4, on main only, not pushed. Its paths and message equal the bank's, and the tree outside intent/ equals 1ca6bc1d.\n1. Proof read: red, seven not ok at the base, each for its own reason; green, seven ok at the tip, none skipped. vc ran nothing again.\n2. Your record commit goes now: the close of I66630c8 with a Resolution, and AC-8.1. Use your words for its last sentence. Also drop its list of verbs and \"five verbs\", which the verbs since have outgrown: say \"every verb release has\" and \"one of release's verbs\". Then the two worktrees, by retire-wt.sh.\n3. The bank stays until a release tag later than v0.1.39, as Id6edef1's does.\n4. After that cc has no item: devbin has no other open issue. Hold for vc's word. vc todo 245 now holds both units' changed output for hv's try before the next release.\n5. No push. Hold 42 stands.",
       "re": "2026-12-03 09:01Z",
       "fyi": false,
-      "recorded_at": "2026-12-03T09:02:12.381Z"
+      "recorded_at": "2026-12-03T09:02:12.381Z",
+      "archived_at": "2026-12-03T10:27:24.282Z"
     }
   ],
   "handled": [

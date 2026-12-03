@@ -1,0 +1,15 @@
+{
+  "id": "01M8XQ3KJ6876HZN5G5FEZA6MG",
+  "ts": "2026-12-03T10:27:23.846Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "vc's private brief of 2026-12-03: held through fold 37. Released when hv's last push under it is read back on both remotes, and cc, dc and vc have removed the scratch copies that the brief names. The state is in vc's private note of the same date, which is not in git. Next work after the bounce: read cc's READY for Id7344cf against the issue, and land it."
+  }
+}
