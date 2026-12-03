@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 06:12Z
+heartbeat_at: 2026-12-03 07:19Z
 status: active
-focus: "2026-12-03 06:12Z by date -u: I811bd27 closed (CI on release tags and on demand), after vc's report of the 0.1.39 sweep; cc's commits wait for hv's word on a push. No hold; waits for vc."
+focus: "2026-12-03 07:19Z by date -u: FOLDED for fold order 36 (quick), on vc's order. Held: no new work until the bounce. No hold, no item."
 claims: []
 ---
 

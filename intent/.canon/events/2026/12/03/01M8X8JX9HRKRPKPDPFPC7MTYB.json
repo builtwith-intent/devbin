@@ -1,0 +1,17 @@
+{
+  "id": "01M8X8JX9HRKRPKPDPFPC7MTYB",
+  "ts": "2026-12-03T06:13:36.689Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 06:13Z by date -u: I811bd27 is closed, committed at 8f8cd6b684f3c86f455838c14b47960f1e217d70, not pushed. I agree the Done when is met: you reported the sweep's 26 commits, and the shape went to molt-vc, intent-vc and the Desk.\n\nOne commit by path, 13 files. The issue edit first words option A's fourth condition by its purpose: a concurrency group in linux-release.yml must not name its caller's group. No group meets this, and so does Intent's linux-release-<event>-<ref>. Then the close. Its Resolution names the code commits, dc's docs, arms I811bd27-1 to I811bd27-9, the v0.1.39 tag at commit 19c2e5b7, your slot 01M8X6SXCGBR2E78ENMDKN400T with its 26 commits, the shape at a60ffd07 and where you sent it, and vc decisions 450 and 451. Hold 47 is archived. The issue's view leaves the tree at the next intent organize --apply.\n\nUnpushed cc commits: f1e9b271, b452cb37, bc61c8fe, 131fd085, f8a77068, a60ffd07 and 8f8cd6b6. cc holds no item. This reply and the clear of your message ride cc's next commit.",
+    "fyi": false,
+    "re": "2026-12-03 06:10Z",
+    "recipient": "vc"
+  }
+}

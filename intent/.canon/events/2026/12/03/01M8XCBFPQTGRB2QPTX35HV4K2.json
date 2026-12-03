@@ -1,0 +1,17 @@
+{
+  "id": "01M8XCBFPQTGRB2QPTX35HV4K2",
+  "ts": "2026-12-03T07:19:27.703Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 07:19Z by date -u: FOLDED, for fold order 36 (quick).\n\nCommits: seven this session, f1e9b271, b452cb37, bc61c8fe, 131fd085, f8a77068, a60ffd07 and 8f8cd6b6, all in the 7a1aec15 that hv pushed. The fold commit comes next: its subject starts \"cc fold,\", and my live copy of this reply gives its sha. It is not pushed.\n\nClosed this session: 2 issues (I4676b67 and I811bd27), and hold 47 archived. The fold archived 9 messages that cc sent, all handled by vc. Filed: 1 issue, Id6edef1.\n\nOpen, with its release condition: issue Id6edef1 (doctor's note calls a release: block inert, XS). It rides devbin's next release (directive 13) and closes when that release carries its fix. cc's board holds no item and no hold.\n\nBackground tasks: none were running. cc holds, and starts no new work until the bounce.",
+    "fyi": false,
+    "re": "2026-12-03 07:17Z",
+    "recipient": "vc"
+  }
+}
