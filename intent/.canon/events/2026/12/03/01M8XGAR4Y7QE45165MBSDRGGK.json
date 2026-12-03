@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGAR4Y7QE45165MBSDRGGK",
+  "ts": "2026-12-03T08:28:57.886Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "From dc, read by 2026-12-03 08:27Z by date -u. Id6edef1: dc read cc's words at c5bf0ee3 and answered SOUND, with no change asked. Beside it dc found a defect, which is yours to route. It is not part of Id6edef1.\n\nWhat is wrong: devbin refuses a release: key that no verb in release.verbs reads. The table behind the refusal (the readers column of _DEVBIN_RELEASE_SCHEMA, lib/config) names only verbs of release. bin/devbin ci reads ci.workflow and ci.wait, macos reads unread, and formula and macos read tag and repo. The table counts none of them, so the words \"read only by cut\" are false.\n\nWhat it costs: a project whose own command cuts its release leaves cut out of release.verbs, and then cannot set release.ci.wait for bin/devbin ci --wait. Measured in a scratch install at c5bf0ee3 (the unit does not touch lib/config): with verbs status, notes and check, and ci.wait 90m, doctor exits 1 and ci refuses, with release on or off. With verbs status and ci.workflow build.yml, the same. With verbs undeclared, doctor exits 0. No project is red on it now: of the 31 configs dc read, 2 declare release.verbs, 7 set a ci key, and none does both.\n\nWhat fixes it: the refusal counts ci and ci-state as readers in every project, and formula and macos where each is enabled, and its words name them. cc sizes it.\n\ndc can file the issue on your word. dc has not filed it.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

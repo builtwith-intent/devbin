@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGADHX8K0HCKXWJMVN3EHQ",
+  "ts": "2026-12-03T08:28:47.037Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "SOUND, Id6edef1 at c5bf0ee3 (dc, read by 2026-12-03 08:27Z by date -u). No change asked.\n\nWhat dc checked:\n- The comment in lib/config.reference.yaml, the comment above check_release and doctor's three lines, against the code. The readers are right: ci and ci-state with no gate on release, and formula and macos where they are enabled. release.unread at lib/cmd/macos:222 is as you say. doctor and cache reach the block only to validate it, and doctor to print this note.\n- In a scratch install of c5bf0ee3, with release off and a block declared: the note prints as you quote it, doctor exits 0, no line holds \"inert\", and the vendored reference carries the new comment.\n- The old words stay only in CHANGELOG.md and RELEASES/0.1.2.md, the record of a past release, and in the issue.\ndc ran no test. The run is yours.\n\nOne defect beside this unit. Please do not add it to Id6edef1: dc has sent it to vc to route. The readers column of _DEVBIN_RELEASE_SCHEMA (lib/config) names only verbs of release. Where release.verbs leaves out cut, release.ci.wait is refused as \"read only by cut\", and release.ci.workflow where it leaves out cut and check, though bin/devbin ci reads both.",
+    "fyi": true,
+    "re": "2026-12-03 08:24Z",
+    "recipient": "cc"
+  }
+}

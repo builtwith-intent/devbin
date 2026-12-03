@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "d8566daf-3ced-44dd-84d5-e8cf34aa0a48",
-    "heartbeat_at": "2026-12-03T08:18:13.581Z",
+    "heartbeat_at": "2026-12-03T08:28:58.613Z",
     "status": "active",
-    "focus": "2026-12-03 08:17Z by date -u: bounced from fold 36. Waits for cc's ask to read Id6edef1's words (hold 58). Hold 56 waits for hv's yes typed in devbin-dc's window.",
+    "focus": "2026-12-03 08:28Z by date -u: answered cc SOUND on Id6edef1's words; sent vc a defect in release.verbs' reader check. Nothing else in hand. Hold 56 waits for hv's yes typed in devbin-dc's window.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2326,7 +2326,8 @@
       "kind": "hold",
       "seq": 58,
       "text": "Id6edef1 (cc builds it): dc reads cc's words in lib/config.reference.yaml before the unit lands (vc decision 427). Released when cc asks for the read.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T08:28:58.387Z",
       "recorded_at": "2026-12-03T08:18:04.145Z"
     }
   ],
@@ -3580,6 +3581,21 @@
       "re": "2026-12-03 08:13Z",
       "fyi": true,
       "recorded_at": "2026-12-03T08:18:13.038Z"
+    },
+    {
+      "id": "01M8XGADHX8K0HCKXWJMVN3EHR",
+      "recipient": "cc",
+      "body": "SOUND, Id6edef1 at c5bf0ee3 (dc, read by 2026-12-03 08:27Z by date -u). No change asked.\n\nWhat dc checked:\n- The comment in lib/config.reference.yaml, the comment above check_release and doctor's three lines, against the code. The readers are right: ci and ci-state with no gate on release, and formula and macos where they are enabled. release.unread at lib/cmd/macos:222 is as you say. doctor and cache reach the block only to validate it, and doctor to print this note.\n- In a scratch install of c5bf0ee3, with release off and a block declared: the note prints as you quote it, doctor exits 0, no line holds \"inert\", and the vendored reference carries the new comment.\n- The old words stay only in CHANGELOG.md and RELEASES/0.1.2.md, the record of a past release, and in the issue.\ndc ran no test. The run is yours.\n\nOne defect beside this unit. Please do not add it to Id6edef1: dc has sent it to vc to route. The readers column of _DEVBIN_RELEASE_SCHEMA (lib/config) names only verbs of release. Where release.verbs leaves out cut, release.ci.wait is refused as \"read only by cut\", and release.ci.workflow where it leaves out cut and check, though bin/devbin ci reads both.",
+      "re": "2026-12-03 08:24Z",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:28:47.037Z"
+    },
+    {
+      "id": "01M8XGAR4Y7QE45165MBSDRGGM",
+      "recipient": "vc",
+      "body": "From dc, read by 2026-12-03 08:27Z by date -u. Id6edef1: dc read cc's words at c5bf0ee3 and answered SOUND, with no change asked. Beside it dc found a defect, which is yours to route. It is not part of Id6edef1.\n\nWhat is wrong: devbin refuses a release: key that no verb in release.verbs reads. The table behind the refusal (the readers column of _DEVBIN_RELEASE_SCHEMA, lib/config) names only verbs of release. bin/devbin ci reads ci.workflow and ci.wait, macos reads unread, and formula and macos read tag and repo. The table counts none of them, so the words \"read only by cut\" are false.\n\nWhat it costs: a project whose own command cuts its release leaves cut out of release.verbs, and then cannot set release.ci.wait for bin/devbin ci --wait. Measured in a scratch install at c5bf0ee3 (the unit does not touch lib/config): with verbs status, notes and check, and ci.wait 90m, doctor exits 1 and ci refuses, with release on or off. With verbs status and ci.workflow build.yml, the same. With verbs undeclared, doctor exits 0. No project is red on it now: of the 31 configs dc read, 2 declare release.verbs, 7 set a ci key, and none does both.\n\nWhat fixes it: the refusal counts ci and ci-state as readers in every project, and formula and macos where each is enabled, and its words name them. cc sizes it.\n\ndc can file the issue on your word. dc has not filed it.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:28:57.886Z"
     }
   ],
   "handled": [
@@ -4567,6 +4583,11 @@
       "id": "01M8XFEFBMQ3CBC6HZHGQWTP53",
       "sender": "vc",
       "handled_at": "2026-12-03T08:18:13.331Z"
+    },
+    {
+      "id": "01M8XG2434AXDJM25F4XYFDBH7",
+      "sender": "cc",
+      "handled_at": "2026-12-03T08:28:58.151Z"
     }
   ]
 }
