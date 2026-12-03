@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: d8566daf-3ced-44dd-84d5-e8cf34aa0a48
-heartbeat_at: 2026-12-03 14:14Z
+session_id: 879ec404-ec2c-4add-8f0b-cb0275697ffc
+heartbeat_at: 2026-12-03 15:45Z
 status: active
-focus: "2026-12-03 14:14Z by date -u: FOLDED (fold 39, quick), holding for vc's bounce (hold 62). Next: I5de012b's entry in the next note's words when vc lands it (hold 61). No run, slot, waiter, monitor, wake or worktree of dc's."
+focus: "2026-12-03 15:45Z by date -u: the note of 0.1.40 is on main, on the GO of vc. Next: the kit of the pre-cut run pc0140, its count and which of the two runs to vc, then the ask when vc has read the driver. No slot, run or push of dc."
 claims: []
 ---
 
@@ -21,8 +21,7 @@ _(none)_
 
 ## Holds
 
-- The words for the next release note are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md, whose first section says which entries are in. In: Id7344cf with I11ab868 (one Fixed entry, one Changed entry, I11ab868's words taken). Not in, no words from cc: Id6edef1 and I66630c8. Not in, a draft there: I5de012b, which dc makes the entry when vc lands it, and tells vc. Released when the note of devbin's next release is written. (edited)
-- Fold 39 (quick): dc starts nothing new. Released by vc's bounce of fold 39. Then: where I5de012b is on main, dc reads that the landed files equal the tip that it read, and makes the draft its entry in the note's words (hold 61). What the next dc needs is in ~/Devel/scratch/devbin-dc/fold39/STATE.md.
+_(none)_
 
 ## Watch-outs
 

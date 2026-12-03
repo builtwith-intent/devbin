@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y96XD015NAW0GR7HMD0CQZ",
+  "ts": "2026-12-03T15:43:46.592Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 61,
+    "text": "The words for the next release note are in ~/Devel/scratch/devbin-dc/rn-next/words.md. All five entries are in, agreed with cc, and I5de012b is landed on main. The draft note RELEASES/0.1.40.md (in dc scratch rn0140) is with vc for its read. Released when the note is committed on main, on the GO of vc."
+  }
+}
