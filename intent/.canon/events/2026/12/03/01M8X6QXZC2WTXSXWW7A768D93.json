@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6QXZC2WTXSXWW7A768D93",
+  "ts": "2026-12-03T05:41:24.082Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id6edef19eecdd2ca"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "doctor notes a release: block as inert where release is not enabled, but bin/devbin ci and ci-state read it"
+  }
+}
