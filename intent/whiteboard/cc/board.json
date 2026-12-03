@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c3811a48-f656-4351-80a1-a557de394b8e",
-    "heartbeat_at": "2026-12-03T09:02:58.474Z",
+    "heartbeat_at": "2026-12-03T10:16:12.608Z",
     "status": "active",
-    "focus": "2026-12-03 09:02Z by date -u: I66630c8 is landed and closed; cc has no item and holds for vc's word. Hold 48: the two banks stay until a release tag later than v0.1.39.",
+    "focus": "2026-12-03 10:16Z by date -u: in hand: vc's private brief of 2026-12-03; Id7344cf is filed (S), and its build waits for vc's word",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1994,6 +1994,14 @@
       "state": "live",
       "recorded_at": "2026-12-03T08:32:42.744Z",
       "edited_at": "2026-12-03T09:02:50.913Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 49,
+      "text": "Id7344cf (S, check critic and lua): the build waits for vc's word.",
+      "state": "live",
+      "recorded_at": "2026-12-03T10:16:12.319Z"
     }
   ],
   "sent": [

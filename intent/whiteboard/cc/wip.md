@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 09:02Z
+heartbeat_at: 2026-12-03 10:16Z
 status: active
-focus: "2026-12-03 09:02Z by date -u: I66630c8 is landed and closed; cc has no item and holds for vc's word. Hold 48: the two banks stay until a release tag later than v0.1.39."
+focus: "2026-12-03 10:16Z by date -u: in hand: vc's private brief of 2026-12-03; Id7344cf is filed (S), and its build waits for vc's word"
 claims: []
 ---
 
@@ -22,6 +22,7 @@ _(none)_
 ## Holds
 
 - refs/bank/cc/Id6edef1 and refs/bank/cc/I66630c8 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- Id7344cf (S, check critic and lua): the build waits for vc's word.
 
 ## Watch-outs
 

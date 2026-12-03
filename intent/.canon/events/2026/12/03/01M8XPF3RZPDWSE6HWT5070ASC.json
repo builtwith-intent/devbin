@@ -1,0 +1,15 @@
+{
+  "id": "01M8XPF3RZPDWSE6HWT5070ASC",
+  "ts": "2026-12-03T10:16:12.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Id7344cf (S, check critic and lua): the build waits for vc's word."
+  }
+}

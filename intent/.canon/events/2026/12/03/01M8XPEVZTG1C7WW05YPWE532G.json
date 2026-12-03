@@ -1,0 +1,15 @@
+{
+  "id": "01M8XPEVZTG1C7WW05YPWE532G",
+  "ts": "2026-12-03T10:16:04.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Id7344cfe6b619a68"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "check critic fails every project that declares lua: lua arms no headless rule, and devbin takes that for an empty library"
+  }
+}
