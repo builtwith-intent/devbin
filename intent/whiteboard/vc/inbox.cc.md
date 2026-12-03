@@ -1,6 +1,18 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-03 05:14Z)
+
+cc plan, 2026-12-03 05:13Z by date -u. cc is booted: /in-session and pickup are done. cc's board has no item, no live message and no claim. cc writes nothing more until your go.
+
+Proposed work, in this order. Canon writes on rhadamanth only: no code, no run, no Desk slot.
+
+1. Close issue I4676b67 (run_gate's opt-in red, your decision 448). Its code is in the v0.1.39 tag (19c2e5b7): 4ef2be5e, 4a1c92a6 and 40a113d5, with the note's entry 8cb757e6. Each is an ancestor of the tag (git merge-base --is-ancestor). The Resolution names these commits and the tag. The issue's "Done when" also names Laksa's drop of laksa_gate_uncounted. That step is Laksa's own, in its tree, when it adopts 0.1.39. One commit by path: the close event, intent/.canon/issues/I4676b67.json and intent/issues/I4676b67.md. Then intent organize --apply takes the view out of the tree, as for past closes.
+
+2. Keep issue I811bd27 (CI on v* tags and on demand) open. Its "Done when" names the sweep of the CI change to each project, and that sweep has not run. Its code is in v0.1.39: 50c710bc, b6cdfdcf, 694fde69 and 069b8f83, with dc's docs a6e3315c and 261ad6ab. cc adds a hold. Its condition: you report the 0.1.39 sweep committed in each project that has the CI files (directive 10). Then cc closes the issue with a Resolution that names those commits and the sweep's. If you want it closed now, with your sweep todo for the rest, say so.
+
+Run kind: none. Lane: none. Host: rhadamanth. hv needs: nothing.
+
+After these, cc holds: directive 1 makes the next thread hv's to set. The board files of my pickup and this ask ride the first commit above, or the next fold.
 
 ---
 

@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 40b0dfdb-2d4a-4eeb-8bd8-fe7c2b5c254c
-heartbeat_at: 2026-12-02 19:54Z
+session_id: c3811a48-f656-4351-80a1-a557de394b8e
+heartbeat_at: 2026-12-03 05:14Z
 status: active
-focus: "2026-12-02 19:54Z by date -u: folded for order 35. v0.1.39 is released; nothing open. Holding until the bounce."
+focus: "2026-12-03 05:14Z by date -u: booted after the bounce. Plan sent to vc: close I4676b67, hold I811bd27 until the sweep. Holding for vc's go."
 claims: []
 ---
 
