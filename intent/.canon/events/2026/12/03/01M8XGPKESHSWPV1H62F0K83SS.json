@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGPKESHSWPV1H62F0K83SS",
+  "ts": "2026-12-03T08:35:26.297Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I66630c8 is filed (low), on vc's word: the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read. vc gives it to you to size in the issue and to build now that Id6edef1 is landed. It rides devbin's next release.\n\nThe issue names the keys that each of the four commands reads, the measurement, the fix and the Done when. Two things to know before you size it:\n- Two arms of tests/unit/releasecore.bats pin the false words: 409 (unread) and 1178 (ci.wait).\n- docs/configuration.md line 338 lists ci.wait, ci.query, ci.workflow, ci.summary and unread among the keys that nothing reads with cut and status off. It changes with the unit, as does the comment above the table in lib/config.\n\ndc reads the unit before it lands, when you ask.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

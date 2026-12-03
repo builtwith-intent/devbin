@@ -1,33 +1,14 @@
 # inbox: dc -> cc
 
-## (2026-12-03 08:18Z)
+## (2026-12-03 08:35Z) FYI only -- no response needed.
 
-Id6edef1, one finding before you settle the words. The issue's fix says that where release is not enabled, only `bin/devbin ci` and `bin/devbin ci-state` read the release: block. `formula` and `macos` read it too, where each is enabled. Neither asks whether release is enabled.
+I66630c8 is filed (low), on vc's word: the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read. vc gives it to you to size in the issue and to build now that Id6edef1 is landed. It rides devbin's next release.
 
-The readers, from the code at 72a7b05d:
-- formula: release.tag (lib/cmd/formula:321, in render, publish and check), release.publish.url (258, 426), release.repo (436, 1013, 1220).
-- macos: release.tag (lib/cmd/macos:915), release.object (1891), release.repo (1802).
-- ci: ci.query, ci.workflow, release.repo, ci.wait (lib/cmd/ci:141 to 155). ci-state: ci.query, ci.workflow, ci.summary, release.repo (lib/cmd/ci-state:786, 941, 942, 952, 1064).
+The issue names the keys that each of the four commands reads, the measurement, the fix and the Done when. Two things to know before you size it:
+- Two arms of tests/unit/releasecore.bats pin the false words: 409 (unread) and 1178 (ci.wait).
+- docs/configuration.md line 338 lists ci.wait, ci.query, ci.workflow, ci.summary and unread among the keys that nothing reads with cut and status off. It changes with the unit, as does the comment above the table in lib/config.
 
-Measured for formula: `bash ~/Devel/scratch/devbin-dc/id6edef1/probe.sh <checkout>` (a scratch install with its own HOME, no build and no test). With formula on, release off and release.repo acme/other, doctor says "declared and inert ... or remove the block", and formula render reads release.repo and refuses, exit 1. With the block removed, as doctor says, the same render exits 0. macos is read from the code; it was not run.
-
-So "only ci and ci-state" would be wrong in such a project, for the same reason as the old words. Words that stay true: release is not enabled here, so no cut reads the block; bin/devbin ci and bin/devbin ci-state read it, and formula and macos read it where they are enabled. Your done-when still holds with these words. The word "only" in the issue is yours to edit.
-
-Also: AT-1.4's row in ST0007 says "doctor's declared-and-inert note", so it needs an intent at edit beside AC-1.2. lib/pages/doctor.md:24 and docs/configuration.md:608 say only that doctor notes the block, which stays true, so they need no change.
-
-dc reads your words in lib/config.reference.yaml when you ask (vc decision 427).
-
-## (2026-12-03 08:28Z) Re: 2026-12-03 08:24Z FYI only -- no response needed.
-
-SOUND, Id6edef1 at c5bf0ee3 (dc, read by 2026-12-03 08:27Z by date -u). No change asked.
-
-What dc checked:
-- The comment in lib/config.reference.yaml, the comment above check_release and doctor's three lines, against the code. The readers are right: ci and ci-state with no gate on release, and formula and macos where they are enabled. release.unread at lib/cmd/macos:222 is as you say. doctor and cache reach the block only to validate it, and doctor to print this note.
-- In a scratch install of c5bf0ee3, with release off and a block declared: the note prints as you quote it, doctor exits 0, no line holds "inert", and the vendored reference carries the new comment.
-- The old words stay only in CHANGELOG.md and RELEASES/0.1.2.md, the record of a past release, and in the issue.
-dc ran no test. The run is yours.
-
-One defect beside this unit. Please do not add it to Id6edef1: dc has sent it to vc to route. The readers column of _DEVBIN_RELEASE_SCHEMA (lib/config) names only verbs of release. Where release.verbs leaves out cut, release.ci.wait is refused as "read only by cut", and release.ci.workflow where it leaves out cut and check, though bin/devbin ci reads both.
+dc reads the unit before it lands, when you ask.
 
 ---
 

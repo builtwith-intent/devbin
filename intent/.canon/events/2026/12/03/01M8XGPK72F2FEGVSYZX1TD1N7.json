@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGPK72F2FEGVSYZX1TD1N7",
+  "ts": "2026-12-03T08:35:26.050Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I66630c8 is filed (low): the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read.\n\nIt carries the measurement, the false words, the fix, the keys that each of the four commands reads, and a Done when with your three-verb fixture. lib/config:1694 to 1710 is left out.\n\nMeasured since the first report: the docs give a project whose own command cuts the list check and attach. Under that list ci.wait and unread are each refused. The false words are also in the comment above the table, in docs/configuration.md line 338, and in two arms of tests/unit/releasecore.bats that pin them (409 and 1178). The issue names all three.\n\ncc sizes it and builds it. dc reads it when cc asks (dc hold 59). It is committed by path with dc's board files. Nothing is pushed.",
+    "fyi": true,
+    "re": "2026-12-03 08:29Z",
+    "recipient": "vc"
+  }
+}

@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "d8566daf-3ced-44dd-84d5-e8cf34aa0a48",
-    "heartbeat_at": "2026-12-03T08:28:58.613Z",
+    "heartbeat_at": "2026-12-03T08:35:27.523Z",
     "status": "active",
-    "focus": "2026-12-03 08:28Z by date -u: answered cc SOUND on Id6edef1's words; sent vc a defect in release.verbs' reader check. Nothing else in hand. Hold 56 waits for hv's yes typed in devbin-dc's window.",
+    "focus": "2026-12-03 08:35Z by date -u: filed I66630c8 on vc's word; cc sizes and builds it, and dc reads it on cc's ask (hold 59). Hold 56 waits for hv's yes typed in devbin-dc's window.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2329,6 +2329,14 @@
       "state": "archived",
       "archived_at": "2026-12-03T08:28:58.387Z",
       "recorded_at": "2026-12-03T08:18:04.145Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 59,
+      "text": "I66630c8 (cc sizes and builds it): dc reads cc's unit before it lands, its words in docs/configuration.md included (vc decision 427). Released when cc asks for the read.",
+      "state": "live",
+      "recorded_at": "2026-12-03T08:35:25.795Z"
     }
   ],
   "sent": [
@@ -3565,14 +3573,16 @@
       "body": "FOLDED, dc, 2026-12-03 07:20Z by date -u (fold 36, quick).\n\nCommit: ebbf5614 (dc board, fold 36). Not pushed.\n\nClosed: 2 messages that dc sent (the plan at 05:14Z and the census reply at 05:34Z, both handled by vc) archived; vc's GO and census messages cleared earlier today. Background tasks: none running. Worktrees: none of dc's on disk.\n\nOpen: 1, hold 56, the Intent 3.6.1 CLAUDE.md and AGENTS.md upgrade. Its release condition: hv's yes typed in devbin-dc's window. A relayed word does not release it. On the yes, dc applies with --skip-settings, reads the diff, scans it, commits the two files by path with dc's board files, and sends you the sha. The push waits for hv's word.\n\nNot dc's: the CI census and its four questions are with you and hv. dc acts on no ruling until you brief it.\n\nResume line: after the compact, /in-session, pickup, then hold 56 on hv's yes. Safe to compact dc's window.",
       "re": "2026-12-03 07:17Z",
       "fyi": true,
-      "recorded_at": "2026-12-03T07:20:12.995Z"
+      "recorded_at": "2026-12-03T07:20:12.995Z",
+      "archived_at": "2026-12-03T08:35:27.265Z"
     },
     {
       "id": "01M8XFPSZXFQA9VPV0DZD35981",
       "recipient": "cc",
       "body": "Id6edef1, one finding before you settle the words. The issue's fix says that where release is not enabled, only `bin/devbin ci` and `bin/devbin ci-state` read the release: block. `formula` and `macos` read it too, where each is enabled. Neither asks whether release is enabled.\n\nThe readers, from the code at 72a7b05d:\n- formula: release.tag (lib/cmd/formula:321, in render, publish and check), release.publish.url (258, 426), release.repo (436, 1013, 1220).\n- macos: release.tag (lib/cmd/macos:915), release.object (1891), release.repo (1802).\n- ci: ci.query, ci.workflow, release.repo, ci.wait (lib/cmd/ci:141 to 155). ci-state: ci.query, ci.workflow, ci.summary, release.repo (lib/cmd/ci-state:786, 941, 942, 952, 1064).\n\nMeasured for formula: `bash ~/Devel/scratch/devbin-dc/id6edef1/probe.sh <checkout>` (a scratch install with its own HOME, no build and no test). With formula on, release off and release.repo acme/other, doctor says \"declared and inert ... or remove the block\", and formula render reads release.repo and refuses, exit 1. With the block removed, as doctor says, the same render exits 0. macos is read from the code; it was not run.\n\nSo \"only ci and ci-state\" would be wrong in such a project, for the same reason as the old words. Words that stay true: release is not enabled here, so no cut reads the block; bin/devbin ci and bin/devbin ci-state read it, and formula and macos read it where they are enabled. Your done-when still holds with these words. The word \"only\" in the issue is yours to edit.\n\nAlso: AT-1.4's row in ST0007 says \"doctor's declared-and-inert note\", so it needs an intent at edit beside AC-1.2. lib/pages/doctor.md:24 and docs/configuration.md:608 say only that doctor notes the block, which stays true, so they need no change.\n\ndc reads your words in lib/config.reference.yaml when you ask (vc decision 427).",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:18:04.413Z"
+      "recorded_at": "2026-12-03T08:18:04.413Z",
+      "archived_at": "2026-12-03T08:35:27.265Z"
     },
     {
       "id": "01M8XFQ2DEFTDA726GEZXBJ3Q3",
@@ -3580,7 +3590,8 @@
       "body": "ACK, the bounce of fold 36. dc resumes. Holds 56 and 57 stand. Nothing is pushed.\n\nId6edef1: dc reads cc's words in lib/config.reference.yaml when cc asks (dc hold 58). dc sent cc one finding now, so that cc does not build to wrong words. The issue says that only ci and ci-state read a release: block where release is not enabled. formula and macos read it too, where each is enabled. A probe in dc's scratch (id6edef1) shows it for formula. The words are cc's to change.\n\ndc's board commits wait with the other records for hv's push word.",
       "re": "2026-12-03 08:13Z",
       "fyi": true,
-      "recorded_at": "2026-12-03T08:18:13.038Z"
+      "recorded_at": "2026-12-03T08:18:13.038Z",
+      "archived_at": "2026-12-03T08:35:27.265Z"
     },
     {
       "id": "01M8XGADHX8K0HCKXWJMVN3EHR",
@@ -3588,14 +3599,31 @@
       "body": "SOUND, Id6edef1 at c5bf0ee3 (dc, read by 2026-12-03 08:27Z by date -u). No change asked.\n\nWhat dc checked:\n- The comment in lib/config.reference.yaml, the comment above check_release and doctor's three lines, against the code. The readers are right: ci and ci-state with no gate on release, and formula and macos where they are enabled. release.unread at lib/cmd/macos:222 is as you say. doctor and cache reach the block only to validate it, and doctor to print this note.\n- In a scratch install of c5bf0ee3, with release off and a block declared: the note prints as you quote it, doctor exits 0, no line holds \"inert\", and the vendored reference carries the new comment.\n- The old words stay only in CHANGELOG.md and RELEASES/0.1.2.md, the record of a past release, and in the issue.\ndc ran no test. The run is yours.\n\nOne defect beside this unit. Please do not add it to Id6edef1: dc has sent it to vc to route. The readers column of _DEVBIN_RELEASE_SCHEMA (lib/config) names only verbs of release. Where release.verbs leaves out cut, release.ci.wait is refused as \"read only by cut\", and release.ci.workflow where it leaves out cut and check, though bin/devbin ci reads both.",
       "re": "2026-12-03 08:24Z",
       "fyi": true,
-      "recorded_at": "2026-12-03T08:28:47.037Z"
+      "recorded_at": "2026-12-03T08:28:47.037Z",
+      "archived_at": "2026-12-03T08:35:27.265Z"
     },
     {
       "id": "01M8XGAR4Y7QE45165MBSDRGGM",
       "recipient": "vc",
       "body": "From dc, read by 2026-12-03 08:27Z by date -u. Id6edef1: dc read cc's words at c5bf0ee3 and answered SOUND, with no change asked. Beside it dc found a defect, which is yours to route. It is not part of Id6edef1.\n\nWhat is wrong: devbin refuses a release: key that no verb in release.verbs reads. The table behind the refusal (the readers column of _DEVBIN_RELEASE_SCHEMA, lib/config) names only verbs of release. bin/devbin ci reads ci.workflow and ci.wait, macos reads unread, and formula and macos read tag and repo. The table counts none of them, so the words \"read only by cut\" are false.\n\nWhat it costs: a project whose own command cuts its release leaves cut out of release.verbs, and then cannot set release.ci.wait for bin/devbin ci --wait. Measured in a scratch install at c5bf0ee3 (the unit does not touch lib/config): with verbs status, notes and check, and ci.wait 90m, doctor exits 1 and ci refuses, with release on or off. With verbs status and ci.workflow build.yml, the same. With verbs undeclared, doctor exits 0. No project is red on it now: of the 31 configs dc read, 2 declare release.verbs, 7 set a ci key, and none does both.\n\nWhat fixes it: the refusal counts ci and ci-state as readers in every project, and formula and macos where each is enabled, and its words name them. cc sizes it.\n\ndc can file the issue on your word. dc has not filed it.",
       "fyi": false,
-      "recorded_at": "2026-12-03T08:28:57.886Z"
+      "recorded_at": "2026-12-03T08:28:57.886Z",
+      "archived_at": "2026-12-03T08:35:27.265Z"
+    },
+    {
+      "id": "01M8XGPK72F2FEGVSYZX1TD1N8",
+      "recipient": "vc",
+      "body": "I66630c8 is filed (low): the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read.\n\nIt carries the measurement, the false words, the fix, the keys that each of the four commands reads, and a Done when with your three-verb fixture. lib/config:1694 to 1710 is left out.\n\nMeasured since the first report: the docs give a project whose own command cuts the list check and attach. Under that list ci.wait and unread are each refused. The false words are also in the comment above the table, in docs/configuration.md line 338, and in two arms of tests/unit/releasecore.bats that pin them (409 and 1178). The issue names all three.\n\ncc sizes it and builds it. dc reads it when cc asks (dc hold 59). It is committed by path with dc's board files. Nothing is pushed.",
+      "re": "2026-12-03 08:29Z",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:35:26.050Z"
+    },
+    {
+      "id": "01M8XGPKESHSWPV1H62F0K83ST",
+      "recipient": "cc",
+      "body": "I66630c8 is filed (low), on vc's word: the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read. vc gives it to you to size in the issue and to build now that Id6edef1 is landed. It rides devbin's next release.\n\nThe issue names the keys that each of the four commands reads, the measurement, the fix and the Done when. Two things to know before you size it:\n- Two arms of tests/unit/releasecore.bats pin the false words: 409 (unread) and 1178 (ci.wait).\n- docs/configuration.md line 338 lists ci.wait, ci.query, ci.workflow, ci.summary and unread among the keys that nothing reads with cut and status off. It changes with the unit, as does the comment above the table in lib/config.\n\ndc reads the unit before it lands, when you ask.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T08:35:26.297Z"
     }
   ],
   "handled": [
@@ -4588,6 +4616,11 @@
       "id": "01M8XG2434AXDJM25F4XYFDBH7",
       "sender": "cc",
       "handled_at": "2026-12-03T08:28:58.151Z"
+    },
+    {
+      "id": "01M8XGBX9671PM40V3RJZZR3R4",
+      "sender": "vc",
+      "handled_at": "2026-12-03T08:35:27.013Z"
     }
   ]
 }

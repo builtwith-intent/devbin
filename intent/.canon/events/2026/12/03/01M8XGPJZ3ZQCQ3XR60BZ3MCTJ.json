@@ -1,0 +1,15 @@
+{
+  "id": "01M8XGPJZ3ZQCQ3XR60BZ3MCTJ",
+  "ts": "2026-12-03T08:35:25.795Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I66630c8 (cc sizes and builds it): dc reads cc's unit before it lands, its words in docs/configuration.md included (vc decision 427). Released when cc asks for the read."
+  }
+}
