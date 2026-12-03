@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y410Q5JP1DZEM5Q4B83235",
+  "ts": "2026-12-03T14:13:10.501Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I5de012b (S, low): cc's tip 937150d4 (refs/bank/cc/I5de012b, base 476eeae7), dc SOUND. Run 1 stopped at the last mutant by a fault in the kit, not the unit; 12 of 13 mutants are proof, and vc ruled not to run them again. Left: one light slot (not-read alone, then red, green, measure), cc's READY, vc's landing by ~/Devel/scratch/devbin-vc/20261203/land-i5de0/land.sh, then the one rebuild of the try projects. What the next vc needs that this board does not hold is in next-vc-fold39.md and try-245.md in ~/Devel/scratch/devbin-vc/20261203. Released by the Desk's bounce of fold 39."
+  }
+}
