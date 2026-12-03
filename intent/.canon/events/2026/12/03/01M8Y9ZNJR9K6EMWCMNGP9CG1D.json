@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y9ZNJR9K6EMWCMNGP9CG1D",
+  "ts": "2026-12-03T15:57:17.784Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "pc0140, the pre-cut of devbin 0.1.40: bin/devbin release gates (check all, test all and doctor) and lintbats in dc's clone at main's tip. Run 1 ended red at check lint and is closed; the fix I276535d is on main and closed by cc. The ask is filed again, request 01M8YBDK8NV0ERWBNRZNSCVN1E, the driver waits for its grant, and the Desk gives it bats and heavy after the Intent suite. From its START canon is frozen: no seat commits or writes a board. At the END dc sends vc the gates summary, the hand read of the bats log, lintbats, runs/SEAL and the result of the slot. A red is not run again by itself: the file and the arm go to vc first."
+  }
+}

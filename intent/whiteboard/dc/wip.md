@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 879ec404-ec2c-4add-8f0b-cb0275697ffc
-heartbeat_at: 2026-12-03 15:45Z
+heartbeat_at: 2026-12-03 16:50Z
 status: active
-focus: "2026-12-03 15:45Z by date -u: the note of 0.1.40 is on main, on the GO of vc. Next: the kit of the pre-cut run pc0140, its count and which of the two runs to vc, then the ask when vc has read the driver. No slot, run or push of dc."
+focus: "2026-12-03 16:49Z by date -u: pc0140 is green at the tip of main and its END is with vc. The brew style arm alone waits for the gems of Homebrew (hold 64). Next: the cut on the word of hv, or the arm if the gems come first. No push of dc."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- formula.bats's brew style arm (every file a render writes passes brew style) run alone at the tip of main, in a clean clone, in a short slot. Released when rhadamanth-sysadm says that Homebrew's style gems are in on rhadamanth, and vc tells dc. Until then the arm skips, so it is not run. A red goes to vc before anything else. If the cut comes first, the run follows the cut.
 
 ## Watch-outs
 

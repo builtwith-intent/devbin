@@ -1,0 +1,15 @@
+{
+  "id": "01M8YD09SMCRD1HMHBTCS911NX",
+  "ts": "2026-12-03T16:50:04.212Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "formula.bats's brew style arm (every file a render writes passes brew style) run alone at the tip of main, in a clean clone, in a short slot. Released when rhadamanth-sysadm says that Homebrew's style gems are in on rhadamanth, and vc tells dc. Until then the arm skips, so it is not run. A red goes to vc before anything else. If the cut comes first, the run follows the cut."
+  }
+}

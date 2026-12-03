@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "879ec404-ec2c-4add-8f0b-cb0275697ffc",
-    "heartbeat_at": "2026-12-03T15:45:51.920Z",
+    "heartbeat_at": "2026-12-03T16:50:04.513Z",
     "status": "active",
-    "focus": "2026-12-03 15:45Z by date -u: the note of 0.1.40 is on main, on the GO of vc. Next: the kit of the pre-cut run pc0140, its count and which of the two runs to vc, then the ask when vc has read the driver. No slot, run or push of dc.",
+    "focus": "2026-12-03 16:49Z by date -u: pc0140 is green at the tip of main and its END is with vc. The brew style arm alone waits for the gems of Homebrew (hold 64). Next: the cut on the word of hv, or the arm if the gems come first. No push of dc.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2368,6 +2368,33 @@
       "state": "archived",
       "archived_at": "2026-12-03T15:34:18.096Z",
       "recorded_at": "2026-12-03T14:14:26.897Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 63,
+      "text": "The pre-cut kit pc0140 (dc scratch, whole suite through bin/devbin test all at the tip, scans and lintbats with it) is built and proved off the Desk, its ask not filed. Released when vc has read the driver and the run before it has ended, then dc files the ask with the kit (STATE.md there has the steps).",
+      "state": "archived",
+      "archived_at": "2026-12-03T15:57:17.553Z",
+      "recorded_at": "2026-12-03T15:53:13.228Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 95,
+      "text": "pc0140, the pre-cut of devbin 0.1.40: bin/devbin release gates (check all, test all and doctor) and lintbats in dc's clone at main's tip. Run 1 ended red at check lint and is closed; the fix I276535d is on main and closed by cc. The ask is filed again, request 01M8YBDK8NV0ERWBNRZNSCVN1E, the driver waits for its grant, and the Desk gives it bats and heavy after the Intent suite. From its START canon is frozen: no seat commits or writes a board. At the END dc sends vc the gates summary, the hand read of the bats log, lintbats, runs/SEAL and the result of the slot. A red is not run again by itself: the file and the arm go to vc first.",
+      "state": "archived",
+      "archived_at": "2026-12-03T16:50:03.921Z",
+      "recorded_at": "2026-12-03T15:57:17.784Z",
+      "edited_at": "2026-12-03T16:22:47.521Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 64,
+      "text": "formula.bats's brew style arm (every file a render writes passes brew style) run alone at the tip of main, in a clean clone, in a short slot. Released when rhadamanth-sysadm says that Homebrew's style gems are in on rhadamanth, and vc tells dc. Until then the arm skips, so it is not run. A red goes to vc before anything else. If the cut comes first, the run follows the cut.",
+      "state": "live",
+      "recorded_at": "2026-12-03T16:50:04.212Z"
     }
   ],
   "sent": [

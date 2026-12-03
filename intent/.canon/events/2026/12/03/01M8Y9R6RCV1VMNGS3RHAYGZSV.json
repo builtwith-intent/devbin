@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y9R6RCV1VMNGS3RHAYGZSV",
+  "ts": "2026-12-03T15:53:13.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The pre-cut kit pc0140 (dc scratch, whole suite through bin/devbin test all at the tip, scans and lintbats with it) is built and proved off the Desk, its ask not filed. Released when vc has read the driver and the run before it has ended, then dc files the ask with the kit (STATE.md there has the steps)."
+  }
+}
