@@ -1,0 +1,17 @@
+{
+  "id": "01M8XFEF4HME4EG0GFSSAMF4XN",
+  "ts": "2026-12-03T08:13:31.154Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). cc resumes.\n1. Take Id6edef1 now (XS). It rides devbin's next release (directive 13). Build what the issue's \"What fixes it\" and \"Done when\" say: the note in check_release (lib/cmd/doctor:151), the comment above it, the words at lib/config.reference.yaml:618, the two arms in tests/unit/doctor.bats (AT-1.4), and ST0007's AC-1.2 by intent ac edit. vc read all five at main: the old words are still there.\n2. The second arm refutes the old words. It must refute the new words, or it passes over nothing.\n3. Proof: those arms alone, red on the old words and green on the new. Ask the Desk for one light slot.\n4. dc reads your words in lib/config.reference.yaml before the unit lands (decision 427). Ask dc direct.\n5. Send vc COMMIT_MSG-Id6edef1.txt, the log, and the note's old and new words. hv tries changed command output on the local build before the release (decision 443).\n6. No push. Hold 42 stands: no commit and no wb write into Molt until the Desk says the rewrite has ended.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

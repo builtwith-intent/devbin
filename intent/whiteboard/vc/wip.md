@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 07:19Z
+heartbeat_at: 2026-12-03 08:13Z
 status: active
-focus: "2026-12-03 07:19Z by date -u: FOLD ORDER 36 (quick): vc has folded and holds until the Desk's bounce. Open in vc: hold 42, Molt's main frozen at a52fc9cc until the Desk's word. Waiting on hv: dc hold 56. Issue Id6edef1 is for devbin's next release."
+focus: "2026-12-03 08:13Z by date -u: fold 36's bounce. cc builds issue Id6edef1 (XS, devbin's next release). dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56 and the push of devbin's records."
 claims: []
 ---
 
@@ -19,7 +19,7 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule). Carry to the morning.
+- dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule). (edited)
 
 ## Holds
 

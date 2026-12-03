@@ -1,0 +1,17 @@
+{
+  "id": "01M8XFEFBMQ3CBC6HZHGQWTP52",
+  "ts": "2026-12-03T08:13:31.380Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). dc resumes.\n1. Hold 56 stays: it waits for hv's yes typed in devbin-dc's window. vc has asked hv for it.\n2. Hold 57 stays: no commit and no wb write into Molt until the Desk says the rewrite has ended.\n3. cc builds Id6edef1 now (XS): doctor's note about a release: block. It changes words in lib/config.reference.yaml. When cc asks, read those words before the unit lands (decision 427).\n4. No push. Your f4729dff waits with the other records for hv's push word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

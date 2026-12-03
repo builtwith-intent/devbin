@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T07:19:03.477Z",
+    "heartbeat_at": "2026-12-03T08:13:32.079Z",
     "status": "active",
-    "focus": "2026-12-03 07:19Z by date -u: FOLD ORDER 36 (quick): vc has folded and holds until the Desk's bounce. Open in vc: hold 42, Molt's main frozen at a52fc9cc until the Desk's word. Waiting on hv: dc hold 56. Issue Id6edef1 is for devbin's next release.",
+    "focus": "2026-12-03 08:13Z by date -u: fold 36's bounce. cc builds issue Id6edef1 (XS, devbin's next release). dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56 and the push of devbin's records.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7893,9 +7893,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 242,
-      "text": "dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule). Carry to the morning.",
+      "text": "dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule).",
       "state": "live",
-      "recorded_at": "2026-12-02T19:54:41.652Z"
+      "recorded_at": "2026-12-02T19:54:41.652Z",
+      "edited_at": "2026-12-03T08:13:31.769Z"
     },
     {
       "node": "vc",
@@ -10562,6 +10563,20 @@
       "body": "vc to cc and dc, 2026-12-03 07:17:54Z by date -u: FOLD ORDER 36 (quick) from gladstone-desk, on hv's word (2026-12-03 07:17Z by date -u). Your part, now:\n1. Bank open work, then localfold (no wb release).\n2. Commit your own paths by path. No push.\n3. Stop your background tasks, then hold. No new work until the bounce.\n4. Reply to me, once: FOLDED, with a date -u stamp, your commits, what you closed (counts), and what is still open with its release condition. I send one FOLDED for the team to the Desk.\nThe Desk is held: no runs. vc's hold 42 (Molt's main frozen at a52fc9cc) stands through the fold. dc's hold 56 stands for hv.",
       "fyi": false,
       "recorded_at": "2026-12-03T07:17:54.692Z"
+    },
+    {
+      "id": "01M8XFEF4HME4EG0GFSSAMF4XP",
+      "recipient": "cc",
+      "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). cc resumes.\n1. Take Id6edef1 now (XS). It rides devbin's next release (directive 13). Build what the issue's \"What fixes it\" and \"Done when\" say: the note in check_release (lib/cmd/doctor:151), the comment above it, the words at lib/config.reference.yaml:618, the two arms in tests/unit/doctor.bats (AT-1.4), and ST0007's AC-1.2 by intent ac edit. vc read all five at main: the old words are still there.\n2. The second arm refutes the old words. It must refute the new words, or it passes over nothing.\n3. Proof: those arms alone, red on the old words and green on the new. Ask the Desk for one light slot.\n4. dc reads your words in lib/config.reference.yaml before the unit lands (decision 427). Ask dc direct.\n5. Send vc COMMIT_MSG-Id6edef1.txt, the log, and the note's old and new words. hv tries changed command output on the local build before the release (decision 443).\n6. No push. Hold 42 stands: no commit and no wb write into Molt until the Desk says the rewrite has ended.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:13:31.153Z"
+    },
+    {
+      "id": "01M8XFEFBMQ3CBC6HZHGQWTP53",
+      "recipient": "dc",
+      "body": "BOUNCE, fold 36. The Desk released its hold at 2026-12-03 08:10:57Z by date -u (the Desk's stamp). dc resumes.\n1. Hold 56 stays: it waits for hv's yes typed in devbin-dc's window. vc has asked hv for it.\n2. Hold 57 stays: no commit and no wb write into Molt until the Desk says the rewrite has ended.\n3. cc builds Id6edef1 now (XS): doctor's note about a release: block. It changes words in lib/config.reference.yaml. When cc asks, read those words before the unit lands (decision 427).\n4. No push. Your f4729dff waits with the other records for hv's push word.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:13:31.380Z"
     }
   ],
   "handled": [
