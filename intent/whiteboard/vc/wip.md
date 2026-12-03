@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 10:27Z
+heartbeat_at: 2026-12-03 10:45Z
 status: active
-focus: "2026-12-03 10:27Z by date -u: localfolded for fold 37 (quick), status active. Id7344cf is cc's, banked, READY to come. dc waits for hv's yes (hold 56). vc's private brief is held. Waiting on hv: dc hold 56."
+focus: "2026-12-03 10:45Z by date -u: fold 37's bounce is taken. cc builds Id7344cf (check.md, arms, one light slot), dc reads its files, vc lands it. vc's private brief waits for cc's last line. Waiting on hv: dc hold 56."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- vc's private brief of 2026-12-03: held through fold 37. Released when hv's last push under it is read back on both remotes, and cc, dc and vc have removed the scratch copies that the brief names. The state is in vc's private note of the same date, which is not in git. Next work after the bounce: read cc's READY for Id7344cf against the issue, and land it.
+_(none)_
 
 ## Watch-outs
 

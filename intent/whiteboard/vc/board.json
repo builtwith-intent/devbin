@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T10:27:24.747Z",
+    "heartbeat_at": "2026-12-03T10:45:50.294Z",
     "status": "active",
-    "focus": "2026-12-03 10:27Z by date -u: localfolded for fold 37 (quick), status active. Id7344cf is cc's, banked, READY to come. dc waits for hv's yes (hold 56). vc's private brief is held. Waiting on hv: dc hold 56.",
+    "focus": "2026-12-03 10:45Z by date -u: fold 37's bounce is taken. cc builds Id7344cf (check.md, arms, one light slot), dc reads its files, vc lands it. vc's private brief waits for cc's last line. Waiting on hv: dc hold 56.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7994,8 +7994,19 @@
       "kind": "hold",
       "seq": 43,
       "text": "vc's private brief of 2026-12-03: held through fold 37. Released when hv's last push under it is read back on both remotes, and cc, dc and vc have removed the scratch copies that the brief names. The state is in vc's private note of the same date, which is not in git. Next work after the bounce: read cc's READY for Id7344cf against the issue, and land it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T10:49:30.178Z",
       "recorded_at": "2026-12-03T10:27:23.846Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 455,
+      "text": "hv in devbin-vc's window, hv's words: 'push the 6 records' (read by 2026-12-03 11:18Z by date -u), then 'push' (read by 11:22Z by date -u). On the first, vc pushed the 6 commits after 35f20c99 (6605fc2a, all under intent/, both scans 0 hits) to local and upstream; both remotes read 6605fc2a at 11:18:45Z by date -u. On the second, vc's reading: main's records after 6605fc2a go too, which are cc's 420dcff7 and the vc board commit that carries this decision.",
+      "state": "archived",
+      "archived_at": "2026-12-03T11:19:00.054Z",
+      "recorded_at": "2026-12-03T11:18:54.737Z",
+      "edited_at": "2026-12-03T11:22:28.621Z"
     }
   ],
   "sent": [

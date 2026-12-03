@@ -1,0 +1,15 @@
+{
+  "id": "01M8XT1Y0H3H6H0MGDZZ6WWFXJ",
+  "ts": "2026-12-03T11:18:54.737Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, hv's words: 'push the 6 records' (read by 2026-12-03 11:18Z by date -u), then 'push' (read by 11:22Z by date -u). On the first, vc pushed the 6 commits after 35f20c99 (6605fc2a, all under intent/, both scans 0 hits) to local and upstream; both remotes read 6605fc2a at 11:18:45Z by date -u. On the second, vc's reading: main's records after 6605fc2a go too, which are cc's 420dcff7 and the vc board commit that carries this decision."
+  }
+}
