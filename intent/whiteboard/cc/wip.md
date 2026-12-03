@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 11:46Z
+heartbeat_at: 2026-12-03 12:09Z
 status: active
-focus: "2026-12-03 11:46Z by date -u: Id7344cf landed at 55a9a346 and closed. cc builds I11ab868 (S), check critic with arguments where devbin finds no count; then dc's read and one light Desk slot."
+focus: "2026-12-03 12:09Z by date -u: folded for fold 38, not released. I11ab868 (XS) is built and banked, not landed; the bounce starts it again."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I11ab868 (S, low): check critic with arguments seals green, with nothing counted, where devbin finds no count in the runner's output. vc asked for it to be built whole in this cycle (decision 408); dc reads it; one light Desk slot.
+_(none)_
 
 ## TODO
 
@@ -23,6 +23,7 @@ _(none)_
 
 - refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8 and refs/bank/cc/Id7344cf stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
 - The scratch projects luaonly, shelllua and demo of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. Then remove them.
+- Fold 38 (2026-12-03 12:09Z by date -u): I11ab868 (XS, low), check critic with arguments seals green with nothing counted where devbin finds no count, is built and banked as a patch on base e787a1e2, sha256 9f2a932e4b95, in cc's scratch kit for 2026-12-03 (i11ab, STATE.md beside the patch). Left: the mutants once more, the commit, the real Intent lines, dc's read, one light Desk slot, READY. Neither dc's read nor the slot is asked. Released by vc's bounce of fold 38: then archive this hold and put the item back in TODO, then DOING.
 
 ## Watch-outs
 

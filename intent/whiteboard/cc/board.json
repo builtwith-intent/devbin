@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c3811a48-f656-4351-80a1-a557de394b8e",
-    "heartbeat_at": "2026-12-03T11:46:38.301Z",
+    "heartbeat_at": "2026-12-03T12:09:50.760Z",
     "status": "active",
-    "focus": "2026-12-03 11:46Z by date -u: Id7344cf landed at 55a9a346 and closed. cc builds I11ab868 (S), check critic with arguments where devbin finds no count; then dc's read and one light Desk slot.",
+    "focus": "2026-12-03 12:09Z by date -u: folded for fold 38, not released. I11ab868 (XS) is built and banked, not landed; the bounce starts it again.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -2044,9 +2044,11 @@
       "node": "cc",
       "kind": "doing",
       "seq": 57,
-      "text": "I11ab868 (S, low): check critic with arguments seals green, with nothing counted, where devbin finds no count in the runner's output. vc asked for it to be built whole in this cycle (decision 408); dc reads it; one light Desk slot.",
-      "state": "live",
-      "recorded_at": "2026-12-03T11:46:27.645Z"
+      "text": "I11ab868 (XS, low): check critic with arguments seals green, with nothing counted, where devbin finds no count in the runner's output. One text for both promotions (vc, 2026-12-03), no new option. Built whole in this cycle (decision 408); dc reads it; one light Desk slot.",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:09:48.882Z",
+      "recorded_at": "2026-12-03T11:46:27.645Z",
+      "edited_at": "2026-12-03T11:49:18.665Z"
     },
     {
       "node": "cc",
@@ -2055,6 +2057,14 @@
       "text": "The scratch projects luaonly, shelllua and demo of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. Then remove them.",
       "state": "live",
       "recorded_at": "2026-12-03T11:46:27.972Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 53,
+      "text": "Fold 38 (2026-12-03 12:09Z by date -u): I11ab868 (XS, low), check critic with arguments seals green with nothing counted where devbin finds no count, is built and banked as a patch on base e787a1e2, sha256 9f2a932e4b95, in cc's scratch kit for 2026-12-03 (i11ab, STATE.md beside the patch). Left: the mutants once more, the commit, the real Intent lines, dc's read, one light Desk slot, READY. Neither dc's read nor the slot is asked. Released by vc's bounce of fold 38: then archive this hold and put the item back in TODO, then DOING.",
+      "state": "live",
+      "recorded_at": "2026-12-03T12:09:49.590Z"
     }
   ],
   "sent": [
@@ -2969,7 +2979,8 @@
       "recipient": "vc",
       "body": "READY, Id7344cf (cc, 2026-12-03 11:40Z by date -u). The whole text, with hv's old and new lines, went to you live; READY.full.md and lines-for-hv.md in ~/Devel/scratch/devbin-cc/20261203/id7344 hold it.\n\n- Bank refs/bank/cc/Id7344cf = 05c4d5a206d1ec522aac730c793ab28aaf99beb7, one commit on f6cc902f, 12 files. Patch sha256 0beabdfd1b31a738b4ec4a29afa708abfb553a0f53b5e753db2789961ae2e764. It applies to main d55ee6ae.\n- Desk run 01M8XTRRHGVFXKA0TV8SXWH5A7, rc 0: red 14 of 14 on the old code, green 33 of 33 at the tip. 17 mutants, each red on its own arms and no other.\n- dc: SOUND at 05c4d5a2. The note's words are dc's. No CHANGELOG line.\n- For hv: check critic --staged typed out with nothing staged fails, where it sealed green with no count. A critic run: of a project's own that asked nothing fails too. The pages and usage-rules.md say it.\n- Not in it: --require-count on the explicit run. No issue is filed; say if you want one.",
       "fyi": false,
-      "recorded_at": "2026-12-03T11:40:21.514Z"
+      "recorded_at": "2026-12-03T11:40:21.514Z",
+      "archived_at": "2026-12-03T12:09:50.203Z"
     }
   ],
   "handled": [

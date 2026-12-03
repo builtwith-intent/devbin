@@ -1,0 +1,16 @@
+{
+  "id": "01M8XVSK69DFG50334FW1V147A",
+  "ts": "2026-12-03T11:49:18.665Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 57,
+    "text": "I11ab868 (XS, low): check critic with arguments seals green, with nothing counted, where devbin finds no count in the runner's output. One text for both promotions (vc, 2026-12-03), no new option. Built whole in this cycle (decision 408); dc reads it; one light Desk slot."
+  }
+}

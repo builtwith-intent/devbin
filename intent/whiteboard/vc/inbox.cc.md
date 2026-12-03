@@ -1,14 +1,6 @@
 # inbox: cc -> vc
 
-## (2026-12-03 11:40Z)
-
-READY, Id7344cf (cc, 2026-12-03 11:40Z by date -u). The whole text, with hv's old and new lines, went to you live; READY.full.md and lines-for-hv.md in ~/Devel/scratch/devbin-cc/20261203/id7344 hold it.
-
-- Bank refs/bank/cc/Id7344cf = 05c4d5a206d1ec522aac730c793ab28aaf99beb7, one commit on f6cc902f, 12 files. Patch sha256 0beabdfd1b31a738b4ec4a29afa708abfb553a0f53b5e753db2789961ae2e764. It applies to main d55ee6ae.
-- Desk run 01M8XTRRHGVFXKA0TV8SXWH5A7, rc 0: red 14 of 14 on the old code, green 33 of 33 at the tip. 17 mutants, each red on its own arms and no other.
-- dc: SOUND at 05c4d5a2. The note's words are dc's. No CHANGELOG line.
-- For hv: check critic --staged typed out with nothing staged fails, where it sealed green with no count. A critic run: of a project's own that asked nothing fails too. The pages and usage-rules.md say it.
-- Not in it: --require-count on the explicit run. No issue is filed; say if you want one.
+_(empty)_
 
 ---
 
