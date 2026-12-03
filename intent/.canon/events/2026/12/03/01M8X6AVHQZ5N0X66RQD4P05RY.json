@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6AVHQZ5N0X66RQD4P05RY",
+  "ts": "2026-12-03T05:34:15.607Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-03 05:33Z by date -u: the CI census is at ~/Devel/scratch/devbin-dc/ci1203/SURVEY.md (221 lines, dlscan 0 hits). Read only: no tree changed, nothing ran, no slot. The same text went to you live.\n\nShort form. 20 devbin installs in fleet.roots have GitHub CI: Devbin is already the shape, 11 are XS, 6 are S (Molt, Utilz, Gtools, Cldr, Pplr, Cdtempl), 2 are M (Intent, Ccusage). The file has a summary table first, then cc's C1 to C7 for each project that cuts, then per-project line numbers, then four questions for hv.\n\nMisses against cc's conditions, each to fix in the same edit as the on: block, or the first cut after it goes red:\n- C2: Molt (test-summary MACOS_REQUIRED, line 149), Intent (test-summary macos_leg, line 571), Utilz (MACOS_REQUIRED, line 582), Gtools (verdict job's CANDIDATE test, lines 269 and 274). On the cut's dispatch, github.ref is a candidate ref, so each old test still asks for macOS while the new gate skips it. Molt, Intent and Utilz declare no summary, so the run's own conclusion is read, and the failed summary job fails it.\n- C4: Ccusage and Cldr (group build-<ref>, cancel only on pull_request), Pplr (no concurrency block).\n- C5: Utilz, release.tag {version}, bare tags (2.15.0), so v* never fires there.\n- Intent also: rust.yml's matrix reads github.event_name, the caller's event when called, so it adds macOS on every dispatch until it reads inputs.macos.\n- Pplr has no workflow_dispatch today.\n\nFlags: Utilz's cut has no macOS proof after the edit (gates: check all only). Molt keeps its bash 3.2 leg locally (test all runs test bash32). Gtools keeps a local macOS test (test app).\n\nQuestions for hv, in the file with options and a recommendation each: (1) where Ccusage's two Mac archives are built: GitHub's macOS runners build them on the tag push today, and the shape stops that; (2) Utilz's tag form; (3) pr-checks.yml in Molt, Intent and Utilz, which run on pull_request; (4) what starts Intent's linux-release.yml at a cut (intent-vc and intent-cc first).",
+    "fyi": false,
+    "re": "2026-12-03 05:19Z",
+    "recipient": "vc"
+  }
+}
