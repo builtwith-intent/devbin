@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 10:49Z
+heartbeat_at: 2026-12-03 11:46Z
 status: active
-focus: "2026-12-03 10:49Z by date -u: bounced from fold 37. Id7344cf: lib/pages/check.md and the arms, then dc's read and one light Desk slot."
+focus: "2026-12-03 11:46Z by date -u: Id7344cf landed at 55a9a346 and closed. cc builds I11ab868 (S), check critic with arguments where devbin finds no count; then dc's read and one light Desk slot."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- Id7344cf (S, medium): check critic exits 1 in every project that declares lua. Built in the worktree under fold 37's kit; the page, the arms, the issue body, dc's read and one light Desk slot are left, then READY to vc.
+- I11ab868 (S, low): check critic with arguments seals green, with nothing counted, where devbin finds no count in the runner's output. vc asked for it to be built whole in this cycle (decision 408); dc reads it; one light Desk slot.
 
 ## TODO
 
@@ -21,7 +21,8 @@ _(none)_
 
 ## Holds
 
-- refs/bank/cc/Id6edef1 and refs/bank/cc/I66630c8 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8 and refs/bank/cc/Id7344cf stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- The scratch projects luaonly, shelllua and demo of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. Then remove them.
 
 ## Watch-outs
 

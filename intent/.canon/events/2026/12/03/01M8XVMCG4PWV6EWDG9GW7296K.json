@@ -1,0 +1,15 @@
+{
+  "id": "01M8XVMCG4PWV6EWDG9GW7296K",
+  "ts": "2026-12-03T11:46:27.972Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The scratch projects luaonly, shelllua and demo of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. Then remove them."
+  }
+}
