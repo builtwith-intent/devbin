@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T11:48:24.818Z",
+    "heartbeat_at": "2026-12-03T12:12:32.923Z",
     "status": "active",
-    "focus": "2026-12-03 11:48Z by date -u: Id7344cf is landed at 55a9a346. cc builds I11ab868 (XS), dc reads it, vc lands it. Waiting on hv: the push of main, and the try of check critic's changed output.",
+    "focus": "2026-12-03 12:12Z by date -u: localfolded for fold 38 (quick), status active. I11ab868 is banked with cc (hold 44). Waiting on hv: the push of main after a4ab0212, and the try of check critic's changed output (todo 245).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -4749,7 +4749,8 @@
       "kind": "decision",
       "seq": 153,
       "text": "hv 2026-11-10: the estate desk is devbin-vc's ('I'm assigning The Desk to you'), re-taken on hv's word after each restart (latest 2026-11-13 15:01Z).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:43.635Z",
       "recorded_at": "2026-11-10T15:54:07.864Z",
       "edited_at": "2026-11-13T18:14:43.338Z"
     },
@@ -7750,7 +7751,8 @@
       "kind": "decision",
       "seq": 437,
       "text": "hv, read by 2026-12-01 09:59Z by date -u, in vc's window, on the 0.1.38 cut after pc0138's red lintbats (2 SC1091 notes, kit without -x): \"A.\" Option A: accept the notes as the kit's artefact and cut at main, with no tip change. The cut waits for another team's run 5 END, since a devbin test all takes bats,heavy with no heavy compile beside it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:44.931Z",
       "recorded_at": "2026-12-01T09:59:52.380Z",
       "edited_at": "2026-12-02T03:18:05.536Z"
     },
@@ -7775,7 +7777,8 @@
       "kind": "decision",
       "seq": 440,
       "text": "hv, read by 2026-12-01 11:29Z by date -u, in vc's window: \"the rehearsal driver is approved in dc's window\". devbin-dc starts run-r0138.sh (79203121) for ask 01M8RKTH4M4ATPMKDF39BJAS23. It waits for the Desk's grant, alone, after Intent's 3.6.0 final booking.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:45.687Z",
       "recorded_at": "2026-12-01T11:29:04.531Z"
     },
     {
@@ -7834,7 +7837,8 @@
       "kind": "decision",
       "seq": 445,
       "text": "hv in devbin-vc's window, read by 2026-12-02 10:40Z by date -u: 'go on 0.1.39'. Development of devbin 0.1.39 starts. It carries I951f46a (landed), dc's landed changes and issue I811bd27 (CI on v* tags and workflow_dispatch only, bin/devbin ci, the cut starts its candidate's run itself, one tag list swept to every project; decision 444). cc builds the code with its callers in dc's files; dc writes the docs and reads cc's changes; slots come from gladstone-desk. The cut still needs hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:46.427Z",
       "recorded_at": "2026-12-02T10:41:09.372Z"
     },
     {
@@ -7861,7 +7865,8 @@
       "kind": "decision",
       "seq": 447,
       "text": "hv in devbin-vc's window, read by 2026-12-02 12:12Z by date -u, hv's words: 'A on I4676b67'. Option A, in vc's wording: issue I4676b67 (run_gate and run_gate_seal: an option to seal a zero-exit run with no counts green, Laksa's ask) rides devbin 0.1.39, size S. Default stays red; a non-zero exit is always red; the caller gives the reason; the caught key is named as a caller key or gets a gate_caught predicate. cc builds it with its tests; dc adds the note's entry on top of e4021f6f; the pre-cut run waits for its landing. The cut still needs hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:47.379Z",
       "recorded_at": "2026-12-02T12:12:53.290Z"
     },
     {
@@ -7869,7 +7874,8 @@
       "kind": "decision",
       "seq": 448,
       "text": "hv, read by 2026-12-02 12:17Z by date -u: (1) first-hand in vc's window, on I4676b67's direction (cc found the issue text inverted: devbin already seals a zero-exit run with no counts green, and Laksa's check makes it red): 'Opt-in RED (Recommended)'. In vc's wording: cc adds an opt-in run_gate_open option; under it a grammar with no counter, or a counter with no trailer (unless --allow-empty), seals red with the tool's own exit; the default is unchanged; plus the caller's reason and the caught key named as a caller key. Size S, rides 0.1.39. (2) Relayed by gladstone-desk, hv's words at 12:15:02Z by date -u: 'Devbin: A on I4676b67, Yes, the 0.1.39 release: do it' and 'Pushes: Yes, do it'. vc's reading: devbin-vc pushes devbin's main to local and upstream now, and cuts and releases 0.1.39 after I4676b67 lands and the pre-cut run is green, since hv's A puts I4676b67 in this release (decision 408). After the cut, the client-facing sc seat gets the tag and sha (decision 442). The Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade still waits for hv's yes in dc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:07:48.676Z",
       "recorded_at": "2026-12-02T12:17:38.902Z"
     },
     {
@@ -8025,6 +8031,14 @@
       "text": "hv, relayed by gladstone-desk from its dialog (decision 446 (2); the Desk gives its read as 2026-12-03 11:28:19Z or later, and its notes hold the stamp), hv's choice: 'Pass on the words (Recommended)'. The option's wording is the Desk's: hv accepts the two changed texts of Id6edef1 and I66630c8 as described, with no try; premise: no help page or other output is in that release's change; the release itself still needs hv's word; if that release changes other output, that part goes to hv. vc's reading: the two texts are accepted. Id7344cf is in the same release and changes a help page (lib/pages/check.md) and check critic's output, so the premise does not hold for the release as a whole, and Id7344cf's part goes to hv (todo 245).",
       "state": "live",
       "recorded_at": "2026-12-03T11:31:20.275Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 44,
+      "text": "I11ab868 (XS) is banked by cc at fold 38: ~/Devel/scratch/devbin-cc/20261203/i11ab/I11ab868.fold38.patch (sha256 9f2a932e), base e787a1e2, STATE.md beside it. Left: cc's mutants again, the gate commit, the real lines, dc's read, one light slot and READY; then vc lands it, and cc rebuilds the four scratch projects for hv's try (todo 245). Released by the Desk's bounce of fold 38.",
+      "state": "live",
+      "recorded_at": "2026-12-03T12:12:32.388Z"
     }
   ],
   "sent": [

@@ -1,0 +1,15 @@
+{
+  "id": "01M8XX4484DV47B42ZGEEAM7S7",
+  "ts": "2026-12-03T12:12:32.388Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "I11ab868 (XS) is banked by cc at fold 38: ~/Devel/scratch/devbin-cc/20261203/i11ab/I11ab868.fold38.patch (sha256 9f2a932e), base e787a1e2, STATE.md beside it. Left: cc's mutants again, the gate commit, the real lines, dc's read, one light slot and READY; then vc lands it, and cc rebuilds the four scratch projects for hv's try (todo 245). Released by the Desk's bounce of fold 38."
+  }
+}
