@@ -1888,7 +1888,7 @@ _cfg_release_read_by() {
 # by`, its condition named.
 _cfg_release_readers_said() {
   local r v when cond i words last said=""
-  local -a rs=() conds=() lists=() names=()
+  local -a rs=() conds=() lists=() _crrs_group=()
   IFS=',' read -r -a rs <<<"$1"
   # One group a condition, in the order the column first names it.
   for r in "${rs[@]}"; do
@@ -1903,16 +1903,16 @@ _cfg_release_readers_said() {
     lists[i]+="${lists[i]:+,}$v"
   done
   for i in "${!conds[@]}"; do
-    IFS=',' read -r -a names <<<"${lists[i]}"
+    IFS=',' read -r -a _crrs_group <<<"${lists[i]}"
     words=""
     last=""
-    for v in "${names[@]}"; do
+    for v in "${_crrs_group[@]}"; do
       [ -z "$last" ] || words+="${words:+, }$last"
       last="$v"
     done
     words="${words:+$words and }$last"
     if [[ "${conds[i]}" == enabled* ]]; then
-      if [ "${#names[@]}" -eq 1 ]; then words+=" where it is enabled"; else words+=" where they are enabled"; fi
+      if [ "${#_crrs_group[@]}" -eq 1 ]; then words+=" where it is enabled"; else words+=" where they are enabled"; fi
     fi
     if [[ "${conds[i]}" == *'!'* ]]; then
       if [[ "${conds[i]}" == enabled* ]]; then words+=","; fi
