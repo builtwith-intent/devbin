@@ -299,7 +299,7 @@ $out"
 
 # bats test_tags=treescan
 @test "I5a59d09: a critic gate's armed census is read in critic_require_armed alone" {
-  assert_one_home lib/critic:critic_require_armed '\.armed // empty|armed in total'
+  assert_one_home lib/critic:critic_require_armed '\.armed // empty|armed in total|\.census|\.arming'
 }
 
 # bats test_tags=treescan

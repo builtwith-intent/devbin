@@ -37,7 +37,7 @@ The `.errors` file starts as an in-flight marker and is sealed when the run ends
 
 ## An empty run fails
 
-A run whose output shows it examined nothing (zero tests, or zero source files for credo) is PROMOTED TO FAILED, and the reason is written into the seal: a filter that matches nothing exits 0 and would otherwise read as a pass. Pass `--allow-empty` after the option when an empty run is intended, or declare `grammar: generic` on the option in config to stop the count. `lua` is never promoted, because devbin cannot count its output, and neither is output with no summary line to count. A run whose count devbin could not read, because its own reading of the output failed, is promoted too, with the failure named, and `--allow-empty` does not cover it.
+A run whose output shows it examined nothing (zero tests, zero source files for credo, or no rule asked by critic) is PROMOTED TO FAILED, and the reason is written into the seal: a filter that matches nothing exits 0 and would otherwise read as a pass. Pass `--allow-empty` after the option when an empty run is intended, or declare `grammar: generic` on the option in config to stop the count. `lua` is never promoted, because devbin cannot count its output, and neither is output with no summary line to count. A run whose count devbin could not read, because its own reading of the output failed, is promoted too, with the failure named, and `--allow-empty` does not cover it.
 
 ## The seal line
 

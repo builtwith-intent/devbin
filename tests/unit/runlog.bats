@@ -1318,6 +1318,19 @@ seal_build() {
   ! count_examines cargo || fail "count_examines names cargo, a test counter"
 }
 
+@test "Id7344cf: the critic counter reads the line that says no rule was asked as nothing examined, whatever its file count, alone and beside a language that examined files" {
+  # Both lines are the runner's, declared in Intent's critics.md ("Headless
+  # runner"): a change of them there is a change here, in lib/runlog's counter
+  # and in builtins.bats's critic_proj.
+  local n=12
+  printf 'no lua rule was asked of any of the %s file(s) given\n' "$n" >critic.out
+  run log_awk "$(count_for critic)" want=split critic.out
+  assert_output "0 null null null"
+  printf 'ok: no shell findings at severity >= warning across %s file(s)\n' "$n" >>critic.out
+  run log_awk "$(count_for critic)" want=split critic.out
+  assert_output "$n null null null"
+}
+
 @test "devbin-seal/1: a counter that finds no trailer prints nothing in its split too" {
   printf '    Checking devbin v0.1.0\n    Finished dev profile\n' >build.out
   run log_awk "$(count_for cargo)" want=split build.out

@@ -35,7 +35,9 @@ teardown() {
   devbin_teardown
 }
 
-# stub_intent <armed> -- an `intent` answering as a library with <armed> rules.
+# stub_intent <armed> [<declared>] -- an `intent` answering as a library of
+# <armed> rules that a headless run asks and <declared> that none can ask, none
+# of them disabled: no rule at all is an empty library.
 #
 # It answers BOTH shapes because the gate is entitled to ask either: `--format
 # json` for the decision and plain text for the human. A stub that answered only
@@ -50,7 +52,10 @@ teardown() {
 # further positional refused with rc 2 and an empty stdout, as
 # `intent critic shell --files a b` answers.
 stub_intent() {
-  local armed="$1"
+  local armed="$1" census
+  census="$(jq -cn --argjson a "$armed" --argjson d "${2:-0}" '{armed: $a, asked: $a,
+    census: ([range($a) | {rule: "A\(.)", arming: "armed"}] + [range($d) | {rule: "D\(.)", arming: "declared"}]),
+    disabled: [], findings: [], language: "shell", refused: [], total: ($a + $d)}')"
   cat >"$STUB_BIN/intent" <<EOF
 #!/usr/bin/env bash
 orig=("\$@")
@@ -74,7 +79,7 @@ while [ \$# -gt 0 ]; do
 done
 for a in "\${orig[@]}"; do
   if [ "\$a" = "json" ]; then
-    printf '{"armed": $armed, "asked": $armed, "census": [], "findings": [], "language": "shell", "refused": [], "total": $armed}\n'
+    printf '%s\n' '$census'
     exit 0
   fi
 done
@@ -111,8 +116,8 @@ run_critic_gate() {
   run_critic_gate
   # The count is the whole diagnosis: a reader who sees only "failed" will go
   # looking for findings that do not exist. 0018's lesson, one issue over.
-  assert_output_contains "0"
-  assert_output_contains "armed"
+  assert_output_contains "0 shell rules armed"
+  assert_output_contains "answered EMPTY"
 }
 
 @test "gate_critic never prints ok over an empty denominator" {
@@ -128,6 +133,18 @@ run_critic_gate() {
   stub_intent 2
   run_critic_gate
   assert_success
+}
+
+@test "Id7344cf: gate_critic refuses a census that armed no rule and declares each one unanswerable, which check critic passes" {
+  # This gate asks about one language, whose library has rules a headless run can
+  # ask, so a census that declares them all away is no sound library's answer.
+  local n=2
+  stub_intent 0 "$n"
+  run_critic_gate
+  assert_failure
+  assert_output_contains "0 shell rules armed: the library declares each of its $n rule(s) unanswerable, and this gate asks for an armed one"
+  refute_output_contains "nothing is enforced"
+  refute_output_contains "ok: no shell findings"
 }
 
 # ---- the v2 shape ---------------------------------------------------------

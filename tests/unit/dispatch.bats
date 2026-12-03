@@ -3956,13 +3956,14 @@ YAML
 #!/usr/bin/env bash
 [ "${1:-}" = critic ] || exit 2
 [ "${2:-}" = --languages ] && { echo shell; exit 0; }
-case " $* " in *" --format json "*) printf '{"armed": %s}\n' "$ARMED"; exit 0 ;; esac
+case " $* " in *" --format json "*) printf '{"armed": %s, "total": %s, "census": [], "disabled": []}\n' "$ARMED" "$ARMED"; exit 0 ;; esac
 echo "ok: no shell findings at severity >= warning across 1 file(s)"
 SH
   chmod +x "$proj/fakebin/intent"
   ARMED=0 PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files bin/devbin
   assert_exit_code 1
   assert_output_contains "0 shell rules armed"
+  assert_output_contains "answered EMPTY"
   assert_output_contains "abstained"
   refute_output_contains "ok: no shell findings"
   # The control: a census that armed rules runs the critic, and passes.

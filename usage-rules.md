@@ -50,7 +50,7 @@ The terse DO / NEVER contract for working in this repository. `AGENTS.md` is the
 ## Gates and false greens
 
 - **DO** treat a false green as worse than a failure.
-- **DO** make a gate that examines nothing FAIL (`check format` fails without its tool; `fmt swift` and `fmt md` skip). `check critic` over `--staged` is the one exception, below.
+- **DO** make a gate that examines nothing FAIL (`check format` fails without its tool; `fmt swift` and `fmt md` skip). `check critic` with no arguments is the one exception, below.
 - **DO** report how many checks ran when a command's job is checking; fail a run that checked nothing.
 - **DO** ask of every success path what it actually verified; two correct steps can compose into a false green.
 - **DO** exit 1 from a bare command that needs an option; `-h` still exits 0.

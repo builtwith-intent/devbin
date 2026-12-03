@@ -1201,10 +1201,14 @@ END {
 # project before anyone wrote it down; the last observer had to say "passed
 # vacuously" by hand, because the gate would not say it.
 #
-# ITS FORMS, ALL `exit 0`, all read off the source of `intent critic` itself
-# rather than off one observed run: it prints
-# `ok: no staged <lang> files to scan` (examined nothing) and
-# `ok: no <lang> findings at severity >= <sev> across <n> file(s)`.
+# ITS FORMS, BOTH `exit 0`, both declared by Intent's critics.md ("Headless
+# runner") rather than read off one observed run:
+# `ok: no <lang> findings at severity >= <min> across <n> file(s)`, where <n>
+# counts the files some rule was asked of, and
+# `no <lang> rule was asked of any of the <n> file(s) given`, which examined
+# nothing, whatever its <n> is. The second was not read here, and Intent has
+# printed it since 3.2.1 for each run that asked nothing, so such a run had no
+# count and was never promoted (issue Id7344cf).
 # A run WITH findings exits non-zero, so it never reaches the promotion, which is
 # guarded on rc==0.
 #
@@ -1219,7 +1223,7 @@ END {
 # grammar with no counter is not evidence that nothing ran.
 # shellcheck disable=SC2016
 _DEVBIN_COUNT_CRITIC='
-/^ok: no staged .* files to scan$/ { seen = 1; next }
+/^no .* rule was asked of any of the [0-9]+ file\(s\) given$/ { seen = 1; next }
 /^ok: no .* findings at severity >= .* across [0-9]+ file\(s\)$/ {
   seen = 1
   if (match($0, /across [0-9]+ file/)) {

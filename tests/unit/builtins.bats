@@ -895,11 +895,18 @@ YAML
 # exists to hold down.
 
 # A project whose critic is a stub, so the only thing varying between the tests
-# is the corpus. `scan` controls whether the stub reports work done. Its armed
-# census, which lib/critic asks first with --format json, arms one rule, so
-# the gate goes on to the run.
+# is the corpus, and the census where a test gives one (lua_census). `scan`
+# controls whether the stub reports work done; the languages are the rest of the
+# arguments, elixir with none. The runner's two lines are the ones Intent's
+# critics.md declares ("Headless runner"), so a change of them there is a change
+# here and in lib/runlog's counter. They replaced lines that no runner printed
+# any more, over which the arms below were green (Id7344cf). Its armed census,
+# which lib/critic asks first with --format json, arms one rule, so the gate goes
+# on to the run; a language with a census file answers that, at exit CENSUS_RC.
 critic_proj() {
   local proj scan="${1:-none}"
+  local -a langs=(elixir)
+  [ $# -lt 2 ] || langs=("${@:2}")
   proj="$(create_test_project criticdemo)"
   install_devbin "$proj" >/dev/null
   cat >"$proj/bin/.devbin/config.yaml" <<'YAML'
@@ -909,15 +916,27 @@ project:
     - elixir
 YAML
   mkdir -p "$proj/intent/.config"
-  printf '{"languages":["elixir"]}\n' >"$proj/intent/.config/config.json"
+  jq -cn '{languages: $ARGS.positional}' --args "${langs[@]}" >"$proj/intent/.config/config.json"
   mkdir -p "$proj/fakebin"
   cat >"$proj/fakebin/intent" <<SH
 #!/bin/sh
-if [ "\$1" = critic ] && [ "\$2" = --languages ]; then printf 'elixir\n'; exit 0; fi
-case " \$* " in *" --format json "*) printf '{"armed": 1}\n'; exit 0 ;; esac
-if [ "\$1" = critic ]; then
-  if [ "$scan" = some ]; then printf '1..2\nok 1 a\nok 2 b\n'; else printf 'ok: no staged %s files to scan\n' "\$2"; fi
-  exit 0
+[ "\$1" = critic ] || exit 0
+if [ "\$2" = --languages ]; then printf '%s\n' ${langs[*]}; exit 0; fi
+census="$proj/census.\$2"
+case " \$* " in
+  *" --format json "*)
+    [ -f "\$census" ] || { printf '{"armed": 1}\n'; exit 0; }
+    cat "\$census"
+    exit "\${CENSUS_RC:-0}"
+    ;;
+esac
+files=0
+for a in "\$@"; do [ "\$a" != --files ] || files=\$((files + 1)); done
+[ "\$files" -gt 0 ] || files="\$(git -C "$proj" diff --cached --name-only | grep -c .)"
+if [ "$scan" = some ] && [ ! -f "\$census" ]; then
+  printf 'ok: no %s findings at severity >= warning across %s file(s)\n' "\$2" "\$files"
+else
+  printf 'no %s rule was asked of any of the %s file(s) given\n' "\$2" "\$files"
 fi
 exit 0
 SH
@@ -926,6 +945,16 @@ SH
   git -C "$proj" config user.email dev@test
   git -C "$proj" config user.name dev
   echo "$proj"
+}
+
+# lua_census <proj> [<jq filter>] -- what the stub answers for lua's census: no
+# rule armed, each one declared unanswerable and none disabled, which Intent
+# answers for a language no headless run can ask, changed by <jq filter> where
+# one is given. So each refused census below is the passing one, changed once.
+lua_census() {
+  jq -cn '["LUA-A", "LUA-B"]
+    | {armed: 0, total: length, disabled: [], census: map({rule: ., arming: "declared"})}
+    | '"${2:-.}" >"$1/census.lua"
 }
 
 @test "check critic on a clean tree is NOT APPLICABLE, and SAYS so" {
@@ -959,16 +988,20 @@ SH
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files thing.ex
   assert_failure
   assert_output_contains "PROMOTED TO FAILED"
+  assert_output_contains "no rule was asked of any file given, so nothing was examined"
 }
 
 @test "a critic that actually scans is judged on its own merits, not waved through" {
   # --allow-empty must not become "this gate cannot fail". With real output the
   # counter is non-zero, so the emptiness escape never engages at all.
+  local n
   proj="$(critic_proj some)"
   printf 'defmodule X do\nend\n' >"$proj/thing.ex"
   git -C "$proj" add thing.ex
+  n="$(git -C "$proj" diff --cached --name-only | grep -c .)"
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic
   assert_success
+  assert_output_contains "\"examined\":$n"
   refute_output_contains "no tests ran"
 }
 
@@ -1033,6 +1066,154 @@ SH
   proj="$(critic_proj)"
   PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check format
   refute_output_contains "no tests ran (--allow-empty)"
+}
+
+# ---- which zero the census gives (Id7344cf) ---------------------------------
+#
+# A rule arms or it does not, whatever the run, so a language each of whose rules
+# no headless run can ask arms none from a sound library. Read by its count
+# alone, that was an empty library, and check critic failed every project that
+# declared such a language, whatever its files held. Only that zero passes.
+
+# run_lua_census <proj> [<jq filter>] -- check critic in <proj>, over
+# lua_census's census.
+run_lua_census() {
+  lua_census "$@"
+  PATH="$1/fakebin:$PATH" run devbin_run "$1" check critic
+}
+
+# assert_zero_refused <why> -- check critic refused lua's census for <why>, and
+# ran no critic over it.
+assert_zero_refused() {
+  assert_exit_code 1
+  assert_output_contains "0 lua rules armed"
+  assert_output_contains "$1"
+  assert_output_contains "abstained"
+  refute_output_contains "nothing is enforced"
+  refute_output_contains "rule was asked of any"
+}
+
+# assert_zero_unread <what> -- check critic took lua's census for an answer in no
+# shape it reads, for <what>, and ran no critic over it.
+assert_zero_unread() {
+  assert_exit_code 1
+  assert_output_contains "$1 in the runner's lua census, so this gate cannot tell why it armed no rule"
+  assert_output_contains "refusing rather than guessing"
+  refute_output_contains "nothing is enforced"
+  refute_output_contains "rule was asked of any"
+}
+
+@test "Id7344cf: a language whose library declares each rule unanswerable passes check critic, which says that nothing is enforced for it, with the counts, and runs it" {
+  local proj n
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj"
+  n="$(jq '.census | length' "$proj/census.lua")"
+  assert_success
+  assert_output_contains "nothing is enforced for lua: a headless run can ask none of its $n rule(s) (0 armed, $n declared unanswerable)"
+  assert_output_contains "no lua rule was asked of any of the"
+  # It reads as the empty run it is, and its seal says that it examined nothing.
+  assert_output_contains "no tests ran (--allow-empty)"
+  assert_output_contains '"examined":0'
+}
+
+@test "Id7344cf: beside a language that examined files, one that can be asked nothing leaves the run's count to the other" {
+  local proj n
+  proj="$(critic_proj some elixir lua)"
+  printf 'defmodule X do\nend\n' >"$proj/thing.ex"
+  git -C "$proj" add thing.ex
+  n="$(git -C "$proj" diff --cached --name-only | grep -c .)"
+  run_lua_census "$proj"
+  assert_success
+  assert_output_contains "nothing is enforced for lua"
+  assert_output_contains "\"examined\":$n"
+  refute_output_contains "no tests ran"
+}
+
+@test "Id7344cf: files named to check critic where nothing can be asked of them FAIL, saying that nothing was examined" {
+  local proj
+  proj="$(critic_proj none lua)"
+  lua_census "$proj"
+  printf 'local x = 1\n' >"$proj/a.lua"
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files a.lua
+  assert_failure
+  assert_output_contains "nothing is enforced for lua"
+  assert_output_contains "PROMOTED TO FAILED"
+  assert_output_contains "no rule was asked of any file given, so nothing was examined"
+  # The caller's own --staged is a corpus given, as the files are.
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --staged
+  assert_failure
+  assert_output_contains "no rule was asked of any file given, so nothing was examined"
+  # THE CONTROL: the way out that the failure gives is one.
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic --files a.lua --allow-empty
+  assert_success
+  assert_output_contains "no tests ran (--allow-empty)"
+}
+
+@test "Id7344cf: check critic refuses an empty rule library as one, and never as a library that declares each of its no rules" {
+  local proj
+  proj="$(critic_proj none lua)"
+  # The runner prints its answer at exit 2 for this zero alone.
+  CENSUS_RC=2 run_lua_census "$proj" '.total = 0 | .census = []'
+  assert_zero_refused "the rule library answered EMPTY"
+}
+
+@test "Id7344cf: check critic refuses an undeclared rule in a census that armed none, by name" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" '.census[1].arming = "undeclared"'
+  assert_zero_refused "the library does not declare each of its rules unanswerable: LUA-B (undeclared)"
+}
+
+@test "Id7344cf: check critic refuses an unrunnable rule in a census that armed none, by name" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" '.census[1].arming = "unrunnable"'
+  assert_zero_refused "the library does not declare each of its rules unanswerable: LUA-B (unrunnable)"
+}
+
+@test "Id7344cf: check critic refuses an arming word it does not know, by name" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" '.census[1].arming = "sometimes"'
+  assert_zero_refused "the library does not declare each of its rules unanswerable: LUA-B (sometimes)"
+}
+
+@test "Id7344cf: check critic refuses a census that armed none because the project disabled rules, naming them, with rules left or none" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" '.disabled = [.census[1].rule] | .census |= .[:1] | .total = (.census | length)'
+  assert_zero_refused "the project's .intent_critic.yml disables LUA-B"
+  # With none left the total is 0, which is no empty library.
+  run_lua_census "$proj" '.disabled = [.census[].rule] | .census = [] | .total = 0'
+  assert_zero_refused "the project's .intent_critic.yml disables LUA-A, LUA-B"
+  refute_output_contains "EMPTY"
+}
+
+@test "Id7344cf: check critic refuses an answer that armed none and has no census, as one it cannot read" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" 'del(.census)'
+  assert_zero_unread "0 \`armed\`, and no \`census\`"
+}
+
+@test "Id7344cf: check critic refuses a census with fewer rows than its total, as one it cannot read" {
+  local proj rows total
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" '.census |= .[:1]'
+  rows="$(jq '.census | length' "$proj/census.lua")"
+  total="$(jq .total "$proj/census.lua")"
+  assert_zero_unread "0 \`armed\`, and $rows \`census\` row(s) to a \`total\` of $total"
+}
+
+@test "Id7344cf: check critic refuses an answer that armed none with no total, no disabled list, or a row that is none, as one it cannot read" {
+  local proj
+  proj="$(critic_proj none lua)"
+  run_lua_census "$proj" 'del(.total)'
+  assert_zero_unread "0 \`armed\`, and no \`total\`"
+  run_lua_census "$proj" 'del(.disabled)'
+  assert_zero_unread "0 \`armed\`, and no \`disabled\`"
+  run_lua_census "$proj" '.census |= map(.rule)'
+  assert_zero_unread "0 \`armed\`, and no row that reads"
 }
 
 @test "I70f93a5: test shell handed a path runs that path alone, as devbin's own test bats does, and adds tests/ only when no argument is a path" {

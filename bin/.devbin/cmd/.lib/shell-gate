@@ -271,7 +271,8 @@ gate_critic() {
     return 1
   }
   # ARMED BEFORE PASSED: the census in lib/critic, which every critic gate asks
-  # (issue I5a59d09).
+  # (issue I5a59d09). With no --or-declared: shell has rules a headless run can
+  # ask, so a census that armed none is refused here whatever it declares.
   critic_require_armed shell "${fargs[@]}" || return 1
 
   intent critic shell "${fargs[@]}" || rc=$?
