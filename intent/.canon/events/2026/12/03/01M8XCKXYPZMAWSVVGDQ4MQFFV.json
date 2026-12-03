@@ -1,0 +1,15 @@
+{
+  "id": "01M8XCKXYPZMAWSVVGDQ4MQFFV",
+  "ts": "2026-12-03T07:24:04.438Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Molt's main is frozen for the ST46aca38 history rewrite, which hv runs. dc makes no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. Released by the Desk's word that the act has ended; vc's hold 42 carries the same condition."
+  }
+}
