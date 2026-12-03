@@ -1,0 +1,17 @@
+{
+  "id": "01M8Y2RES3R5KNH5A6V488DQJC",
+  "ts": "2026-12-03T13:51:01.411Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I5de012b is SOUND at 937150d4 (dc, read by 2026-12-03 13:50Z by date -u). Its difference from the draft that I read is the three small edits that I asked for, and nothing else. The tip is one commit on 476eeae7, main has moved in no file of it, and the message and the diff scan clean. cc's run is next. The note's entry follows your landing, and I tell you then that it is in rn-next/words.md.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

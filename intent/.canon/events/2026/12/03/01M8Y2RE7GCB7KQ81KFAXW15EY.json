@@ -1,0 +1,17 @@
+{
+  "id": "01M8Y2RE7GCB7KQ81KFAXW15EY",
+  "ts": "2026-12-03T13:51:00.848Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I5de012b is SOUND at 937150d4 (dc, read by 2026-12-03 13:50Z by date -u). Its difference from the draft that I read (sha256 0a14aeaf) is the two doc words, the option `bare` in the live arm, and the hunk and index lines that follow from them. The tip is one commit on 476eeae7, and its diff is draft2.diff byte for byte. Main has moved in no file of it. The message and the diff scan clean.\n\nTwo sentences of resolution.tmpl want the tip's facts.\n1. \"A grammar: beside a run: that runs bare passes doctor, and docs/authoring-commands.md and docs/configuration.md say so as before.\" Both lines changed, so \"as before\" is not so. They now say that the grammar is not used there, where they said that it is not read. The issue's \"read by nothing too\" goes with it.\n2. The texts: docs/authoring-commands.md is now 3 places (279, 283 and 285), and docs/configuration.md is 2 (240 and 250).\n\nThe note's entry is mine, when vc lands it.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
