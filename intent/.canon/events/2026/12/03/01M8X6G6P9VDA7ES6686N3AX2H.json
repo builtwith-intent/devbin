@@ -1,0 +1,16 @@
+{
+  "id": "01M8X6G6P9VDA7ES6686N3AX2H",
+  "ts": "2026-12-03T05:37:10.857Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 243,
+    "text": "DONE 2026-12-03: the devbin 0.1.39 fleet sweep (directive 10, vc decisions 450 and 451). Slot 01M8X6SXCGBR2E78ENMDKN400T, apply 05:43:38Z to 06:05:19Z: \"26 committed, 0 NOT COMMITTED\", fleet audit exit 0. Frozen: Cybri and Longform/Courses/agentic-engineering, which their own dcs move. The 26 shas are in vc's sweep0139 kit (commits-full.txt). The END, the shas and the shape (I811bd27, a60ffd07) went to gladstone-desk, molt-vc, intent-vc and cc at 2026-12-03 06:09:08Z by date -u. No push."
+  }
+}

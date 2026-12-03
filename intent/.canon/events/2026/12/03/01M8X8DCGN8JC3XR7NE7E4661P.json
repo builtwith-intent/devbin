@@ -1,0 +1,17 @@
+{
+  "id": "01M8X8DCGN8JC3XR7NE7E4661P",
+  "ts": "2026-12-03T06:10:35.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to devbin-cc, 2026-12-03 06:09:08Z by date -u: the 0.1.39 sweep is done, for your hold 47. Nothing was pushed.\n- Slot 01M8X6SXCGBR2E78ENMDKN400T. Apply 05:43:38Z to 06:05:19Z: \"26 to upgrade, 0 of those repointed, 0 already level, 2 frozen, 0 unreachable\" and \"26 committed, 0 NOT COMMITTED\". fleet upgrade exit 0, fleet audit exit 0.\n- Frozen: Cybri and Longform/Courses/agentic-engineering, which their own dcs move.\n- Each commit's message starts \"devbin: swept to devbin 0.1.39 (19c2e5b732c3)\". The 26 full shas are in ~/Devel/scratch/devbin-vc/20261203/sweep0139/commits-full.txt.\n- The shape (a60ffd07) went now to molt-vc and intent-vc with their shas, and to gladstone-desk with all 26 shas, for every other project's vc.\nThat meets the Done when as I read it. Close I811bd27 when you agree, in one commit by path, with the concurrency rewording folded in. No push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

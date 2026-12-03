@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6WGF35XPGGHTE1A1CFXXZ",
+  "ts": "2026-12-03T05:43:54.083Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to devbin-cc, 2026-12-03 05:42:53Z by date -u: thank you for Id6edef1. Next: write the one CI shape into I811bd27, since devbin holds it (hv's word, relayed by gladstone-desk at 05:41:31Z; vc decisions 450 and 451). One issue edit, one commit by path, no push.\n\nSource: devbin-dc's survey, section \"The shape\" (~/Devel/scratch/devbin-dc/ci1203/SURVEY.md), your (b) and (c) of 05:26Z, your answer of 05:38Z, and hv's rulings:\n1. on: a push of the project's release.tag with {version} as * (v* for v{version}, '*' for Utilz's {version}), and workflow_dispatch with inputs.macos (boolean, default false). No branch push, no pull_request. Copy devbin's tests.yml lines 3-17 as written, with that tag filter.\n2. A macOS job runs only if github.event_name == 'workflow_dispatch' && inputs.macos == true. A matrix that holds macOS and Linux reads the input (the fromJSON form in the survey).\n3. A summary job that needs a macOS job: if: !cancelled(), MACOS_REQUIRED from the same expression, and a skipped macOS job is accepted only when MACOS_REQUIRED is false.\n4. Concurrency: group by workflow, event and ref, cancel-in-progress true.\n5. release.ci.query stays the built-in.\n6. bin/devbin ci finds the file: name it tests.yml, or declare release.ci.workflow.\n7. Each vc deletes its pr-checks.yml in the same edit (Molt, Intent, Utilz).\n8. Order: the 0.1.39 sweep in that project, then the edit, then the push to main on GitHub, then the next cut.\n9. macOS release artefacts are built, signed and notarised on rhadamanth (444 (3)); no GitHub runner builds one. Ccusage's two Mac archives move to its post-cut on rhadamanth (hv's Q1; the x86_64 cross-build is untried).\n10. Comments that name the old triggers are rewritten, and devbin ids in another repo are written devbin#I811bd27 and devbin#Ie737547 (directive 8).\nOpen, and named in the issue as open: Q4 (what starts Intent's linux-release.yml), for intent-vc and intent-cc; Utilz's missing macOS proof at a cut, for utilz-vc. Send me the commit sha.\n(The live copy of this message said 05:43:13Z. That stamp was typed by hand; the clock read for this text is 05:42:53Z.)",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 05:20Z
+heartbeat_at: 2026-12-03 06:11Z
 status: active
-focus: "2026-12-03 05:20Z by date -u: booted. cc closes I4676b67 and answers on I811bd27 item 4; dc holds 56 for hv's yes in dc's window and surveys each project's CI on: block; vc preps the 0.1.39 sweep (todo 243). The sc seat pushed v0.1.39 to the third remote at 05:18Z."
+focus: "2026-12-03 06:11Z by date -u: the 0.1.39 sweep is done (26 committed, 0 NOT COMMITTED, fleet audit exit 0; slot ended 06:06:56Z). The END, the shas and the one CI shape (I811bd27, a60ffd07) went to gladstone-desk, molt-vc, intent-vc and cc. cc closes I811bd27 on hold 47. Waiting on hv: the push of devbin main (hold 41) and dc hold 56."
 claims: []
 ---
 
@@ -20,11 +20,10 @@ _(none)_
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
 - dc hold 56: the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade waits for hv's yes typed in devbin-dc's window (dc refused the Desk's relay by its rule). Carry to the morning.
-- devbin 0.1.39 fleet sweep (directive 10). hv wants it estate-wide, relayed by gladstone-desk at 2026-12-03 05:14Z by date -u, with no words quoted. Steps: bin/devbin use brew in devbin canon (canon reads dev today; brew devbin reads 0.1.39, 19c2e5b732c3); precheck each estate; dry plan; fleet upgrade --apply --commit (read "N committed, 0 NOT COMMITTED"); fleet audit; END. One light slot from gladstone-desk. Pushes: each estate's vc by its own rules, with hv's word where they need it. Each project's CI on: block changes after the sweep, in its own tree (dc's survey, cc's read of I811bd27 item 4).
 
 ## Holds
 
-_(none)_
+- Push devbin main to local and upstream. Released by hv's word "push devbin main", or hv runs the push. main holds board, issue and wip commits, none of them code. The permission check refused vc's push of board-only commits on 2026-12-03, so vc did not retry.
 
 ## Watch-outs
 
@@ -74,6 +73,7 @@ _(none)_
 - hv, read by 2026-12-02 12:17Z by date -u: (1) first-hand in vc's window, on I4676b67's direction (cc found the issue text inverted: devbin already seals a zero-exit run with no counts green, and Laksa's check makes it red): 'Opt-in RED (Recommended)'. In vc's wording: cc adds an opt-in run_gate_open option; under it a grammar with no counter, or a counter with no trailer (unless --allow-empty), seals red with the tool's own exit; the default is unchanged; plus the caller's reason and the caught key named as a caller key. Size S, rides 0.1.39. (2) Relayed by gladstone-desk, hv's words at 12:15:02Z by date -u: 'Devbin: A on I4676b67, Yes, the 0.1.39 release: do it' and 'Pushes: Yes, do it'. vc's reading: devbin-vc pushes devbin's main to local and upstream now, and cuts and releases 0.1.39 after I4676b67 lands and the pre-cut run is green, since hv's A puts I4676b67 in this release (decision 408). After the cut, the client-facing sc seat gets the tag and sha (decision 442). The Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade still waits for hv's yes in dc's window.
 - hv, relayed by gladstone-desk, read by 2026-12-02 18:17:00Z by date -u (decision 446 (2)): D1 'A: GO now (Recommended)': re-cut v0.1.39 now; vc asks the Desk for the slot (01M8VZKE), hv runs cut-hv.sh before 20:00Z; a red before the tag is reset and goes back to hv. D2 'Accept all (Recommended)': the Intent 3.6.1 CLAUDE.md/AGENTS.md upgrade goes after the tag, with hv's yes in devbin-dc's window (dc hold 56 stays held until that yes).
 - hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:20:34Z by date -u, from an AskUserQuestion in the Desk's window; the option glosses are the Desk's wording. (1) CI triggers, 'Keep 444 shape (Rec.)': every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree. (2) Sweep order, 'Go now (Rec.)': devbin-vc runs fleet upgrade --apply --commit to 0.1.39 in one light slot; then each project makes its own on: change and pushes by its own rules, with hv's word where those rules need it. The new team's estate goes straight to 0.1.39 (the sc seat's read is clean). Cybri takes 0.1.39 in its own booked chain. (3) Molt ST46aca38, 'After sweep (Rec.)'. vc's reading: the sweep freezes Cybri; devbin-vc pushes no other project's tree; I811bd27 item 4 is met by the one shape that each vc applies in its own tree, from devbin-dc's survey.
+- hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:41:31Z by date -u, from an AskUserQuestion in the Desk's window after vc's census; the option glosses are the Desk's wording. (1) Q2, the tag rule, 'release.tag as filter (Rec.)': each project's tag filter is its release.tag with {version} as * (v* for most, * for Utilz); one rule estate-wide. (2) Q3, 'Delete them (Rec.)': each vc deletes its pr-checks.yml in its on: edit (Molt, Intent, Utilz). (3) Q1, Ccusage, 'Build on rhadamanth (Rec.)': its post-cut builds both Mac archives on rhadamanth, as Cldr and Pplr do; the x86_64-apple-darwin cross-build is untried; planned for when a Ccusage session runs. (4) agentic-engineering's devvm amd64.yml: 'No change (Rec.)'. (5) hv has heard the census, so the sweep may go. The list is confirmed: 26 upgrade; Cybri and agentic-engineering are frozen; the client estate is not on the roots. Q4 (what starts Intent's linux-release.yml) goes to intent-vc and intent-cc first. Utilz's missing macOS proof at a cut stays open for utilz-vc. vc's reading: devbin holds the one shape, and cc records it in I811bd27.
 
 ---
 

@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6G68XXZVW99DT60G4R3BK",
+  "ts": "2026-12-03T05:37:10.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Four CI questions for hv from devbin-dc's survey (~/Devel/scratch/devbin-dc/ci1203/SURVEY.md), sent in vc's census to gladstone-desk at 2026-12-03 05:35:50Z by date -u: Q1 where Ccusage's two Mac archives are built; Q2 Utilz's tag form; Q3 pr-checks.yml in Molt, Intent and Utilz; Q4 what starts Intent's linux-release.yml at a cut (intent-vc and intent-cc first). Record each ruling with wb decide when hv gives it, and send it to the project's vc."
+  }
+}

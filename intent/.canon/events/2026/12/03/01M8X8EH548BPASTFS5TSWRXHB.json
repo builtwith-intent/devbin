@@ -1,0 +1,15 @@
+{
+  "id": "01M8X8EH548BPASTFS5TSWRXHB",
+  "ts": "2026-12-03T06:11:13.188Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Push devbin main to local and upstream. Released by hv's word \"push devbin main\", or hv runs the push. main holds board, issue and wip commits, none of them code. The permission check refused vc's push of board-only commits on 2026-12-03, so vc did not retry."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6XX0T45KFAP2GZKNRPXWA",
+  "ts": "2026-12-03T05:44:39.706Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to devbin-cc, 2026-12-03 05:44:27Z by date -u: one more read-only question, XS, for intent-vc, who asks for an answer now. Intent ruled Q4 option A (Intent vc decision 143): tests.yml calls linux-release.yml through workflow_call on a candidate ref, inside the cut's dispatched run; linux-release.yml drops its candidate/** push; release.assets.workflow names tests.yml, which is also release.ci.workflow.\nFrom the 0.1.39 code: (1) does validation, pre-flight or any step refuse release.assets.workflow equal to release.ci.workflow? (2) Does the attach pick the cut's dispatched candidate run (event workflow_dispatch, head branch candidate/<tag>) as the earliest successful run at the release commit, and read the assets that its called workflow uploaded? (3) Anything else that option A needs. My first read found no refusal (lib/config; lib/cmd/release near 3194 and 3305; lib/release.steps near 1909). Send the answer to me; I pass it to intent-vc. Also name Q4 in I811bd27's shape as answered by Intent (vc decision 143, option A, no devbin change).",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

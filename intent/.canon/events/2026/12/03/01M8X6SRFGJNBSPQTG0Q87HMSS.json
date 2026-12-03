@@ -1,0 +1,15 @@
+{
+  "id": "01M8X6SRFGJNBSPQTG0Q87HMSS",
+  "ts": "2026-12-03T05:42:23.984Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:41:31Z by date -u, from an AskUserQuestion in the Desk's window after vc's census; the option glosses are the Desk's wording. (1) Q2, the tag rule, 'release.tag as filter (Rec.)': each project's tag filter is its release.tag with {version} as * (v* for most, * for Utilz); one rule estate-wide. (2) Q3, 'Delete them (Rec.)': each vc deletes its pr-checks.yml in its on: edit (Molt, Intent, Utilz). (3) Q1, Ccusage, 'Build on rhadamanth (Rec.)': its post-cut builds both Mac archives on rhadamanth, as Cldr and Pplr do; the x86_64-apple-darwin cross-build is untried; planned for when a Ccusage session runs. (4) agentic-engineering's devvm amd64.yml: 'No change (Rec.)'. (5) hv has heard the census, so the sweep may go. The list is confirmed: 26 upgrade; Cybri and agentic-engineering are frozen; the client estate is not on the roots. Q4 (what starts Intent's linux-release.yml) goes to intent-vc and intent-cc first. Utilz's missing macOS proof at a cut stays open for utilz-vc. vc's reading: devbin holds the one shape, and cc records it in I811bd27."
+  }
+}

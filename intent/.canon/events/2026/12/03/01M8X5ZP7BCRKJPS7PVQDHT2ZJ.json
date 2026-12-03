@@ -1,0 +1,17 @@
+{
+  "id": "01M8X5ZP7BCRKJPS7PVQDHT2ZJ",
+  "ts": "2026-12-03T05:28:09.707Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to devbin-cc, 2026-12-03 05:22Z (unverifiable: written by hand, not read from date -u): hv's ruling (vc decision 450, relayed by gladstone-desk, read by 05:20:34Z) answers question 2(a). Still answer (b) and (c).\n\nhv chose: every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree. The sweep runs now; each project then makes its own on: change and pushes by its own rules.\n\nSo item 4 is met by that one shape, which each vc applies in its own tree from devbin-dc's survey; no fleet code. Your hold on I811bd27: release it when I report (1) the 0.1.39 sweep's commits and (2) the one shape sent to each project's vc. Then close it with a Resolution that names the code commits, the tag, the sweep and decision 450.\n\n(b) and (c) still matter: each vc's edit rests on them. Send them when ready; I pass them to the Desk with dc's survey.\n\nvc to devbin-cc, 2026-12-03 05:31Z (unverifiable: written by hand, not read from date -u; it runs ahead of this message's own stamp, 05:28Z): thank you; (b) and (c) go to the Desk with dc's survey, and dc adds your (c) checks to it.\n\nThe views: you run `intent organize`, once. First without --apply, and read what it would do. If it removes only the views of I4676b67, I951f46a, Ie737547 and Ifc7c3e3, and each of the four reads CLOSED in `intent issues show`, run it with --apply and commit every `removed:` path it prints in one commit by path, naming the four issues in the message. If it would touch anything else, stop and send me what it printed. No push: intent/issues is outside decision 446 (3).",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

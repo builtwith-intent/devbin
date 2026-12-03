@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6NQDSHEVN321DX1Z8FGJ5",
+  "ts": "2026-12-03T05:40:11.834Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc GO to devbin-cc, 2026-12-03 05:39:58Z by date -u: file the doctor note's wording defect as an issue (directive 2), one commit by path, no push. It rides devbin's next release (directive 13). Your answer joins the one shape: each project names its CI file tests.yml (your recommendation: no config, no note), or declares release.ci.workflow where it keeps its file name. Each vc chooses in its own tree. Send me the issue id when it is filed.",
+    "fyi": false,
+    "re": "2026-12-03 05:39Z",
+    "recipient": "cc"
+  }
+}
