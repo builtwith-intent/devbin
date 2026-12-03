@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y8G7338RTH4K5A4Y8C9ZXZ",
+  "ts": "2026-12-03T15:31:22.851Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5de012b (S, low): cc runs its one light slot (the not-read mutant alone, then red, green, measure) on tip 937150d4, dc SOUND. On cc's READY vc lands it with ~/Devel/scratch/devbin-vc/20261203/land-i5de0/land.sh, tells cc (the record commit, the one rebuild of the try projects) and dc (the note's entry), and puts the try in front of hv (todo 245). Run 1's other 12 mutants stand, on vc's ruling."
+  }
+}

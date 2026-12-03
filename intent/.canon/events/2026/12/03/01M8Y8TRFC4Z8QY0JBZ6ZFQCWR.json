@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y8TRFC4Z8QY0JBZ6ZFQCWR",
+  "ts": "2026-12-03T15:37:08.332Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 233,
+    "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word."
+  }
+}

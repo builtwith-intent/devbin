@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y8EZ0QM60RVVBR4F9AC6NY",
+  "ts": "2026-12-03T15:30:41.815Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 246,
+    "text": "Waits for hv, each put in vc's window and on the Desk's list: (1) the next push of main, asked once after I5de012b lands, which hv types in vc's window or runs itself (a relayed word is refused). hv itself pushed the fold 39 commits (the Desk's tally 39): both remotes are at 737fe096 since 2026-12-03 14:16Z by this repository's reflog. (2) directive 14's sentence on session names: A leave it (vc recommends), B hv edits it (XS), its reason is in vc's private brief of 2026-12-03; (3) whether Cards gets a remote (decision 422), no work waits on it; (4) the go for 0.1.40, after the try (todo 245) and the pre-cut run."
+  }
+}

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 14:15Z
+session_id: 9b854924-3f5d-4170-98c4-487e3cdaad0b
+heartbeat_at: 2026-12-03 15:41Z
 status: active
-focus: "2026-12-03 14:15Z by date -u: localfolded for fold 39 (quick), status active; this session ends after the compact. I5de012b is banked with cc (hold 45), not landed. Waiting on hv: todo 246. The next vc reads hold 45 and its two files, then waits for the Desk's bounce of fold 39."
+focus: "2026-12-03 15:41Z by date -u: I5de012b is landed, the last of 0.1.40's five fixes. cc rebuilds the try projects, dc writes the note and the pre-cut kit. Next for vc: read the note, put the try in front of hv, then the cut at its named tip on hv's word."
 claims: []
 ---
 
@@ -13,18 +13,19 @@ claims: []
 
 ## DOING
 
-_(none)_
+- 0.1.40, on hv's aim of 2026-12-03 (the Desk's relay, read by 15:32Z by date -u: get as much done for release, and then released, as possible). Landed: I5de012b at 8fc88c69, the last of the five. Order: cc's one rebuild of the try projects, hv's try (todo 245), dc's note on main on vc's GO, dc's pre-cut pc0140 in the bats lane after Cybri's act 4, then the cut on hv's word at the named tip, kovacs beside nothing. No kovacs rehearsal is needed (dc read legs_rehearsal_problem: it passes). hv's own tab runs the cut, by the line in devbin-vc's cut0140 of 2026-12-03.
 
 ## TODO
 
-- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
+- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Before devbin's next release: hv tries the changed output of Id7344cf, I11ab868 and I5de012b on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, the reason a run of zero tests is refused, doctor's line on a `grammar:` that nothing reads, and the help pages check, test and doctor. cc keeps scratch projects for it (cc hold 52) and rebuilds them once, after I5de012b lands. hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457). (edited)
-- Waits for hv, each put in vc's window and on the Desk's list: (1) the push of main after 4ad2c503, which hv types in vc's window (a relayed word is refused); asked once for all after I5de012b lands, or sooner if hv wants; (2) directive 14's sentence on session names: A leave it (vc recommends), B hv edits it (XS), its reason is in vc's private brief of 2026-12-03; (3) whether Cards gets a remote (decision 422), no work waits on it; (4) the go for 0.1.40, after the try (todo 245) and the pre-cut run.
+- Before devbin's next release: hv tries the changed output of Id7344cf, I11ab868 and I5de012b on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, the reason a run of zero tests is refused, doctor's line on a `grammar:` that nothing reads, and the help pages check, test and doctor. I5de012b is landed, and cc rebuilds the scratch projects once (cc hold 52). vc has a one-line script for one sitting, try-0140/try.sh in devbin-vc's scratch of 2026-12-03. The Desk carries the try and the cut to hv in one list. hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457). (edited)
+- Waits for hv, each put in vc's window and on the Desk's list: (1) the next push of main, asked once after I5de012b lands, which hv types in vc's window or runs itself (a relayed word is refused). hv itself pushed the fold 39 commits (the Desk's tally 39): both remotes are at 737fe096 since 2026-12-03 14:16Z by this repository's reflog. (2) directive 14's sentence on session names: A leave it (vc recommends), B hv edits it (XS), its reason is in vc's private brief of 2026-12-03; (3) whether Cards gets a remote (decision 422), no work waits on it; (4) the go for 0.1.40, after the try (todo 245) and the pre-cut run. (edited)
+- The sweep of 0.1.40, after the cut and the brew steps: directive 10, one light slot, fleet upgrade --apply --commit. Left out (DEVBIN_FLEET_FROZEN, by the plan's labels): Cybri (its own booked chain), Intent until v3.6.2's tag and intent-vc's word, Laksa until hv's push of its batch and laksa-vc's word, agentic-engineering, and the estates that hv set aside on 2026-12-03 (the Desk's relay, read by 15:32Z by date -u). None of the four asked vcs needs a devbin change in 0.1.40 (intent-vc, cybri-vc and laksa-vc answered no; molt-vc was asked; silence means no).
 
 ## Holds
 
-- I5de012b (S, low): cc's tip 937150d4 (refs/bank/cc/I5de012b, base 476eeae7), dc SOUND. Run 1 stopped at the last mutant by a fault in the kit, not the unit; 12 of 13 mutants are proof, and vc ruled not to run them again. Left: one light slot (not-read alone, then red, green, measure), cc's READY, vc's landing by ~/Devel/scratch/devbin-vc/20261203/land-i5de0/land.sh, then the one rebuild of the try projects. What the next vc needs that this board does not hold is in next-vc-fold39.md and try-245.md in ~/Devel/scratch/devbin-vc/20261203. Released by the Desk's bounce of fold 39.
+_(none)_
 
 ## Watch-outs
 

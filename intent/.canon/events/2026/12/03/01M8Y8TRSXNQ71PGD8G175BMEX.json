@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y8TRSXNQ71PGD8G175BMEX",
+  "ts": "2026-12-03T15:37:08.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The sweep of 0.1.40, after the cut and the brew steps: directive 10, one light slot, fleet upgrade --apply --commit. Left out (DEVBIN_FLEET_FROZEN, by the plan's labels): Cybri (its own booked chain), Intent until v3.6.2's tag and intent-vc's word, Laksa until hv's push of its batch and laksa-vc's word, agentic-engineering, and the estates that hv set aside on 2026-12-03 (the Desk's relay, read by 15:32Z by date -u). None of the four asked vcs needs a devbin change in 0.1.40 (intent-vc, cybri-vc and laksa-vc answered no; molt-vc was asked; silence means no)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y925WB7DBB0CP97MSKR3X8",
+  "ts": "2026-12-03T15:41:11.435Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "0.1.40, on hv's aim of 2026-12-03 (the Desk's relay, read by 15:32Z by date -u: get as much done for release, and then released, as possible). Landed: I5de012b at 8fc88c69, the last of the five. Order: cc's one rebuild of the try projects, hv's try (todo 245), dc's note on main on vc's GO, dc's pre-cut pc0140 in the bats lane after Cybri's act 4, then the cut on hv's word at the named tip, kovacs beside nothing. No kovacs rehearsal is needed (dc read legs_rehearsal_problem: it passes). hv's own tab runs the cut, by the line in devbin-vc's cut0140 of 2026-12-03."
+  }
+}
