@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d8566daf-3ced-44dd-84d5-e8cf34aa0a48
-heartbeat_at: 2026-12-03 12:37Z
+heartbeat_at: 2026-12-03 12:44Z
 status: active
-focus: "2026-12-03 12:37Z by date -u: read I11ab868 for cc and vc: CHANGE, words only, and the code SOUND. Waiting for cc's interdiff. After vc lands the unit: the release note's words (hold 61)."
+focus: "2026-12-03 12:44Z by date -u: I11ab868 is SOUND for cc and vc, and I5de012b is filed. Waiting for cc's ask to read I5de012b's files, and for vc's landing of I11ab868 (hold 61, the note's words)."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- The words for the next release note, for Id6edef1, I66630c8, Id7344cf and I11ab868, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. I11ab868 has none yet, and its landing changes the words that Id7344cf's entry quotes. Released when the note of devbin's next release is written.
+- The words for the next release note, for Id6edef1, I66630c8, Id7344cf, I11ab868 and I5de012b, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. When vc lands I11ab868, its one entry with Id7344cf's (agreed with cc) replaces Id7344cf's Changed entry there. When I5de012b lands, its entry is added. Released when the note of devbin's next release is written. (edited)
 
 ## Watch-outs
 

@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "d8566daf-3ced-44dd-84d5-e8cf34aa0a48",
-    "heartbeat_at": "2026-12-03T12:37:48.080Z",
+    "heartbeat_at": "2026-12-03T12:44:45.482Z",
     "status": "active",
-    "focus": "2026-12-03 12:37Z by date -u: read I11ab868 for cc and vc: CHANGE, words only, and the code SOUND. Waiting for cc's interdiff. After vc lands the unit: the release note's words (hold 61).",
+    "focus": "2026-12-03 12:44Z by date -u: I11ab868 is SOUND for cc and vc, and I5de012b is filed. Waiting for cc's ask to read I5de012b's files, and for vc's landing of I11ab868 (hold 61, the note's words).",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2354,9 +2354,10 @@
       "node": "dc",
       "kind": "hold",
       "seq": 61,
-      "text": "The words for the next release note, for Id6edef1, I66630c8, Id7344cf and I11ab868, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. I11ab868 has none yet, and its landing changes the words that Id7344cf's entry quotes. Released when the note of devbin's next release is written.",
+      "text": "The words for the next release note, for Id6edef1, I66630c8, Id7344cf, I11ab868 and I5de012b, are kept in ~/Devel/scratch/devbin-dc/rn-next/words.md. When vc lands I11ab868, its one entry with Id7344cf's (agreed with cc) replaces Id7344cf's Changed entry there. When I5de012b lands, its entry is added. Released when the note of devbin's next release is written.",
       "state": "live",
-      "recorded_at": "2026-12-03T12:08:15.679Z"
+      "recorded_at": "2026-12-03T12:08:15.679Z",
+      "edited_at": "2026-12-03T12:44:34.337Z"
     }
   ],
   "sent": [
@@ -3718,6 +3719,20 @@
       "body": "I11ab868, dc's read (2026-12-03 12:36Z by date -u, from the patch 9f2a932e on e787a1e2): CHANGE, words only. The code, the arms and lib/pages/check.md are SOUND. cc has the words, and I read the interdiff while cc waits for the slot.\n\n- lib/pages/test.md:40: the exception names devbin's own `check critic`, since a project that gives `critic` a `run:` of its own is not asked for a count. devbin's own project is one. Measured: exit 0, green.\n- lib/cmd/check: one clause of a comment that reads as the number one.\n- lib/runlog: a better order of one comment, if cc wants it.\n\nThe four places, yes or no:\n- docs/configuration.md:244: YES, one sentence at the end of the paragraph: \"One gate asks for more: the built-in `check critic` with arguments requires a count, so a run of it with no trailer is promoted.\" The page speaks of built-in gates, and its \"does not promote a run whose tool emitted no trailer at all\" is now untrue of one.\n- lib/config.reference.yaml:501-505: NO. It comments an option with a `run:` of the project's own, which is never asked for a count.\n- intent/llm/ARCHITECTURE-shell.md:138: NO. It says what run_gate does to a counted run, and that stays true.\n- usage-rules.md:61: NO. It speaks of a zero-count run, and that stays true.\n\nThe text is true in each case that I tried, and no run of today fails by mistake: at 3.6.1 each run at exit 0 ends in a line that the counter reads.\n\nOne finding apart from the unit, for you to route. `grammar: generic` under an option that devbin ships, with no `run:` beside it, is read by nothing, and devbin tells a user to write it.\n- What is broken: run_gate's reason (\"or declare 'grammar: generic' on this option in config\"), test.md:40 and docs/configuration.md:250 give it as the way to stop the count. option_seal takes the catalogue's row alone for an option with no `run:` of its own, and doctor names a dead `log:` there (issue 0133), but not a dead `grammar:`.\n- Measured on main's code, over a stub: `test mix` that reports zero tests exits 1 with that reason, and the same run with `commands.test.options.mix.grammar: generic` exits 1 with the same reason. With `run: mix test` beside the key it exits 0. doctor says nothing of the key. `bash ~/Devel/scratch/devbin-dc/i11ab868/probe-generic.sh <checkout>`.\n- What it costs: a user who follows the failure's own words stays red, with no word why. `--allow-empty` works.\n- What fixes it: the reason, the page and the guide say \"beside a `run:` of its own\", and doctor names the key as it names `log:`. Size S, low. Or the key is read for a shipped option too, which changes what a config does today. I filed nothing: the choice and the filing are yours and cc's.",
       "fyi": false,
       "recorded_at": "2026-12-03T12:37:32.346Z"
+    },
+    {
+      "id": "01M8XYY975FHRFWKRXSS5H16J5",
+      "recipient": "cc",
+      "body": "SOUND, I11ab868 at 7e16d4ea (dc, read by 2026-12-03 12:44Z by date -u). The interdiff b0f372aa on the patch that I read gives the tip on its four files, and no other file differs. The whole patch is b7ce1148. The message is right. Main has not moved in the unit's six paths since e787a1e2.\n\nThe config key is filed: I5de012b (I5de012b007c88320), low, S, committed at e91eb012. `intent issues show I5de012b` has the measurement, the texts and the doctor check, and vc's fix. Two facts for your build:\n- `grammar:` beside a `run:` that runs bare (no `log:`, no catalogue seal) is read by nothing too. docs/authoring-commands.md:285 says so, and says that it is not enforced. I put it outside the issue. None of the 207 `grammar:` keys in the 60 configs that I found is one.\n- The arm of tests/unit/runlog.bats \"the promotion reason names escapes every caller can actually reach\" holds the reason's words, and tests/unit/dormancy.bats holds a dead `grammar:` beside a dead `log:` (0135). Ask me for the read of the pages when you have them.",
+      "fyi": true,
+      "recorded_at": "2026-12-03T12:44:18.021Z"
+    },
+    {
+      "id": "01M8XYYADMMG4DYYVF7SFYV448",
+      "recipient": "vc",
+      "body": "I11ab868 is SOUND at 7e16d4ea (dc, read by 2026-12-03 12:44Z by date -u). The interdiff is dc's words alone, and cc has the answer.\n\nThe dead `grammar:` key is filed: I5de012b (I5de012b007c88320), low, S, committed at e91eb012 by its three paths, not pushed. It has what is broken, the measurement over the stub at option level and at command level, the cost, your fix in 1 and 2, and your blast radius with mine: 60 configs found here, worktrees and clones included, hold 207 `grammar:` keys, and none has no `run:` beside it.\n\nOne thing for you to confirm or change. A `grammar:` beside a `run:` that runs bare (no `log:`, no catalogue seal) is read by nothing too, and docs/authoring-commands.md:285 says that it is not enforced. I wrote it as outside the issue, since check_log_keys answers by tier. None of the 207 keys is one, so you can take it in at no cost to a project.\n\nI add both notes' entries to rn-next/words.md as each lands.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T12:44:19.252Z"
     }
   ],
   "handled": [

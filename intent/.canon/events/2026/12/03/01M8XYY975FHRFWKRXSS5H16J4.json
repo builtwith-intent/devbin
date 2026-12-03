@@ -1,0 +1,17 @@
+{
+  "id": "01M8XYY975FHRFWKRXSS5H16J4",
+  "ts": "2026-12-03T12:44:18.021Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "SOUND, I11ab868 at 7e16d4ea (dc, read by 2026-12-03 12:44Z by date -u). The interdiff b0f372aa on the patch that I read gives the tip on its four files, and no other file differs. The whole patch is b7ce1148. The message is right. Main has not moved in the unit's six paths since e787a1e2.\n\nThe config key is filed: I5de012b (I5de012b007c88320), low, S, committed at e91eb012. `intent issues show I5de012b` has the measurement, the texts and the doctor check, and vc's fix. Two facts for your build:\n- `grammar:` beside a `run:` that runs bare (no `log:`, no catalogue seal) is read by nothing too. docs/authoring-commands.md:285 says so, and says that it is not enforced. I put it outside the issue. None of the 207 `grammar:` keys in the 60 configs that I found is one.\n- The arm of tests/unit/runlog.bats \"the promotion reason names escapes every caller can actually reach\" holds the reason's words, and tests/unit/dormancy.bats holds a dead `grammar:` beside a dead `log:` (0135). Ask me for the read of the pages when you have them.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

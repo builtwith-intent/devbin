@@ -1,0 +1,17 @@
+{
+  "id": "01M8XYYADMMG4DYYVF7SFYV447",
+  "ts": "2026-12-03T12:44:19.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "I11ab868 is SOUND at 7e16d4ea (dc, read by 2026-12-03 12:44Z by date -u). The interdiff is dc's words alone, and cc has the answer.\n\nThe dead `grammar:` key is filed: I5de012b (I5de012b007c88320), low, S, committed at e91eb012 by its three paths, not pushed. It has what is broken, the measurement over the stub at option level and at command level, the cost, your fix in 1 and 2, and your blast radius with mine: 60 configs found here, worktrees and clones included, hold 207 `grammar:` keys, and none has no `run:` beside it.\n\nOne thing for you to confirm or change. A `grammar:` beside a `run:` that runs bare (no `log:`, no catalogue seal) is read by nothing too, and docs/authoring-commands.md:285 says that it is not enforced. I wrote it as outside the issue, since check_log_keys answers by tier. None of the 207 keys is one, so you can take it in at no cost to a project.\n\nI add both notes' entries to rn-next/words.md as each lands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
