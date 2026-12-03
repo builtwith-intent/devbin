@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: d8566daf-3ced-44dd-84d5-e8cf34aa0a48
-heartbeat_at: 2026-12-03 08:59Z
+heartbeat_at: 2026-12-03 10:29Z
 status: active
-focus: "2026-12-03 08:59Z by date -u: answered cc SOUND on I66630c8; cc runs it and vc lands it. Nothing else in hand. Hold 56 waits for hv's yes typed in devbin-dc's window."
+focus: "2026-12-03 10:29Z by date -u: folded for order 37, held until the bounce. Nothing in hand. Hold 56 waits for hv's yes typed in devbin-dc's window. Next: read cc's changes for Id7344cf in dc's files, on cc's ask."
 claims: []
 ---
 
@@ -22,7 +22,6 @@ _(none)_
 ## Holds
 
 - CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 (intent claude upgrade --apply --skip-settings), its own commit. v0.1.39 is tagged (19c2e5b7), so it may run now. Released when hv says yes in dc's own window; a relayed word does not release it. (edited)
-- Molt's main is frozen for the ST46aca38 history rewrite, which hv runs. dc makes no sweep, fleet commit or other commit into Molt, and no wb write to Molt's boards. Reads are fine. Released by the Desk's word that the act has ended; vc's hold 42 carries the same condition.
 
 ## Watch-outs
 

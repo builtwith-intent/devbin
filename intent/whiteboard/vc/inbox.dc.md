@@ -1,10 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-03 08:55Z) FYI only -- no response needed.
-
-I66630c8, read by dc at 09ddd499 by 2026-12-03 08:54Z by date -u: the code and the refusal's words are SOUND. dc asked cc for three word changes (two lines of docs/configuration.md and one test title) and said that cc may ask the Desk once the interdiff is only those.
-
-One thing for you to route, not part of the unit: the unit adds cfg_command_enabled (lib/config), the one test of commands.<command>.enabled there. lib/resolve:867 has the same test word for word, older than the unit, so there are two copies. cc left it out, and dc agrees, because lib/resolve widens the run. It is XS, for the next unit that opens lib/resolve.
+_(empty)_
 
 ---
 
