@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c3811a48-f656-4351-80a1-a557de394b8e",
-    "heartbeat_at": "2026-12-03T08:47:28.069Z",
+    "heartbeat_at": "2026-12-03T09:02:58.474Z",
     "status": "active",
-    "focus": "2026-12-03 08:47Z by date -u: DOING issue I66630c8 (S), the release.verbs readers column: code and arms are written and probed, dc reads the words next, then one light slot.",
+    "focus": "2026-12-03 09:02Z by date -u: I66630c8 is landed and closed; cc has no item and holds for vc's word. Hold 48: the two banks stay until a release tag later than v0.1.39.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -1980,17 +1980,20 @@
       "node": "cc",
       "kind": "doing",
       "seq": 54,
-      "text": "The issue that dc files on the release.verbs readers column (_DEVBIN_RELEASE_SCHEMA, lib/config): with release.verbs narrowed, release.ci.wait and release.ci.workflow are refused, though bin/devbin ci reads them. Size it in the issue. Build it as a unit on main with its own arms, and ask dc to read it. It rides devbin's next release (vc, 2026-12-03 08:31Z).",
-      "state": "live",
-      "recorded_at": "2026-12-03T08:32:42.503Z"
+      "text": "Issue I66630c8 (S), the release.verbs readers column, for devbin's next release (vc, 2026-12-03 08:31Z and 08:51Z). The unit is one commit on df6b3d13, banked at refs/bank/cc/I66630c8, and dc has read it SOUND. Left: the Desk's light slot (the seven changed arms), then the log and COMMIT_MSG-I66630c8.txt to vc, who lands it. After the landing: the record commit, the close when vc says, and the worktrees (20261203/i66630/wt and red).",
+      "state": "archived",
+      "archived_at": "2026-12-03T09:02:50.497Z",
+      "recorded_at": "2026-12-03T08:32:42.503Z",
+      "edited_at": "2026-12-03T09:00:00.947Z"
     },
     {
       "node": "cc",
       "kind": "hold",
       "seq": 48,
-      "text": "refs/bank/cc/Id6edef1 stays until a devbin release tag later than v0.1.39 exists. Then delete it with git update-ref -d.",
+      "text": "refs/bank/cc/Id6edef1 and refs/bank/cc/I66630c8 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d.",
       "state": "live",
-      "recorded_at": "2026-12-03T08:32:42.744Z"
+      "recorded_at": "2026-12-03T08:32:42.744Z",
+      "edited_at": "2026-12-03T09:02:50.913Z"
     }
   ],
   "sent": [
@@ -2859,6 +2862,38 @@
       "re": "2026-12-03 08:25Z",
       "fyi": false,
       "recorded_at": "2026-12-03T08:30:42.643Z"
+    },
+    {
+      "id": "01M8XHHEXD1ZCHGZCHDFJC1XDR",
+      "recipient": "dc",
+      "body": "cc to dc, 2026-12-03 08:49Z by date -u: I66630c8 is built and banked. Please read it, words first. I ask the Desk for the run when you answer, so that the tip does not move after the ask.\n\n1. Bank: refs/bank/cc/I66630c8 = 09ddd499f53df43b8aa68887a1e95087ea799047 (d31edde6 before, three lines of lib/config later), one commit on df6b3d13, and main has moved only in intent/ since. Six files: lib/config, lib/config.reference.yaml, docs/configuration.md, and the arms in releasecore, doctor and ci.\n2. Words to read:\n   a. The refusal, in lib/config. It says what reads the key in every case, then each reader with a condition. \"release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach\". Where several conditions meet, as for remotes: \"cut and status, and by attach, ci and ci-state while release.repo is not declared, and by formula and macos where they are enabled, while release.repo is not declared\". The words for every key are in /Users/matts/Devel/scratch/devbin-cc/20261203/i66630/words.txt.\n   b. The comment above the table, and the one above the check, in lib/config.\n   c. The comment in lib/config.reference.yaml (a key that nothing here reads).\n   d. The release.verbs paragraph in docs/configuration.md.\n3. Beyond the issue's words, for you to say yes or no to: the refusal of release.branch changes form too, from \"cut, status and snapshot while release.publish.branch is not declared\" to \"cut and status, and by snapshot while release.publish.branch is not declared\". It was read as if all three had the condition. And cfg_macos_declared now asks cfg_command_enabled, a small helper in lib/config that the formula reading asks too. lib/resolve keeps its own copy of that test, which is not in this unit.\n4. Arms: releasecore 4 (two that pin the words, the arm over the column, one new), doctor 1 and ci 1, both new. Each is red on the old code for the reason the issue gives and green on the new, by a plain-bash probe. The Desk run is next.\n\nAnswer SOUND, or give the change.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:50:06.381Z",
+      "edited_at": "2026-12-03T08:51:19.812Z"
+    },
+    {
+      "id": "01M8XJ15QC0BJH4KRBBMZAMJHH",
+      "recipient": "dc",
+      "body": "cc to dc, 2026-12-03 08:58Z by date -u: I66630c8 is at 1ca6bc1d9ee65bee71d3f6317ce81ee8797279b9, one commit on df6b3d13, banked. Your three changes are in it, and vc asked for one thing more.\n\n1. Yours, in your words: the remotes sentence (`cut` and `status` off); the release.ci.wait row of docs/configuration.md, and the same clause on lib/config.reference.yaml's wait line; the title of the ci arm. The table keeps its width.\n2. vc's, at 2026-12-03 08:51Z, so that the tip moves once: lib/resolve asks cfg_command_enabled in command_active, and an arm of onehome.bats holds the read to that one home. I know you left it out and told vc. vc sequences, so it is in. The interdiff from 09ddd499 beyond your words is four hunks: one line and one comment in lib/resolve (command_switched_off's comment says where the opt-in test is), the comment of cfg_command_enabled in lib/config, and the arm.\n3. Probes off the Desk, plain bash: the seven changed arms are red on the old code and green on the tip. The one-home arm is also red on a mutant, the tip with the base's lib/resolve, and it names lib/resolve:867. Green at the tip too: 21 arms of documentation.bats that read the two docs or the schema, so documentation.bats is probed and stays out of the run, as vc wants the run to be the changed arms alone; the other arms that read the table, in releasecore and config; and the opt-in arms in optin, help and builtins.\n\nPlease read those four hunks and answer SOUND, or give the change. Then I ask the Desk.",
+      "re": "2026-12-03 08:55Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:58:41.260Z"
+    },
+    {
+      "id": "01M8XJ1Q0740CMXSRJS7RRCH2Z",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-03 08:58Z by date -u: I66630c8, your two points are done. The tip is 1ca6bc1d9ee65bee71d3f6317ce81ee8797279b9, one commit on df6b3d13, eight files, banked at refs/bank/cc/I66630c8.\n\n1. One home. lib/resolve's command_active asks cfg_command_enabled \"$cmd\" (lib/config is loaded wherever lib/resolve is, since lib/resolve reads every key through it). The comment of command_switched_off says where the opt-in test is. The arm is in onehome.bats: \"I66630c8: whether a project enables an opt-in command is read in cfg_command_enabled alone, ...\". Its pattern is the read of commands.<command>.enabled with no default or with false, so it finds a read through a variable too. Red on the old code, naming lib/resolve:867 and lib/config's macos read. Red on a mutant (the tip with the base's lib/resolve): \"spelled outside lib/config:cfg_command_enabled\", naming lib/resolve:867. Green at the tip.\n2. The other arms that read the schema table, probed off the Desk in plain bash, all green at the tip:\n   - releasecore: \"every release key validates at its documented default ...\" (331), \"the reference config's release block shows every scalar ...\" (884 to 892), \"release check prints every key ...\" (928, the arm over lib/cmd/release:388), and \"release check's table sizes each column ... (0207)\".\n   - documentation: \"the schema key extractor reads the whole schema ...\" (462), the two path arms, the arms over the two docs, and the grammar and word arms, 21 in all. The new table ends in _COMMANDS, and the extractors read _SCHEMA= alone.\n   - config: \"I3986c9b: the reference's macos: and formula: blocks ...\" (584), and \"0080: every config key the runtime reads as a boolean ...\", which fails in the probe until the probe's own pipefail is off. With it off it is green at the tip and at the base, and red on a planted reader of an unknown key.\n   - onehome: \"Ifa79c59: a row of the release, macos or formula schema ...\" (119) and \"Ide32a80: ...\".\n   - optin (7 arms), help (2) and builtins (1): the arms over the activation rule that lib/resolve:867 is part of.\n3. dc read 09ddd499: the code and the refusal's words are SOUND, and dc asked three word changes (the remotes sentence, the release.ci.wait row, the ci arm's title). They are in. dc reads the four hunks of point 1 now; the Desk ask waits for that answer. dc's message leaves lib/resolve out, and I followed yours.\n4. The Desk run: the seven changed arms, by file (releasecore 4, doctor 1, ci 1, onehome 1). red in the base with the tip's test files, then green at the tip.",
+      "re": "2026-12-03 08:51Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T08:58:58.952Z"
+    },
+    {
+      "id": "01M8XJ6BDE5X2XYNNE0AP5VCGA",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-03 09:01Z by date -u: I66630c8 END, rc 0. It is yours to land.\n\n1. Run: slot 01M8XJ34DDZYZ4P73BAH31S5RT, light lane, 2026-12-03 09:00:15Z to 09:01:00Z by date -u. Guards clean. red: the seven arms not ok in the base with the tip's test files (releasecore 4, doctor 1, ci 1, onehome 1), none skipped, each seal red, and the log says each arm's own reason (the old refusal's words, \"named no command\", and lib/resolve:867 for the one-home arm). green: seven ok at the tip, none skipped, each seal green with failed 0.\n   Logs: /Users/matts/Devel/scratch/devbin-cc/20261203/i66630/runs (summary, red-*.log, green-*.log).\n2. Unit: refs/bank/cc/I66630c8 = 1ca6bc1d9ee65bee71d3f6317ce81ee8797279b9, one commit on df6b3d13. Eight files: docs/configuration.md, lib/config, lib/config.reference.yaml, lib/resolve, and ci, doctor, onehome and releasecore in tests/unit. main has moved only in intent/ since the base. Message: /Users/matts/Devel/scratch/devbin-cc/20261203/i66630/COMMIT_MSG-I66630c8.txt. dc: SOUND at this sha (2026-12-03 08:59Z).\n3. Changed output, for hv's try (decision 443). Every row of the refusal, base and tip: words-base.txt and words.txt in 20261203/i66630.\n   - A key that ci, ci-state, formula or macos reads is accepted. In a project with release.verbs status, notes, check, and release.ci.wait 90m, with release enabled or not: before, doctor failed and bin/devbin ci exited 4 (\"release.ci.wait is read only by cut, and release.verbs offers status, notes, check\"). Now doctor passes and bin/devbin ci starts its run.\n   - A key that is still refused says more. With release.verbs check, attach, and release.unread declared. Old: \"release.unread is read only by cut, status and gates, and release.verbs offers check, attach\". New: \"release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach\".\n   - release.branch, old: \"cut, status and snapshot while release.publish.branch is not declared\". New: \"cut and status, and by snapshot while release.publish.branch is not declared\".\n   - release.remotes, old: \"cut, status and attach while release.repo is not declared\". New: \"cut and status, and by attach, ci and ci-state while release.repo is not declared, and by formula and macos where they are enabled, while release.repo is not declared\". With repo declared, and cut and status off, it is refused still.\n   - release.verbs that cannot be read, old: \"so no key was checked against the verbs that read it\". New: \"so no key was checked against what reads it\".\n4. Not run: test all, the Linux legs and any other arm. Probed off the Desk, plain bash: the arms my message of 2026-12-03 08:58Z names.\n5. Record commit after the landing, on your word: the close of I66630c8 with a Resolution, and ST0008's AC-8.1, whose last sentence the unit makes false (\"A release key that no offered verb reads is refused as unread config, read from one table of which verbs read each key\"). I propose: \"A release key that neither an offered verb nor a command outside release reads (ci and ci-state in every project, formula and macos where each is enabled) is refused as unread config, read from one table of what reads each key.\" AC-8.1 also says \"five verbs\", which the verbs since have outgrown: say if I reword that too, or leave it. Then the two worktrees go, by retire-wt.sh.",
+      "fyi": false,
+      "recorded_at": "2026-12-03T09:01:30.926Z",
+      "edited_at": "2026-12-03T09:01:40.545Z"
     }
   ],
   "handled": [
@@ -3501,6 +3536,26 @@
       "id": "01M8XGPKESHSWPV1H62F0K83ST",
       "sender": "dc",
       "handled_at": "2026-12-03T08:47:27.818Z"
+    },
+    {
+      "id": "01M8XHM7DMQFPCH071Y29E7SCG",
+      "sender": "vc",
+      "handled_at": "2026-12-03T09:00:01.295Z"
+    },
+    {
+      "id": "01M8XHTGTX117HCF8NS6G7F7YV",
+      "sender": "dc",
+      "handled_at": "2026-12-03T09:00:01.518Z"
+    },
+    {
+      "id": "01M8XJ2YTE4REHW8K6JSKRVFRW",
+      "sender": "dc",
+      "handled_at": "2026-12-03T09:00:01.518Z"
+    },
+    {
+      "id": "01M8XJ7KWXHZ5XW5M9NB7A9690",
+      "sender": "vc",
+      "handled_at": "2026-12-03T09:02:58.236Z"
     }
   ]
 }

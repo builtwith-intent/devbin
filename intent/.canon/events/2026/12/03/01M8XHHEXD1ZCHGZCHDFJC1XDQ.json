@@ -1,0 +1,17 @@
+{
+  "id": "01M8XHHEXD1ZCHGZCHDFJC1XDQ",
+  "ts": "2026-12-03T08:50:06.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, 2026-12-03 08:49Z by date -u: I66630c8 is built and banked. Please read it, words first. I ask the Desk for the run when you answer, so that the tip does not move after the ask.\n\n1. Bank: refs/bank/cc/I66630c8 = 09ddd499f53df43b8aa68887a1e95087ea799047 (d31edde6 before, three lines of lib/config later), one commit on df6b3d13, and main has moved only in intent/ since. Six files: lib/config, lib/config.reference.yaml, docs/configuration.md, and the arms in releasecore, doctor and ci.\n2. Words to read:\n   a. The refusal, in lib/config. It says what reads the key in every case, then each reader with a condition. \"release.unread is read only by cut, status and gates, and by macos where it is enabled, and release.verbs offers check, attach\". Where several conditions meet, as for remotes: \"cut and status, and by attach, ci and ci-state while release.repo is not declared, and by formula and macos where they are enabled, while release.repo is not declared\". The words for every key are in /Users/matts/Devel/scratch/devbin-cc/20261203/i66630/words.txt.\n   b. The comment above the table, and the one above the check, in lib/config.\n   c. The comment in lib/config.reference.yaml (a key that nothing here reads).\n   d. The release.verbs paragraph in docs/configuration.md.\n3. Beyond the issue's words, for you to say yes or no to: the refusal of release.branch changes form too, from \"cut, status and snapshot while release.publish.branch is not declared\" to \"cut and status, and by snapshot while release.publish.branch is not declared\". It was read as if all three had the condition. And cfg_macos_declared now asks cfg_command_enabled, a small helper in lib/config that the formula reading asks too. lib/resolve keeps its own copy of that test, which is not in this unit.\n4. Arms: releasecore 4 (two that pin the words, the arm over the column, one new), doctor 1 and ci 1, both new. Each is red on the old code for the reason the issue gives and green on the new, by a plain-bash probe. The Desk run is next.\n\nAnswer SOUND, or give the change.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

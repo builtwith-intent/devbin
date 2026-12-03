@@ -1,0 +1,17 @@
+{
+  "id": "01M8XJ1Q0740CMXSRJS7RRCH2Y",
+  "ts": "2026-12-03T08:58:58.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 08:58Z by date -u: I66630c8, your two points are done. The tip is 1ca6bc1d9ee65bee71d3f6317ce81ee8797279b9, one commit on df6b3d13, eight files, banked at refs/bank/cc/I66630c8.\n\n1. One home. lib/resolve's command_active asks cfg_command_enabled \"$cmd\" (lib/config is loaded wherever lib/resolve is, since lib/resolve reads every key through it). The comment of command_switched_off says where the opt-in test is. The arm is in onehome.bats: \"I66630c8: whether a project enables an opt-in command is read in cfg_command_enabled alone, ...\". Its pattern is the read of commands.<command>.enabled with no default or with false, so it finds a read through a variable too. Red on the old code, naming lib/resolve:867 and lib/config's macos read. Red on a mutant (the tip with the base's lib/resolve): \"spelled outside lib/config:cfg_command_enabled\", naming lib/resolve:867. Green at the tip.\n2. The other arms that read the schema table, probed off the Desk in plain bash, all green at the tip:\n   - releasecore: \"every release key validates at its documented default ...\" (331), \"the reference config's release block shows every scalar ...\" (884 to 892), \"release check prints every key ...\" (928, the arm over lib/cmd/release:388), and \"release check's table sizes each column ... (0207)\".\n   - documentation: \"the schema key extractor reads the whole schema ...\" (462), the two path arms, the arms over the two docs, and the grammar and word arms, 21 in all. The new table ends in _COMMANDS, and the extractors read _SCHEMA= alone.\n   - config: \"I3986c9b: the reference's macos: and formula: blocks ...\" (584), and \"0080: every config key the runtime reads as a boolean ...\", which fails in the probe until the probe's own pipefail is off. With it off it is green at the tip and at the base, and red on a planted reader of an unknown key.\n   - onehome: \"Ifa79c59: a row of the release, macos or formula schema ...\" (119) and \"Ide32a80: ...\".\n   - optin (7 arms), help (2) and builtins (1): the arms over the activation rule that lib/resolve:867 is part of.\n3. dc read 09ddd499: the code and the refusal's words are SOUND, and dc asked three word changes (the remotes sentence, the release.ci.wait row, the ci arm's title). They are in. dc reads the four hunks of point 1 now; the Desk ask waits for that answer. dc's message leaves lib/resolve out, and I followed yours.\n4. The Desk run: the seven changed arms, by file (releasecore 4, doctor 1, ci 1, onehome 1). red in the base with the tip's test files, then green at the tip.",
+    "fyi": false,
+    "re": "2026-12-03 08:51Z",
+    "recipient": "vc"
+  }
+}

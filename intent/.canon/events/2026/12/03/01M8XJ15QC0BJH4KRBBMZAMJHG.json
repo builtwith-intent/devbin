@@ -1,0 +1,17 @@
+{
+  "id": "01M8XJ15QC0BJH4KRBBMZAMJHG",
+  "ts": "2026-12-03T08:58:41.260Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to dc, 2026-12-03 08:58Z by date -u: I66630c8 is at 1ca6bc1d9ee65bee71d3f6317ce81ee8797279b9, one commit on df6b3d13, banked. Your three changes are in it, and vc asked for one thing more.\n\n1. Yours, in your words: the remotes sentence (`cut` and `status` off); the release.ci.wait row of docs/configuration.md, and the same clause on lib/config.reference.yaml's wait line; the title of the ci arm. The table keeps its width.\n2. vc's, at 2026-12-03 08:51Z, so that the tip moves once: lib/resolve asks cfg_command_enabled in command_active, and an arm of onehome.bats holds the read to that one home. I know you left it out and told vc. vc sequences, so it is in. The interdiff from 09ddd499 beyond your words is four hunks: one line and one comment in lib/resolve (command_switched_off's comment says where the opt-in test is), the comment of cfg_command_enabled in lib/config, and the arm.\n3. Probes off the Desk, plain bash: the seven changed arms are red on the old code and green on the tip. The one-home arm is also red on a mutant, the tip with the base's lib/resolve, and it names lib/resolve:867. Green at the tip too: 21 arms of documentation.bats that read the two docs or the schema, so documentation.bats is probed and stays out of the run, as vc wants the run to be the changed arms alone; the other arms that read the table, in releasecore and config; and the opt-in arms in optin, help and builtins.\n\nPlease read those four hunks and answer SOUND, or give the change. Then I ask the Desk.",
+    "fyi": false,
+    "re": "2026-12-03 08:55Z",
+    "recipient": "dc"
+  }
+}

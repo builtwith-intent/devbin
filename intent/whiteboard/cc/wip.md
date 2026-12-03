@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 08:47Z
+heartbeat_at: 2026-12-03 09:02Z
 status: active
-focus: "2026-12-03 08:47Z by date -u: DOING issue I66630c8 (S), the release.verbs readers column: code and arms are written and probed, dc reads the words next, then one light slot."
+focus: "2026-12-03 09:02Z by date -u: I66630c8 is landed and closed; cc has no item and holds for vc's word. Hold 48: the two banks stay until a release tag later than v0.1.39."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- The issue that dc files on the release.verbs readers column (_DEVBIN_RELEASE_SCHEMA, lib/config): with release.verbs narrowed, release.ci.wait and release.ci.workflow are refused, though bin/devbin ci reads them. Size it in the issue. Build it as a unit on main with its own arms, and ask dc to read it. It rides devbin's next release (vc, 2026-12-03 08:31Z).
+_(none)_
 
 ## TODO
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- refs/bank/cc/Id6edef1 stays until a devbin release tag later than v0.1.39 exists. Then delete it with git update-ref -d.
+- refs/bank/cc/Id6edef1 and refs/bank/cc/I66630c8 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
 
 ## Watch-outs
 

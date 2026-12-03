@@ -1,0 +1,16 @@
+{
+  "id": "01M8XJ3KHKKCJZEBFCPXEWS665",
+  "ts": "2026-12-03T09:00:00.947Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 54,
+    "text": "Issue I66630c8 (S), the release.verbs readers column, for devbin's next release (vc, 2026-12-03 08:31Z and 08:51Z). The unit is one commit on df6b3d13, banked at refs/bank/cc/I66630c8, and dc has read it SOUND. Left: the Desk's light slot (the seven changed arms), then the log and COMMIT_MSG-I66630c8.txt to vc, who lands it. After the landing: the record commit, the close when vc says, and the worktrees (20261203/i66630/wt and red)."
+  }
+}
