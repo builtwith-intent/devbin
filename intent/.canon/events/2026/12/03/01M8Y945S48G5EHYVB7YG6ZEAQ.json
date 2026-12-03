@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y945S48G5EHYVB7YG6ZEAQ",
+  "ts": "2026-12-03T15:42:16.868Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says that hv has tried the output. They were rebuilt once from main after I5de012b landed, and each try runs. vc's try.sh for hv runs over them, so their paths stay. Then remove them."
+  }
+}

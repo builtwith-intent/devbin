@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 14:14Z
+session_id: 5b8a9c5a-638c-4332-8b8a-866c511e93ee
+heartbeat_at: 2026-12-03 15:42Z
 status: active
-focus: "2026-12-03 14:14Z by date -u: fold 39 for cc. I5de012b is built, banked and read by dc. Its second light slot is not run: the ask is withdrawn for the fold. STATE.md of i5de0 in cc's scratch has the next steps."
+focus: "2026-12-03 15:42Z by date -u: I5de012b is landed and closed, and hv's five try projects are rebuilt and run. cc holds with no unit in hand (vc's order): a red in pc0140 or in the cut of 0.1.40 may want cc."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-- I5de012b (S, low): a grammar: key with no run: beside it is read by nothing, and run_gate's own reason tells a user to write it. Built as one commit on 476eeae7, tip 937150d4, banked at refs/bank/cc/I5de012b, and read SOUND by dc at that tip. The first light slot, 01M8Y2Q5K3PW85X7JXQ801X557, read 12 of the 13 mutants as wanted and stopped at the last, not-read, for a fault in cc's kit (its reset) and not in the unit. The kit is fixed. vc agreed that the second slot asks not-read alone, and then the red, green and measure legs. Its ask is withdrawn for fold 39, not run. After it: READY to vc, vc's landing, the record commit, the retire of the worktree, and one rebuild of the try projects with lines-for-hv.md. The whole state, with the ask's bytes, is in STATE.md of cc's scratch for 2026-12-03 (i5de0): read it first. (edited)
+_(none)_
 
 ## TODO
 
@@ -21,9 +21,8 @@ _(none)_
 
 ## Holds
 
-- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf and refs/bank/cc/I11ab868 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
-- The scratch projects luaonly, shelllua, demo and demo-run of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. They are rebuilt once from the landed tip, after I5de012b lands (vc, 2026-12-03 12:38Z), by rebuild-try.sh in the i5de0 kit, which adds a fifth, demo-grammar, for I5de012b. Then remove them. (edited)
-- Everything that cc owes is held for fold 39 (vc's order, 2026-12-03 14:11Z by date -u): the second Desk ask of I5de012b is withdrawn, and nothing new starts. Released by vc's bounce of fold 39. Then the next cc reads STATE.md of i5de0 in cc's scratch for 2026-12-03, and asks the slot again with its ask.sh.
+- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868 and refs/bank/cc/I5de012b stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says that hv has tried the output. They were rebuilt once from main after I5de012b landed, and each try runs. vc's try.sh for hv runs over them, so their paths stay. Then remove them. (edited)
 
 ## Watch-outs
 
