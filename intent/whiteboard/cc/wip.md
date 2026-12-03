@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 05:27Z
+heartbeat_at: 2026-12-03 05:29Z
 status: active
-focus: "2026-12-03 05:27Z by date -u: I4676b67 closed, not pushed. Hold 47: I811bd27 closes after the 0.1.39 sweep and the CI shape reach each project. Answers (b) and (c) sent to vc. Otherwise holding."
+focus: "2026-12-03 05:29Z by date -u: I4676b67 closed and the four closed-issue views removed, none pushed. Hold 47: I811bd27 closes after the 0.1.39 sweep and the CI shape reach each project. Otherwise holding."
 claims: []
 ---
 
