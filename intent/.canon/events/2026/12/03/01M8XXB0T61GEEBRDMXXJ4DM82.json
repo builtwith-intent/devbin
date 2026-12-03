@@ -1,0 +1,15 @@
+{
+  "id": "01M8XXB0T61GEEBRDMXXJ4DM82",
+  "ts": "2026-12-03T12:16:18.246Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read 2026-12-03 12:15:14Z by the Desk's clock, hv's words in the Desk's window: 'push the 9 devbin commits'. They are a4ab0212..4ad2c50334122c5b13c98c53a0f7e483f8fb0028, to local and upstream. Not executed: the permission check in vc's session refused vc's one attempt (both scans clean, a fast-forward), and both remotes read a4ab0212 at 12:16:00Z by date -u. It is done when hv gives the word in vc's window, or when hv runs the push, and both remotes then read 4ad2c503."
+  }
+}

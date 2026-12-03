@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y143C6JCB32834Z5X6JFQC",
+  "ts": "2026-12-03T13:22:25.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5de012b (S, low, filed by dc at e91eb012): cc builds it on main's 476eeae7 on vc's GO, dc reads the changes in its files, one light slot, READY. Then vc lands it, and cc rebuilds the try projects for hv (todo 245)."
+  }
+}

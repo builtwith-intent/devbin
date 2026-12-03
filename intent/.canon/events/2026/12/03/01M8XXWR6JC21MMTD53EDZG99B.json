@@ -1,0 +1,15 @@
+{
+  "id": "01M8XXWR6JC21MMTD53EDZG99B",
+  "ts": "2026-12-03T12:25:59.251Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I11ab868 (XS, low): the bounce of fold 38 released it (the Desk, 2026-12-03 12:23:48Z). cc has vc's GO: dc's read, the gate commit, one light slot (mutants, red, green, real lines), READY. Then vc lands it."
+  }
+}

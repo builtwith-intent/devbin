@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 12:12Z
+heartbeat_at: 2026-12-03 13:22Z
 status: active
-focus: "2026-12-03 12:12Z by date -u: localfolded for fold 38 (quick), status active. I11ab868 is banked with cc (hold 44). Waiting on hv: the push of main after a4ab0212, and the try of check critic's changed output (todo 245)."
+focus: "2026-12-03 13:22Z by date -u: I11ab868 is landed, not pushed. I5de012b (S, low) is in hand with cc, the last code unit before hv's try (todo 245). Waiting on hv: nothing new; the try comes after I5de012b lands."
 claims: []
 ---
 
@@ -13,17 +13,17 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I5de012b (S, low, filed by dc at e91eb012): cc builds it on main's 476eeae7 on vc's GO, dc reads the changes in its files, one light slot, READY. Then vc lands it, and cc rebuilds the try projects for hv (todo 245).
 
 ## TODO
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 and howto-run2, for any run that repeats step 1 of its spike (cybri-vc, read by 2026-11-28 07:15Z by date -u: step 1's proof is on Cybri's main, and dc's scratch clone is not durable). Delete both when cybri-vc says the spike has ended. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Before devbin's next release: hv tries the changed output of Id7344cf and I11ab868 on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, and the help pages check and test. cc keeps scratch projects for it (cc hold 52). hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457). (edited)
+- Before devbin's next release: hv tries the changed output of Id7344cf, I11ab868 and I5de012b on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, the reason a run of zero tests is refused, doctor's line on a `grammar:` that nothing reads, and the help pages check, test and doctor. cc keeps scratch projects for it (cc hold 52) and rebuilds them once, after I5de012b lands. hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457). (edited)
 
 ## Holds
 
-- I11ab868 (XS) is banked by cc at fold 38: ~/Devel/scratch/devbin-cc/20261203/i11ab/I11ab868.fold38.patch (sha256 9f2a932e), base e787a1e2, STATE.md beside it. Left: cc's mutants again, the gate commit, the real lines, dc's read, one light slot and READY; then vc lands it, and cc rebuilds the four scratch projects for hv's try (todo 245). Released by the Desk's bounce of fold 38.
+_(none)_
 
 ## Watch-outs
 
@@ -67,8 +67,8 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answered vc's list of items that waited for hv. Scope, hv's words relayed by gladstone-desk, read by 10:45:49Z by date -u: 'I meant for that immediate next task. :)' So the pre-approval does not stand. The 0.1.39 cut, its pushes, and any later push, cut or deploy still need hv's word. What stands: (1) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 has hv's word; dc waits for hv's yes in dc's own window, by dc's rules. (2) A relay by gladstone-desk of hv's words, with their time, is hv's word. (3) Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. (edited)
 - hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:20:34Z by date -u, from an AskUserQuestion in the Desk's window; the option glosses are the Desk's wording. (1) CI triggers, 'Keep 444 shape (Rec.)': every project with GitHub CI runs on a v* tag push and on workflow_dispatch, with a boolean macos input, and its macOS job runs only when asked; one shape estate-wide; each vc edits its own tree. (2) Sweep order, 'Go now (Rec.)': devbin-vc runs fleet upgrade --apply --commit to 0.1.39 in one light slot; then each project makes its own on: change and pushes by its own rules, with hv's word where those rules need it. The new team's estate goes straight to 0.1.39 (the sc seat's read is clean). Cybri takes 0.1.39 in its own booked chain. (3) Molt ST46aca38, 'After sweep (Rec.)'. vc's reading: the sweep freezes Cybri; devbin-vc pushes no other project's tree; I811bd27 item 4 is met by the one shape that each vc applies in its own tree, from devbin-dc's survey.
 - hv, relayed by gladstone-desk (decision 446 (2)), read by 2026-12-03 05:41:31Z by date -u, from an AskUserQuestion in the Desk's window after vc's census; the option glosses are the Desk's wording. (1) Q2, the tag rule, 'release.tag as filter (Rec.)': each project's tag filter is its release.tag with {version} as * (v* for most, * for Utilz); one rule estate-wide. (2) Q3, 'Delete them (Rec.)': each vc deletes its pr-checks.yml in its on: edit (Molt, Intent, Utilz). (3) Q1, Ccusage, 'Build on rhadamanth (Rec.)': its post-cut builds both Mac archives on rhadamanth, as Cldr and Pplr do; the x86_64-apple-darwin cross-build is untried; planned for when a Ccusage session runs. (4) agentic-engineering's devvm amd64.yml: 'No change (Rec.)'. (5) hv has heard the census, so the sweep may go. The list is confirmed: 26 upgrade; Cybri and agentic-engineering are frozen; the client estate is not on the roots. Q4 (what starts Intent's linux-release.yml) goes to intent-vc and intent-cc first. Utilz's missing macOS proof at a cut stays open for utilz-vc. vc's reading: devbin holds the one shape, and cc records it in I811bd27.
-- hv first-hand in devbin-dc's window, between 2026-12-03 11:17Z and 11:22Z by dc's clock reads (dc's message of 11:25Z), hv's word: 'yes'. It answers dc's question, in dc's wording: yes or no on hold 56, the upgrade of devbin's CLAUDE.md and AGENTS.md to Intent 3.6.1. This executes decision 449 D2. Done in ada6c4e7 (the two files, by intent claude upgrade --apply --skip-settings). Its push waits for hv's word.
 - hv, relayed by gladstone-desk from its dialog (decision 446 (2); the Desk gives its read as 2026-12-03 11:28:19Z or later, and its notes hold the stamp), hv's choice: 'Pass on the words (Recommended)'. The option's wording is the Desk's: hv accepts the two changed texts of Id6edef1 and I66630c8 as described, with no try; premise: no help page or other output is in that release's change; the release itself still needs hv's word; if that release changes other output, that part goes to hv. vc's reading: the two texts are accepted. Id7344cf is in the same release and changes a help page (lib/pages/check.md) and check critic's output, so the premise does not hold for the release as a whole, and Id7344cf's part goes to hv (todo 245).
+- vc's ruling, 2026-12-03 12:38Z by date -u, on dc's finding in its read of I11ab868: a `grammar:` key under an option devbin ships, with no `run:` beside it, is read by nothing, and run_gate's reason tells a user to write it. It goes in this release cycle (decision 408), S, low. Shape as issue 0133 ruled for `log:`: the key is refused where nothing reads it (the texts and doctor), and is not made to act. dc files it, cc builds it on I11ab868's tip, dc reads it, hv tries it with the rest (todo 245).
 
 ---
 

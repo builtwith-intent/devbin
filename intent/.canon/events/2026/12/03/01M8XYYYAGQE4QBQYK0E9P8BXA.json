@@ -1,0 +1,16 @@
+{
+  "id": "01M8XYYYAGQE4QBQYK0E9P8BXA",
+  "ts": "2026-12-03T12:44:39.632Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 245,
+    "text": "Before devbin's next release: hv tries the changed output of Id7344cf, I11ab868 and I5de012b on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, the reason a run of zero tests is refused, doctor's line on a `grammar:` that nothing reads, and the help pages check, test and doctor. cc keeps scratch projects for it (cc hold 52) and rebuilds them once, after I5de012b lands. hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457)."
+  }
+}

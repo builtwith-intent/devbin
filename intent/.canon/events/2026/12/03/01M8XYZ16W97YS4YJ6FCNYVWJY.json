@@ -1,0 +1,15 @@
+{
+  "id": "01M8XYZ16W97YS4YJ6FCNYVWJY",
+  "ts": "2026-12-03T12:44:42.588Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I11ab868 (XS, low): banked by cc at 7e16d4ea, dc's read SOUND, one light slot asked (01M8XYVWCQZ65KNKSNGAV0KASV). Then I5de012b (S, low, filed by dc at e91eb012): cc builds it on I11ab868's tip, dc reads it. vc lands each on its READY."
+  }
+}

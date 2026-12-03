@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T12:12:32.923Z",
+    "heartbeat_at": "2026-12-03T13:22:26.047Z",
     "status": "active",
-    "focus": "2026-12-03 12:12Z by date -u: localfolded for fold 38 (quick), status active. I11ab868 is banked with cc (hold 44). Waiting on hv: the push of main after a4ab0212, and the try of check critic's changed output (todo 245).",
+    "focus": "2026-12-03 13:22Z by date -u: I11ab868 is landed, not pushed. I5de012b (S, low) is in hand with cc, the last code unit before hv's try (todo 245). Waiting on hv: nothing new; the try comes after I5de012b lands.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7974,10 +7974,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 245,
-      "text": "Before devbin's next release: hv tries the changed output of Id7344cf and I11ab868 on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, and the help pages check and test. cc keeps scratch projects for it (cc hold 52). hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457).",
+      "text": "Before devbin's next release: hv tries the changed output of Id7344cf, I11ab868 and I5de012b on the local build, as decision 443 asks: check critic's line on a language that enforces nothing, its refusal of a run with no file counted, the reason a run of zero tests is refused, doctor's line on a `grammar:` that nothing reads, and the help pages check, test and doctor. cc keeps scratch projects for it (cc hold 52) and rebuilds them once, after I5de012b lands. hv accepted the changed texts of Id6edef1 and I66630c8 with no try (decision 457).",
       "state": "live",
       "recorded_at": "2026-12-03T08:31:53.747Z",
-      "edited_at": "2026-12-03T11:48:19.313Z"
+      "edited_at": "2026-12-03T12:44:39.632Z"
     },
     {
       "node": "vc",
@@ -8021,7 +8021,8 @@
       "kind": "decision",
       "seq": 456,
       "text": "hv first-hand in devbin-dc's window, between 2026-12-03 11:17Z and 11:22Z by dc's clock reads (dc's message of 11:25Z), hv's word: 'yes'. It answers dc's question, in dc's wording: yes or no on hold 56, the upgrade of devbin's CLAUDE.md and AGENTS.md to Intent 3.6.1. This executes decision 449 D2. Done in ada6c4e7 (the two files, by intent claude upgrade --apply --skip-settings). Its push waits for hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:18:17.217Z",
       "recorded_at": "2026-12-03T11:26:57.132Z"
     },
     {
@@ -8037,8 +8038,52 @@
       "kind": "hold",
       "seq": 44,
       "text": "I11ab868 (XS) is banked by cc at fold 38: ~/Devel/scratch/devbin-cc/20261203/i11ab/I11ab868.fold38.patch (sha256 9f2a932e), base e787a1e2, STATE.md beside it. Left: cc's mutants again, the gate commit, the real lines, dc's read, one light slot and READY; then vc lands it, and cc rebuilds the four scratch projects for hv's try (todo 245). Released by the Desk's bounce of fold 38.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:25:58.935Z",
       "recorded_at": "2026-12-03T12:12:32.388Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 458,
+      "text": "hv, relayed by gladstone-desk (decision 446 (2)), read 2026-12-03 12:15:14Z by the Desk's clock, hv's words in the Desk's window: 'push the 9 devbin commits'. They are a4ab0212..4ad2c50334122c5b13c98c53a0f7e483f8fb0028, to local and upstream. Not executed: the permission check in vc's session refused vc's one attempt (both scans clean, a fast-forward), and both remotes read a4ab0212 at 12:16:00Z by date -u. It is done when hv gives the word in vc's window, or when hv runs the push, and both remotes then read 4ad2c503.",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:18:17.477Z",
+      "recorded_at": "2026-12-03T12:16:18.246Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 92,
+      "text": "I11ab868 (XS, low): the bounce of fold 38 released it (the Desk, 2026-12-03 12:23:48Z). cc has vc's GO: dc's read, the gate commit, one light slot (mutants, red, green, real lines), READY. Then vc lands it.",
+      "state": "archived",
+      "archived_at": "2026-12-03T12:44:41.614Z",
+      "recorded_at": "2026-12-03T12:25:59.251Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 459,
+      "text": "vc's ruling, 2026-12-03 12:38Z by date -u, on dc's finding in its read of I11ab868: a `grammar:` key under an option devbin ships, with no `run:` beside it, is read by nothing, and run_gate's reason tells a user to write it. It goes in this release cycle (decision 408), S, low. Shape as issue 0133 ruled for `log:`: the key is refused where nothing reads it (the texts and doctor), and is not made to act. dc files it, cc builds it on I11ab868's tip, dc reads it, hv tries it with the rest (todo 245).",
+      "state": "live",
+      "recorded_at": "2026-12-03T12:38:56.962Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 93,
+      "text": "I11ab868 (XS, low): banked by cc at 7e16d4ea, dc's read SOUND, one light slot asked (01M8XYVWCQZ65KNKSNGAV0KASV). Then I5de012b (S, low, filed by dc at e91eb012): cc builds it on I11ab868's tip, dc reads it. vc lands each on its READY.",
+      "state": "archived",
+      "archived_at": "2026-12-03T13:22:25.533Z",
+      "recorded_at": "2026-12-03T12:44:42.588Z"
+    },
+    {
+      "node": "vc",
+      "kind": "doing",
+      "seq": 94,
+      "text": "I5de012b (S, low, filed by dc at e91eb012): cc builds it on main's 476eeae7 on vc's GO, dc reads the changes in its files, one light slot, READY. Then vc lands it, and cc rebuilds the try projects for hv (todo 245).",
+      "state": "live",
+      "recorded_at": "2026-12-03T13:22:25.798Z"
     }
   ],
   "sent": [
@@ -11933,6 +11978,16 @@
       "id": "01M8XV96MA9HWQ3S16FBCXS4XC",
       "sender": "cc",
       "handled_at": "2026-12-03T11:48:24.387Z"
+    },
+    {
+      "id": "01M8XYHX1T7W6RDYKX35YJV3EA",
+      "sender": "dc",
+      "handled_at": "2026-12-03T12:38:55.122Z"
+    },
+    {
+      "id": "01M8XYYADMMG4DYYVF7SFYV448",
+      "sender": "dc",
+      "handled_at": "2026-12-03T13:22:33.743Z"
     }
   ]
 }

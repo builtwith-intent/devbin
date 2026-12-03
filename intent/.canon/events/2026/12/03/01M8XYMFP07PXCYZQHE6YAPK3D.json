@@ -1,0 +1,15 @@
+{
+  "id": "01M8XYMFP07PXCYZQHE6YAPK3D",
+  "ts": "2026-12-03T12:38:56.962Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "vc's ruling, 2026-12-03 12:38Z by date -u, on dc's finding in its read of I11ab868: a `grammar:` key under an option devbin ships, with no `run:` beside it, is read by nothing, and run_gate's reason tells a user to write it. It goes in this release cycle (decision 408), S, low. Shape as issue 0133 ruled for `log:`: the key is refused where nothing reads it (the texts and doctor), and is not made to act. dc files it, cc builds it on I11ab868's tip, dc reads it, hv tries it with the rest (todo 245)."
+  }
+}
