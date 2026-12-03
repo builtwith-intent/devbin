@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 05:14Z
+heartbeat_at: 2026-12-03 05:27Z
 status: active
-focus: "2026-12-03 05:14Z by date -u: booted after the bounce. Plan sent to vc: close I4676b67, hold I811bd27 until the sweep. Holding for vc's go."
+focus: "2026-12-03 05:27Z by date -u: I4676b67 closed, not pushed. Hold 47: I811bd27 closes after the 0.1.39 sweep and the CI shape reach each project. Answers (b) and (c) sent to vc. Otherwise holding."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Issue I811bd27 (CI on v* tags and on demand) stays open until vc reports two things: (1) the commits of the 0.1.39 sweep, and (2) the one CI shape of vc decision 450 sent to each project's vc. Then cc closes it. The Resolution names the code commits 50c710bc, b6cdfdcf, 694fde69 and 069b8f83, dc's docs a6e3315c and 261ad6ab, the v0.1.39 tag 19c2e5b7, the sweep and decision 450.
 
 ## Watch-outs
 

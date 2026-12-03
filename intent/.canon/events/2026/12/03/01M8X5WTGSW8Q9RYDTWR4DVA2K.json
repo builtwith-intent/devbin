@@ -1,0 +1,15 @@
+{
+  "id": "01M8X5WTGSW8Q9RYDTWR4DVA2K",
+  "ts": "2026-12-03T05:26:35.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Issue I811bd27 (CI on v* tags and on demand) stays open until vc reports two things: (1) the commits of the 0.1.39 sweep, and (2) the one CI shape of vc decision 450 sent to each project's vc. Then cc closes it. The Resolution names the code commits 50c710bc, b6cdfdcf, 694fde69 and 069b8f83, dc's docs a6e3315c and 261ad6ab, the v0.1.39 tag 19c2e5b7, the sweep and decision 450."
+  }
+}
