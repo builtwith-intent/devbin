@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y43A3MMG4AF7YS2EEEXHJZ",
+  "ts": "2026-12-03T14:14:25.652Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Everything that cc owes is held for fold 39 (vc's order, 2026-12-03 14:11Z by date -u): the second Desk ask of I5de012b is withdrawn, and nothing new starts. Released by vc's bounce of fold 39. Then the next cc reads STATE.md of i5de0 in cc's scratch for 2026-12-03, and asks the slot again with its ask.sh."
+  }
+}

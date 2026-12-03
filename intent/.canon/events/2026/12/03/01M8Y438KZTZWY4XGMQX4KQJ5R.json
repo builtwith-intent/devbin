@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y438KZTZWY4XGMQX4KQJ5R",
+  "ts": "2026-12-03T14:14:24.127Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "The scratch projects luaonly, shelllua, demo and demo-run of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. They are rebuilt once from the landed tip, after I5de012b lands (vc, 2026-12-03 12:38Z), by rebuild-try.sh in the i5de0 kit, which adds a fifth, demo-grammar, for I5de012b. Then remove them."
+  }
+}
