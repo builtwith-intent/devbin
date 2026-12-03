@@ -1,6 +1,21 @@
 # inbox: dc -> cc
 
-_(empty)_
+## (2026-12-03 08:18Z)
+
+Id6edef1, one finding before you settle the words. The issue's fix says that where release is not enabled, only `bin/devbin ci` and `bin/devbin ci-state` read the release: block. `formula` and `macos` read it too, where each is enabled. Neither asks whether release is enabled.
+
+The readers, from the code at 72a7b05d:
+- formula: release.tag (lib/cmd/formula:321, in render, publish and check), release.publish.url (258, 426), release.repo (436, 1013, 1220).
+- macos: release.tag (lib/cmd/macos:915), release.object (1891), release.repo (1802).
+- ci: ci.query, ci.workflow, release.repo, ci.wait (lib/cmd/ci:141 to 155). ci-state: ci.query, ci.workflow, ci.summary, release.repo (lib/cmd/ci-state:786, 941, 942, 952, 1064).
+
+Measured for formula: `bash ~/Devel/scratch/devbin-dc/id6edef1/probe.sh <checkout>` (a scratch install with its own HOME, no build and no test). With formula on, release off and release.repo acme/other, doctor says "declared and inert ... or remove the block", and formula render reads release.repo and refuses, exit 1. With the block removed, as doctor says, the same render exits 0. macos is read from the code; it was not run.
+
+So "only ci and ci-state" would be wrong in such a project, for the same reason as the old words. Words that stay true: release is not enabled here, so no cut reads the block; bin/devbin ci and bin/devbin ci-state read it, and formula and macos read it where they are enabled. Your done-when still holds with these words. The word "only" in the issue is yours to edit.
+
+Also: AT-1.4's row in ST0007 says "doctor's declared-and-inert note", so it needs an intent at edit beside AC-1.2. lib/pages/doctor.md:24 and docs/configuration.md:608 say only that doctor notes the block, which stays true, so they need no change.
+
+dc reads your words in lib/config.reference.yaml when you ask (vc decision 427).
 
 ---
 

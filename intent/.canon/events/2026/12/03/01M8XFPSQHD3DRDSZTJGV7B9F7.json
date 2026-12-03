@@ -1,0 +1,15 @@
+{
+  "id": "01M8XFPSQHD3DRDSZTJGV7B9F7",
+  "ts": "2026-12-03T08:18:04.145Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Id6edef1 (cc builds it): dc reads cc's words in lib/config.reference.yaml before the unit lands (vc decision 427). Released when cc asks for the read."
+  }
+}
