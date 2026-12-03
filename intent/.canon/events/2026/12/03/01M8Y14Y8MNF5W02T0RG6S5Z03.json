@@ -1,0 +1,15 @@
+{
+  "id": "01M8Y14Y8MNF5W02T0RG6S5Z03",
+  "ts": "2026-12-03T13:22:53.332Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I5de012b (S, low): a grammar: key with no run: beside it is read by nothing, and run_gate's own reason tells a user to write it. vc's ruling: the key is refused where nothing reads it, and is not made to act; one check for both keys, never a second copy of the tier logic. Built on main after I11ab868's land, in cc's scratch for 2026-12-03 (i5de0). One light slot, the same proof rules, dc's read of its files. More than S: stop and tell vc. After its land: the four try projects and lines-for-hv.md, once."
+  }
+}

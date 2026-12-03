@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c3811a48-f656-4351-80a1-a557de394b8e
-heartbeat_at: 2026-12-03 12:09Z
+heartbeat_at: 2026-12-03 13:23Z
 status: active
-focus: "2026-12-03 12:09Z by date -u: folded for fold 38, not released. I11ab868 (XS) is built and banked, not landed; the bounce starts it again."
+focus: "2026-12-03 13:23Z by date -u: I11ab868 is landed and closed. I5de012b (S), the key that nothing reads, is in DOING on main."
 claims: []
 ---
 
@@ -13,7 +13,7 @@ claims: []
 
 ## DOING
 
-_(none)_
+- I5de012b (S, low): a grammar: key with no run: beside it is read by nothing, and run_gate's own reason tells a user to write it. vc's ruling: the key is refused where nothing reads it, and is not made to act; one check for both keys, never a second copy of the tier logic. Built on main after I11ab868's land, in cc's scratch for 2026-12-03 (i5de0). One light slot, the same proof rules, dc's read of its files. More than S: stop and tell vc. After its land: the four try projects and lines-for-hv.md, once. (edited)
 
 ## TODO
 
@@ -21,9 +21,8 @@ _(none)_
 
 ## Holds
 
-- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8 and refs/bank/cc/Id7344cf stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
-- The scratch projects luaonly, shelllua and demo of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. Then remove them.
-- Fold 38 (2026-12-03 12:09Z by date -u): I11ab868 (XS, low), check critic with arguments seals green with nothing counted where devbin finds no count, is built and banked as a patch on base e787a1e2, sha256 9f2a932e4b95, in cc's scratch kit for 2026-12-03 (i11ab, STATE.md beside the patch). Left: the mutants once more, the commit, the real Intent lines, dc's read, one light Desk slot, READY. Neither dc's read nor the slot is asked. Released by vc's bounce of fold 38: then archive this hold and put the item back in TODO, then DOING.
+- refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf and refs/bank/cc/I11ab868 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
+- The scratch projects luaonly, shelllua, demo and demo-run of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. They are rebuilt once from the landed tip, after the second unit lands (vc, 2026-12-03 12:38Z), by rebuild-try.sh in the i11ab kit. Then remove them. (edited)
 
 ## Watch-outs
 

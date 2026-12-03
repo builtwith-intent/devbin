@@ -1,0 +1,15 @@
+{
+  "id": "01M8XYWNMM969578D8SXNM9RC5",
+  "ts": "2026-12-03T12:43:25.204Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "I5de012b (S, low), after I11ab868's READY, not before (vc, 2026-12-03 12:38Z): a grammar: key under an option devbin ships, with no run: beside it, is read by nothing, and run_gate's own reason tells a user to write it. The issue has dc's measurement, the texts, the doctor check and vc's fix: the key is refused where nothing reads it, and is not made to act. One check for both keys if that is smaller, never a second copy of the tier logic. Base: I11ab868's tip, or main after the land. One light slot, the same proof rules, dc's read. More than S: stop and tell vc. dc asked vc about the bare run: beside it (documented as not enforced). Plan: unit2-plan.md in cc's scratch for 2026-12-03."
+  }
+}

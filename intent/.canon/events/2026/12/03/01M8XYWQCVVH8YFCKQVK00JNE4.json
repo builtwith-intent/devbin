@@ -1,0 +1,16 @@
+{
+  "id": "01M8XYWQCVVH8YFCKQVK00JNE4",
+  "ts": "2026-12-03T12:43:27.004Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "The scratch projects luaonly, shelllua, demo and demo-run of Id7344cf stay under the kit's real-tip and real2-tip until vc says that hv has tried the output. They are rebuilt once from the landed tip, after the second unit lands (vc, 2026-12-03 12:38Z), by rebuild-try.sh in the i11ab kit. Then remove them."
+  }
+}

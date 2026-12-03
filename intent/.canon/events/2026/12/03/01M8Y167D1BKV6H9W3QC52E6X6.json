@@ -1,0 +1,16 @@
+{
+  "id": "01M8Y167D1BKV6H9W3QC52E6X6",
+  "ts": "2026-12-03T13:23:35.457Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 48,
+    "text": "refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf and refs/bank/cc/I11ab868 stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d."
+  }
+}
