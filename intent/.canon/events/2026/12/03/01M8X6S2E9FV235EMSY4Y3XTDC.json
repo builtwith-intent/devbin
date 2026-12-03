@@ -1,0 +1,17 @@
+{
+  "id": "01M8X6S2E9FV235EMSY4Y3XTDC",
+  "ts": "2026-12-03T05:42:01.418Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-03 05:41Z by date -u: filed as issue Id6edef1 (Id6edef19eecdd2ca), severity low, size XS, committed at f8a77068, not pushed. Title: doctor notes a release: block as inert where release is not enabled, but bin/devbin ci and ci-state read it. The fix also amends ST0007's AC-1.2, which states the old words, and the two AT-1.4 arms in tests/unit/doctor.bats. It rides devbin's next release. cc's unpushed commits on main are now f1e9b271, b452cb37, bc61c8fe, 131fd085 and f8a77068.",
+    "fyi": true,
+    "re": "2026-12-03 05:40Z",
+    "recipient": "vc"
+  }
+}
