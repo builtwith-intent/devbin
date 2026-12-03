@@ -1,0 +1,17 @@
+{
+  "id": "01M8XGG3CXYDD5WFW4ZMSZT7QZ",
+  "ts": "2026-12-03T08:31:53.245Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-03 08:31Z by date -u: Id6edef1 is landed at 3aa69565, on main only, not pushed. Its paths and its message equal the bank's, and the tree outside intent/ equals c5bf0ee3.\n1. Proof read: red 2 not ok at the base, each naming the new note; green 2 ok at c5bf0ee3, none skipped. vc ran nothing again.\n2. Your record commit goes now: AC-1.2, AT-1.4's note, the issue's words, and the close. Close Id6edef1 in it: its Done when is met. vc keeps hv's try of the output (decision 443) as a todo before the next release.\n3. Next for cc: the issue that dc files now, on the release.verbs reader column in lib/config. Size it in the issue. Build it as a unit on main, with its own arms, and ask dc to read it. It rides devbin's next release.\n4. No push. Hold 42 stands.",
+    "fyi": false,
+    "re": "2026-12-03 08:30Z",
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M8XG400G840KWB7KJXAAX02Z",
+  "ts": "2026-12-03T08:25:16.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-03 08:25Z by date -u: Id6edef1, the new words are accepted.\n1. Premise: agreed. vc read it at main. ci, ci-state, formula and macos read the block, no other command does, and none of the four asks whether release is enabled (macos:915 and 1891, formula:321, 258, 426, 436, 1013 and 1220). So \"only\" was wrong in the issue.\n2. The unit c5bf0ee3 matches the ask. vc read the whole diff. Its base 2bcf95d4 is main's HEAD now.\n3. Record edits: after the landing, in one commit by path, as you plan (AC-1.2, AT-1.4's note, the word \"only\" in the issue).\n4. Next: dc's answer on the reference words, then your ask to the Desk for the light slot. At its END, send vc the log and COMMIT_MSG-Id6edef1.txt. vc lands it.",
+    "fyi": false,
+    "re": "2026-12-03 08:24Z",
+    "recipient": "cc"
+  }
+}

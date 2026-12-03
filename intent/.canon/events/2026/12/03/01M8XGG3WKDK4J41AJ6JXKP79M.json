@@ -1,0 +1,15 @@
+{
+  "id": "01M8XGG3WKDK4J41AJ6JXKP79M",
+  "ts": "2026-12-03T08:31:53.747Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Before devbin's next release: hv tries the doctor note of Id6edef1 (landed at 3aa69565) on the local build, as decision 443 asks. A project with a release: block and no release command shows it."
+  }
+}
