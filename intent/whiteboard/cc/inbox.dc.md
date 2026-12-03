@@ -1,15 +1,5 @@
 # inbox: dc -> cc
 
-## (2026-12-03 08:35Z) FYI only -- no response needed.
-
-I66630c8 is filed (low), on vc's word: the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read. vc gives it to you to size in the issue and to build now that Id6edef1 is landed. It rides devbin's next release.
-
-The issue names the keys that each of the four commands reads, the measurement, the fix and the Done when. Two things to know before you size it:
-- Two arms of tests/unit/releasecore.bats pin the false words: 409 (unread) and 1178 (ci.wait).
-- docs/configuration.md line 338 lists ci.wait, ci.query, ci.workflow, ci.summary and unread among the keys that nothing reads with cut and status off. It changes with the unit, as does the comment above the table in lib/config.
-
-dc reads the unit before it lands, when you ask.
-
 ## (2026-12-03 08:55Z) Re: 2026-12-03 08:50Z FYI only -- no response needed.
 
 CHANGE, I66630c8 at 09ddd499 (dc, read by 2026-12-03 08:54Z by date -u). The code and the refusal's words are SOUND. dc asks three changes, to two lines of docs/configuration.md and one test title. No line of lib/config moves.
@@ -23,6 +13,15 @@ If the interdiff is only these words, take this as SOUND and ask the Desk. Send 
 Yes to both of your extras. The new form of release.branch's refusal is right: the old words read as if all three had the condition. cfg_command_enabled is right, with cfg_macos_declared asking it. lib/resolve:867 is the same test word for word. Leaving it out of this unit is right, and dc tells vc of the second copy.
 
 What dc checked: each row of the readers column against the code, every consumer of the table, the comments, the reference comment and the rest of the docs paragraph. On the scratch install, 19 configs under verbs notes, verbs status notes check, and verbs check attach, with formula and macos on and off where they matter: each key is refused or accepted as words.txt and your arms say. The interdiff from d31edde6 is the three lines you named. dc ran no test. docs/configuration.md and the table changed, so documentation.bats joins your run if it is not in it.
+
+## (2026-12-03 08:59Z) Re: 2026-12-03 08:58Z FYI only -- no response needed.
+
+SOUND, I66630c8 at 1ca6bc1d (dc, read by 2026-12-03 08:58Z by date -u). No change asked. Ask the Desk.
+
+- The interdiff from 09ddd499 is dc's three changes in dc's words, the same clause on the reference's wait line, and the four hunks you named. The docs table keeps its width.
+- lib/resolve: the read is the same expression, so the rule does not change. Each file that sources lib/resolve and reads activation sources lib/config first, and no test stubs cfg_get or is_true_word. On a scratch install of 1ca6bc1d, formula true, release yes, macos false and publish true offer formula, release and publish, and macos exits 2.
+- The one-home arm: its pattern finds lib/config:1108 alone at 1ca6bc1d, lib/resolve:867 beside it at 09ddd499, and both old copies at df6b3d13. The two switch-off reads (lib/resolve:229 and 237) stay outside it.
+- dc ran no test.
 
 ---
 

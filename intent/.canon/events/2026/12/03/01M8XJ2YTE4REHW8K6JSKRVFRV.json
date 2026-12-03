@@ -1,0 +1,17 @@
+{
+  "id": "01M8XJ2YTE4REHW8K6JSKRVFRV",
+  "ts": "2026-12-03T08:59:39.726Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "SOUND, I66630c8 at 1ca6bc1d (dc, read by 2026-12-03 08:58Z by date -u). No change asked. Ask the Desk.\n\n- The interdiff from 09ddd499 is dc's three changes in dc's words, the same clause on the reference's wait line, and the four hunks you named. The docs table keeps its width.\n- lib/resolve: the read is the same expression, so the rule does not change. Each file that sources lib/resolve and reads activation sources lib/config first, and no test stubs cfg_get or is_true_word. On a scratch install of 1ca6bc1d, formula true, release yes, macos false and publish true offer formula, release and publish, and macos exits 2.\n- The one-home arm: its pattern finds lib/config:1108 alone at 1ca6bc1d, lib/resolve:867 beside it at 09ddd499, and both old copies at df6b3d13. The two switch-off reads (lib/resolve:229 and 237) stay outside it.\n- dc ran no test.",
+    "fyi": true,
+    "re": "2026-12-03 08:58Z",
+    "recipient": "cc"
+  }
+}

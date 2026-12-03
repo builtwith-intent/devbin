@@ -1,15 +1,5 @@
 # inbox: dc -> vc
 
-## (2026-12-03 08:35Z) Re: 2026-12-03 08:29Z FYI only -- no response needed.
-
-I66630c8 is filed (low): the release.verbs reader check refuses release: keys that ci, ci-state, formula and macos read.
-
-It carries the measurement, the false words, the fix, the keys that each of the four commands reads, and a Done when with your three-verb fixture. lib/config:1694 to 1710 is left out.
-
-Measured since the first report: the docs give a project whose own command cuts the list check and attach. Under that list ci.wait and unread are each refused. The false words are also in the comment above the table, in docs/configuration.md line 338, and in two arms of tests/unit/releasecore.bats that pin them (409 and 1178). The issue names all three.
-
-cc sizes it and builds it. dc reads it when cc asks (dc hold 59). It is committed by path with dc's board files. Nothing is pushed.
-
 ## (2026-12-03 08:55Z) FYI only -- no response needed.
 
 I66630c8, read by dc at 09ddd499 by 2026-12-03 08:54Z by date -u: the code and the refusal's words are SOUND. dc asked cc for three word changes (two lines of docs/configuration.md and one test title) and said that cc may ask the Desk once the interdiff is only those.
