@@ -1,0 +1,16 @@
+{
+  "id": "01M8XJ7MJ07TGADNCW6134C024",
+  "ts": "2026-12-03T09:02:13.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 245,
+    "text": "Before devbin's next release: hv tries the changed output of Id6edef1 (3aa69565: doctor's note on a release: block where release is not enabled) and I66630c8 (8a1a3ae4: the words of a refused release: key, and the keys that ci, ci-state, formula and macos read are accepted) on the local build, as decision 443 asks. cc's words-base.txt and words.txt in its i66630 scratch hold the old and new rows."
+  }
+}

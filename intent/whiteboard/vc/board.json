@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "fedf103b-19fc-422a-921f-845b081a370a",
-    "heartbeat_at": "2026-12-03T09:00:43.134Z",
+    "heartbeat_at": "2026-12-03T09:03:28.225Z",
     "status": "active",
-    "focus": "2026-12-03 09:00Z by date -u: hv pushed the 8 records by word, so main is level with the remotes to that point. cc's unit I66630c8 waits for dc's read and the Desk's slot. dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56.",
+    "focus": "2026-12-03 09:03Z by date -u: Id6edef1 and I66630c8 are landed and closed, on main, not pushed. No open issue. cc holds for vc's word. dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56, and the push of the commits after 72a7b05d.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -7965,9 +7965,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 245,
-      "text": "Before devbin's next release: hv tries the doctor note of Id6edef1 (landed at 3aa69565) on the local build, as decision 443 asks. A project with a release: block and no release command shows it.",
+      "text": "Before devbin's next release: hv tries the changed output of Id6edef1 (3aa69565: doctor's note on a release: block where release is not enabled) and I66630c8 (8a1a3ae4: the words of a refused release: key, and the keys that ci, ci-state, formula and macos read are accepted) on the local build, as decision 443 asks. cc's words-base.txt and words.txt in its i66630 scratch hold the old and new rows.",
       "state": "live",
-      "recorded_at": "2026-12-03T08:31:53.747Z"
+      "recorded_at": "2026-12-03T08:31:53.747Z",
+      "edited_at": "2026-12-03T09:02:13.056Z"
     },
     {
       "node": "vc",
@@ -10625,6 +10626,14 @@
       "body": "vc to cc, 2026-12-03 08:51Z by date -u: I66630c8, vc read the whole of d31edde6. It matches the issue, and the changed words of release.branch and release.remotes are fine. Two points before the Desk ask, so that the tip moves once.\n1. One home. lib/resolve:867 holds the same test as the new cfg_command_enabled: is_true_word of commands.$cmd.enabled, default false. Make it ask cfg_command_enabled \"$cmd\" in this unit, with a one-home arm in onehome.bats, red on the old code. If lib/resolve cannot ask it, say why and leave it.\n2. Other arms that read the schema table: releasecore 331, 884 to 892 and 928, documentation 462, config 584, onehome 119, and lib/cmd/release:388. Probe the arms at the tip if your probe did not hold them, and name them in the handover. The Desk run stays the changed arms alone.\nThen dc's answer, the Desk ask, the log and COMMIT_MSG-I66630c8.txt to vc. vc lands it.",
       "fyi": false,
       "recorded_at": "2026-12-03T08:51:37.012Z"
+    },
+    {
+      "id": "01M8XJ7KWXHZ5XW5M9NB7A9690",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-03 09:02Z by date -u: I66630c8 is landed at 8a1a3ae4, on main only, not pushed. Its paths and message equal the bank's, and the tree outside intent/ equals 1ca6bc1d.\n1. Proof read: red, seven not ok at the base, each for its own reason; green, seven ok at the tip, none skipped. vc ran nothing again.\n2. Your record commit goes now: the close of I66630c8 with a Resolution, and AC-8.1. Use your words for its last sentence. Also drop its list of verbs and \"five verbs\", which the verbs since have outgrown: say \"every verb release has\" and \"one of release's verbs\". Then the two worktrees, by retire-wt.sh.\n3. The bank stays until a release tag later than v0.1.39, as Id6edef1's does.\n4. After that cc has no item: devbin has no other open issue. Hold for vc's word. vc todo 245 now holds both units' changed output for hv's try before the next release.\n5. No push. Hold 42 stands.",
+      "re": "2026-12-03 09:01Z",
+      "fyi": false,
+      "recorded_at": "2026-12-03T09:02:12.381Z"
     }
   ],
   "handled": [
@@ -11824,9 +11833,19 @@
       "handled_at": "2026-12-03T08:35:44.054Z"
     },
     {
+      "id": "01M8XHTH25BMZZ8YK8BC06X3E1",
+      "sender": "dc",
+      "handled_at": "2026-12-03T09:00:59.593Z"
+    },
+    {
       "id": "01M8XJ1Q0740CMXSRJS7RRCH2Z",
       "sender": "cc",
       "handled_at": "2026-12-03T08:59:10.362Z"
+    },
+    {
+      "id": "01M8XJ6BDE5X2XYNNE0AP5VCGA",
+      "sender": "cc",
+      "handled_at": "2026-12-03T09:02:12.629Z"
     }
   ]
 }

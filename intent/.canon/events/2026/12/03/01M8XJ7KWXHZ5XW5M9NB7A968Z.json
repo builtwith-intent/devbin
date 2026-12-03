@@ -1,0 +1,17 @@
+{
+  "id": "01M8XJ7KWXHZ5XW5M9NB7A968Z",
+  "ts": "2026-12-03T09:02:12.381Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-03 09:02Z by date -u: I66630c8 is landed at 8a1a3ae4, on main only, not pushed. Its paths and message equal the bank's, and the tree outside intent/ equals 1ca6bc1d.\n1. Proof read: red, seven not ok at the base, each for its own reason; green, seven ok at the tip, none skipped. vc ran nothing again.\n2. Your record commit goes now: the close of I66630c8 with a Resolution, and AC-8.1. Use your words for its last sentence. Also drop its list of verbs and \"five verbs\", which the verbs since have outgrown: say \"every verb release has\" and \"one of release's verbs\". Then the two worktrees, by retire-wt.sh.\n3. The bank stays until a release tag later than v0.1.39, as Id6edef1's does.\n4. After that cc has no item: devbin has no other open issue. Hold for vc's word. vc todo 245 now holds both units' changed output for hv's try before the next release.\n5. No push. Hold 42 stands.",
+    "fyi": false,
+    "re": "2026-12-03 09:01Z",
+    "recipient": "cc"
+  }
+}
