@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: fedf103b-19fc-422a-921f-845b081a370a
-heartbeat_at: 2026-12-03 09:03Z
+heartbeat_at: 2026-12-03 09:15Z
 status: active
-focus: "2026-12-03 09:03Z by date -u: Id6edef1 and I66630c8 are landed and closed, on main, not pushed. No open issue. cc holds for vc's word. dc waits for hv's yes (hold 56). Open in vc: hold 42, Molt's main frozen until the Desk's word. Waiting on hv: dc hold 56, and the push of the commits after 72a7b05d."
+focus: "2026-12-03 09:15Z by date -u: Id6edef1 and I66630c8 are landed and closed, on main, not pushed. No open issue. cc holds for vc's word. dc waits for hv's yes (hold 56). vc has no hold. Waiting on hv: dc hold 56, and the push of the newer commits."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 
 ## Holds
 
-- Molt's main is frozen at a52fc9cc for the ST46aca38 history rewrite, which hv runs (gladstone-desk, message read by 2026-12-03 06:52:29Z by date -u). Until the Desk says the act has ended, no devbin act makes a sweep, a fleet commit or any other commit into Molt, or a wb write to Molt's boards. Released by the Desk's word that the act has ended.
+_(none)_
 
 ## Watch-outs
 
