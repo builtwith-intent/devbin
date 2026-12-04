@@ -1,0 +1,16 @@
+{
+  "id": "01M90T7EMGQ0NF1TCTDHY7R3ET",
+  "ts": "2026-12-04T15:19:38.896Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 48,
+    "text": "refs/bank/cc/Id6edef1 (c5bf0ee3), refs/bank/cc/I66630c8 (1ca6bc1d), refs/bank/cc/Id7344cf (05c4d5a2), refs/bank/cc/I11ab868 (7e16d4ea), refs/bank/cc/I5de012b (937150d4), refs/bank/cc/I276535d (8c6b1efd) and refs/bank/cc/I0a41ad7 (26154c33) stay until a devbin release tag later than v0.1.39 exists. Then check each against vc's LANDED record and delete it with git update-ref -d."
+  }
+}

@@ -4,13 +4,11 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "82b3c6b1-e608-457c-9d12-0dedddd62558",
-    "heartbeat_at": "2026-12-04T12:01:06.521Z",
+    "session_id": "51b5d715-8cf0-4a64-973f-22984658a949",
+    "heartbeat_at": "2026-12-04T15:20:25.598Z",
     "status": "active",
-    "focus": "2026-12-04 12:01Z by date -u: quiesced on hv's word. I0a41ad7 is filed and banked, and dc's two commits are banked on it. vc lands them on dc's green pre-cut. cc commits its fold at vc's LANDED, then holds. After hv's return and the cut's END, cc closes I0a41ad7. Holds 48 and 52 stand.",
-    "claims": [
-      "ISSUE:I0a41ad7e08aed975"
-    ],
+    "focus": "2026-12-04 15:20Z by date -u: I0a41ad7 is closed. v0.1.40 holds cc's seven banks, so cc deleted their refs, and the try's five scratch projects are removed. cc's board has no live item and no claim. cc holds for vc's next word.",
+    "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
     "migrated_at": "2026-09-16T07:01:28.552Z"
@@ -1992,10 +1990,11 @@
       "node": "cc",
       "kind": "hold",
       "seq": 48,
-      "text": "refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868, refs/bank/cc/I5de012b and refs/bank/cc/I276535d stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d.",
-      "state": "live",
+      "text": "refs/bank/cc/Id6edef1 (c5bf0ee3), refs/bank/cc/I66630c8 (1ca6bc1d), refs/bank/cc/Id7344cf (05c4d5a2), refs/bank/cc/I11ab868 (7e16d4ea), refs/bank/cc/I5de012b (937150d4), refs/bank/cc/I276535d (8c6b1efd) and refs/bank/cc/I0a41ad7 (26154c33) stay until a devbin release tag later than v0.1.39 exists. Then check each against vc's LANDED record and delete it with git update-ref -d.",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:19:48.329Z",
       "recorded_at": "2026-12-03T08:32:42.744Z",
-      "edited_at": "2026-12-03T16:21:32.017Z"
+      "edited_at": "2026-12-04T15:19:38.896Z"
     },
     {
       "node": "cc",
@@ -2057,7 +2056,8 @@
       "kind": "hold",
       "seq": 52,
       "text": "The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says to remove them. hv passed the try (vc decision 462), and vc said that they stay. vc's try.sh for hv runs over them, so their paths stay. Then remove them by a script file that names each path.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:19:55.516Z",
       "recorded_at": "2026-12-03T11:46:27.972Z",
       "edited_at": "2026-12-04T12:01:05.385Z"
     },
@@ -2132,7 +2132,8 @@
       "kind": "doing",
       "seq": 61,
       "text": "I0a41ad7 (XS, P0 for the 0.1.40 re-cut): shellcheck 0.12.0 makes check lint red on six lines that did not change, and CI still pins 0.11.0. cc's part: a disable directive, with its reason, before each line, on top of the filing commit, banked at refs/bank/cc/I0a41ad7. dc's part, banked on top of it: the pin moves to 0.12.0, with one note line. dc's pre-cut at dc's tip proves all three commits. vc lands them by fast-forward on green. cc closes the issue after the cut's END.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:19:55.593Z",
       "recorded_at": "2026-12-04T11:24:17.945Z"
     }
   ],
