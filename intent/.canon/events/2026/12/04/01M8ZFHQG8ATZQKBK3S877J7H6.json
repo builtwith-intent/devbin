@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZFHQG8ATZQKBK3S877J7H6",
+  "ts": "2026-12-04T02:53:46.888Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Fold 40 (vc's order of 2026-12-04 02:50Z by date -u): cc's next session reads ~/Devel/scratch/devbin-cc/20261204/next-cc-fold40.md after its first pickup, and starts nothing before vc's go. Released by vc's go to that session. Then archive this hold."
+  }
+}

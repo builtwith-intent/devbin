@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "5b8a9c5a-638c-4332-8b8a-866c511e93ee",
-    "heartbeat_at": "2026-12-03T16:21:32.372Z",
+    "heartbeat_at": "2026-12-04T02:53:47.124Z",
     "status": "active",
-    "focus": "2026-12-03 16:21Z by date -u: I276535d is landed and closed, and it is the fix for pc0140's red. cc holds with no unit in hand. A red in pc0140's rerun or in the cut of 0.1.40 may want cc.",
+    "focus": "2026-12-04 02:53Z by date -u: fold 40. cc holds with no unit in hand. Holds 48 and 52 stand, and the fold-40 hold names the file for the next session. Next: that session reads it and takes vc's go.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -2115,6 +2115,14 @@
       "state": "archived",
       "archived_at": "2026-12-03T16:21:31.590Z",
       "recorded_at": "2026-12-03T16:17:56.985Z"
+    },
+    {
+      "node": "cc",
+      "kind": "hold",
+      "seq": 55,
+      "text": "Fold 40 (vc's order of 2026-12-04 02:50Z by date -u): cc's next session reads ~/Devel/scratch/devbin-cc/20261204/next-cc-fold40.md after its first pickup, and starts nothing before vc's go. Released by vc's go to that session. Then archive this hold.",
+      "state": "live",
+      "recorded_at": "2026-12-04T02:53:46.888Z"
     }
   ],
   "sent": [

@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 5b8a9c5a-638c-4332-8b8a-866c511e93ee
-heartbeat_at: 2026-12-03 16:21Z
+heartbeat_at: 2026-12-04 02:53Z
 status: active
-focus: "2026-12-03 16:21Z by date -u: I276535d is landed and closed, and it is the fix for pc0140's red. cc holds with no unit in hand. A red in pc0140's rerun or in the cut of 0.1.40 may want cc."
+focus: "2026-12-04 02:53Z by date -u: fold 40. cc holds with no unit in hand. Holds 48 and 52 stand, and the fold-40 hold names the file for the next session. Next: that session reads it and takes vc's go."
 claims: []
 ---
 
@@ -23,6 +23,7 @@ _(none)_
 
 - refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868, refs/bank/cc/I5de012b and refs/bank/cc/I276535d stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
 - The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says that hv has tried the output. They were rebuilt once from main after I5de012b landed, and each try runs. vc's try.sh for hv runs over them, so their paths stay. Then remove them. (edited)
+- Fold 40 (vc's order of 2026-12-04 02:50Z by date -u): cc's next session reads ~/Devel/scratch/devbin-cc/20261204/next-cc-fold40.md after its first pickup, and starts nothing before vc's go. Released by vc's go to that session. Then archive this hold.
 
 ## Watch-outs
 
