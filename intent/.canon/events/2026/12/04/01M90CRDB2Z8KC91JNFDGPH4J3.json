@@ -1,0 +1,15 @@
+{
+  "id": "01M90CRDB2Z8KC91JNFDGPH4J3",
+  "ts": "2026-12-04T11:24:14.565Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I0a41ad7e08aed975"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "shellcheck 0.12.0 makes check lint red on six lines that did not change, and CI still pins 0.11.0"
+  }
+}
