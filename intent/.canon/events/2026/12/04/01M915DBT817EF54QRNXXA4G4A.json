@@ -1,0 +1,15 @@
+{
+  "id": "01M915DBT817EF54QRNXXA4G4A",
+  "ts": "2026-12-04T18:35:06.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word \"go\", typed in rhadamanth-sysadm's window, is relayed by rhadamanth-sysadm. On it, rhadamanth-sysadm ran `HOMEBREW_NO_AUTO_UPDATE=1 brew style --formula matthewsinclair/devbin/devbin` alone, from 18:32:54Z to 18:32:56Z on 2026-12-04 by its date -u. It printed \"1 file inspected, no offenses detected\" and exited 0. Homebrew's style gems are in: rubocop-ast 1.54.0, as Gemfile.lock gives. Homebrew is 7.0.19-41-gd9b0cf9. devbin-vc read the report by 18:33Z by date -u. This was the last step of decision 460, which is executed and archived. vc released dc's hold 64 by 18:35Z by date -u: dc runs formula.bats's brew style arm alone, in a clean clone at main's tip, in a short slot."
+  }
+}
