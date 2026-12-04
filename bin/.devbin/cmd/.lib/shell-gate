@@ -75,6 +75,7 @@ shell_files() {
     # line, so grep decides at or after head's last byte and leaves no unread
     # remainder to strand. 0031 measured this shape under load, 6000 runs
     # against a positive control that lost 1 in the same run: 0 dropped.
+    # shellcheck disable=SC2337 # the pipe is sound, as the lines above say
     if head -n1 "$f" | grep -qE '^#!.*(bash|sh)\b'; then
       printf '%s\n' "$f"
     fi

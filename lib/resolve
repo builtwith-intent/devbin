@@ -549,6 +549,7 @@ exec_handler() {
   shift
   IFS=$'\t' read -r n handler <<<"$(descend_words is_handler "$handler" "$@")"
   shift "$n"
+  # shellcheck disable=SC2093 # the die below runs only if exec returns
   exec "$handler" "$@"
   die "could not run $handler"
 }
@@ -1894,6 +1895,7 @@ _run_line() {
     # whole, with a word for any flag devbin did not act on (issue 0122).
     gate_split_args "$@"
     gate_flags_unsealed "$label" passed
+    # shellcheck disable=SC2093 # the die below runs only if exec returns
     exec "${words[@]}" "$@"
     # Reached only if exec could not replace the process at all. Without this
     # line `exec` is silently doing control-flow duty as well as its own job:
