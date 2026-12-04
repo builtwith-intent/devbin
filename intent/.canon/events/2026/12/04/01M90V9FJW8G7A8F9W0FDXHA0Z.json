@@ -1,0 +1,15 @@
+{
+  "id": "01M90V9FJW8G7A8F9W0FDXHA0Z",
+  "ts": "2026-12-04T15:38:13.980Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "Two acts after devbin 0.1.40's END, on 2026-12-04, both committed and not pushed. (1) hv's words, first-hand in intent-vc's window before 10:12Z, relayed by the Desk at 10:12Z: \"Ask teams to upgrade\". vc ran intent upgrade with brew's intent 3.6.2 at 15:25Z by date -u; its one change is intent_version 3.6.1 to 3.6.2 (64514c0b). (2) hv's word, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 15:28Z by date -u: \"now\", which opens Herdrtool's cut-over window. Its step 4 for devbin moved .hrdrcfg/dft.hrdrcfg to .herdrtool/dft.herdrtool, content unchanged (8829ad41). A push of either needs hv's word, because each touches a path outside the board trees."
+  }
+}

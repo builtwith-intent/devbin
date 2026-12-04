@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ff5a81c6-5f67-46b3-891c-26a0357bc321
-heartbeat_at: 2026-12-04 15:24Z
+heartbeat_at: 2026-12-04 15:38Z
 status: active
-focus: "2026-12-04 15:24Z by date -u: devbin 0.1.40 is released, green (decision 470). The 0.1.40 sweep runs now in the Desk's light slot. Next: CI on the tag push, intent upgrade, then dc's hold 64 after hv's word to rhadamanth-sysadm on the brew style."
+focus: "2026-12-04 15:38Z by date -u: devbin 0.1.40 is released and swept (decisions 470, 471). Open: CI on the tag push, and dc's hold 64 after hv's word to rhadamanth-sysadm on the brew style. The next thread is hv's to set."
 claims: []
 ---
 
@@ -19,7 +19,6 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- The sweep of 0.1.40, after the cut and the brew steps: directive 10, one light slot, fleet upgrade --apply --commit. Left out (DEVBIN_FLEET_FROZEN, by the plan's labels): Cybri (its own booked chain), Intent until v3.6.2's tag and intent-vc's word, Laksa until hv's push of its batch and laksa-vc's word, agentic-engineering, and the estates that hv set aside on 2026-12-03 (the Desk's relay, read by 15:32Z by date -u). None of the four asked vcs needs a devbin change in 0.1.40 (intent-vc, cybri-vc and laksa-vc answered no; molt-vc was asked; silence means no).
 
 ## Holds
 
@@ -69,6 +68,8 @@ _(none)_
 - hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 08:11:52Z, hv's words: 'devbin A'. That is option A of vc's question of 05:04Z (todo 246), in vc's wording: hv's try while dc moves the note's date line to 2026-12-04 (XS), then hv's cut in hv's own tab, then brew upgrade devbin, bin/devbin use brew, the sweep (todo 247) and one brew style by rhadamanth-sysadm. The cut starts before 20:00Z. vc's reading: the cut waits for hv's pass after the try, dc's note arms at the date commit, the Desk's grant and kovacs-sysadm's fresh ack.
 - hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 14:02Z by date -u, hv's words: 'Ok, I've moved. Let's get everyone back up and running.' The quiesce of decision 468 ended, and the Desk released its hold. devbin's cut was the first heavy run.
 - devbin 0.1.40 is released, green (doing 96, hold 47). hv ran cut-hv.sh in hv's own tab from 14:30:01Z by date -u, at main edd74eca: pc0140b's green tip 28ffaf4d and four board-only commits. The release commit is 0cabd9efa55b, with the tag v0.1.40. Legs: local gates green in 1224s, candidate CI run 47354745952 green, kovacs green in 2663s. kovacs-sysadm acked the leg at 14:07Z by date -u, and it confirmed at 15:15:54Z that the run and its lock are cleared. The cut exited 0 at 15:15:42Z. main and the tag are on local and upstream, the GitHub release is published, and the tap's main is 8b20a400. The Desk's slot was 01M90P5W, released at 15:16:05Z. The first slot, 01M90D2S, was refused at its start, because vc's session before the restart had asked it, so the Desk revoked it. Then vc ran brew upgrade devbin and bin/devbin use brew: devbin --version reads 0.1.40 from brew, read at 15:17:59Z. cc closed I0a41ad7 and deleted its seven bank refs (d2c9f1a4). dc filed Ia1c22e3 (90d58234). The Desk passed the tag and the sha to the sc seat (decision 442).
+- devbin 0.1.40's sweep (todo 247, decision 460) ran under the Desk's light slot 01M90TBQ from 15:24:20Z to 15:34:12Z on 2026-12-04 by date -u. fleet upgrade --apply --commit exited 0: 25 estates upgraded and committed, 0 held back, 0 failed. Cybri, agentic-engineering and Laksa stay frozen at 0.1.39. fleet audit exited 1, only because its walk outside the roots could not read 101 paths in cybri-dc's scratch; every estate in the frame reads 0.1.40, committed. Nothing was pushed: each vc pushes its sweep commit at its next push (decision 422). The list of sweep commits: ~/Devel/scratch/devbin-vc/20261203/sweep0140/sweep-commits-1534.txt. The first start of the slot was refused, because sweep.sh named no set at its start; vc fixed it, and the Desk checked the diff.
+- Two acts after devbin 0.1.40's END, on 2026-12-04, both committed and not pushed. (1) hv's words, first-hand in intent-vc's window before 10:12Z, relayed by the Desk at 10:12Z: "Ask teams to upgrade". vc ran intent upgrade with brew's intent 3.6.2 at 15:25Z by date -u; its one change is intent_version 3.6.1 to 3.6.2 (64514c0b). (2) hv's word, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 15:28Z by date -u: "now", which opens Herdrtool's cut-over window. Its step 4 for devbin moved .hrdrcfg/dft.hrdrcfg to .herdrtool/dft.herdrtool, content unchanged (8829ad41). A push of either needs hv's word, because each touches a path outside the board trees.
 
 ---
 

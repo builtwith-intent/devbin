@@ -1,0 +1,15 @@
+{
+  "id": "01M90V9FG9KAGYNDNVBS1HBE77",
+  "ts": "2026-12-04T15:38:13.897Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "devbin 0.1.40's sweep (todo 247, decision 460) ran under the Desk's light slot 01M90TBQ from 15:24:20Z to 15:34:12Z on 2026-12-04 by date -u. fleet upgrade --apply --commit exited 0: 25 estates upgraded and committed, 0 held back, 0 failed. Cybri, agentic-engineering and Laksa stay frozen at 0.1.39. fleet audit exited 1, only because its walk outside the roots could not read 101 paths in cybri-dc's scratch; every estate in the frame reads 0.1.40, committed. Nothing was pushed: each vc pushes its sweep commit at its next push (decision 422). The list of sweep commits: ~/Devel/scratch/devbin-vc/20261203/sweep0140/sweep-commits-1534.txt. The first start of the slot was refused, because sweep.sh named no set at its start; vc fixed it, and the Desk checked the diff."
+  }
+}
