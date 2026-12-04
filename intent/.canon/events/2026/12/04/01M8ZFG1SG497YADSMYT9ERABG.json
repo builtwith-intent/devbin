@@ -1,0 +1,16 @@
+{
+  "id": "01M8ZFG1SG497YADSMYT9ERABG",
+  "ts": "2026-12-04T02:52:51.888Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 246,
+    "text": "Waits for hv, each put in vc's window and on the Desk's list on 2026-12-03 16:46Z and 16:51Z by date -u, with no answer by fold 40: (1) the note's date line moved to the cut's date (dc, XS), the try (todo 245) or a pass on the words, and the go for 0.1.40's cut; the cut pushes main and the tag itself, and both remotes are at 737fe096; (2) the brew steps and the sweep (todo 247); (3) one `brew style` by rhadamanth-sysadm after the cut (XS), so that the arm on brew style runs again; (4) directive 14's sentence on session names: A leave it (vc recommends), B hv edits it (XS), its reason is in vc's private brief of 2026-12-03; (5) whether Cards gets a remote (decision 422), no work waits on it. Ask (1) to (3) as one question."
+  }
+}

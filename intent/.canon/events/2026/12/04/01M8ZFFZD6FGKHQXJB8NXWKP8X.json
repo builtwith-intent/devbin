@@ -1,0 +1,16 @@
+{
+  "id": "01M8ZFFZD6FGKHQXJB8NXWKP8X",
+  "ts": "2026-12-04T02:52:49.446Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 96,
+    "text": "0.1.40, on hv's aim of 2026-12-03 (the Desk's relay, read by 15:32Z by date -u: get as much done for release, and then released, as possible). Six fixes are on main: the five of the note, and I276535d (1a9a4123), the lint red that the first run of pc0140 found at 024e8378. The pre-cut pc0140 is green at e9947564 (2026-12-03 16:28Z to 16:44Z by date -u, dc's hand read: 3609 of 3609 arms, 0 new lint findings). The cut missed 2026-12-03, the date in its note: hv's word did not come before 20:00Z. So the note's date line moves first: one dc commit with its two views, on hv's word, and then the arms that read the notes run at that commit (rule (e)). The Desk slot ask 01M8YCQJ stays held; its named tip goes stale at that commit. kovacs-sysadm acked the leg on 2026-12-03, and it gets the notice again before START. One skip is new: the arm on brew style, as no RuboCop runs on rhadamanth since Homebrew moved (rubocop-ast 1.54.0 pinned, 1.53.0 installed); rhadamanth-sysadm's fix waits for hv's word, after the cut. hv runs the cut in its own tab by cut-hv.sh in devbin-vc's cut0140 of 2026-12-03, with its tip and date changed first. Every step is in vc's restart file (hold)."
+  }
+}

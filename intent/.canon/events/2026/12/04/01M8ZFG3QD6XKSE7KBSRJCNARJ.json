@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZFG3QD6XKSE7KBSRJCNARJ",
+  "ts": "2026-12-04T02:52:53.869Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "vc's restart file of fold 40 is 20261204/next-vc-fold40.md in devbin-vc's scratch: the state of 0.1.40, every kit and script, the held slot ask, the kovacs notice, the questions open with hv and the order of the next steps. Released when the next vc session has read it and has put its questions to hv."
+  }
+}
