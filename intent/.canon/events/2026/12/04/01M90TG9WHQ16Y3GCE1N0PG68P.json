@@ -1,0 +1,15 @@
+{
+  "id": "01M90TG9WHQ16Y3GCE1N0PG68P",
+  "ts": "2026-12-04T15:24:28.945Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "devbin 0.1.40 is released, green (doing 96, hold 47). hv ran cut-hv.sh in hv's own tab from 14:30:01Z by date -u, at main edd74eca: pc0140b's green tip 28ffaf4d and four board-only commits. The release commit is 0cabd9efa55b, with the tag v0.1.40. Legs: local gates green in 1224s, candidate CI run 47354745952 green, kovacs green in 2663s. kovacs-sysadm acked the leg at 14:07Z by date -u, and it confirmed at 15:15:54Z that the run and its lock are cleared. The cut exited 0 at 15:15:42Z. main and the tag are on local and upstream, the GitHub release is published, and the tap's main is 8b20a400. The Desk's slot was 01M90P5W, released at 15:16:05Z. The first slot, 01M90D2S, was refused at its start, because vc's session before the restart had asked it, so the Desk revoked it. Then vc ran brew upgrade devbin and bin/devbin use brew: devbin --version reads 0.1.40 from brew, read at 15:17:59Z. cc closed I0a41ad7 and deleted its seven bank refs (d2c9f1a4). dc filed Ia1c22e3 (90d58234). The Desk passed the tag and the sha to the sc seat (decision 442)."
+  }
+}
