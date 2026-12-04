@@ -29,7 +29,7 @@
 # whose diff is the bump, and let CI show what it newly finds.
 set -euo pipefail
 
-SHELLCHECK_VERSION="v0.11.0"
+SHELLCHECK_VERSION="v0.12.0"
 
 case "$(uname -s)" in
   Linux)  platform="linux" ;;
