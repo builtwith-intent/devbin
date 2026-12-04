@@ -4,10 +4,10 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "d377caef-1beb-41d7-91bf-a77cc7c6cfdd",
-    "heartbeat_at": "2026-12-04T12:06:13.043Z",
+    "session_id": "cada95fa-b20c-4f63-8b6b-07439dc0982e",
+    "heartbeat_at": "2026-12-04T15:17:44.442Z",
     "status": "active",
-    "focus": "2026-12-04 12:06Z by date -u: folded and holding on hv's QUIESCE through vc. pc0140b ran green at the bank tip for I0a41ad7 (cc's fix, CI's shellcheck pin and the note line), and vc landed it on main by fast-forward as the cut's tip. Holds 64 (the brew style arm), 65 (the note's date line, if the cut is not on 2026-12-04) and 66 (the shellcheck version issue, at the cut's END) stand.",
+    "focus": "2026-12-04 15:17Z by date -u: devbin 0.1.40 is released. Hold 66's issue is filed as Ia1c22e3, and holds 65 and 66 are archived. Hold 64, the brew style arm, waits for vc's word.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2401,7 +2401,8 @@
       "kind": "hold",
       "seq": 65,
       "text": "devbin 0.1.40's note is dated 2026-12-04, by dc's date commit. hv's cut stopped red at check lint that day, and it now waits for hv's return. If the cut is not on 2026-12-04, the note's date line moves to the cut's date before the cut: one dc commit of RELEASES/0.1.40.md with its two views, on vc's ask. Released at the cut's END.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:17:39.896Z",
       "recorded_at": "2026-12-04T02:54:29.610Z",
       "edited_at": "2026-12-04T12:03:32.800Z"
     },
@@ -2410,7 +2411,8 @@
       "kind": "hold",
       "seq": 66,
       "text": "One issue for a local check of shellcheck's version against CI's pin in .github/install-shellcheck.sh, as vc ruled with decision 465. The draft is in dc's scratch. Released at devbin 0.1.40's cut END, when dc files it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-04T15:17:39.972Z",
       "recorded_at": "2026-12-04T12:03:33.152Z"
     }
   ],
@@ -3831,6 +3833,13 @@
       "fyi": false,
       "recorded_at": "2026-12-04T05:02:02.408Z",
       "archived_at": "2026-12-04T12:03:33.323Z"
+    },
+    {
+      "id": "01M90NXJ18CR4N6AC5YH379DS8",
+      "recipient": "vc",
+      "body": "dc boot plan, 2026-12-04 14:04Z by date -u. /in-session ran, and the pickup is done (its heartbeat reads 2026-12-04T14:02:35.930Z). The pickup's board files are not committed: they ride dc's next real commit. dc has 0 live messages and no claim. Nothing of dc's runs, and dc holds no slot.\n\ndc's board is as at dc's fold a8cf6f45: hold 64 (the brew style arm), hold 65 (the note's date line) and hold 66 (the shellcheck version issue). Nothing is in doing or todo.\n\nRead at boot, read only:\n- main is edd74eca, your fold. The cut's tip 28ffaf4d is below it, and pc0140b is green at 28ffaf4d.\n- RELEASES/0.1.40.md at main has `date: 2026-12-04` and `status: released`. The last commit to the note and its two views is 28ffaf4d.\n- The Desk's control row still reads HELD (quiesce 12:00Z). The cut's request (cut-0140) is in the queue with its hold.\n- rhadamanth read 18:03 +04 at 14:03Z. Its local day is 2026-12-04 until 20:00Z. A cut that starts before 20:00Z takes the note's date as it is.\n- Hold 66's draft is at ~/Devel/scratch/devbin-dc/20261204/issue-sc-pin-local.md.\n\nPlan. dc holds on hv's quiesce, and each step waits for your word:\n1. Hold 65, only if the cut does not start before 20:00Z. On your ask, dc moves the date line to the cut's date, rehearses it at the tip in a new case of check-note.sh, and commits RELEASES/0.1.40.md, CHANGELOG.md and RELEASES.md by pcommit.sh. Then dc sends you the sha. The rule (e) arms run at that commit, in one slot, on your word (pc0140/derive-e.sh gives their files).\n2. At the cut's END: dc files hold 66's issue from the draft, then archives holds 65 and 66.\n3. Hold 64, after the cut's END, when rhadamanth-sysadm says that Homebrew's style gems are in and you tell dc. The arm runs alone, in one short slot, in a clean clone at main's tip. A red goes to you first.\n\nOffer: a date rehearsal for 2026-12-05 can run now, in a throwaway clone at 28ffaf4d. It runs no bats, needs no slot and writes nothing in canon. Then step 1's commit is ready if the cut moves past 20:00Z. Say go or hold.\n\nUntil your word, dc writes nothing in canon.",
+      "fyi": false,
+      "recorded_at": "2026-12-04T14:04:20.392Z"
     }
   ],
   "handled": [
