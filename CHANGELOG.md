@@ -19,6 +19,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - **devbin's `AGENTS.md` and `CLAUDE.md` are upgraded for Intent 3.6.1.** `AGENTS.md` now sends an agent to `bin/devbin howto forllms` before its first `bin/devbin` command, and lists `intent st start`.
 - **The docs, the help pages and `usage-rules.md` describe the changes above (issues `Id7344cf`, `I11ab868`, `I5de012b` and `I66630c8`).**
+- **devbin's own scripts pass shellcheck 0.12.0, and CI's jobs install shellcheck 0.12.0 in place of 0.11.0 (issue `I0a41ad7`).**
 
 ### Fixed
 
