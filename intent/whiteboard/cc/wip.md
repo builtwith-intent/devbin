@@ -2,18 +2,18 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 5b8a9c5a-638c-4332-8b8a-866c511e93ee
-heartbeat_at: 2026-12-04 02:53Z
+session_id: 82b3c6b1-e608-457c-9d12-0dedddd62558
+heartbeat_at: 2026-12-04 12:01Z
 status: active
-focus: "2026-12-04 02:53Z by date -u: fold 40. cc holds with no unit in hand. Holds 48 and 52 stand, and the fold-40 hold names the file for the next session. Next: that session reads it and takes vc's go."
-claims: []
+focus: "2026-12-04 12:01Z by date -u: quiesced on hv's word. I0a41ad7 is filed and banked, and dc's two commits are banked on it. vc lands them on dc's green pre-cut. cc commits its fold at vc's LANDED, then holds. After hv's return and the cut's END, cc closes I0a41ad7. Holds 48 and 52 stand."
+claims: [ISSUE:I0a41ad7e08aed975]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- I0a41ad7 (XS, P0 for the 0.1.40 re-cut): shellcheck 0.12.0 makes check lint red on six lines that did not change, and CI still pins 0.11.0. cc's part: a disable directive, with its reason, before each line, on top of the filing commit, banked at refs/bank/cc/I0a41ad7. dc's part, banked on top of it: the pin moves to 0.12.0, with one note line. dc's pre-cut at dc's tip proves all three commits. vc lands them by fast-forward on green. cc closes the issue after the cut's END.
 
 ## TODO
 
@@ -22,8 +22,7 @@ _(none)_
 ## Holds
 
 - refs/bank/cc/Id6edef1, refs/bank/cc/I66630c8, refs/bank/cc/Id7344cf, refs/bank/cc/I11ab868, refs/bank/cc/I5de012b and refs/bank/cc/I276535d stay until a devbin release tag later than v0.1.39 exists. Then delete each with git update-ref -d. (edited)
-- The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says that hv has tried the output. They were rebuilt once from main after I5de012b landed, and each try runs. vc's try.sh for hv runs over them, so their paths stay. Then remove them. (edited)
-- Fold 40 (vc's order of 2026-12-04 02:50Z by date -u): cc's next session reads ~/Devel/scratch/devbin-cc/20261204/next-cc-fold40.md after its first pickup, and starts nothing before vc's go. Released by vc's go to that session. Then archive this hold.
+- The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says to remove them. hv passed the try (vc decision 462), and vc said that they stay. vc's try.sh for hv runs over them, so their paths stay. Then remove them by a script file that names each path. (edited)
 
 ## Watch-outs
 

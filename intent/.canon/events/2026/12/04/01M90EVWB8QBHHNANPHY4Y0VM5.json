@@ -1,0 +1,16 @@
+{
+  "id": "01M90EVWB8QBHHNANPHY4Y0VM5",
+  "ts": "2026-12-04T12:01:05.385Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "The scratch projects luaonly and shelllua (real-tip) and demo, demo-run and demo-grammar (real2-tip) of Id7344cf's kit stay until vc says to remove them. hv passed the try (vc decision 462), and vc said that they stay. vc's try.sh for hv runs over them, so their paths stay. Then remove them by a script file that names each path."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M90CRGMS01M3K6P788WAQ6NH",
+  "ts": "2026-12-04T11:24:17.945Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I0a41ad7 (XS, P0 for the 0.1.40 re-cut): shellcheck 0.12.0 makes check lint red on six lines that did not change, and CI still pins 0.11.0. cc's part: a disable directive, with its reason, before each line, on top of the filing commit, banked at refs/bank/cc/I0a41ad7. dc's part, banked on top of it: the pin moves to 0.12.0, with one note line. dc's pre-cut at dc's tip proves all three commits. vc lands them by fast-forward on green. cc closes the issue after the cut's END."
+  }
+}
