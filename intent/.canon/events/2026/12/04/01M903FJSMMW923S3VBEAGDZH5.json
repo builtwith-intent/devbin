@@ -1,0 +1,15 @@
+{
+  "id": "01M903FJSMMW923S3VBEAGDZH5",
+  "ts": "2026-12-04T08:42:08.052Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 08:41:33Z, hv's words: '1A; 2: done (in devbin).' 1A, in the Desk's wording: Intent's cut runs first, then devbin's, so the Desk grants 01M9023W when Intent's cut slot ends. 2 was the try: hv ran try.sh in vc's window to its end and pasted its whole output, with no words of its own, no 'pass' and no step. Each step matched the write-up. vc asked hv for 'pass' or a step there, and the second hold of 01M9023W stays open until hv's word."
+  }
+}

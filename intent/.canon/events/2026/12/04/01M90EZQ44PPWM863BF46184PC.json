@@ -1,0 +1,16 @@
+{
+  "id": "01M90EZQ44PPWM863BF46184PC",
+  "ts": "2026-12-04T12:03:11.108Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 96,
+    "text": "0.1.40, on hv's aim of 2026-12-03 (get as much done for release, and then released, as possible). The first cut went red before its tag at 10:17:53Z on check lint under shellcheck 0.12.0 (decision 464); hv reset main at 11:23:43Z. The fix forward is issue I0a41ad7 (decisions 465, 466): cc's six directives and dc's CI pin bump and note line, banked at dc's tip 28ffaf4d over main 59d78d9a. dc's pre-cut pc0140b runs at that tip from 11:44:03Z. hv's quiesce at 11:59Z (decision 468) holds the cut, request 01M90D2S, until hv's return before 20:00Z. The kit and its steps: devbin-vc scratch 20261204/cut0140b."
+  }
+}

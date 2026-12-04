@@ -1,0 +1,15 @@
+{
+  "id": "01M903WMJCGYQYPS8P1J0NW19A",
+  "ts": "2026-12-04T08:49:15.852Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in vc's window, read by 2026-12-04 08:49Z by date -u, hv's words: 'Well, I guess it was pass except for these:' then the outputs of try steps 2, 4, 6 and 7 (the four that exit 1), then 'Are those errors expected?' vc answered: yes, each is the refusal that try-0140.md describes for its step, a run that checked nothing and now fails with the true reason. hv then wrote, read by 08:49Z by date -u: 'Ah, right. Ok, carry on.' So hv passes the try (todo 245). The second hold of 01M9023W is met; the Desk grants it after Intent's cut slot ends (decision 461)."
+  }
+}

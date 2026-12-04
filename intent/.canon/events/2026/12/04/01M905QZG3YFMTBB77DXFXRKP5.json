@@ -1,0 +1,15 @@
+{
+  "id": "01M905QZG3YFMTBB77DXFXRKP5",
+  "ts": "2026-12-04T09:21:40.355Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 09:20:33Z, hv's words: 'I can't use caffeinate like this. I need this machine quiesced so I can shut the lid and take it with me.' and at 09:21:02Z: 'We can keep going until 13:40.' (13:40 local is 09:40Z). The cut of about 45 minutes does not fit, so it did not run: hv never started cut-hv.sh (no release process, no cut log, HEAD 888dd523, no tag, read 09:21:07Z). vc released 01M9023W unused, withdrew kovacs's START and stopped its watcher. The cut is refiled at hv's return. The note's date holds until 20:00Z today; a later cut needs dc's date line again (XS) and the treescan arms at it."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M901T4XYQVSCXTMCKAMC13FZ",
+  "ts": "2026-12-04T08:12:57.150Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 08:11:52Z, hv's words: 'devbin A'. That is option A of vc's question of 05:04Z (todo 246), in vc's wording: hv's try while dc moves the note's date line to 2026-12-04 (XS), then hv's cut in hv's own tab, then brew upgrade devbin, bin/devbin use brew, the sweep (todo 247) and one brew style by rhadamanth-sysadm. The cut starts before 20:00Z. vc's reading: the cut waits for hv's pass after the try, dc's note arms at the date commit, the Desk's grant and kovacs-sysadm's fresh ack."
+  }
+}

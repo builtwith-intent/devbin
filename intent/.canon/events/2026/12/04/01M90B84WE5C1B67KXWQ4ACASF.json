@@ -1,0 +1,15 @@
+{
+  "id": "01M90B84WE5C1B67KXWQ4ACASF",
+  "ts": "2026-12-04T10:57:53.038Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "vc's ruling, on dc's question of 10:52Z by date -u: CI's shellcheck pin (.github/install-shellcheck.sh) moves from 0.11.0 to 0.12.0 in devbin 0.1.40, by directive 13 (the next release carries everything open) and hv's latest-deps rule (never hold a dependency back to avoid churn), so the later-release option is not put to hv. CI and the local gate then run one version. One issue, filed by cc after hv's reset of main, covers the six lines and the pin. cc builds the six directives; dc builds the bump and one note line under the note's own-tree section, banked on top of cc's bank; dc's pre-cut pc0140b at dc's tip proves all three and the cut's local gates; vc lands them by fast-forward on its green; cc closes the issue after the cut's END. A local check of the shellcheck version against the pin is off the release path: dc files it as one issue after the END."
+  }
+}

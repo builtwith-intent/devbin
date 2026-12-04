@@ -1,0 +1,15 @@
+{
+  "id": "01M90BYAFEZCD1CDC717J0M2ZW",
+  "ts": "2026-12-04T11:09:59.662Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "vc's call, on cc's question of 11:08Z by date -u about dc's finding on the comment at lib/resolve:1900 to 1903 ('Reached only if exec could not replace the process at all'): option A, the comment stays in 0.1.40, because hv's rule lets a review finding into a unit only when it blocks that unit. dc then withdrew the finding (11:10Z): exec returns when it has no command word, or under an inherited execfail, so the die runs exactly when exec returns and the comment is true. No issue is filed for it."
+  }
+}

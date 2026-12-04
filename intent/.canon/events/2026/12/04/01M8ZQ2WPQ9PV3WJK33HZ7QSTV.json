@@ -1,0 +1,16 @@
+{
+  "id": "01M8ZQ2WPQ9PV3WJK33HZ7QSTV",
+  "ts": "2026-12-04T05:05:29.303Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 246,
+    "text": "Waits for hv. Put again on 2026-12-04 05:04Z by date -u, to the Desk and in vc's window, as one question: devbin 0.1.40, release it today? A (vc recommends): hv's try while dc moves the note's date line to the cut's date (XS), then hv's cut in hv's own tab, then brew upgrade, bin/devbin use brew, the sweep (todo 247) and one brew style by rhadamanth-sysadm. B: as A with no try (hv passes on the words of try-0140.md). C: not today. A cut today starts before 20:00Z. Nothing waits on two more: directive 14's sentence on session names (A leave it, vc recommends; B hv edits it, XS), and whether Cards gets a remote (decision 422). Both remotes are at 737fe096."
+  }
+}

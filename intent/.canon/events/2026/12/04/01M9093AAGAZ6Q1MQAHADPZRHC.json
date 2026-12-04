@@ -1,0 +1,15 @@
+{
+  "id": "01M9093AAGAZ6Q1MQAHADPZRHC",
+  "ts": "2026-12-04T10:20:17.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "devbin 0.1.40's cut, hv's run of cut-hv.sh at 10:14:50Z by date -u (slot 01M907VN), stopped RED before its tag at 10:17:53Z, exit 1, on check lint in the local gates. Nothing is public: the cut deleted its candidate branch, there is no tag, both remotes are at 737fe096, and the kovacs leg never started. The release commit 082bff64 is only on canon's local main. Cause: Homebrew installed shellcheck 0.12.0 on rhadamanth at 09:28Z; it adds SC2337 and widens SC2093, and flags 6 unchanged lines in 4 files. Plan, the fix-forward path: cc fixes them (XS, an issue), hv resets main to 888dd523, vc lands the fix, dc runs one pre-cut at the final tip under 0.12.0, then hv re-cuts before 20:00Z."
+  }
+}

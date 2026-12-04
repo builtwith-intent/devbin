@@ -1,0 +1,15 @@
+{
+  "id": "01M90CY42N4MRMBJWTE3XNQTEV",
+  "ts": "2026-12-04T11:27:21.686Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, relayed by gladstone-desk (decision 446 (2)), read in the Desk's window at 2026-12-04 11:25Z by date -u, hv's words: '1: agree', to the Desk's question on the order between Molt 1.5.5's cut and devbin's. That picks 'Molt first'. Then at 11:32Z, hv's words: 'Yes', to the Desk's question whether Laksa's security run (laksa-dc's lock re-run, heavy) goes straight after Molt's cut, before devbin's pre-cut. The Desk's heavy order is now: Molt's 1.5.5 cut, laksa-dc's lock re-run, devbin's pre-cut pc0140b (request 01M90D3H), devbin's cut (request 01M90D2S), then another estate's release."
+  }
+}

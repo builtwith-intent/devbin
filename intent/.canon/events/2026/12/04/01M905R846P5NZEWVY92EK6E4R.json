@@ -1,0 +1,15 @@
+{
+  "id": "01M905R846P5NZEWVY92EK6E4R",
+  "ts": "2026-12-04T09:21:49.190Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "devbin 0.1.40's re-cut (decisions 464, 465 and 468) waits for hv's return with rhadamanth, the lid open for about 45 minutes, before 20:00Z, rhadamanth's local midnight. It also needs pc0140b green at 28ffaf4d and vc's fast-forward of main to it, or a new pre-cut if the quiesce cut that run short. kovacs-sysadm acked the leg at 11:31Z, with parent 28ffaf4d7243. Released when hv starts the cut."
+  }
+}
