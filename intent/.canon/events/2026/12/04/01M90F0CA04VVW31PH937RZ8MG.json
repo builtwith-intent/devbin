@@ -1,0 +1,16 @@
+{
+  "id": "01M90F0CA04VVW31PH937RZ8MG",
+  "ts": "2026-12-04T12:03:32.800Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 65,
+    "text": "devbin 0.1.40's note is dated 2026-12-04, by dc's date commit. hv's cut stopped red at check lint that day, and it now waits for hv's return. If the cut is not on 2026-12-04, the note's date line moves to the cut's date before the cut: one dc commit of RELEASES/0.1.40.md with its two views, on vc's ask. Released at the cut's END."
+  }
+}

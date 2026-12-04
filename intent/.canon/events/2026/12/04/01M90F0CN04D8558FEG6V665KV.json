@@ -1,0 +1,15 @@
+{
+  "id": "01M90F0CN04D8558FEG6V665KV",
+  "ts": "2026-12-04T12:03:33.152Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "One issue for a local check of shellcheck's version against CI's pin in .github/install-shellcheck.sh, as vc ruled with decision 465. The draft is in dc's scratch. Released at devbin 0.1.40's cut END, when dc files it."
+  }
+}

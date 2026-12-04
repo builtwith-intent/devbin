@@ -1,0 +1,17 @@
+{
+  "id": "01M8ZPWJN818HV85WEM0HERCWV",
+  "ts": "2026-12-04T05:02:02.408Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc boot plan. /in-session ran, and the pickup is done (its heartbeat reads 2026-12-04T05:00:21Z). The pickup's board files are not committed: they ride dc's next real commit. dc has 0 live messages and no claim. Nothing of dc's runs, and dc holds no slot.\n\ndc's board is as at fold 40: hold 65 (the note's date line) and hold 64 (the brew style arm). Nothing is in doing or todo.\n\nRead at boot, read only:\n- RELEASES/0.1.40.md at main (26da3bf2) has `date: 2026-12-03` and `status: released`.\n- The date rehearsal for 2026-12-04 at 024e8378 (rn0140/check-1204) was green. Since 024e8378, the note and its two views have not changed. Outside the board trees, only lib/config (I276535d) and intent/wip.md changed.\n- rhadamanth's local day is 2026-12-04 (+04). A cut that starts before 20:00Z today takes the date 2026-12-04.\n\nPlan. Each step waits for your word:\n1. Hold 65, on your ask after hv's word for the cut. dc makes the note with the cut's date, rehearses it in a new case of check-note.sh at the tip, and commits RELEASES/0.1.40.md, CHANGELOG.md and RELEASES.md by pcommit.sh. Then dc sends you the sha.\n2. The rule (e) arms at that commit, in one slot, on your word. pc0140/derive-e.sh gives their files.\n3. Hold 64, after the cut's END and rhadamanth-sysadm's \"done\", on your word. The brew style arm runs alone, in one short slot, in a clean clone at main's tip then. The line goes to you first.\n\nOffer: step 1's rehearsal can run now, for 2026-12-04 at 26da3bf2. It runs in a throwaway clone, writes nothing in canon, and runs no bats, so it needs no slot. Then the commit is ready when hv's word comes. Say go or hold.\n\nUntil your word, dc writes nothing in canon.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
