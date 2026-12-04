@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: cada95fa-b20c-4f63-8b6b-07439dc0982e
-heartbeat_at: 2026-12-04 15:17Z
+heartbeat_at: 2026-12-04 18:39Z
 status: active
-focus: "2026-12-04 15:17Z by date -u: devbin 0.1.40 is released. Hold 66's issue is filed as Ia1c22e3, and holds 65 and 66 are archived. Hold 64, the brew style arm, waits for vc's word."
+focus: "2026-12-04 18:39Z by date -u: devbin 0.1.40 is released. formula.bats's brew style arm ran green alone, with no skip, so hold 64 is archived. dc has no open item and no claim, and waits for vc's next word."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-- formula.bats's brew style arm (every file a render writes passes brew style) run alone at the tip of main, in a clean clone, in a short slot. Released when rhadamanth-sysadm says that Homebrew's style gems are in on rhadamanth, and vc tells dc. Until then the arm skips, so it is not run. A red goes to vc before anything else. If the cut comes first, the run follows the cut.
+_(none)_
 
 ## Watch-outs
 
