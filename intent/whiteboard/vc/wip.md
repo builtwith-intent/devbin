@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 3ec2369f-d8a3-4fac-bb41-1465c90a18da
-heartbeat_at: 2026-12-04 10:58Z
+heartbeat_at: 2026-12-04 12:08Z
 status: active
-focus: "2026-12-04 10:58Z by date -u: 0.1.40's cut went red on lint under shellcheck 0.12.0 (decision 464). The fix forward (decision 465) waits for hv's reset of main; cc and dc are ready."
+focus: "2026-12-04 12:08Z by date -u: quiesced on hv's word (decision 468). 0.1.40's fix forward is on main and its pre-cut is green; the cut waits for hv's return before 20:00Z, with a new kovacs ack and the Desk's grant."
 claims: []
 ---
 
