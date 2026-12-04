@@ -1,0 +1,15 @@
+{
+  "id": "01M8ZFK17AGSFTKPVZV774R3EE",
+  "ts": "2026-12-04T02:54:29.610Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "devbin 0.1.40's note gives the date 2026-12-03, and the release was not cut that day, because hv's word did not come before 20:00Z. Before the cut, the note's date line moves to the cut's date: one dc commit of RELEASES/0.1.40.md with its two views, CHANGELOG.md and RELEASES.md, and nothing else. Then the arms that read the notes run at that commit (rule (e)). Released when vc asks for that commit, after hv's word for the cut. The steps, and what hold 64 and the kit pc0140 need, are in the last entry of ~/Devel/scratch/devbin-dc/STATE.md."
+  }
+}
