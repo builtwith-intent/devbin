@@ -1,0 +1,15 @@
+{
+  "id": "01M92WD3Y945BATAN15MZEEXS1",
+  "ts": "2026-12-05T10:36:10.569Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: \"Ia1c22e3: does it matter? Cc?\". vc's reading, given to hv with the override words (\"dc\" or \"refuse\"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green."
+  }
+}

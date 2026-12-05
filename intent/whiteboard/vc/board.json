@@ -8324,6 +8324,14 @@
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:10:55Z by date -u, hv's words: \"push devbin main\". devbin-vc pushed main fast-forward from 0cabd9ef to dff3c55b (18 commits past v0.1.40) to local and upstream, after clean scans of the commits' messages, added lines and paths with the Desk's dlscan.sh push and devbin's dlscan.sh. git ls-remote shows both remotes at dff3c55b at 10:11:36Z. This closes todo 248.",
       "state": "live",
       "recorded_at": "2026-12-05T10:11:40.969Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 477,
+      "text": "hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: \"Ia1c22e3: does it matter? Cc?\". vc's reading, given to hv with the override words (\"dc\" or \"refuse\"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green.",
+      "state": "live",
+      "recorded_at": "2026-12-05T10:36:10.569Z"
     }
   ],
   "sent": [
