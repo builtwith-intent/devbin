@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: cada95fa-b20c-4f63-8b6b-07439dc0982e
-heartbeat_at: 2026-12-05 08:36Z
+heartbeat_at: 2026-12-05 09:06Z
 status: active
-focus: "2026-12-05 08:36Z by date -u: fold 42 (quick) done. dc has no open item and no claim. Ia1c22e3 (XS to S) waits for hv's owner call. dc holds for hv's next word."
+focus: "2026-12-05 09:06Z by date -u: hv released the hold (vc decision 475). dc has no unit free to start. Ia1c22e3 waits for hv's owner call. dc holds for vc or hv."
 claims: []
 ---
 
