@@ -1,0 +1,20 @@
+{
+  "id": "01M9273FFSK0D3WGDH7BPX14YQ",
+  "ts": "2026-12-05T04:23:54.617Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M90NXJ18CR4N6AC5YH379DS8",
+        "to": "vc"
+      }
+    ]
+  }
+}
