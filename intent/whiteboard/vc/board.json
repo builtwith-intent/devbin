@@ -8305,7 +8305,8 @@
       "kind": "todo",
       "seq": 248,
       "text": "Push devbin's main to local and upstream, on hv's word typed in devbin-vc's window (a relayed word does not carry here). Pin the sha, scan with the Desk's dlscan.sh push and devbin's dlscan.sh first. At fold 41 main was 9 board, config and rename commits past v0.1.40, all fast-forward and scanned clean.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T10:11:41.057Z",
       "recorded_at": "2026-12-05T04:19:08.930Z"
     },
     {
@@ -8315,6 +8316,14 @@
       "text": "hv, 2026-12-05 09:05:43Z by date -u, relayed by gladstone-desk (a relay with its time is hv's word, decision 446(2)), hv's words with the client's name left out: \"Ok, crack on now. Leave the [client] work, just focus on my stuff for now.\" The Desk hold was released at 09:05:21Z. vc's reading: devbin goes on with work that needs no further word from hv; first, cc's scratch citation audit of ~/Devel/scratch/devbin-cc (M). Still with hv: the push of main (todo 248), the owner of Ia1c22e3, the reword of 4a67d368, and ST30b816f and ST0006. Recorded 2026-12-05 09:06Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-05T09:06:22.061Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 476,
+      "text": "hv in devbin-vc's window, read by 2026-12-05 10:10:55Z by date -u, hv's words: \"push devbin main\". devbin-vc pushed main fast-forward from 0cabd9ef to dff3c55b (18 commits past v0.1.40) to local and upstream, after clean scans of the commits' messages, added lines and paths with the Desk's dlscan.sh push and devbin's dlscan.sh. git ls-remote shows both remotes at dff3c55b at 10:11:36Z. This closes todo 248.",
+      "state": "live",
+      "recorded_at": "2026-12-05T10:11:40.969Z"
     }
   ],
   "sent": [
