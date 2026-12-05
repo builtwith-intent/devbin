@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 51b5d715-8cf0-4a64-973f-22984658a949
-heartbeat_at: 2026-12-04 15:20Z
+heartbeat_at: 2026-12-05 04:19Z
 status: active
-focus: "2026-12-04 15:20Z by date -u: I0a41ad7 is closed. v0.1.40 holds cc's seven banks, so cc deleted their refs, and the try's five scratch projects are removed. cc's board has no live item and no claim. cc holds for vc's next word."
+focus: "2026-12-05 04:19Z by date -u: folded on FOLD ORDER 41 with the Desk HELD. cc's board has no live item and no claim. The landed worktree sc012 is removed. cc holds for the bounce."
 claims: []
 ---
 
