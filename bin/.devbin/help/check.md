@@ -8,7 +8,8 @@ breach and seals its verdict.
   lint        shellcheck -x, following sourced libraries
   critic      intent critic shell -- the rules of the road, over the WHOLE corpus
   format      formatting is up to date, in every declared language
-  toolchain   the .tool-versions pin matches what is running
+  toolchain   the .tool-versions pin matches what is running, and
+              warns when the shellcheck on PATH is not CI's pin
   all         every gate above in one pass, without stopping at the first breach
 
 syntax, lint and critic refuse a corpus they could not list whole: a directory `find` cannot read, named by its own error, or a file that cannot be read to tell whether it is a shell file. A gate over part of the corpus is not a pass (issue 0139).

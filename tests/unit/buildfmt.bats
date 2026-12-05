@@ -577,6 +577,85 @@ YAML
   assert_output_contains "UNCHECKED"
 }
 
+# --- the shellcheck pin (issue Ia1c22e3). CI installs the shellcheck that
+# .github/install-shellcheck.sh pins, and `check lint` runs the one on PATH.
+# check toolchain names both versions when they differ, warns and goes on.
+# The versions below are fixture values, written where no real release is.
+
+# scpin_proj -- a project with no .tool-versions, so the pin is the
+# only thing the gate has to say.
+scpin_proj() {
+  mkproj demo <<'YAML'
+project:
+  name: demo
+  languages:
+    - shell
+YAML
+}
+
+# scpin_write <proj> <line> -- the project's install script, with
+# <line> as its pin line.
+scpin_write() {
+  mkdir -p "$1/.github"
+  printf '#!/usr/bin/env bash\nset -euo pipefail\n\n%s\n' "$2" >"$1/.github/install-shellcheck.sh"
+}
+
+# scpin_fake <proj> <version> -- prints a PATH dir whose shellcheck
+# answers --version as the real one does, with <version>.
+scpin_fake() {
+  mkdir -p "$1/scbin"
+  printf '#!/bin/sh\nprintf "ShellCheck - shell script analysis tool\\nversion: %s\\nlicense: GNU General Public License, version 3\\n"\n' "$2" >"$1/scbin/shellcheck"
+  chmod +x "$1/scbin/shellcheck"
+  echo "$1/scbin"
+}
+
+# stamps_out -- the run's output with its seal stamps made one word: the
+# minute, and the suffix a second seal in the same minute takes. So two runs
+# compare, in one minute or two.
+stamps_out() { sed -E 's/[0-9]{8}-[0-9]{4}(-[0-9]+)?/STAMP/g' <<<"$output"; }
+
+@test "check toolchain names both shellcheck versions when PATH's is not CI's pin, and passes" {
+  local proj bin pin=9.9.1 path=9.9.0
+  proj="$(scpin_proj)"
+  scpin_write "$proj" "SHELLCHECK_VERSION=\"v$pin\""
+  bin="$(scpin_fake "$proj" "$path")"
+  PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
+  assert_success
+  assert_output_contains "pins $pin for CI, and the shellcheck on PATH is $path"
+}
+
+@test "a shellcheck pin that cannot be read is said, and check toolchain passes" {
+  local proj bin
+  proj="$(scpin_proj)"
+  scpin_write "$proj" "VERSION_MOVED=elsewhere"
+  bin="$(scpin_fake "$proj" 9.9.0)"
+  PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
+  assert_success
+  assert_output_contains "could not read SHELLCHECK_VERSION"
+}
+
+@test "the pinned shellcheck on PATH adds nothing to check toolchain's output" {
+  local proj bin before pin=9.9.1
+  proj="$(scpin_proj)"
+  bin="$(scpin_fake "$proj" "$pin")"
+  PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
+  assert_success
+  before="$(stamps_out)"
+  scpin_write "$proj" "SHELLCHECK_VERSION=\"v$pin\""
+  PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
+  assert_success
+  [ "$(stamps_out)" = "$before" ] || fail "the pinned version changed the output:
+--- with no pin
+$before
+--- with the pin on PATH
+$(stamps_out)"
+  # Not vacuous: in this same fixture a PATH version off the pin is said.
+  bin="$(scpin_fake "$proj" "$pin.1")"
+  PATH="$bin:$PATH" run devbin_run "$proj" check toolchain
+  assert_success
+  assert_output_contains "the shellcheck on PATH is $pin.1"
+}
+
 # --- the gate usage line (issue 0007): the ACTIVE set, not the catalogue.
 # One project's line advertised three arms that refuse; another's advertised four
 # DISABLED arms and omitted ldn, the only one that runs. The dispatcher
