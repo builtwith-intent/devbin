@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ff5a81c6-5f67-46b3-891c-26a0357bc321
-heartbeat_at: 2026-12-05 04:19Z
+heartbeat_at: 2026-12-05 08:36Z
 status: active
-focus: "2026-12-05 04:19Z by date -u: fold 41 (full). devbin 0.1.40 is released and swept. vc's board holds the push of main (todo 248, on hv's word in vc's window), Cybri's refs (todo 233) and gtools-vc's note (todo 237). Waiting for cc's and dc's FOLDED. Start nothing new."
+focus: "Fold 42 (quick): held for the exit and resume on the new network; the push of main waits for hv's word in this window"
 claims: []
 ---
 
