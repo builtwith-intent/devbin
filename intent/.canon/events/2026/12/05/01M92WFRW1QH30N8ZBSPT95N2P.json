@@ -1,0 +1,15 @@
+{
+  "id": "01M92WFRW1QH30N8ZBSPT95N2P",
+  "ts": "2026-12-05T10:37:37.537Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: \"ST30b816f and ST0006: park them for now\". Both threads stay parked; no seat starts them until hv schedules them."
+  }
+}

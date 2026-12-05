@@ -8340,6 +8340,14 @@
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:36Z by date -u, hv's words: \"4a67d368: ok, leave it\". Commit 4a67d368 keeps cc's fold 42 message over dc's two board files. No reword and no history rewrite. It is pushed in dff3c55b's history.",
       "state": "live",
       "recorded_at": "2026-12-05T10:36:39.034Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 479,
+      "text": "hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: \"ST30b816f and ST0006: park them for now\". Both threads stay parked; no seat starts them until hv schedules them.",
+      "state": "live",
+      "recorded_at": "2026-12-05T10:37:37.537Z"
     }
   ],
   "sent": [
