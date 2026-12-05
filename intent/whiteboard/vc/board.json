@@ -8332,6 +8332,14 @@
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: \"Ia1c22e3: does it matter? Cc?\". vc's reading, given to hv with the override words (\"dc\" or \"refuse\"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green.",
       "state": "live",
       "recorded_at": "2026-12-05T10:36:10.569Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 478,
+      "text": "hv in devbin-vc's window, read by 2026-12-05 10:36Z by date -u, hv's words: \"4a67d368: ok, leave it\". Commit 4a67d368 keeps cc's fold 42 message over dc's two board files. No reword and no history rewrite. It is pushed in dff3c55b's history.",
+      "state": "live",
+      "recorded_at": "2026-12-05T10:36:39.034Z"
     }
   ],
   "sent": [
