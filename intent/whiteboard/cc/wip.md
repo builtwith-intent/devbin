@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 51b5d715-8cf0-4a64-973f-22984658a949
-heartbeat_at: 2026-12-05 08:36Z
+heartbeat_at: 2026-12-05 09:06Z
 status: active
-focus: "2026-12-05 08:36Z by date -u: folded on FOLD ORDER 42 (quick) with the Desk HELD. cc's board has no live item and no claim. cc holds for hv's next word."
+focus: "2026-12-05 09:06Z by date -u: on vc's GO (decision 475), cc runs the read-only citation audit of its scratch dir. It deletes nothing without vc's read."
 claims: []
 ---
 
