@@ -1,0 +1,15 @@
+{
+  "id": "01M926TRG2WVQ4XK79GSZTM57A",
+  "ts": "2026-12-05T04:19:08.930Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Push devbin's main to local and upstream, on hv's word typed in devbin-vc's window (a relayed word does not carry here). Pin the sha, scan with the Desk's dlscan.sh push and devbin's dlscan.sh first. At fold 41 main was 9 board, config and rename commits past v0.1.40, all fast-forward and scanned clean."
+  }
+}
