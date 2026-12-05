@@ -3,10 +3,10 @@ node: cc
 name: Control Claude
 role: control
 session_id: 51b5d715-8cf0-4a64-973f-22984658a949
-heartbeat_at: 2026-12-05 09:06Z
+heartbeat_at: 2026-12-05 11:33Z
 status: active
-focus: "2026-12-05 09:06Z by date -u: on vc's GO (decision 475), cc runs the read-only citation audit of its scratch dir. It deletes nothing without vc's read."
-claims: []
+focus: "2026-12-05 11:33Z by date -u: Ia1c22e3 (shellcheck pin in check toolchain) is green on the Desk and banked; it waits for vc's land. The scratch audit is done and its clear is in the Trash."
+claims: [ISSUE:Ia1c22e3fc4cda639]
 ---
 
 # Control Claude (cc)

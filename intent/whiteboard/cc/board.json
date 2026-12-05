@@ -5,10 +5,12 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "51b5d715-8cf0-4a64-973f-22984658a949",
-    "heartbeat_at": "2026-12-05T09:06:50.195Z",
+    "heartbeat_at": "2026-12-05T11:33:04.846Z",
     "status": "active",
-    "focus": "2026-12-05 09:06Z by date -u: on vc's GO (decision 475), cc runs the read-only citation audit of its scratch dir. It deletes nothing without vc's read.",
-    "claims": [],
+    "focus": "2026-12-05 11:33Z by date -u: Ia1c22e3 (shellcheck pin in check toolchain) is green on the Desk and banked; it waits for vc's land. The scratch audit is done and its clear is in the Trash.",
+    "claims": [
+      "ISSUE:Ia1c22e3fc4cda639"
+    ],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
     "migrated_at": "2026-09-16T07:01:28.552Z"
