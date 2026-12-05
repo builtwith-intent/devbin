@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ff5a81c6-5f67-46b3-891c-26a0357bc321
-heartbeat_at: 2026-12-05 09:06Z
+heartbeat_at: 2026-12-05 11:40Z
 status: active
-focus: "Today's work under decision 475: cc runs the scratch citation audit; the push of main, Ia1c22e3's owner, the 4a67d368 reword, ST30b816f and ST0006 wait for hv"
+focus: "Fold 43 (quick): folded and held for the compact and bounce; the push of main (code commit 09e3c31f) waits for hv's word in this window"
 claims: []
 ---
 
@@ -19,6 +19,7 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
+- Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 32f82c70, 09e3c31f (Ia1c22e3, code) and 9ec0174f past 2c82ae4a, scanned clean at 9ec0174f. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.
 
 ## Holds
 
@@ -60,11 +61,7 @@ _(none)_
 - hv, read by 2026-12-02 07:30Z by date -u, in vc's window: 'desk role, Gladstone, option A, go on Molt / Yep. gladstone-desk it is.' and 'I want to do the Molt change first so that I can start gladstone-sc asap.' (1) The Desk moves from devbin-vc to a dedicated estate seat, gladstone-desk (role desk, home ~/Devel/agt/gladstone-desk), which owns no project; devbin-vc then works devbin only. (2) Molt adds the desk role to molt agent first; molt-vc has the GO. (3) CI runs only on release tags (v*) and on demand through a bin/devbin ci verb (workflow_dispatch), no branch pushes; macOS release artefacts are built, signed and notarised on rhadamanth; the tag list is held in one place in devbin and swept to every project. It rides devbin 0.1.39.
 - hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answered vc's list of items that waited for hv. Scope, hv's words relayed by gladstone-desk, read by 10:45:49Z by date -u: 'I meant for that immediate next task. :)' So the pre-approval does not stand. The 0.1.39 cut, its pushes, and any later push, cut or deploy still need hv's word. What stands: (1) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 has hv's word; dc waits for hv's yes in dc's own window, by dc's rules. (2) A relay by gladstone-desk of hv's words, with their time, is hv's word. (3) Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. (edited)
 - hv, 2026-12-05 09:05:43Z by date -u, relayed by gladstone-desk (a relay with its time is hv's word, decision 446(2)), hv's words with the client's name left out: "Ok, crack on now. Leave the [client] work, just focus on my stuff for now." The Desk hold was released at 09:05:21Z. vc's reading: devbin goes on with work that needs no further word from hv; first, cc's scratch citation audit of ~/Devel/scratch/devbin-cc (M). Still with hv: the push of main (todo 248), the owner of Ia1c22e3, the reword of 4a67d368, and ST30b816f and ST0006. Recorded 2026-12-05 09:06Z by date -u.
-- hv in devbin-vc's window, read by 2026-12-05 10:10:55Z by date -u, hv's words: "push devbin main". devbin-vc pushed main fast-forward from 0cabd9ef to dff3c55b (18 commits past v0.1.40) to local and upstream, after clean scans of the commits' messages, added lines and paths with the Desk's dlscan.sh push and devbin's dlscan.sh. git ls-remote shows both remotes at dff3c55b at 10:11:36Z. This closes todo 248.
-- hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: "Ia1c22e3: does it matter? Cc?". vc's reading, given to hv with the override words ("dc" or "refuse"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green.
-- hv in devbin-vc's window, read by 2026-12-05 10:36Z by date -u, hv's words: "4a67d368: ok, leave it". Commit 4a67d368 keeps cc's fold 42 message over dc's two board files. No reword and no history rewrite. It is pushed in dff3c55b's history.
 - hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: "ST30b816f and ST0006: park them for now". Both threads stay parked; no seat starts them until hv schedules them.
-- hv in devbin-vc's window, read by 2026-12-05 10:42:26Z by date -u, hv's words: "push the board commits and the cybri tags". devbin-vc pushed main dff3c55b..a5cfd503 (four board commits) to local and upstream, and pushed two tags to upstream only: cybri/howto-run1 at b75db8b480db and cybri/howto-run2 at 2e26e1949b97 (Cybri hv decision 173), with no branch change. All scans clean. git ls-remote confirmed all at 10:42:45Z. The refs/keep/cybri refs stay (todo 233).
 
 ---
 

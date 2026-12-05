@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "ff5a81c6-5f67-46b3-891c-26a0357bc321",
-    "heartbeat_at": "2026-12-05T09:06:27.308Z",
+    "heartbeat_at": "2026-12-05T11:40:41.250Z",
     "status": "active",
-    "focus": "Today's work under decision 475: cc runs the scratch citation audit; the push of main, Ia1c22e3's owner, the 4a67d368 reword, ST30b816f and ST0006 wait for hv",
+    "focus": "Fold 43 (quick): folded and held for the compact and bounce; the push of main (code commit 09e3c31f) waits for hv's word in this window",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8322,7 +8322,8 @@
       "kind": "decision",
       "seq": 476,
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:10:55Z by date -u, hv's words: \"push devbin main\". devbin-vc pushed main fast-forward from 0cabd9ef to dff3c55b (18 commits past v0.1.40) to local and upstream, after clean scans of the commits' messages, added lines and paths with the Desk's dlscan.sh push and devbin's dlscan.sh. git ls-remote shows both remotes at dff3c55b at 10:11:36Z. This closes todo 248.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T11:40:40.844Z",
       "recorded_at": "2026-12-05T10:11:40.969Z"
     },
     {
@@ -8330,7 +8331,8 @@
       "kind": "decision",
       "seq": 477,
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: \"Ia1c22e3: does it matter? Cc?\". vc's reading, given to hv with the override words (\"dc\" or \"refuse\"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T11:40:40.928Z",
       "recorded_at": "2026-12-05T10:36:10.569Z"
     },
     {
@@ -8338,7 +8340,8 @@
       "kind": "decision",
       "seq": 478,
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:36Z by date -u, hv's words: \"4a67d368: ok, leave it\". Commit 4a67d368 keeps cc's fold 42 message over dc's two board files. No reword and no history rewrite. It is pushed in dff3c55b's history.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T11:40:41.005Z",
       "recorded_at": "2026-12-05T10:36:39.034Z"
     },
     {
@@ -8354,8 +8357,17 @@
       "kind": "decision",
       "seq": 480,
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:42:26Z by date -u, hv's words: \"push the board commits and the cybri tags\". devbin-vc pushed main dff3c55b..a5cfd503 (four board commits) to local and upstream, and pushed two tags to upstream only: cybri/howto-run1 at b75db8b480db and cybri/howto-run2 at 2e26e1949b97 (Cybri hv decision 173), with no branch change. All scans clean. git ls-remote confirmed all at 10:42:45Z. The refs/keep/cybri refs stay (todo 233).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-05T11:40:41.087Z",
       "recorded_at": "2026-12-05T10:42:53.616Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 249,
+      "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 32f82c70, 09e3c31f (Ia1c22e3, code) and 9ec0174f past 2c82ae4a, scanned clean at 9ec0174f. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
+      "state": "live",
+      "recorded_at": "2026-12-05T11:40:41.171Z"
     }
   ],
   "sent": [
