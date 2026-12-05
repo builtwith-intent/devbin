@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 51b5d715-8cf0-4a64-973f-22984658a949
-heartbeat_at: 2026-12-05 04:19Z
+heartbeat_at: 2026-12-05 08:36Z
 status: active
-focus: "2026-12-05 04:19Z by date -u: folded on FOLD ORDER 41 with the Desk HELD. cc's board has no live item and no claim. The landed worktree sc012 is removed. cc holds for the bounce."
+focus: "2026-12-05 08:36Z by date -u: folded on FOLD ORDER 42 (quick) with the Desk HELD. cc's board has no live item and no claim. cc holds for hv's next word."
 claims: []
 ---
 
