@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: ff5a81c6-5f67-46b3-891c-26a0357bc321
-heartbeat_at: 2026-12-05 08:36Z
+heartbeat_at: 2026-12-05 09:06Z
 status: active
-focus: "Fold 42 (quick): held for the exit and resume on the new network; the push of main waits for hv's word in this window"
+focus: "Today's work under decision 475: cc runs the scratch citation audit; the push of main, Ia1c22e3's owner, the 4a67d368 reword, ST30b816f and ST0006 wait for hv"
 claims: []
 ---
 
@@ -60,6 +60,7 @@ _(none)_
 - hv 2026-12-01, first-hand in intent-vc's window (before 17:18Z), carried estate-wide: before any release that changes a UI (help page, command output, a page), put a local build in front of hv to try.
 - hv, read by 2026-12-02 07:30Z by date -u, in vc's window: 'desk role, Gladstone, option A, go on Molt / Yep. gladstone-desk it is.' and 'I want to do the Molt change first so that I can start gladstone-sc asap.' (1) The Desk moves from devbin-vc to a dedicated estate seat, gladstone-desk (role desk, home ~/Devel/agt/gladstone-desk), which owns no project; devbin-vc then works devbin only. (2) Molt adds the desk role to molt agent first; molt-vc has the GO. (3) CI runs only on release tags (v*) and on demand through a bin/devbin ci verb (workflow_dispatch), no branch pushes; macOS release artefacts are built, signed and notarised on rhadamanth; the tag list is held in one place in devbin and swept to every project. It rides devbin 0.1.39.
 - hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answered vc's list of items that waited for hv. Scope, hv's words relayed by gladstone-desk, read by 10:45:49Z by date -u: 'I meant for that immediate next task. :)' So the pre-approval does not stand. The 0.1.39 cut, its pushes, and any later push, cut or deploy still need hv's word. What stands: (1) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 has hv's word; dc waits for hv's yes in dc's own window, by dc's rules. (2) A relay by gladstone-desk of hv's words, with their time, is hv's word. (3) Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. (edited)
+- hv, 2026-12-05 09:05:43Z by date -u, relayed by gladstone-desk (a relay with its time is hv's word, decision 446(2)), hv's words with the client's name left out: "Ok, crack on now. Leave the [client] work, just focus on my stuff for now." The Desk hold was released at 09:05:21Z. vc's reading: devbin goes on with work that needs no further word from hv; first, cc's scratch citation audit of ~/Devel/scratch/devbin-cc (M). Still with hv: the push of main (todo 248), the owner of Ia1c22e3, the reword of 4a67d368, and ST30b816f and ST0006. Recorded 2026-12-05 09:06Z by date -u.
 
 ---
 
