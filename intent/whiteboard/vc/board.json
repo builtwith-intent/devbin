@@ -8348,6 +8348,14 @@
       "text": "hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: \"ST30b816f and ST0006: park them for now\". Both threads stay parked; no seat starts them until hv schedules them.",
       "state": "live",
       "recorded_at": "2026-12-05T10:37:37.537Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 480,
+      "text": "hv in devbin-vc's window, read by 2026-12-05 10:42:26Z by date -u, hv's words: \"push the board commits and the cybri tags\". devbin-vc pushed main dff3c55b..a5cfd503 (four board commits) to local and upstream, and pushed two tags to upstream only: cybri/howto-run1 at b75db8b480db and cybri/howto-run2 at 2e26e1949b97 (Cybri hv decision 173), with no branch change. All scans clean. git ls-remote confirmed all at 10:42:45Z. The refs/keep/cybri refs stay (todo 233).",
+      "state": "live",
+      "recorded_at": "2026-12-05T10:42:53.616Z"
     }
   ],
   "sent": [

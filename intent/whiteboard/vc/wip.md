@@ -64,6 +64,7 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-12-05 10:35:57Z by date -u, hv's words: "Ia1c22e3: does it matter? Cc?". vc's reading, given to hv with the override words ("dc" or "refuse"): cc owns Ia1c22e3. The check goes in check toolchain (lib/cmd/check), reads the pin from .github/install-shellcheck.sh, and warns and goes on when the version on PATH differs. cc starts it after its scratch citation audit; it rides the next release, with an arm red before green.
 - hv in devbin-vc's window, read by 2026-12-05 10:36Z by date -u, hv's words: "4a67d368: ok, leave it". Commit 4a67d368 keeps cc's fold 42 message over dc's two board files. No reword and no history rewrite. It is pushed in dff3c55b's history.
 - hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: "ST30b816f and ST0006: park them for now". Both threads stay parked; no seat starts them until hv schedules them.
+- hv in devbin-vc's window, read by 2026-12-05 10:42:26Z by date -u, hv's words: "push the board commits and the cybri tags". devbin-vc pushed main dff3c55b..a5cfd503 (four board commits) to local and upstream, and pushed two tags to upstream only: cybri/howto-run1 at b75db8b480db and cybri/howto-run2 at 2e26e1949b97 (Cybri hv decision 173), with no branch change. All scans clean. git ls-remote confirmed all at 10:42:45Z. The refs/keep/cybri refs stay (todo 233).
 
 ---
 
