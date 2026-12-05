@@ -1,0 +1,16 @@
+{
+  "id": "01M93K42XDF1VE5DWQDEWAY0XM",
+  "ts": "2026-12-05T17:13:11.853Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 249,
+    "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 6 commits past 2c82ae4a, with 09e3c31f (Ia1c22e3, code); the tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise."
+  }
+}

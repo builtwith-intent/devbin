@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "ff5a81c6-5f67-46b3-891c-26a0357bc321",
-    "heartbeat_at": "2026-12-05T11:40:41.250Z",
+    "heartbeat_at": "2026-12-05T17:13:12.218Z",
     "status": "active",
-    "focus": "Fold 43 (quick): folded and held for the compact and bounce; the push of main (code commit 09e3c31f) waits for hv's word in this window",
+    "focus": "Fold 44 (quick), the day's close-down: folded and held; the push of main (todo 249) waits for hv's word in this window",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8365,9 +8365,18 @@
       "node": "vc",
       "kind": "todo",
       "seq": 249,
-      "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 32f82c70, 09e3c31f (Ia1c22e3, code) and 9ec0174f past 2c82ae4a, scanned clean at 9ec0174f. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
+      "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 6 commits past 2c82ae4a, with 09e3c31f (Ia1c22e3, code); the tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
       "state": "live",
-      "recorded_at": "2026-12-05T11:40:41.171Z"
+      "recorded_at": "2026-12-05T11:40:41.171Z",
+      "edited_at": "2026-12-05T17:13:11.853Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 250,
+      "text": "Cleanup 1 (Desk, hv 12:30:58Z and 12:51:06Z), items kept for hv's word, none to remove without it: vc's pre-rewrite and pre-switch bundles (about 45M) and 0.1.23/rw runs (56M); cc's clone-archive (93M), d55/dl (54M) and i0326 opt builds (13M); dc's wp16/critic-e8d91e38/tree (33M, no other copy), todo66 and fold-20261118 find lists (106M) and 0373 readers.tsv (7.2M). The Desk ruled to keep vc's and cc's items. The canon intent/.backup trim was refused by the classifier and not run; Intent keeps its own 8 rotating snapshots (a new one at 14:37Z replaced 2026-11-28), so rm-backup.sh's list is stale: do not run it.",
+      "state": "live",
+      "recorded_at": "2026-12-05T17:13:12.101Z"
     }
   ],
   "sent": [
