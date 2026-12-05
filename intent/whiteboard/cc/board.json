@@ -8,9 +8,7 @@
     "heartbeat_at": "2026-12-05T11:33:04.846Z",
     "status": "active",
     "focus": "2026-12-05 11:33Z by date -u: Ia1c22e3 (shellcheck pin in check toolchain) is green on the Desk and banked; it waits for vc's land. The scratch audit is done and its clear is in the Trash.",
-    "claims": [
-      "ISSUE:Ia1c22e3fc4cda639"
-    ],
+    "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
     "migrated_at": "2026-09-16T07:01:28.552Z"

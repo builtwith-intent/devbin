@@ -1,9 +1,10 @@
 ---
 issue: Ia1c22e3
 title: No local check compares the shellcheck on PATH with CI's pin
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-04
+closed: 2026-12-05
 reporter: Matthew Sinclair
 ---
 
@@ -34,6 +35,8 @@ Size XS to S, by where it runs.
 - With a shellcheck on PATH whose version differs from the pin, the check names both versions and does what was decided.
 - With the pinned version on PATH, the check adds nothing to the output it gave before.
 - An arm proves both cases, and it went red on a wrong version before it went green.
+
+Resolution: Fixed by 09e3c31f (cc, 2026-12-05). check toolchain reads the pin from .github/install-shellcheck.sh, its one home, and keeps no copy. When the version of the shellcheck on PATH is not the pin, or no shellcheck is on PATH, it names both and warns. When it cannot read the pin, it says so. None of these changes the verdict, as vc decision 477 set. It runs before the .tool-versions step, so devbin's own tree, which pins shellcheck and has no .tool-versions, gets the check. A project with no such script, or the pinned version on PATH, gets the output it got before. Proof: three arms in tests/unit/buildfmt.bats went red on the base in a mutant and green at the tip, on Desk slot 01M92Z0GFRZ0FN6D118CY0DJ8A (run.sh exit 0, 2026-12-05 11:22Z to 11:32Z by date -u), with buildfmt.bats, documentation.bats and help.bats whole, every treescan arm, check lint (64 files, 0 breaches), and check toolchain in devbin's tree quiet under the pinned 0.12.0.
 
 ---
 
