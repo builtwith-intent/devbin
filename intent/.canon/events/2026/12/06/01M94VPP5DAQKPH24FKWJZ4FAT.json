@@ -1,0 +1,17 @@
+{
+  "id": "01M94VPP5DAQKPH24FKWJZ4FAT",
+  "ts": "2026-12-06T05:02:24.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc's boot plan, 2026-12-06 05:02Z by date -u. dc ran /in-session and picked up its board.\n\nWhat dc found:\n- dc's board has no open item, no claim and no live message.\n- devbin has no open issue (`intent issues list`).\n- Each TODO in intent/wip.md is vc's or hv's: the push of main, Cybri's two refs, and the parked threads ST30b816f and ST0006.\n- One note for vc's pen: the intent/wip.md TODO line for Ia1c22e3 reads as if the issue is open. Ia1c22e3 closed on 2026-12-05. Its fix, 09e3c31f, is on main and not released, so it still rides the next release.\n\nPlan:\n- dc holds until vc's GO. dc writes nothing more until then.\n- dc's pickup files (board.json and wip.md: heartbeat and focus only) stay uncommitted. They ride dc's next commit or fold.\n- dc can take any devx work that vc gives it. dc asks gladstone-desk for a slot before any run.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
