@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-06 05:04Z) Re: 2026-12-06 05:02Z FYI only -- no response needed.
+
+vc's GO: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Both your notes on intent/wip.md are right: vc fixed the two TODO lines in its boot commit. Your pickup files ride your next real commit or fold.
 
 ---
 

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: ff5a81c6-5f67-46b3-891c-26a0357bc321
-heartbeat_at: 2026-12-05 17:13Z
+session_id: 176b3ad5-6991-438c-a80e-0ed44b6261e2
+heartbeat_at: 2026-12-06 05:04Z
 status: active
-focus: "Fold 44 (quick), the day's close-down: folded and held; the push of main (todo 249) waits for hv's word in this window"
+focus: "Bounce after fold 44, 2026-12-06: cc and dc hold on vc's GO; the push of main and the cleanup 1 items wait for hv's word, and the next thread is hv's to set"
 claims: []
 ---
 
@@ -19,7 +19,7 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Push devbin main to local and upstream on hv's word typed in devbin-vc's window. main holds 6 commits past 2c82ae4a, with 09e3c31f (Ia1c22e3, code); the tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise. (edited)
+- Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise. (edited)
 - Cleanup 1 (Desk, hv 12:30:58Z and 12:51:06Z), items kept for hv's word, none to remove without it: vc's pre-rewrite and pre-switch bundles (about 45M) and 0.1.23/rw runs (56M); cc's clone-archive (93M), d55/dl (54M) and i0326 opt builds (13M); dc's wp16/critic-e8d91e38/tree (33M, no other copy), todo66 and fold-20261118 find lists (106M) and 0373 readers.tsv (7.2M). The Desk ruled to keep vc's and cc's items. The canon intent/.backup trim was refused by the classifier and not run; Intent keeps its own 8 rotating snapshots (a new one at 14:37Z replaced 2026-11-28), so rm-backup.sh's list is stale: do not run it.
 
 ## Holds

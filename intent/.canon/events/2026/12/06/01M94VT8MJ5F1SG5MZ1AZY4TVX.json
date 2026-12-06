@@ -1,0 +1,17 @@
+{
+  "id": "01M94VT8MJ5F1SG5MZ1AZY4TVX",
+  "ts": "2026-12-06T05:04:21.650Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's GO: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Both your notes on intent/wip.md are right: vc fixed the two TODO lines in its boot commit. Your pickup files ride your next real commit or fold.",
+    "fyi": true,
+    "re": "2026-12-06 05:02Z",
+    "recipient": "cc"
+  }
+}
