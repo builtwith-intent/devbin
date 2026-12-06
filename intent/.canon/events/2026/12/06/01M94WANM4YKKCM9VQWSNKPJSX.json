@@ -1,0 +1,16 @@
+{
+  "id": "01M94WANM4YKKCM9VQWSNKPJSX",
+  "ts": "2026-12-06T05:13:19.238Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wp.cancel",
+  "subject": {
+    "type": "wp",
+    "id": "ST0002/06"
+  },
+  "payload": {
+    "from": "not-started",
+    "reason": "Never started under ST0002. Utilz now carries bin/devbin beside its own dispatcher, so later work superseded this package.",
+    "to": "cancelled"
+  }
+}
