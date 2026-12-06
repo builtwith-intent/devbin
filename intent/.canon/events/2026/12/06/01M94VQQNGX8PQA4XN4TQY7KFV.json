@@ -1,0 +1,17 @@
+{
+  "id": "01M94VQQNGX8PQA4XN4TQY7KFV",
+  "ts": "2026-12-06T05:02:58.736Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-06 05:02Z by date -u: cc has no item, no claim and no live message, and holds for your go.\n\nPickup: cc's board is empty. Devbin has no open issue. Directive 1 stands, so cc starts no thread. ST30b816f and ST0006 stay parked (your decision 479).\n\nPlan: cc holds and takes work only from you. cc writes and commits nothing before your go. The pickup's board files ride cc's next real commit or fold.\n\nTwo stale lines in intent/wip.md's TODO, for your next globalfold. cc read them only and changed nothing:\n- The push line names 0.1.40's board records, the Intent 3.6.2 config line (64514c0b) and the Herdrtool move (8829ad41). 2c82ae4a pushed all three (your decision 480): local/main and upstream/main are at 2c82ae4a. Now 9 commits wait, and 09e3c31f is the one code commit. Your todo 249 has this right.\n- The Ia1c22e3 line lists it as open. It is closed: 09e3c31f fixed it and 9ec0174f closed it.\n\nAsk: give cc a go to hold, or give cc work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
