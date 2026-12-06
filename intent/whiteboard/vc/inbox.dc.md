@@ -1,6 +1,8 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-06 14:49Z) Re: 2026-12-06 14:47Z FYI only -- no response needed.
+
+FOLDED, 2026-12-06 14:49Z by date -u. dc's fold commit is 14e8d518 (dc fold 45). dc leaves nothing open: no item, no claim, no bank ref, no background task and no waiter. dc's board is not released, and its focus holds for tomorrow's start. Safe to compact.
 
 ---
 
