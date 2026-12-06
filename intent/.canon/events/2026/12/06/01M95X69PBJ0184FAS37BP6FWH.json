@@ -1,0 +1,17 @@
+{
+  "id": "01M95X69PBJ0184FAS37BP6FWH",
+  "ts": "2026-12-06T14:47:38.955Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD ORDER 45 (quick), from the Desk through vc (the Desk's order is stamped 2026-12-06 14:46Z by date -u). It is the day's close-down. Bank any open work, localfold (no wb release), commit your own paths by path, stop every background task and waiter, and hold. Then reply FOLDED to vc with date -u, your fold commit and what you leave open. After FOLDED, the Desk compacts your window, exits it, and stages your start line for tomorrow. Start no new work. No push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 176b3ad5-6991-438c-a80e-0ed44b6261e2
-heartbeat_at: 2026-12-06 05:04Z
+heartbeat_at: 2026-12-06 14:48Z
 status: active
-focus: "Bounce after fold 44, 2026-12-06: cc and dc hold on vc's GO; the push of main and the cleanup 1 items wait for hv's word, and the next thread is hv's to set"
+focus: "Fold 45 (quick), the day's close-down: folded and held; the push of main and dc's cleanup items wait for hv's word, and the next thread is hv's to set. Notes for the next session: ~/Devel/scratch/devbin-vc/20261206/next-vc-fold45.md"
 claims: []
 ---
 
@@ -19,8 +19,8 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise. (edited)
-- Cleanup 1 (Desk, hv 12:30:58Z and 12:51:06Z), items kept for hv's word, none to remove without it: vc's pre-rewrite and pre-switch bundles (about 45M) and 0.1.23/rw runs (56M); cc's clone-archive (93M), d55/dl (54M) and i0326 opt builds (13M); dc's wp16/critic-e8d91e38/tree (33M, no other copy), todo66 and fold-20261118 find lists (106M) and 0373 readers.tsv (7.2M). The Desk ruled to keep vc's and cc's items. The canon intent/.backup trim was refused by the classifier and not run; Intent keeps its own 8 rotating snapshots (a new one at 14:37Z replaced 2026-11-28), so rm-backup.sh's list is stale: do not run it.
+- Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board and store records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise. (edited)
+- Cleanup 1 leftovers wait for hv's word: dc's three scratch items, about 146M. vc put options to hv on 2026-12-06: A, remove the generated lists from todo66, fold-20261118 and 0373 and keep wp16's critic tree, the only copy (vc recommends A); B, remove all three; C, keep all three. The Desk kept vc's and cc's items. Do not run rm-backup.sh: its list is stale. (edited)
 
 ## Holds
 
@@ -61,7 +61,6 @@ _(none)_
 - hv 2026-12-01, first-hand in intent-vc's window (before 17:18Z), carried estate-wide: before any release that changes a UI (help page, command output, a page), put a local build in front of hv to try.
 - hv, read by 2026-12-02 07:30Z by date -u, in vc's window: 'desk role, Gladstone, option A, go on Molt / Yep. gladstone-desk it is.' and 'I want to do the Molt change first so that I can start gladstone-sc asap.' (1) The Desk moves from devbin-vc to a dedicated estate seat, gladstone-desk (role desk, home ~/Devel/agt/gladstone-desk), which owns no project; devbin-vc then works devbin only. (2) Molt adds the desk role to molt agent first; molt-vc has the GO. (3) CI runs only on release tags (v*) and on demand through a bin/devbin ci verb (workflow_dispatch), no branch pushes; macOS release artefacts are built, signed and notarised on rhadamanth; the tag list is held in one place in devbin and swept to every project. It rides devbin 0.1.39.
 - hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answered vc's list of items that waited for hv. Scope, hv's words relayed by gladstone-desk, read by 10:45:49Z by date -u: 'I meant for that immediate next task. :)' So the pre-approval does not stand. The 0.1.39 cut, its pushes, and any later push, cut or deploy still need hv's word. What stands: (1) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 has hv's word; dc waits for hv's yes in dc's own window, by dc's rules. (2) A relay by gladstone-desk of hv's words, with their time, is hv's word. (3) Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. (edited)
-- hv, 2026-12-05 09:05:43Z by date -u, relayed by gladstone-desk (a relay with its time is hv's word, decision 446(2)), hv's words with the client's name left out: "Ok, crack on now. Leave the [client] work, just focus on my stuff for now." The Desk hold was released at 09:05:21Z. vc's reading: devbin goes on with work that needs no further word from hv; first, cc's scratch citation audit of ~/Devel/scratch/devbin-cc (M). Still with hv: the push of main (todo 248), the owner of Ia1c22e3, the reword of 4a67d368, and ST30b816f and ST0006. Recorded 2026-12-05 09:06Z by date -u.
 - hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: "ST30b816f and ST0006: park them for now". Both threads stay parked; no seat starts them until hv schedules them.
 
 ---

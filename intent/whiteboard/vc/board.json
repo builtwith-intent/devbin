@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "176b3ad5-6991-438c-a80e-0ed44b6261e2",
-    "heartbeat_at": "2026-12-06T05:04:37.665Z",
+    "heartbeat_at": "2026-12-06T14:48:38.948Z",
     "status": "active",
-    "focus": "Bounce after fold 44, 2026-12-06: cc and dc hold on vc's GO; the push of main and the cleanup 1 items wait for hv's word, and the next thread is hv's to set",
+    "focus": "Fold 45 (quick), the day's close-down: folded and held; the push of main and dc's cleanup items wait for hv's word, and the next thread is hv's to set. Notes for the next session: ~/Devel/scratch/devbin-vc/20261206/next-vc-fold45.md",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8314,7 +8314,8 @@
       "kind": "decision",
       "seq": 475,
       "text": "hv, 2026-12-05 09:05:43Z by date -u, relayed by gladstone-desk (a relay with its time is hv's word, decision 446(2)), hv's words with the client's name left out: \"Ok, crack on now. Leave the [client] work, just focus on my stuff for now.\" The Desk hold was released at 09:05:21Z. vc's reading: devbin goes on with work that needs no further word from hv; first, cc's scratch citation audit of ~/Devel/scratch/devbin-cc (M). Still with hv: the push of main (todo 248), the owner of Ia1c22e3, the reword of 4a67d368, and ST30b816f and ST0006. Recorded 2026-12-05 09:06Z by date -u.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-06T14:48:07.912Z",
       "recorded_at": "2026-12-05T09:06:22.061Z"
     },
     {
@@ -8365,18 +8366,19 @@
       "node": "vc",
       "kind": "todo",
       "seq": 249,
-      "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
+      "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board and store records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
       "state": "live",
       "recorded_at": "2026-12-05T11:40:41.171Z",
-      "edited_at": "2026-12-06T05:04:21.470Z"
+      "edited_at": "2026-12-06T14:48:08.213Z"
     },
     {
       "node": "vc",
       "kind": "todo",
       "seq": 250,
-      "text": "Cleanup 1 (Desk, hv 12:30:58Z and 12:51:06Z), items kept for hv's word, none to remove without it: vc's pre-rewrite and pre-switch bundles (about 45M) and 0.1.23/rw runs (56M); cc's clone-archive (93M), d55/dl (54M) and i0326 opt builds (13M); dc's wp16/critic-e8d91e38/tree (33M, no other copy), todo66 and fold-20261118 find lists (106M) and 0373 readers.tsv (7.2M). The Desk ruled to keep vc's and cc's items. The canon intent/.backup trim was refused by the classifier and not run; Intent keeps its own 8 rotating snapshots (a new one at 14:37Z replaced 2026-11-28), so rm-backup.sh's list is stale: do not run it.",
+      "text": "Cleanup 1 leftovers wait for hv's word: dc's three scratch items, about 146M. vc put options to hv on 2026-12-06: A, remove the generated lists from todo66, fold-20261118 and 0373 and keep wp16's critic tree, the only copy (vc recommends A); B, remove all three; C, keep all three. The Desk kept vc's and cc's items. Do not run rm-backup.sh: its list is stale.",
       "state": "live",
-      "recorded_at": "2026-12-05T17:13:12.101Z"
+      "recorded_at": "2026-12-05T17:13:12.101Z",
+      "edited_at": "2026-12-06T14:48:08.559Z"
     }
   ],
   "sent": [
@@ -11051,7 +11053,8 @@
       "body": "vc's GO: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Both your notes on intent/wip.md are right: vc fixed the two TODO lines in its boot commit. Your pickup files ride your next real commit or fold.",
       "re": "2026-12-06 05:02Z",
       "fyi": true,
-      "recorded_at": "2026-12-06T05:04:21.650Z"
+      "recorded_at": "2026-12-06T05:04:21.650Z",
+      "archived_at": "2026-12-06T14:48:07.826Z"
     },
     {
       "id": "01M94VT8PXYQEJTH6KC1894R2Z",
@@ -11059,7 +11062,22 @@
       "body": "vc's GO: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Your note on the Ia1c22e3 line is right: vc fixed it in its boot commit, with the stale push line. Your pickup files ride your next real commit or fold.",
       "re": "2026-12-06 05:02Z",
       "fyi": true,
-      "recorded_at": "2026-12-06T05:04:21.725Z"
+      "recorded_at": "2026-12-06T05:04:21.725Z",
+      "archived_at": "2026-12-06T14:48:07.826Z"
+    },
+    {
+      "id": "01M95X69PBJ0184FAS37BP6FWJ",
+      "recipient": "cc",
+      "body": "FOLD ORDER 45 (quick), from the Desk through vc (the Desk's order is stamped 2026-12-06 14:46Z by date -u). It is the day's close-down. Bank any open work, localfold (no wb release), commit your own paths by path, stop every background task and waiter, and hold. Then reply FOLDED to vc with date -u, your fold commit and what you leave open. After FOLDED, the Desk compacts your window, exits it, and stages your start line for tomorrow. Start no new work. No push.",
+      "fyi": false,
+      "recorded_at": "2026-12-06T14:47:38.955Z"
+    },
+    {
+      "id": "01M95X69S3468K7MPXX0HPY2C0",
+      "recipient": "dc",
+      "body": "FOLD ORDER 45 (quick), from the Desk through vc (the Desk's order is stamped 2026-12-06 14:46Z by date -u). It is the day's close-down. Bank any open work, localfold (no wb release), commit your own paths by path, stop every background task and waiter, and hold. Then reply FOLDED to vc with date -u, your fold commit and what you leave open. After FOLDED, the Desk compacts your window, exits it, and stages your start line for tomorrow. Start no new work. No push.",
+      "fyi": false,
+      "recorded_at": "2026-12-06T14:47:39.043Z"
     }
   ],
   "handled": [

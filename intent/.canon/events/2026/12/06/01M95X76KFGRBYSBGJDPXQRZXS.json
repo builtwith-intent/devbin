@@ -1,0 +1,16 @@
+{
+  "id": "01M95X76KFGRBYSBGJDPXQRZXS",
+  "ts": "2026-12-06T14:48:08.559Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 250,
+    "text": "Cleanup 1 leftovers wait for hv's word: dc's three scratch items, about 146M. vc put options to hv on 2026-12-06: A, remove the generated lists from todo66, fold-20261118 and 0373 and keep wp16's critic tree, the only copy (vc recommends A); B, remove all three; C, keep all three. The Desk kept vc's and cc's items. Do not run rm-backup.sh: its list is stale."
+  }
+}
