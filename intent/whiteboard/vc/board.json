@@ -8551,9 +8551,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 52,
-      "text": "Intent's devbin 0.1.41 sweep commit waits for intent-vc. Intent's own gate (id_pattern_check.sh) refused devbin's new date check at bin/.devbin/lib/helpers:3392 as an id pattern, so the sweep's 11 files sit in Intent's tree, written and not committed (2026-12-07 19:21Z by date -u). intent-vc either commits them with a census row for that vendored line, or restores bin/.devbin to HEAD; intent-vc tells devbin-vc which, with the sha. devbin-vc touches Intent's tree no more until then.",
+      "text": "Intent stays at devbin 0.1.40 until its guard is fixed (intent-vc's answer, its option 2, read by 2026-12-07 19:28Z by date -u). The 0.1.41 sweep left 11 files of devbin's in Intent's tree, written and not committed (10 modified under bin/.devbin, and bin/.devbin/lib/cmd/test.d/purge untracked), because Intent's id_pattern_check.sh read devbin's date check at bin/.devbin/lib/helpers:3392 as an id shape. Their restore waits for hv: intent-vc's permission refused the discard, and devbin-vc touches Intent's tree no more. The guard's false positive is Intent#Ic77f9a1. Intent takes 0.1.41 by a sweep of Intent alone after that fix, before Intent's next cut, on intent-vc's word.",
       "state": "live",
-      "recorded_at": "2026-12-07T19:25:02.232Z"
+      "recorded_at": "2026-12-07T19:25:02.232Z",
+      "edited_at": "2026-12-07T19:30:48.819Z"
     },
     {
       "node": "vc",

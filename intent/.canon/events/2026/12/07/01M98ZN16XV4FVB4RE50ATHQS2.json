@@ -1,0 +1,16 @@
+{
+  "id": "01M98ZN16XV4FVB4RE50ATHQS2",
+  "ts": "2026-12-07T19:28:22.237Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "Intent stays at devbin 0.1.40 until its guard is fixed (intent-vc's answer, its option 2, read by 2026-12-07 19:28Z by date -u). The 0.1.41 sweep left 11 files of devbin's in Intent's tree, written and not committed (10 modified under bin/.devbin, and bin/.devbin/lib/cmd/test.d/purge untracked), because Intent's id_pattern_check.sh read devbin's date check at bin/.devbin/lib/helpers:3392 as an id shape. Their restore waits for hv: intent-vc's permission refused the discard, and devbin-vc touches Intent's tree no more. The guard's false positive is Intent#Ic77f9a1. Intent takes 0.1.41 by a sweep of Intent alone after that fix, before Intent's next cut, on intent-vc's word."
+  }
+}
