@@ -23,8 +23,8 @@ set -euo pipefail
 cd "$PROJECT_ROOT"
 
 usage() {
-  printf 'usage: %s test bats [paths...] [bats flags...] | %s test scans | %s test --failed | %s test --weights <system>=<log>... | %s test all\n' \
-    "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}"
+  printf 'usage: %s test bats [paths...] [bats flags...] | %s test scans | %s test --failed | %s test --weights <system>=<log>... | %s test purge [--prior-to <date>] [--dry-run] | %s test all\n' \
+    "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}" "${DEVBIN_INVOKE:-bin/devbin}"
 }
 
 # failed_in <errors file> -- each test a bats seal names as failed, one
@@ -146,6 +146,13 @@ case "${1:-}" in
       --out-dir "$(gate_out_dir test)" \
       --source "devbin's own test handler -- a literal command line in bin/.devbin/cmd/test, not config" \
       -- bats --filter-tags treescan tests/unit
+    ;;
+  purge)
+    # THE FRAMEWORK'S OWN `test purge`. A handler of the project's own takes
+    # every word of `test`, so this one hands the word on to devbin's verb,
+    # which a project with no handler of its own reaches through the dispatcher.
+    shift
+    exec "$DEVBIN_LIB/cmd/test.d/purge" "$@"
     ;;
   -h | --help)
     usage

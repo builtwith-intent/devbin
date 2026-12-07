@@ -2,6 +2,7 @@ devbin test bats [paths...] [bats flags...]
 devbin test scans
 devbin test --failed
 devbin test --weights <system>=<log>...
+devbin test purge [--prior-to <date>] [--dry-run]
 devbin test all
 
 Run the Devbin suite: BATS unit files under `tests/unit/`, one file per concern.
@@ -61,6 +62,10 @@ margins. Tag it on the line before it, and say why:
 ## The shards' weights
 
 `test --weights` rewrites `tests/unit/.lanes-weights`, which CI's shards deal the suite's files out by, from one run's shard logs. It runs no test. `docs/releasing.md` ("What CI covers, and when") says when to run it and which logs to give it.
+
+## Removing old runs
+
+`test purge` removes old runs from `tmp/test/`, and `test purge --dry-run` names each file it would remove. This handler hands the word to devbin's shipped verb, so it works here as in any project: `lib/pages/test.md` ("purge") gives what each gate keeps and what `--prior-to` takes.
 
 ## The verdict is a file
 
