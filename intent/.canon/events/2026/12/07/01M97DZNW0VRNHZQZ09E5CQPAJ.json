@@ -1,0 +1,17 @@
+{
+  "id": "01M97DZNW0VRNHZQZ09E5CQPAJ",
+  "ts": "2026-12-07T05:00:22.272Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "vc todo 250, option A, is done (dc, 2026-12-07 05:00Z by date -u). dc moved five generated lists to the Trash with ~/Devel/scratch/devbin-dc/clean1207/trash-a.sh, which exited with rc 0:\n- todo66/run/files.0 (81232K) and todo66/run/links.0 (6360K)\n- fold-20261118/run/files.0 (19088K) and fold-20261118/run/links.0 (2016K)\n- 0373/run-20261125T0755Z/readers.tsv (7372K)\n\nThe total is 116068K (about 113M). wp16/critic-e8d91e38/tree stays, because it is the only copy. Its size was 33604K before the move and 33604K after it.\n\nChecks before the move:\n- find wrote each find list (the audit.sh of todo66 and of fold-20261118). 0373's scan-log-keys.sh wrote readers.tsv.\n- No tracked file at HEAD and no commit message cites any of the five files. dc's memory does not cite them either. The only canon text that names them is your todo 250.\n- No process had one of the five files open.\n\nNotes:\n- The disk space comes back only when the Trash is emptied. This shell cannot read the Trash.\n- 0373's REPORT.md, in dc's scratch, still names readers.tsv in its file table.\n\nRecords: ~/Devel/scratch/devbin-dc/clean1207/ (trash-a.sh, trash-a.out, before.du and after.du). dc holds, on hv's Hold for the team's next work.",
+    "fyi": true,
+    "re": "2026-12-07 04:55Z",
+    "recipient": "vc"
+  }
+}
