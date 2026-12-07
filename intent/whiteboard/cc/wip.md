@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: c726562e-8866-4c0e-af02-ba2853018fe0
-heartbeat_at: 2026-12-07 04:34Z
+heartbeat_at: 2026-12-07 07:40Z
 status: active
-focus: "2026-12-07 04:34Z by date -u: on vc's GO, cc holds with no item and no claim, and its next work comes from vc."
-claims: [ISSUE:0368]
+focus: "2026-12-07 07:40Z by date -u: 0368 is closed with its cause (vc decision 485). cc holds with no item and no claim, and its next work comes from vc."
+claims: []
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-- 0368 reopened on vc's ask of 2026-12-07 07:12Z (vc decision 483, hv's word): find which runs left 1093 devbin-test and 1093 devbin-tmp folders in rhadamanth's TMPDIR (2026-12-02 10:51Z to 2026-12-03 16:19Z) and why teardown did not remove them, say if the cause is still live, and fix it in one unit, red at the base and green at the tip. The unit's name and plan go to vc before the build. No devbin test runs until vc says its removal has ended.
+_(none)_
 
 ## TODO
 
