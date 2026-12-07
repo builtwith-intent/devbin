@@ -6,6 +6,30 @@ All notable changes to devbin are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and devbin aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.41] - 2026-12-07
+
+### Added
+
+#### reaches every project
+
+- **`bin/devbin test purge` removes old runs from a project's `tmp/test`, and `--dry-run` names each file that it would remove.** For each gate, it keeps the newest run and each run that a `LATEST_<SUFFIX>` file names. It also keeps the run that gives the gate's verdict on the commit that the tree stands on, and every run newer than these. It removes each older run, and each `LATEST_<SUFFIX>` file whose run is gone. So a gate gives each commit the same verdict after a purge, or it has no run of that commit and runs again. `--prior-to <date>` also removes each kept run whose log was last written before `<date>`, and each `LATEST_<SUFFIX>` file that names such a run. `<date>` is a day, `YYYY-MM-DD`, read as 00:00 UTC, or `<n>d`, n whole days before now. `purge` removes no other file, enters no directory under `tmp/test` and follows no link. It is not an option of `test`, so `test all` never runs it.
+- **`check toolchain` warns when the shellcheck on PATH is not the version that CI pins (issue `Ia1c22e3`).** In a project whose `.github/install-shellcheck.sh` pins it as `SHELLCHECK_VERSION="v<version>"`, it reads the pin from that file and keeps no copy of it. When the version on PATH differs, or no shellcheck is on PATH, it names both and warns. When it cannot read the pin, it says so. None of these changes its verdict. A project with no such file, or with the pinned version on PATH, gets the output that it got before.
+
+### Changed
+
+#### devbin's own tree
+
+- **devbin's own `test` handler hands `purge` to the verb, and its help page says so.**
+- **devbin's Herdr space file moves from `.hrdrcfg/dft.hrdrcfg` to `.herdrtool/dft.herdrtool`.**
+
+### Fixed
+
+#### reaches every project
+
+- **On macOS, the temporary files and folders of `check critic` and six `macos` commands go under `TMPDIR` (issue `Iabe2340`).** macOS's `mktemp` with no template ignores `TMPDIR`, and uses the per-user temporary folder. Seven of devbin's calls used that form: one in `check critic`, and one each in `macos doctor`, `app-notarize`, `publish`, `bin-notarize`, `bin-publish` and `leg`. Each now gives a template under `${TMPDIR:-/tmp}`, as devbin's other calls do. So a run or a test that sets `TMPDIR` holds these files too. With `TMPDIR` unset, they go under `/tmp`, where the bare form used the per-user folder. On Linux, GNU `mktemp` already used `TMPDIR`, so nothing changes there.
+
+Full note: [RELEASES/0.1.41.md](RELEASES/0.1.41.md)
+
 ## [0.1.40] - 2026-12-04
 
 ### Changed
