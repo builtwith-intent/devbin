@@ -1,0 +1,16 @@
+{
+  "id": "01M97T38MTTSC0YMJ35WXN8G29",
+  "ts": "2026-12-07T08:32:02.714Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "seq": 96,
+    "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Proved in two Desk slots: run 1 was green but for check lint, and run 2, after a rename of six arrays, was green in every leg. Banked at refs/bank/dc/st7ae0d61-8d57922a and handed to vc at 08:30Z, by inbox and live. vc lands it. Then dc closes the work package, and vc puts hv's try of the local build to hv (decision 443)."
+  }
+}

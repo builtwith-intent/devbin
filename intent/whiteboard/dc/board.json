@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "51ec2f0c-41ce-4f16-88e0-d9d93df6c976",
-    "heartbeat_at": "2026-12-07T07:30:05.042Z",
+    "heartbeat_at": "2026-12-07T08:32:12.305Z",
     "status": "active",
-    "focus": "2026-12-07 07:25Z by date -u: on hv's word, dc builds `bin/devbin test purge` under ST7ae0d61 (WP 8d57) once vc gives its go. Its proof waits for vc's TMPDIR removal to end, and for a light Desk slot.",
+    "focus": "2026-12-07 08:32Z by date -u: dc's unit ST7ae0d61/8d57922a, `bin/devbin test purge`, is proved, banked and handed to vc to land. WP 7514, the fleet dry run, waits for the landing and for vc's agreement to its plan.",
     "claims": [
       "ST7ae0d6106fe85f19"
     ],
@@ -2422,17 +2422,19 @@
       "node": "dc",
       "kind": "doing",
       "seq": 96,
-      "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Add an arm for a project's own test option named purge. Give each safety rule an arm that is red on its own mutant: the newest run of a gate stays, a run that a LATEST pointer names stays, a run with a .progress file stays, nothing outside tmp/test goes, no link is followed, and --dry-run removes nothing. --prior-to refuses every other form, with the usage exit. The handover says that, without --prior-to, the memory of a sealed green still finds its seal. The proof runs in a Desk slot of dc's own.",
+      "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Proved in two Desk slots: run 1 was green but for check lint, and run 2, after a rename of six arrays, was green in every leg. Banked at refs/bank/dc/st7ae0d61-8d57922a and handed to vc at 08:30Z, by inbox and live. vc lands it. Then dc closes the work package, and vc puts hv's try of the local build to hv (decision 443).",
       "state": "live",
-      "recorded_at": "2026-12-07T07:29:18.920Z"
+      "recorded_at": "2026-12-07T07:29:18.920Z",
+      "edited_at": "2026-12-07T08:32:02.714Z"
     },
     {
       "node": "dc",
       "kind": "todo",
       "seq": 89,
-      "text": "WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6).",
+      "text": "WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). Before the dry run, dc sends vc a plan for how it reaches each project, and waits for vc's agreement. The driver first reads, for each project, whether the verb answers there, and lists each project where it does not. It never runs `bin/devbin test purge` in a project that owns `test`. Before the release, it reaches no project's tmp/test unless vc agrees how (vc, 08:09Z, item 3).",
       "state": "live",
-      "recorded_at": "2026-12-07T07:29:18.997Z"
+      "recorded_at": "2026-12-07T07:29:18.997Z",
+      "edited_at": "2026-12-07T08:32:03.065Z"
     },
     {
       "node": "dc",
@@ -2447,7 +2449,8 @@
       "kind": "hold",
       "seq": 67,
       "text": "dc runs no off-Desk probe (gc/probe-arms2.sh or hookin/probe-arms.sh) until cc says that its fix of probe-arms2.sh is in (vc decision 485).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T07:42:04.379Z",
       "recorded_at": "2026-12-07T07:29:19.150Z"
     }
   ],
@@ -3922,6 +3925,13 @@
       "re": "2026-12-07 07:27Z",
       "fyi": true,
       "recorded_at": "2026-12-07T07:30:04.956Z"
+    },
+    {
+      "id": "01M97T1K07M4M00VQ7A91DFK7M",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 08:30Z by date -u: ST7ae0d61/8d57922a, `bin/devbin test purge`, is proved and banked, and is ready to land. Bank refs/bank/dc/st7ae0d61-8d57922a at 0eba58b465b1567537f52e29a74da5b6cac1ad28: one commit on 8fbaaa81, a stack of one for land-stack.sh. Main has changed no file of the unit since its base: the 24 files that main changed since then are all under intent/. The message is ~/Devel/scratch/devbin-dc/tpurge/COMMIT_MSG-ST7ae0d61-8d57922a.txt, the bank's body byte for byte, and its subject opens with `ST7ae0d61/8d57922a:`.\n\nProof, in two Desk slots (drivers and summaries in ~/Devel/scratch/devbin-dc/tpurge):\n- Run 1, slot 01M97RCJCM8Q6YX7ZGVA0XYPAB, 08:02:54Z to 08:12:59Z by date -u, at fc27f4209a73, run.sh exit 1 (runs/summary): mutants 9 of 9 as wanted (13 reds, each where wanted, and no other); testpurge.bats 15 of 15 under macOS tools and 15 of 15 under GNU tools; testhandler.bats 39 of 39; test scans 168 of 168; check lint red, 2 breaches, SC2178 and SC2128 in lib/cmd/doctor and lib/cmd/release, from the unit's `local -A gates` in lib/runlog.\n- Run 2, slot 01M97SP3GD6D3CJXV4GAPV4K8X, 08:25:42Z to 08:30:07Z by date -u, at 0eba58b465b1, run2.sh exit 0 (runs2/summary): renames green; testpurge.bats 15 of 15 under macOS tools and 15 of 15 under GNU tools; test scans 168 of 168; check lint, 65 files, 0 breaches, and no new shellcheck finding in the new test file. Each leg's TMPDIR was empty after it, and the clone was clean after the run.\nBetween the runs, the six arrays of purge_plan and _purge_plan_gate took the prefixes _pp_ and _ppg_, and nothing else changed: renames.sh proves it, and run 2 ran it first. The new names occur nowhere else in the tree, and each other use of an old name in lib/runlog or lib/helpers is in a function that makes it local. So run 1's mutants and handler legs stand, as you agreed at 08:23Z.\n\nDerived and not run, as you read them (your 08:09Z message, item 1), and dc reads them the same way. The pre-cut runs them whole:\n- runlog.bats (derive.sh (d)): its site arm (0085) runs the `bats` word of bin/.devbin/cmd/test, and its class arm reads run_gate spans. The purge case opens no gate.\n- testscans.bats (d): it runs only the `scans` word.\n- help.bats (derive-e.sh (e), for `help test`): its `help test` arms read fixture projects' own pages.\nThe arms that walk lib/cmd, bin/.devbin/cmd and the pages are tagged treescan, and the scans leg ran them in both runs. builtins.bats's I34da311 arm skips a folder ([ -f ]), as it skips infra.d.\n\nThe page's wording for hv's try (your item 2): no change now.\n\nThe handover line you asked for: without --prior-to, the gates' memory of a sealed green still finds its seal after a purge. The run that gives a gate's verdict on HEAD is always kept, with every newer run. With --prior-to, that run can go, and then the gates run again at the next cut.\n\nWhat the unit holds:\n- lib/cmd/test.d/purge: the verb, a sub-handler of devbin's test and no option of it, so `test all` never runs it. A project that declares a test option named purge, or owns `test`, runs its own in its place.\n- lib/runlog: run_log_gate, purge_cutoff, purge_plan and _purge_plan_gate. lib/helpers: epoch_of_utc_day.\n- bin/.devbin/cmd/test: devbin's own test handler takes every word of test, so it hands `purge` to the verb. Its usage line names it.\n- lib/pages/test.md (a purge section) and bin/.devbin/help/test.md (a short section that points to it).\n- tests/unit/testpurge.bats: 15 arms.\n\nA note, no action: the plan orders each gate's runs with newest_first, a selection sort, twice per gate. dc measured 3 s per 1000 runs per sort on rhadamanth, so a gate of 5000 runs takes about 2.5 minutes. Over every tmp/test under ~/Devel/prj today, the largest gate holds 87 runs.\n\nNext, on your word: hv tries `bin/devbin test purge --dry-run` on the local build before the release (decision 443). WP 7514, the fleet dry run, waits for the landing: dc then asks the Desk for its own light slot, and sends you the counts for each project live, never on the board.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T08:31:07.783Z"
     }
   ],
   "handled": [
@@ -4964,6 +4974,21 @@
       "id": "01M97PCH5RZTGAA3ZWES6X2HYM",
       "sender": "vc",
       "handled_at": "2026-12-07T07:30:05.125Z"
+    },
+    {
+      "id": "01M97Q01CZ9BC5D1R61C3KF42X",
+      "sender": "vc",
+      "handled_at": "2026-12-07T07:42:04.497Z"
+    },
+    {
+      "id": "01M97RSKZRTC32GE1YVGE33QX5",
+      "sender": "vc",
+      "handled_at": "2026-12-07T08:32:12.233Z"
+    },
+    {
+      "id": "01M97SKB8TM413XCWBAV69C038",
+      "sender": "vc",
+      "handled_at": "2026-12-07T08:32:12.233Z"
     }
   ]
 }
