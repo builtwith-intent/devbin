@@ -1,0 +1,15 @@
+{
+  "id": "01M97W507YEZWFHM0Q6DKBC0DT",
+  "ts": "2026-12-07T09:07:56.798Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit."
+  }
+}

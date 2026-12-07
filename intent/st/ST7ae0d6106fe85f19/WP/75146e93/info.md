@@ -2,14 +2,20 @@
 wp_id: WP-7514
 title: One purge of the fleet's projects with the landed verb, on a light Desk slot
 scope: S
-status: Not Started
+status: WIP
 ---
 
 # WP-7514: One purge of the fleet's projects with the landed verb, on a light Desk slot
 
 ## Objective
 
-_(not yet written)_
+Remove old test runs from tmp/test in the devbin estates on rhadamanth, with the landed `bin/devbin test purge` verb (WP 8d57922a), in two phases.
+
+Phase 1, the dry run. In one light Desk slot, a driver reads every estate that `bin/devbin fleet audit` lists. For each estate, it asks the route question for `test purge`. Only where devbin's own verb answers, it runs the verb with `--dry-run` in three passes: no date, `--prior-to 30d` and `--prior-to 7d`. Git runs only with `--no-optional-locks`. A fixture proof shows that the driver runs nothing in an estate with a handler, option or run line of its own, or whose tmp/test is a link, and that a dry run changes no path of an estate. The report to vc gives, for each pass, the totals of runs, files, pointers and MiB that the verb would remove, the counts by route word, and each refusal. It names no project. The table of estates stays in dc's scratch.
+
+Phase 2, the real purge. It runs only on hv's go, which names the `--prior-to` date or none, and only in the trees whose owners give their word that no record cites a run there. It leaves Cybri out until Cybri's run 6 has ended and cybri-vc gives its word.
+
+Done when the real purge has run, or hv rules that it does not run, and its counts are on the record.
 
 ## Acceptance
 

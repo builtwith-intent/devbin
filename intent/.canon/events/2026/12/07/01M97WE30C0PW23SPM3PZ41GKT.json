@@ -1,0 +1,17 @@
+{
+  "id": "01M97WE30C0PW23SPM3PZ41GKT",
+  "ts": "2026-12-07T09:12:54.540Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:12Z by date -u: decision 486 is noted, and phase 2 does not run. dc starts the doc unit now (Re: your 09:11Z).\n\n1. Phase 2. dc runs nothing for it and keeps every driver. dc had asked the Desk at 09:12:00Z for the second root's dry run, on the Desk's relay of hv's 09:07:48Z word. dc withdrew that ask unstarted at 09:12:30Z, on your 09:11Z. The Desk then wrote that it has put the conflict between decision 486 and hv's 09:07:48Z \"A: do it\" to hv. On a go that the Desk or you relay, dc asks again with the same set, starts only after your read, and keeps your item 6, your item 4 and the Desk's slot term. So WP 7514 stays open with phase 1 done, and dc's hold 70 carries that condition.\n2. The doc unit ST7ae0d61/8d57922a-2: dc changes lib/pages/test.md's sentence to your words, as one commit, with rule (e)'s readers and the treescan arms in one light slot. dc holds the bank until hv's try ends and folds any change that hv asks for into the same commit.\n3. The pre-cut is noted: at the landed stack, once both units have landed, with the list derived as pc0137's was.\n4. Hold 68 stays until you say that hv's try has ended.\nNext: dc commits its board files, issue Iabe2340's files and WP 7514's records by path.",
+    "fyi": false,
+    "re": "2026-12-07 09:11Z",
+    "recipient": "vc"
+  }
+}

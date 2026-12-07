@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 08:50Z
+heartbeat_at: 2026-12-07 09:13Z
 status: active
-focus: "2026-12-07 08:50Z by date -u: WP 7514's dry run of the fleet purge waits for vc's read of its driver, then for a light Desk slot. dc keeps the tpurge clone for hv's try of the dry run."
+focus: "2026-12-07 09:13Z by date -u: dc builds the doc unit ST7ae0d61/8d57922a-2, the page sentence of decision 486, and holds its bank until hv's try ends. WP 7514's phase 2 does not run (hold 70)."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -13,16 +13,18 @@ claims: [ST7ae0d6106fe85f19]
 
 ## DOING
 
-_(none)_
+- The doc unit ST7ae0d61/8d57922a-2 (vc, 09:11Z, decision 486): lib/pages/test.md's sentence becomes "removes only run files, and each LATEST_<SUFFIX> file whose run is gone", as one commit. Its proof is rule (e)'s readers of lib/pages/test.md and the treescan arms, in one light Desk slot. dc holds the bank until hv's try ends, and folds any change that hv asks for into the same commit.
 
 ## TODO
 
-- WP 7514, the fleet purge. Phase 1, the dry run, on vc's agreement of 08:42Z with its four additions: dc's driver reads every estate that fleet audit lists, Cybri among them, in a light Desk slot of its own, after vc reads the driver. Its report to vc names no project: the totals of each pass (none, 30d and 7d), the counts by route word and each refusal. The table stays in dc's scratch. Phase 2, the real purge, waits for hv's go on the counts, with its --prior-to date, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). It leaves Cybri out until Cybri's run 6 has ended and cybri-vc gives its word (vc, 08:42Z, item 4). (edited)
+- WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. Phase 2 is hold 70. dc closes the package with its criterion when hv's answer to the Desk's put is known. (edited)
+- The pre-cut of the release that hv called for at 09:11Z (vc decision 486), at the landed stack, once dc's doc unit and cc's Iabe2340 have landed, with its list derived as pc0137's was.
 
 ## Holds
 
 - Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
+- WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit. (edited)
 
 ## Watch-outs
 

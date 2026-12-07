@@ -1,0 +1,15 @@
+{
+  "id": "01M97WET0J65FT5ZB7K9VF9J8K",
+  "ts": "2026-12-07T09:13:18.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "The pre-cut of the release that hv called for at 09:11Z (vc decision 486), at the landed stack, once dc's doc unit and cc's Iabe2340 have landed, with its list derived as pc0137's was."
+  }
+}

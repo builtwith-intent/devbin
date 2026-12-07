@@ -1,0 +1,15 @@
+{
+  "id": "01M97WESXYNMCSKMB2XGQD16K1",
+  "ts": "2026-12-07T09:13:18.014Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "The doc unit ST7ae0d61/8d57922a-2 (vc, 09:11Z, decision 486): lib/pages/test.md's sentence becomes \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\", as one commit. Its proof is rule (e)'s readers of lib/pages/test.md and the treescan arms, in one light Desk slot. dc holds the bank until hv's try ends, and folds any change that hv asks for into the same commit."
+  }
+}

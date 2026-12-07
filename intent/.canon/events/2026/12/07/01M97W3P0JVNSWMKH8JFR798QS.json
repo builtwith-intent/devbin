@@ -1,0 +1,15 @@
+{
+  "id": "01M97W3P0JVNSWMKH8JFR798QS",
+  "ts": "2026-12-07T09:07:13.557Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Iabe2340584e042f0"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "Seven bare mktemp calls put their files outside TMPDIR on macOS, in lib/critic and lib/cmd/macos"
+  }
+}

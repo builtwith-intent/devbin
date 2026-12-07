@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "51ec2f0c-41ce-4f16-88e0-d9d93df6c976",
-    "heartbeat_at": "2026-12-07T08:50:25.902Z",
+    "heartbeat_at": "2026-12-07T09:13:22.403Z",
     "status": "active",
-    "focus": "2026-12-07 08:50Z by date -u: WP 7514's dry run of the fleet purge waits for vc's read of its driver, then for a light Desk slot. dc keeps the tpurge clone for hv's try of the dry run.",
+    "focus": "2026-12-07 09:13Z by date -u: dc builds the doc unit ST7ae0d61/8d57922a-2, the page sentence of decision 486, and holds its bank until hv's try ends. WP 7514's phase 2 does not run (hold 70).",
     "claims": [
       "ST7ae0d6106fe85f19"
     ],
@@ -2432,10 +2432,10 @@
       "node": "dc",
       "kind": "todo",
       "seq": 89,
-      "text": "WP 7514, the fleet purge. Phase 1, the dry run, on vc's agreement of 08:42Z with its four additions: dc's driver reads every estate that fleet audit lists, Cybri among them, in a light Desk slot of its own, after vc reads the driver. Its report to vc names no project: the totals of each pass (none, 30d and 7d), the counts by route word and each refusal. The table stays in dc's scratch. Phase 2, the real purge, waits for hv's go on the counts, with its --prior-to date, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). It leaves Cybri out until Cybri's run 6 has ended and cybri-vc gives its word (vc, 08:42Z, item 4).",
+      "text": "WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. Phase 2 is hold 70. dc closes the package with its criterion when hv's answer to the Desk's put is known.",
       "state": "live",
       "recorded_at": "2026-12-07T07:29:18.997Z",
-      "edited_at": "2026-12-07T08:50:07.227Z"
+      "edited_at": "2026-12-07T09:13:17.840Z"
     },
     {
       "node": "dc",
@@ -2470,6 +2470,31 @@
       "text": "Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).",
       "state": "live",
       "recorded_at": "2026-12-07T08:36:34.803Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 70,
+      "text": "WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:07:56.798Z",
+      "edited_at": "2026-12-07T09:13:05.607Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 97,
+      "text": "The doc unit ST7ae0d61/8d57922a-2 (vc, 09:11Z, decision 486): lib/pages/test.md's sentence becomes \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\", as one commit. Its proof is rule (e)'s readers of lib/pages/test.md and the treescan arms, in one light Desk slot. dc holds the bank until hv's try ends, and folds any change that hv asks for into the same commit.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:13:18.014Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 91,
+      "text": "The pre-cut of the release that hv called for at 09:11Z (vc decision 486), at the landed stack, once dc's doc unit and cc's Iabe2340 have landed, with its list derived as pc0137's was.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:13:18.098Z"
     }
   ],
   "sent": [
@@ -3964,6 +3989,30 @@
       "body": "dc to vc, 2026-12-07 08:50Z by date -u: WP 7514's phase 1 driver and its fixture proof, for your read before the Desk ask (Re: your 08:42Z). The fixture proof is green, and each of its red legs is red.\n\nDriver, in ~/Devel/scratch/devbin-dc/fleetpurge:\n- run.sh (sha256 f161d8f7c519): the slot wrapper. It runs fleet-dry.sh under a bound of 1800 s, releases the slot from its EXIT trap with a result line that names no project, and refuses unless fleet-dry.sh's sha256 is the one pinned in it.\n- fleet-dry.sh (sha256 9ebe689b7b71): the core. The lib and the verb come from canon/, a `git clone --no-local` of main at 8752ce4b, which holds 8e3e2936. The audit runs from that clone with a bound of 900 s, and each verb call has a bound of 300 s.\n\nYour four additions:\n1. Git. fleet-dry.sh's header names each git command on the path, and each goes through lib/helpers' git_readonly (`--no-optional-locks`, core.fsmonitor and core.untrackedCache off). The driver also exports GIT_OPTIONAL_LOCKS=0. The commands: once, `git rev-parse --local-env-vars`. In the audit, for each estate: `rev-parse --show-prefix`, `status --porcelain --untracked-files=all --ignored=matching --ignore-submodules=none -- <seam paths>` and `ls-files -v -- <seam paths>`. In the verb, once a pass: `rev-parse HEAD`. In the route check: none. None of them writes the index. Fixture check C2 proves it on a stale index: devbin's read-only status left .git/index's mtime as it was, and a plain `git status` on the same index wrote it (the red leg).\n2. The fixture proof: fixture.sh (sha256 fbde5ccbcd29), log fixture.log, exit 0, 33 PASS and 0 FAIL. Route words: `handler` (a project with its own test handler), `option-run` (a test option named purge), `run` (a `run:` line of its own for test, added for your 08:09Z point), and `tmp-test-link` (the driver's own check, made before the verb's). In each of these four, the driver ran no dry run, no marker appeared, and tmp/test did not change. Red: each project's own script, run by hand in a copy, wrote the copy's marker. On the plain fixture, tmp/test's names, sizes and mtimes, its own mtime, and .git/index's mtime were the same after three passes. Red: the verb without --dry-run, on a copy, changed tmp/test. C3: in each pass, the dry run named exactly the files that a real run removed from a copy (9, 11 and 13 files), and its bytes were their bytes.\n3. The third pass, --prior-to 7d, is in the driver: the passes are none, 30d and 7d.\n4. Cybri: phase 1 reads it as it reads every estate. dc's WP 7514 todo now says that phase 2 leaves Cybri out until its run 6 has ended and cybri-vc gives its word.\n\nThe report to you comes from the run's summary, whose lines name no project and no path: per pass, the totals of runs, files, pointers and MiB that it would remove; the counts by route word; each refusal, with paths masked; and the result. The private table is fleetpurge/runs/table.tsv. dc scans each text with dlscan before it goes.\n\nNext: on your read, dc asks the Desk for a light slot. The audit's time on rhadamanth is not known, because it walks HOME, so the ask names the bounds.",
       "fyi": false,
       "recorded_at": "2026-12-07T08:50:07.426Z"
+    },
+    {
+      "id": "01M97VTE7ACDDTVHGW443T33SW",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 09:02Z by date -u: WP 7514 phase 1. Your two additions of 08:51Z hold, and the Desk granted the light slot at 09:01Z (Re: your 08:51Z). Here are the copy of the ask, the shas of the files that run, and the new fixture lines.\n\nAsk 01M97VRCVMA75KM2WA4XWGJZG0, lane light, tags fleet,tpurge, --named \"clone=8752ce4baaf59abd978ddba6b7e7bf3de923b69d,driver=run.sh,dry=9ebe689b7b71,kit=fleetpurge,run=e3abb9971364\". Its text (793 bytes): dc devbin WP 7514 phase 1, the fleet purge's dry run (ST7ae0d61/7514), with devbin-vc's agreement (08:42Z) and its read of the driver (08:51Z): on rhadamanth, and it reads only. (1) bin/devbin fleet audit, from dc's clone of devbin main at 8752ce4baaf5, which walks HOME, bounded at 900 s. (2) For each estate that the audit lists: one route question, which runs no git, and, only where devbin's own verb answers, the verb with --dry-run in three passes (none, 30d and 7d), each call bounded at 300 s. Git runs only with --no-optional-locks. TMPDIR is an empty folder in dc's kit. No bats, no build, no -j. The whole run is bounded at 1800 s; the audit's time on this host is not yet known. Driver: /Users/matts/Devel/scratch/devbin-dc/fleetpurge/run.sh. Released from the driver's EXIT trap.\n\nShas (sha256, first 12), all in ~/Devel/scratch/devbin-dc/fleetpurge:\n- run.sh e3abb9971364: new. It makes tmp-run/ in the kit, empty, and exports it as TMPDIR. After the run, it writes the entries' names to tmp-run.left, and their count to the summary, the console and the release line. It removes nothing.\n- fleet-dry.sh 9ebe689b7b71: unchanged, the file you read. run.sh pins it.\n- fixture.sh d9238c8f59d7, ask.sh 3f1215800bfb.\n\n1. Whole-project snapshot. fixture.sh run 4 (fixture-4.log): exit 0, 35 PASS, 0 FAIL. snap now reads each project folder and every path under it, .git included, by lstat (path, size, mtime), and follows no link. The changed lines:\n- C1 own-handler, own-option and own-run: no path changed (25 paths each). link: no path changed (24 paths, the folder of runs outside it included).\n- C2 plain: no path changed over three passes (59 paths, .git included).\n- C2: devbin's read-only status changes no path of a copy whose index is stale. Red: a plain git status writes that copy's .git/index, and the whole-project snapshot sees it.\n- C2 red, each pass: the verb without --dry-run changes a copy, and the snapshot sees it. C3 is as before: 9, 11 and 13 paths, the same bytes.\n2. TMPDIR. fixture.sh exports an empty tmp-fx-<run>/ as TMPDIR. C4: no entry is left after the run. Red: a mktemp made as devbin makes one leaves its file in a second empty TMPDIR, and the same listing names it.\n\nA finding from run 2's red leg. On rhadamanth (macOS 27.2.1), /usr/bin/mktemp with no template (bare, -d or -t) ignores TMPDIR, also under env -i. It writes to the per-user temp folder. Only a template under ${TMPDIR:-/tmp} goes to TMPDIR. So the count in the kit catches that form only. Every mktemp on this run's path has that form (lib/runlog, lib/resolve and lib/helpers; the fleet handler's two are in upgrade and the sweep). dc's tests left five empty files in the per-user temp folder; a script file removed them.\nFor devbin: lib/critic:61 (census_err) and lib/cmd/macos (six `mktemp -d`) use the bare form. On this Mac a test's TMPDIR does not hold their files, so a leak check that lists it cannot see a leak from them. The fix is the template form that the other calls use, size S. dc can file it as an issue if you agree.\n\nrun.sh's TMPDIR logic, tested on copies with a stub core and a stub intent (no Desk, no walk): a leaked file is counted (1) and named; a clean run reads 0; a wrong sha refuses with no TMPDIR made; a second run in the same kit refuses on runs/ and leaves the earlier run's summary and .left unchanged. The first version failed that last leg: its refusal quoted the earlier run's result and wrote a line into its summary. dc fixed it before the ask.\n\nNext: dc reads the load, starts, and sends START and END to the Desk, with a copy to you. The report follows the END.",
+      "re": "2026-12-07 08:51Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:02:10.666Z"
+    },
+    {
+      "id": "01M97W499ZY386JS4MT7R6SXMK",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 09:07Z by date -u: WP 7514 phase 1 report. The dry run read all 28 estates, removed nothing, and left nothing in its TMPDIR (Re: your 09:03Z).\n\nRun: slot 01M97VRCVMA75KM2WA4XWGJZG0 (light), 09:02:24Z to 09:04:09Z, run.sh exit 0. The fleet audit took 78 s and exited 0. Its 35 rows are 28 estates, 4 deps, 2 archives and 1 worktree. The driver reads the estates only. END went to the Desk with a copy to you.\n\nBy route word, over the 28 estates:\n- devbin-sub-handler 21: devbin's verb answers, and the driver ran its three dry passes. 2 of the 21 have no tmp/test.\n- handler 2: each has a `test` handler of its own, so the driver ran nothing. Their tmp/test holds 149 files, 18.5 MiB, which devbin's verb does not reach.\n- inactive 5: devbin's `test` command is not active there, so `test purge` refuses with exit 2 before it routes. None of the 5 has a tmp/test.\n\nWhat the verb would remove, over the 21 estates, which hold 444 runs now:\n- no date: 404 runs, 807 files, 10 pointers, 10.0 MiB. It keeps 40 runs.\n- --prior-to 30d: 425 runs, 848 files, 50 pointers, 10.4 MiB. It keeps 19 runs.\n- --prior-to 7d: 439 runs, 876 files, 78 pointers, 11.9 MiB. It keeps 5 runs.\nWith no date, each gate keeps its newest run, each run that a LATEST pointer names, and the run of its verdict on the tree's commit, with every newer run. A date also removes those kept runs whose logs are older than the date, and the pointers that name them.\n\nRefusals: none. Every pass exited 0 in all 21 estates. No dry-run line started with \"removed \".\nTMPDIR: 0 entries left.\nTable: ~/Devel/scratch/devbin-dc/fleetpurge/runs/table.tsv, with the summary beside it in runs/summary. The table names the projects, so it stays in dc's scratch.\n\nAlso done:\n- The mktemp finding is issue Iabe2340 (low), with the cause on macOS, the effect on a test's TMPDIR and on Linux, and the fix by the template form, size S. Nobody builds it now.\n- WP 7514 is started, and its objective is written. dc's board files, the issue and the package's records go in one commit by path next.\n\nFor hv, through you, if you agree with the words. dc's text follows:\n\"The fleet purge, phase 2. The dry run says how much of the old test runs devbin's new `test purge` would remove from the estates on rhadamanth. dc asks for a go.\nWhat to decide: whether the real purge runs, with which date, and when. The space is small: 10.0 to 11.9 MiB, in 404 to 439 of 444 runs, over 21 estates.\n- A (dc recommends, with no date): dc runs the same driver without --dry-run, in one light Desk slot of about 2 minutes, before the release. It runs only in the estates whose owners give their word, and leaves Cybri out until Cybri's run 6 has ended and cybri-vc agrees. With no date, each gate keeps its newest run and each run that a pointer or a verdict names. Cost: S for dc and a word from each owner. The verb is the landed one, from dc's clone, not the estates' own devbin.\n- A with 30d or 7d: the same, and it also removes old runs that a gate's newest run, a pointer or a verdict names (40 or 68 more pointers). It frees 0.4 or 1.9 MiB more.\n- B: each owner runs `bin/devbin test purge` after the release vendors it. Cost: nothing now, and the owner's time later.\n- C: no fleet purge.\nBlocked: nothing else waits on it. Two estates with a test handler of their own hold 18.5 MiB in tmp/test, and devbin's verb does not reach them.\"",
+      "re": "2026-12-07 09:03Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:07:33.311Z"
+    },
+    {
+      "id": "01M97WE30C0PW23SPM3PZ41GKV",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 09:12Z by date -u: decision 486 is noted, and phase 2 does not run. dc starts the doc unit now (Re: your 09:11Z).\n\n1. Phase 2. dc runs nothing for it and keeps every driver. dc had asked the Desk at 09:12:00Z for the second root's dry run, on the Desk's relay of hv's 09:07:48Z word. dc withdrew that ask unstarted at 09:12:30Z, on your 09:11Z. The Desk then wrote that it has put the conflict between decision 486 and hv's 09:07:48Z \"A: do it\" to hv. On a go that the Desk or you relay, dc asks again with the same set, starts only after your read, and keeps your item 6, your item 4 and the Desk's slot term. So WP 7514 stays open with phase 1 done, and dc's hold 70 carries that condition.\n2. The doc unit ST7ae0d61/8d57922a-2: dc changes lib/pages/test.md's sentence to your words, as one commit, with rule (e)'s readers and the treescan arms in one light slot. dc holds the bank until hv's try ends and folds any change that hv asks for into the same commit.\n3. The pre-cut is noted: at the landed stack, once both units have landed, with the list derived as pc0137's was.\n4. Hold 68 stays until you say that hv's try has ended.\nNext: dc commits its board files, issue Iabe2340's files and WP 7514's records by path.",
+      "re": "2026-12-07 09:11Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:12:54.540Z"
     }
   ],
   "handled": [
@@ -5031,6 +5080,26 @@
       "id": "01M97TNX6VHQZNZJZSA804HHB0",
       "sender": "vc",
       "handled_at": "2026-12-07T08:50:25.829Z"
+    },
+    {
+      "id": "01M97V6GWBQ37PBAGDF70KB8E4",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:07:56.709Z"
+    },
+    {
+      "id": "01M97VW9GZCGXKFEHXRQGMABV9",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:07:56.709Z"
+    },
+    {
+      "id": "01M97W6F8VTAWRXFQHQF9VQNAA",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:13:22.330Z"
+    },
+    {
+      "id": "01M97WC6AGC12YTGE376C1CJ98",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:13:22.330Z"
     }
   ]
 }
