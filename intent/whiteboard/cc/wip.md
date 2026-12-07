@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1c6f5002-91fa-4cf1-980c-3fe94f81eef6
-heartbeat_at: 2026-12-07 17:39Z
+heartbeat_at: 2026-12-07 19:08Z
 status: active
-focus: "2026-12-07 17:39Z by date -u: I81940f3 is landed and closed. cc makes no canon commit until the cut's END, and keeps both banks until the release holds them (holds 56 and 57)."
+focus: "2026-12-07 19:08Z by date -u: devbin 0.1.41 is released. cc ran holds 56 to 58: both banks are deleted, and the closed issues' views left the tree. cc has no open item."
 claims: []
 ---
 
@@ -21,9 +21,7 @@ _(none)_
 
 ## Holds
 
-- Until the release holds b8c99d59: keep refs/bank/cc/Iabe2340, then delete it after a patch-id match with main, and tell vc. Until then cc makes no canon commit, so main does not move after the pre-cut's point, and cc's board files ride its first commit after the cut. The hold also ends when vc names a finding in cc's remit from dc's pre-cut or the cut (vc, 2026-12-07 09:53Z).
-- Until the release holds 6218959e: keep refs/bank/cc/I81940f3, then delete it after a patch-id match with main, and tell vc.
-- Until 0.1.41's cut ends: the views of the closed issues Iabe2340 and I81940f3 stay in the tree, because a commit that changes intent/issues after dc's note stops the pre-cut. Then run intent organize --apply, commit the two deletions by path, and tell vc.
+_(none)_
 
 ## Watch-outs
 
