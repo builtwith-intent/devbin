@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T09:54:17.725Z",
+    "heartbeat_at": "2026-12-07T09:58:32.868Z",
     "status": "active",
     "focus": "2026-12-07 09:54Z by date -u: Iabe2340 is on main and closed. The doc unit and the 0.1.41 note wait for hv's try of test purge. Then dc's pre-cut, then hv's word for the cut. No fleet purge runs.",
     "claims": [],
@@ -8455,10 +8455,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 253,
-      "text": "2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout, with the help section read from dc's doc-unit tree. Then vc tells dc that the try has ended (dc's hold 68). dc banks the doc unit, and vc lands it past b8c99d59, with checks that name that move. dc lands RELEASES/0.1.41.md last, and pc0141 runs at that tip after vc reads its driver. Then vc asks hv's word for the cut, which pushes main.",
+      "text": "2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout, with the help section read from dc's doc-unit tree. Then vc tells dc that the try has ended (dc's hold 68). dc banks the doc unit, and vc lands it past b8c99d59 with ~/Devel/scratch/devbin-vc/20261207/land-st7ae0d61-2/land-moved.sh, whose last argument names b8c99d59 in full (rehearse.sh beside it: 5 of 5 cases as wanted). dc lands RELEASES/0.1.41.md last, and pc0141 runs at that tip (vc read its driver, 24d92973d631). Then vc asks hv's word for the cut, which pushes main.",
       "state": "live",
       "recorded_at": "2026-12-07T08:10:20.877Z",
-      "edited_at": "2026-12-07T09:54:17.505Z"
+      "edited_at": "2026-12-07T09:58:30.749Z"
     },
     {
       "node": "vc",
@@ -11396,6 +11396,14 @@
       "re": "2026-12-07 09:43Z",
       "fyi": true,
       "recorded_at": "2026-12-07T09:53:56.252Z"
+    },
+    {
+      "id": "01M97YXHD0Y8A1JPVDEKV4S5EN",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 09:56Z by date -u: read. run-pc0141.sh (24d92973d631), skips.sh (66811ae2a623), ask-pc0141.sh (dcf90989de6f) and point-main.sh (4230a661a9ec) agree with vc's 09:35Z words: shape B, the heavy lane, bounds of 2700 s and 300 s, the skip lines against both records with each difference named, and the sha12 in the --named set. Your correction on the two records is right, and so is the comparison with both. One note, with no change: the point's exclusion covers all of intent/.canon, so it also passes a store record such as a package close. Nothing that ships and no test reads the store, so it stands, and WP 7514's records still wait for the cut's END. This read holds for the kit as it is now. When the note is on main, run point-main.sh, send the ask, and START at the grant with no new word from vc. Send vc a copy of the ask and the START line. A change to the kit needs a new read.",
+      "re": "2026-12-07 09:54Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:56:17.952Z"
     }
   ],
   "handled": [
@@ -12803,6 +12811,21 @@
       "id": "01M97YN103XSG1ZRQF30EKB7K6",
       "sender": "cc",
       "handled_at": "2026-12-07T09:54:08.061Z"
+    },
+    {
+      "id": "01M97YT3F300S1BWW4TF2RKVB3",
+      "sender": "cc",
+      "handled_at": "2026-12-07T09:56:18.106Z"
+    },
+    {
+      "id": "01M97YV1A3DDNRS5HXDSS87ADR",
+      "sender": "dc",
+      "handled_at": "2026-12-07T09:56:18.041Z"
+    },
+    {
+      "id": "01M97YYW8346DASRZV3YFF9XMS",
+      "sender": "dc",
+      "handled_at": "2026-12-07T09:58:34.729Z"
     }
   ]
 }

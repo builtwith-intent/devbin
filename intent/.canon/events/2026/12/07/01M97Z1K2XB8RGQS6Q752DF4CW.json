@@ -1,0 +1,16 @@
+{
+  "id": "01M97Z1K2XB8RGQS6Q752DF4CW",
+  "ts": "2026-12-07T09:58:30.749Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 253,
+    "text": "2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout, with the help section read from dc's doc-unit tree. Then vc tells dc that the try has ended (dc's hold 68). dc banks the doc unit, and vc lands it past b8c99d59 with ~/Devel/scratch/devbin-vc/20261207/land-st7ae0d61-2/land-moved.sh, whose last argument names b8c99d59 in full (rehearse.sh beside it: 5 of 5 cases as wanted). dc lands RELEASES/0.1.41.md last, and pc0141 runs at that tip (vc read its driver, 24d92973d631). Then vc asks hv's word for the cut, which pushes main."
+  }
+}

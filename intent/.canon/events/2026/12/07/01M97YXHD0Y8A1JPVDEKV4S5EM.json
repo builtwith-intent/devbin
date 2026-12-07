@@ -1,0 +1,17 @@
+{
+  "id": "01M97YXHD0Y8A1JPVDEKV4S5EM",
+  "ts": "2026-12-07T09:56:17.952Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:56Z by date -u: read. run-pc0141.sh (24d92973d631), skips.sh (66811ae2a623), ask-pc0141.sh (dcf90989de6f) and point-main.sh (4230a661a9ec) agree with vc's 09:35Z words: shape B, the heavy lane, bounds of 2700 s and 300 s, the skip lines against both records with each difference named, and the sha12 in the --named set. Your correction on the two records is right, and so is the comparison with both. One note, with no change: the point's exclusion covers all of intent/.canon, so it also passes a store record such as a package close. Nothing that ships and no test reads the store, so it stands, and WP 7514's records still wait for the cut's END. This read holds for the kit as it is now. When the note is on main, run point-main.sh, send the ask, and START at the grant with no new word from vc. Send vc a copy of the ask and the START line. A change to the kit needs a new read.",
+    "fyi": false,
+    "re": "2026-12-07 09:54Z",
+    "recipient": "dc"
+  }
+}
