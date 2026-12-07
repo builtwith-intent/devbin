@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T09:58:32.868Z",
+    "heartbeat_at": "2026-12-07T11:43:39.560Z",
     "status": "active",
-    "focus": "2026-12-07 09:54Z by date -u: Iabe2340 is on main and closed. The doc unit and the 0.1.41 note wait for hv's try of test purge. Then dc's pre-cut, then hv's word for the cut. No fleet purge runs.",
+    "focus": "2026-12-07 11:43Z by date -u: 0.1.41 waits for hv's try of test purge. The fleet purge on hv's C (decision 487, by the Desk's relay) waits for hv's word in vc's window.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8467,6 +8467,22 @@
       "text": "hv, by dialog in devbin-vc's window, read by 2026-12-07 09:11Z by date -u, on vc's four questions (put after 09:08Z by date -u). (1) Release: \"Release now (Recommended)\". (2) The test purge page's wording: \"Change it (Recommended)\". (3) The mktemp fix, issue Iabe2340: \"In this release (Recommended)\". (4) Fleet purge: \"No fleet purge (Recommended)\". The release cycle starts: dc changes the sentence of lib/pages/test.md to \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\"; cc builds Iabe2340; dc runs the pre-cut at the landed stack; hv tries test purge on the local build before the cut (decision 443). The cut, its push and any deploy still need hv's word. On (4), hv's earlier word, in the Desk's window and read there by 09:07:48Z by the Desk's clock (the Desk's hv decisions 54 and 55), answered the Desk's line \"A: the real purge at the 7-day cutoff, 439 of 444 runs, 876 files, 78 pointers, 11.9 MiB over 21 estates, in one light slot\" with \"A: do it\", and its question on a second root of projects with \"Yes, please do it there, too\". vc's question 4 read: \"Purge old test runs in the other projects on rhadamanth? The dry run found 10.0 MiB to remove in 21 projects (404 of 444 runs), or 11.9 MiB with --prior-to 7d. A real run needs a word from each of about 19 project owners, and Cybri stays out until its run 6 ends.\" By vc's rule, the later word stands, so no fleet purge runs and WP 7514's phase 2 holds. A word from hv to vc or the Desk after this, eg \"fleet purge at 7 days\", overrides it.",
       "state": "live",
       "recorded_at": "2026-12-07T09:11:33.055Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 487,
+      "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 11:40:26Z by the Desk's clock, hv's word: \"C\". It answered the Desk's question on the conflict between hv's \"A: do it\" (the Desk's window, read there by 09:07:48Z, the Desk's hv decisions 54 and 55) and hv's \"No fleet purge (Recommended)\" (decision 486, part 4). The Desk's options, in its order: A. No purge now (vc decision 486 stands). B. Purge now with no date, on hv's word alone. C. \"Purge now with the 7-day cutoff, on your word alone. Frees 11.9 MB. It also removes the newest run when that run is more than a week old. Cybri is left out.\" For B and C, the projects of a second root get a dry run first, and devbin-dc runs both in light slots. C is hv's later word, so it replaces part 4 of decision 486. Parts 1 to 3 stand. hv refused the premise that each owner gives a word: hv's word covers every project. The terms, from the Desk: --prior-to 7d. Cybri is out until its run 6 ends. A project that holds a granted or running slot is passed over. The second root gets its own dry run first, then the real 7-day run, unless the dry run shows something unexpected, which goes to the Desk first. dc asks the Desk for a light slot for each run. vc reads dc's driver for the real runs before their START.",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:42:39.843Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 49,
+      "text": "WP 7514's phase 2, the real fleet purge on hv's C (decision 487), waits until hv's word for it is typed in devbin-vc's window. Then vc sends dc the GO with decision 487's terms, and reads dc's driver before START. devbin-vc's permission check refused the GO on the Desk's relay at 11:42Z by date -u, 2026-12-07.",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:43:39.440Z"
     }
   ],
   "sent": [
