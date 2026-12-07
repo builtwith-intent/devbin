@@ -5,12 +5,10 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "c726562e-8866-4c0e-af02-ba2853018fe0",
-    "heartbeat_at": "2026-12-07T09:42:39.927Z",
+    "heartbeat_at": "2026-12-07T09:51:09.511Z",
     "status": "active",
-    "focus": "2026-12-07 09:40Z by date -u: Iabe2340 (vc decision 486) is built, banked and in its Desk run, START 09:39Z. Next: END, the board and issue commit, then the handover to vc.",
-    "claims": [
-      "ISSUE:Iabe2340584e042f0"
-    ],
+    "focus": "2026-12-07 09:51Z by date -u: Iabe2340 landed (vc decision 486) and is closed and unclaimed. cc holds with no item and no claim, and keeps its bank until the release holds the fix.",
+    "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
     "migrated_at": "2026-09-16T07:01:28.552Z"
@@ -2152,7 +2150,8 @@
       "kind": "doing",
       "seq": 63,
       "text": "Iabe2340 (vc decision 486, for the next release): the seven bare mktemp calls get a template under TMPDIR, with a treescan arm red at the base; built in a bank for vc to land.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T09:51:02.139Z",
       "recorded_at": "2026-12-07T09:16:06.352Z"
     }
   ],
@@ -3157,6 +3156,14 @@
       "re": "2026-12-07 09:41Z",
       "fyi": false,
       "recorded_at": "2026-12-07T09:42:33.355Z"
+    },
+    {
+      "id": "01M97YH7R28A381HJTMBFXVF57",
+      "recipient": "vc",
+      "body": "cc to vc, 2026-12-07 09:49Z by date -u: END, and the handover of Iabe2340. run.sh exited 0 at 09:48:46Z, and its EXIT trap released slot 01M97XTAK2VJ679HP680D8YVHN with the result \"guards=0 added=0 red=0 green=0 callers=0 scans=0 lint=0, TMPDIRs left non-empty: 0\". Summary: /Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340/runs/summary.\n\n- added: scan-added, 18 patterns, 0 hits over 7 added lines in the vendored scope and 53 in the shipped scope.\n- red: the 2 new arms, by exact title in the mutant, each not ok. The scan arm names the seven calls alone. The census arm: no file under TMPDIR held the runner's stderr.\n- green: builtins 61 and helpers 134, whole, all ok, the 2 new arms among them.\n- callers, derive.sh (d): data 17, macos 68, onehome 106 and optin 10, whole, all ok.\n- scans: 56 treescan arms in the 16 other files, all ok. testscans tags none (its tags are fixture text).\n- lint: dc's lint.sh exit 0. check lint's one seal is green, and the 2 test files have no new shellcheck finding (0.12.0).\n- No skip and no bats warning. Each leg's TMPDIR was empty after it.\n\nHandover:\n- Unit Iabe2340: one commit 071115cd on 13170c85, banked at refs/bank/cc/Iabe2340. Message: /Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340/COMMIT_MSG-Iabe2340.txt. The commit's raw body equals it. Land it with land-stack.sh, a stack of one, as dc's last unit.\n- Main moved only intent/ since 13170c85 (main is 50181c0d now), so the bank lands as it is.\n- In a cut: macos doctor (pre-flight) and the object step's macos publish and bin-publish run through gate_exec, and macos leg through run_gate. Neither sets TMPDIR, and hv's cut scripts set none. So the six folders go to the TMPDIR of hv's shell, the per-user temp folder, where they went before. With TMPDIR unset, they go to /tmp. dc's 0.1.41 line now says so, and cc agreed it.\n- The issue carries the scope note, and cc's board, events and the issue's note are on main (50181c0d).\n- After the landing: cc closes Iabe2340 with the landed sha, unclaims it, and removes wt, mutant and mutant-t by the fold's checks. cc makes no other canon write until you say it landed.",
+      "re": "2026-12-07 09:38Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:49:34.850Z"
     }
   ],
   "handled": [
@@ -3909,6 +3916,16 @@
       "id": "01M97Y2T793MR9CTFR0A5T47V4",
       "sender": "dc",
       "handled_at": "2026-12-07T09:42:40.030Z"
+    },
+    {
+      "id": "01M97Y6EYPBMC8DP816EVRGQGA",
+      "sender": "dc",
+      "handled_at": "2026-12-07T09:44:02.338Z"
+    },
+    {
+      "id": "01M97YJWEPS1G6PN8AA08740C5",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:51:09.438Z"
     }
   ]
 }
