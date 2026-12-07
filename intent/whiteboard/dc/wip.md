@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2841c1f8-e9ba-465d-8c7b-1a5f8430ac31
-heartbeat_at: 2026-12-07 14:13Z
+heartbeat_at: 2026-12-07 18:05Z
 status: active
-focus: "2026-12-07 14:13Z by date -u: WP 7514 is done, and the fleet purge's counts are on the record. dc holds for vc's word that hv's try of test purge has ended (hold 68). Then come the doc unit's landing, the note and the pre-cut."
+focus: "2026-12-07 18:05Z by date -u: pc0141's second run is green at the note's new commit 9f437f15, and vc has the END. The cut is next, on hv's word through vc. Canon is frozen until the cut's END, so dc's board edits wait for it."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -13,18 +13,16 @@ claims: [ST7ae0d6106fe85f19]
 
 ## DOING
 
-_(none)_
+- pc0141, the pre-cut of 0.1.41, is green twice. The first run was green at dc3615ad, 16:55Z to 17:14Z. Its record is in pc0141/run-dc3615ad. 0.1.41 then took cc's unit I81940f3 (vc landed it as 6218959e), cc's close (38e56323), and the note's Fixed line (9f437f15, by land-note2.sh). The second run, 01M98SJY0PEXED6GM1FRRWK8CY, was green at 9f437f15, 17:42:53Z to 18:04:18Z: all three gates exit 0, test all 3633 of 3633 with 0 not ok, lintbats 0 new, and the skip lines as the first run's. The host moved before it (intent 3.6.3, Homebrew 7.0.20), so pc0141b, the trimmed run, could not answer. The END, with runs/tools-end.txt and brew --version, went to the Desk and vc at 18:04Z. Next: vc asks hv's word for the cut, which must start before 20:00Z. After the cut's END, dc commits its board paths (boot1207/postcut-paths.txt) by path. (edited)
 
 ## TODO
 
-- The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. From the note's commit to the cut's END, nobody commits anything in canon, board files included, since a commit would move main past the pre-cut's point (vc, 2026-12-07 14:01Z). (edited)
+_(none)_
 
 ## Holds
 
-- Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
-- Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f, the doc unit ST7ae0d61/8d57922a-2 (one file, lib/pages/test.md), until vc lands it after hv's try of test purge ends (hold 68). dc banked it at 12:30Z on vc's word of 2026-12-07 12:29Z, at the Desk's FOLD ORDER 46. A change that hv asks for after the try gives a new bank, and the proof runs again. (edited)
-- Commit RELEASES/0.1.41.md with its two views as its own commit, by ~/Devel/scratch/devbin-dc/rn0141/land-note.sh, when vc has landed the doc unit. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z and 09:53Z). cc's Iabe2340 and its close are on main, and the note's Iabe2340 line agrees with cc's landed message and the code. land-note.sh refuses until main holds the doc unit's text, reruns the rehearsal at main, and is proved in a stand-in. The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line, and the message's subject, moved first. (edited)
+- Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f until a devbin release holds 1f491a40, the doc unit's landing, as hold 69 does for its bank (vc, 2026-12-07 16:27Z). vc landed the unit from this bank by land-moved.sh, exit 0. At 1f491a40, lib/pages/test.md is the bank's blob a6b897d00b6a. (edited)
 
 ## Watch-outs
 

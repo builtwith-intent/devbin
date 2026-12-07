@@ -1,0 +1,15 @@
+{
+  "id": "01M98NFNVAAMGZF70RAEPWX5J7",
+  "ts": "2026-12-07T16:30:41.002Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "pc0141, the pre-cut of 0.1.41, is green twice. The first run was green at dc3615ad, 16:55Z to 17:14Z. Its record is in pc0141/run-dc3615ad. 0.1.41 then took cc's unit I81940f3 (vc landed it as 6218959e), cc's close (38e56323), and the note's Fixed line (9f437f15, by land-note2.sh). The second run, 01M98SJY0PEXED6GM1FRRWK8CY, was green at 9f437f15, 17:42:53Z to 18:04:18Z: all three gates exit 0, test all 3633 of 3633 with 0 not ok, lintbats 0 new, and the skip lines as the first run's. The host moved before it (intent 3.6.3, Homebrew 7.0.20), so pc0141b, the trimmed run, could not answer. The END, with runs/tools-end.txt and brew --version, went to the Desk and vc at 18:04Z. Next: vc asks hv's word for the cut, which must start before 20:00Z. After the cut's END, dc commits its board paths (boot1207/postcut-paths.txt) by path."
+  }
+}

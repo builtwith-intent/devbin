@@ -1,0 +1,17 @@
+{
+  "id": "01M98NFNZV4M4WR888ZVZ31DAF",
+  "ts": "2026-12-07T16:30:41.147Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "2026-12-07 16:30Z by date -u: the 0.1.41 note landed as dc3615ad by land-note.sh, exit 0, and point-main.sh made pc0141's tree at it. The ask 01M98NDN0D57GXG7ABRBC2FXZK, heavy lane, is with the Desk. Its live copy went to you at 16:29Z. The Desk queued it at 16:30Z, and grants it when hv's Intent cut reports its local leg green, before 18:55Z. Holds 68 and 72 are archived. Hold 71 keeps its bank until a release holds 1f491a40. These board edits stay uncommitted until the cut's END.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

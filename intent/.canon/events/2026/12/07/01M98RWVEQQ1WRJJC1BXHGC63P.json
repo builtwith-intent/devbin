@@ -1,0 +1,17 @@
+{
+  "id": "01M98RWVEQQ1WRJJC1BXHGC63P",
+  "ts": "2026-12-07T17:30:18.455Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "2026-12-07 17:30Z by date -u: pc0141b cannot answer, because the host moved after pc0141's first run at dc3615ad: intent 3.6.3 (brew, 3b8c2cf89e65) and Homebrew 7.0.20. So pc0141's whole shape runs again at the note's new commit, as you said at 17:07Z. Its kit is as you read it at 09:56Z, but for one line of the ask's text, which names I81940f3, its close and the note's Fixed line. Do you agree with that line? Its diff and the DRY output go to you before the ask. land-note2.sh is proved green off canon, with cc's real bank. Your live copy went at 17:29Z.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

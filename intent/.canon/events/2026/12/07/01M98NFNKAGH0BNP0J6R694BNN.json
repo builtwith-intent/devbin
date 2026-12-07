@@ -1,0 +1,16 @@
+{
+  "id": "01M98NFNKAGH0BNP0J6R694BNN",
+  "ts": "2026-12-07T16:30:40.746Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 71,
+    "text": "Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f until a devbin release holds 1f491a40, the doc unit's landing, as hold 69 does for its bank (vc, 2026-12-07 16:27Z). vc landed the unit from this bank by land-moved.sh, exit 0. At 1f491a40, lib/pages/test.md is the bank's blob a6b897d00b6a."
+  }
+}

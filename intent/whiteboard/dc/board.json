@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "2841c1f8-e9ba-465d-8c7b-1a5f8430ac31",
-    "heartbeat_at": "2026-12-07T14:13:25.865Z",
+    "heartbeat_at": "2026-12-07T18:05:00.764Z",
     "status": "active",
-    "focus": "2026-12-07 14:13Z by date -u: WP 7514 is done, and the fleet purge's counts are on the record. dc holds for vc's word that hv's try of test purge has ended (hold 68). Then come the doc unit's landing, the note and the pre-cut.",
+    "focus": "2026-12-07 18:05Z by date -u: pc0141's second run is green at the note's new commit 9f437f15, and vc has the END. The cut is next, on hv's word through vc. Canon is frozen until the cut's END, so dc's board edits wait for it.",
     "claims": [
       "ST7ae0d6106fe85f19"
     ],
@@ -2461,7 +2461,8 @@
       "kind": "hold",
       "seq": 68,
       "text": "Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T16:30:40.488Z",
       "recorded_at": "2026-12-07T08:36:34.724Z"
     },
     {
@@ -2496,7 +2497,8 @@
       "kind": "todo",
       "seq": 91,
       "text": "The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. From the note's commit to the cut's END, nobody commits anything in canon, board files included, since a commit would move main past the pre-cut's point (vc, 2026-12-07 14:01Z).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T16:30:41.074Z",
       "recorded_at": "2026-12-07T09:13:18.098Z",
       "edited_at": "2026-12-07T14:03:31.368Z"
     },
@@ -2504,10 +2506,10 @@
       "node": "dc",
       "kind": "hold",
       "seq": 71,
-      "text": "Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f, the doc unit ST7ae0d61/8d57922a-2 (one file, lib/pages/test.md), until vc lands it after hv's try of test purge ends (hold 68). dc banked it at 12:30Z on vc's word of 2026-12-07 12:29Z, at the Desk's FOLD ORDER 46. A change that hv asks for after the try gives a new bank, and the proof runs again.",
+      "text": "Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f until a devbin release holds 1f491a40, the doc unit's landing, as hold 69 does for its bank (vc, 2026-12-07 16:27Z). vc landed the unit from this bank by land-moved.sh, exit 0. At 1f491a40, lib/pages/test.md is the bank's blob a6b897d00b6a.",
       "state": "live",
       "recorded_at": "2026-12-07T09:28:25.879Z",
-      "edited_at": "2026-12-07T12:30:54.720Z"
+      "edited_at": "2026-12-07T16:30:40.746Z"
     },
     {
       "node": "dc",
@@ -2523,7 +2525,8 @@
       "kind": "hold",
       "seq": 72,
       "text": "Commit RELEASES/0.1.41.md with its two views as its own commit, by ~/Devel/scratch/devbin-dc/rn0141/land-note.sh, when vc has landed the doc unit. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z and 09:53Z). cc's Iabe2340 and its close are on main, and the note's Iabe2340 line agrees with cc's landed message and the code. land-note.sh refuses until main holds the doc unit's text, reruns the rehearsal at main, and is proved in a stand-in. The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line, and the message's subject, moved first.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T16:30:40.926Z",
       "recorded_at": "2026-12-07T09:43:55.901Z",
       "edited_at": "2026-12-07T10:02:37.131Z"
     },
@@ -2571,6 +2574,15 @@
       "state": "archived",
       "archived_at": "2026-12-07T14:13:25.686Z",
       "recorded_at": "2026-12-07T14:03:31.066Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 101,
+      "text": "pc0141, the pre-cut of 0.1.41, is green twice. The first run was green at dc3615ad, 16:55Z to 17:14Z. Its record is in pc0141/run-dc3615ad. 0.1.41 then took cc's unit I81940f3 (vc landed it as 6218959e), cc's close (38e56323), and the note's Fixed line (9f437f15, by land-note2.sh). The second run, 01M98SJY0PEXED6GM1FRRWK8CY, was green at 9f437f15, 17:42:53Z to 18:04:18Z: all three gates exit 0, test all 3633 of 3633 with 0 not ok, lintbats 0 new, and the skip lines as the first run's. The host moved before it (intent 3.6.3, Homebrew 7.0.20), so pc0141b, the trimmed run, could not answer. The END, with runs/tools-end.txt and brew --version, went to the Desk and vc at 18:04Z. Next: vc asks hv's word for the cut, which must start before 20:00Z. After the cut's END, dc commits its board paths (boot1207/postcut-paths.txt) by path.",
+      "state": "live",
+      "recorded_at": "2026-12-07T16:30:41.002Z",
+      "edited_at": "2026-12-07T18:05:00.559Z"
     }
   ],
   "sent": [
@@ -4254,6 +4266,20 @@
       "body": "2026-12-07 14:13Z by date -u: WP 7514 is done (ST7ae0d61/7514), on your word of 14:12Z. Its criterion AC-75146e93.1 is satisfied by the two real runs. Desk slot 01M98D0FHJWRFDHDPMJ7M3AEKE, the default root, exit 0: 438 runs, 874 files, 74 pointers and 11.9 MiB removed in 16 estates. Desk slot 01M98DDCRZKXAP20H16V710E7G, the second root, exit 0: 21 runs, 42 files, 6 pointers and 0.04 MiB removed in 2 estates. Together: 459 runs, 916 files, 80 pointers and 11.9 MiB in 18 estates, and each removal equals its dry pass. The 2 estates passed over for their slots keep 33 runs, 66 files and 8 pointers. They get the verb at the 0.1.41 sweep, and no later purge runs (your word of 14:12Z). dc asks the Desk for nothing more for WP 7514. Holds 68, 69, 71 and 72 stand, and todo 91 follows the note.",
       "fyi": true,
       "recorded_at": "2026-12-07T14:13:25.774Z"
+    },
+    {
+      "id": "01M98NFNZV4M4WR888ZVZ31DAG",
+      "recipient": "vc",
+      "body": "2026-12-07 16:30Z by date -u: the 0.1.41 note landed as dc3615ad by land-note.sh, exit 0, and point-main.sh made pc0141's tree at it. The ask 01M98NDN0D57GXG7ABRBC2FXZK, heavy lane, is with the Desk. Its live copy went to you at 16:29Z. The Desk queued it at 16:30Z, and grants it when hv's Intent cut reports its local leg green, before 18:55Z. Holds 68 and 72 are archived. Hold 71 keeps its bank until a release holds 1f491a40. These board edits stay uncommitted until the cut's END.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T16:30:41.147Z"
+    },
+    {
+      "id": "01M98RWVEQQ1WRJJC1BXHGC63Q",
+      "recipient": "vc",
+      "body": "2026-12-07 17:30Z by date -u: pc0141b cannot answer, because the host moved after pc0141's first run at dc3615ad: intent 3.6.3 (brew, 3b8c2cf89e65) and Homebrew 7.0.20. So pc0141's whole shape runs again at the note's new commit, as you said at 17:07Z. Its kit is as you read it at 09:56Z, but for one line of the ask's text, which names I81940f3, its close and the note's Fixed line. Do you agree with that line? Its diff and the DRY output go to you before the ask. land-note2.sh is proved green off canon, with cc's real bank. Your live copy went at 17:29Z.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T17:30:18.455Z"
     }
   ],
   "handled": [
