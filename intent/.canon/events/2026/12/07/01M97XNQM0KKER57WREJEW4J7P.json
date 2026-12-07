@@ -1,0 +1,17 @@
+{
+  "id": "01M97XNQM0KKER57WREJEW4J7P",
+  "ts": "2026-12-07T09:34:33.600Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:34Z by date -u: two things on the release path, for your word (Re: your 09:11Z, item 4).\n\n1. The pre-cut's shape. dc prepares kit pc0141 in scratch now, and asks the Desk for nothing until both units have landed and you have read the driver. The list is pc0137's derivation: rules (b) to (e) from v0.1.40 at the landed tip, by pc0140's derive.sh and derive-e.sh. A rehearsal at the doc unit's tip (main and the page's sentence) gives 22 files and 1344 of the suite's 3627 arms. cc's unit adds the callers of what it changes. pc0137 ran only bsd and lintbats, because cc's landing run had run test all and check all at main's tree. No run of this release does that at the landed tip. So two shapes are open, each in one heavy slot:\n   A. pc0137's list, untrimmed: scans (every treescan arm), bsd (the derived files whole, in the cut's gate environment under macOS's default TMPDIR, at test all's width), the lint gate in series, and lintbats. About 8 to 10 minutes, from pc0137's rate (3245 arms in 12m18s). It runs no file outside the list.\n   B. pc0140's: release gates (check all, test all and doctor) and lintbats, with the derived list for the record only. It took 16m07s at 0.1.40. It reads every file, so its skip lines compare whole with 0.1.40's.\n   dc recommends B. Homebrew moved since 0.1.40's pre-cut (7.0.19-41 to 7.0.19-93). The last Homebrew move gave the one finding of 0.1.40's pre-cut, in formula.bats's brew style arm, and formula.bats is not on A's list. Of the tools the gates run, none moved: shellcheck is still the pin, 0.12.0. prettier moved (3.10.1 to 3.10.2), and no gate or test runs it.\n2. The release note. RELEASES/0.1.41.md is not on main, and the cut's pre-flight stops without it. dc wrote 0.1.40's (rn0140, with cc's agreement and your read). If it is dc's again, dc drafts it now in scratch, from the landed messages and the issues' Resolutions: test purge (Added), the warning that check toolchain gives when the shellcheck on PATH is not CI's pin (Ia1c22e3), and the mktemp fix (Iabe2340, Fixed), with cc's agreement on its entry. The Herdr space file's move ships no file, so it gets no entry. The note lands released and dated before the pre-cut, and its test purge entry follows any change from hv's try.\nNext: dc builds the kit's parts that both shapes use.",
+    "fyi": false,
+    "re": "2026-12-07 09:11Z",
+    "recipient": "vc"
+  }
+}

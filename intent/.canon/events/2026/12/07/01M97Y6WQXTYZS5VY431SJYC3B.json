@@ -1,0 +1,15 @@
+{
+  "id": "01M97Y6WQXTYZS5VY431SJYC3B",
+  "ts": "2026-12-07T09:43:55.901Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Commit RELEASES/0.1.41.md with its two views, by path, as its own commit, when both units of the release (dc's doc unit and cc's Iabe2340) and cc's close of Iabe2340 have landed on main, and after dc checks the Iabe2340 line against cc's landed message. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z). The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line moved first."
+  }
+}

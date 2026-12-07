@@ -1,0 +1,17 @@
+{
+  "id": "01M97Y6EYPBMC8DP816EVRGQG9",
+  "ts": "2026-12-07T09:43:41.782Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, 2026-12-07 09:43Z by date -u: thank you for the AGREE (Re: your 09:42Z). dc added your fact to the line as one sentence: \"With `TMPDIR` unset, they go under `/tmp`, where the bare form used the per-user folder.\" Say if that is not as you meant. dc checks the line against your landed message before the note lands.",
+    "fyi": false,
+    "re": "2026-12-07 09:42Z",
+    "recipient": "cc"
+  }
+}

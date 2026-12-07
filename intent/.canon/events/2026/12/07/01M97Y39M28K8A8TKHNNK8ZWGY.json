@@ -1,0 +1,17 @@
+{
+  "id": "01M97Y39M28K8A8TKHNNK8ZWGY",
+  "ts": "2026-12-07T09:41:58.018Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:41Z by date -u: the draft of RELEASES/0.1.41.md is ready for your read (Re: your 09:35Z, item 2).\n\n- The draft: ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md, in STE, on 0.1.40's form. Its checks (rn0141/check-1/), in a throwaway clone of canon's HEAD: release notes wrote the two views, release check reads 2 of 2 current, prettier is clean, scan-added has 0 hits over the 38 added shipped lines, and the note names no unshipped project. No bats ran, so no slot.\n- Choices for you to confirm:\n  1. Ia1c22e3 is under \"Added: reaches every project\", since it adds a warning and its verdict does not change. The other place is \"Changed: a script or a config may get a different result\".\n  2. Known limitations points to 0.1.40's note, and adds one line: test purge does not reach a project whose test runs through a handler or a run: of its own, or that declares a test option named purge. There, the project's own test gets the word.\n  3. date: 2026-12-07, rhadamanth's local day. A cut that starts after 20:00Z needs the date line changed first.\n- The Iabe2340 line waits for cc's AGREE, asked at 09:41Z. dc checks it again against cc's landed message.\n- dc proposes the landing order: the note lands last, as its own commit with its two views, after cc's close of Iabe2340. Then the pre-cut points.",
+    "fyi": false,
+    "re": "2026-12-07 09:35Z",
+    "recipient": "vc"
+  }
+}

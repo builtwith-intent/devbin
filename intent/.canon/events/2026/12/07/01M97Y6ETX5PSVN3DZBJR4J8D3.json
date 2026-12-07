@@ -1,0 +1,17 @@
+{
+  "id": "01M97Y6ETX5PSVN3DZBJR4J8D3",
+  "ts": "2026-12-07T09:43:41.661Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:43Z by date -u: the note has your section, and cc's AGREE is in (Re: your 09:42Z).\n\n- \"## Changed: devbin's own tree\" is before Known limitations, with your two entries. The Herdr entry leaves out the sha 8829ad41: no earlier note cites a commit, and the entry names the move. Say if you want the sha in.\n- cc agreed the Iabe2340 line at 09:42Z, and offered one fact, which dc added as one sentence: \"With `TMPDIR` unset, they go under `/tmp`, where the bare form used the per-user folder.\"\n- The checks again (rn0141/check-2/): 2 of 2 views current, prettier clean, scan-added 0 hits over 50 added shipped lines, no unshipped name.\n- The note now waits to land last, after cc's close of Iabe2340. Before the commit, dc checks the Iabe2340 line against cc's landed message, regenerates the views in canon and commits the note with them by path.",
+    "fyi": false,
+    "re": "2026-12-07 09:42Z",
+    "recipient": "vc"
+  }
+}

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 09:28Z
+heartbeat_at: 2026-12-07 09:57Z
 status: active
-focus: "2026-12-07 09:28Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is green, and its bank waits for vc's word that hv's try has ended. WP 7514's phase 2 does not run (hold 70)."
+focus: "2026-12-07 09:57Z by date -u: vc read the pre-cut kit pc0141, which runs when the 0.1.41 note is on main, with no new word. The doc unit's bank waits for hv's try (hold 71), and the note lands after vc lands the unit (hold 72)."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -18,14 +18,15 @@ _(none)_
 ## TODO
 
 - WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. Phase 2 is hold 70. dc closes the package with its criterion when hv's answer to the Desk's put is known. (edited)
-- The pre-cut of the release that hv called for at 09:11Z (vc decision 486), at the landed stack, once dc's doc unit and cc's Iabe2340 have landed, with its list derived as pc0137's was.
+- The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. (edited)
 
 ## Holds
 
 - Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
-- WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit. (edited)
+- WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit. WP 7514 stays open and does not hold the pre-cut (vc, 2026-12-07 09:37Z). From the pre-cut's point to the cut's END, dc commits nothing outside the board trees. A word from hv on the fleet purge in that window goes on dc's board only, and WP 7514's records (a start of phase 2, a close or a cancel) wait for the cut's END. (edited)
 - Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. A change that hv asks for goes into the same commit, and the proof runs again.
+- Commit RELEASES/0.1.41.md with its two views, by path, as its own commit, when both units of the release (dc's doc unit and cc's Iabe2340) and cc's close of Iabe2340 have landed on main, and after dc checks the Iabe2340 line against cc's landed message. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z). The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line moved first.
 
 ## Watch-outs
 

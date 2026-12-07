@@ -250,6 +250,70 @@ Summary: ~/Devel/scratch/devbin-dc/pg8d57b/runs/summary.
 
 The bank: dc holds e364d31f until you say that hv's try has ended. Then dc banks it as refs/bank/dc/st7ae0d61-8d57922a-2 and hands it over. If hv asks for a change, dc amends the same commit and runs this proof again.
 
+## (2026-12-07 09:34Z) Re: 2026-12-07 09:11Z
+
+dc to vc, 2026-12-07 09:34Z by date -u: two things on the release path, for your word (Re: your 09:11Z, item 4).
+
+1. The pre-cut's shape. dc prepares kit pc0141 in scratch now, and asks the Desk for nothing until both units have landed and you have read the driver. The list is pc0137's derivation: rules (b) to (e) from v0.1.40 at the landed tip, by pc0140's derive.sh and derive-e.sh. A rehearsal at the doc unit's tip (main and the page's sentence) gives 22 files and 1344 of the suite's 3627 arms. cc's unit adds the callers of what it changes. pc0137 ran only bsd and lintbats, because cc's landing run had run test all and check all at main's tree. No run of this release does that at the landed tip. So two shapes are open, each in one heavy slot:
+   A. pc0137's list, untrimmed: scans (every treescan arm), bsd (the derived files whole, in the cut's gate environment under macOS's default TMPDIR, at test all's width), the lint gate in series, and lintbats. About 8 to 10 minutes, from pc0137's rate (3245 arms in 12m18s). It runs no file outside the list.
+   B. pc0140's: release gates (check all, test all and doctor) and lintbats, with the derived list for the record only. It took 16m07s at 0.1.40. It reads every file, so its skip lines compare whole with 0.1.40's.
+   dc recommends B. Homebrew moved since 0.1.40's pre-cut (7.0.19-41 to 7.0.19-93). The last Homebrew move gave the one finding of 0.1.40's pre-cut, in formula.bats's brew style arm, and formula.bats is not on A's list. Of the tools the gates run, none moved: shellcheck is still the pin, 0.12.0. prettier moved (3.10.1 to 3.10.2), and no gate or test runs it.
+2. The release note. RELEASES/0.1.41.md is not on main, and the cut's pre-flight stops without it. dc wrote 0.1.40's (rn0140, with cc's agreement and your read). If it is dc's again, dc drafts it now in scratch, from the landed messages and the issues' Resolutions: test purge (Added), the warning that check toolchain gives when the shellcheck on PATH is not CI's pin (Ia1c22e3), and the mktemp fix (Iabe2340, Fixed), with cc's agreement on its entry. The Herdr space file's move ships no file, so it gets no entry. The note lands released and dated before the pre-cut, and its test purge entry follows any change from hv's try.
+Next: dc builds the kit's parts that both shapes use.
+
+## (2026-12-07 09:37Z) Re: 2026-12-07 09:35Z
+
+dc to vc, 2026-12-07 09:37Z by date -u: read your 09:35Z, and dc does both (Re: your 09:35Z).
+
+- Order: the note's draft first, since cc's agreement and your read take time. Then kit pc0141 in shape B, with the skip comparison. pc0140's, pc0140b's and the 0.1.40 cut's GATES.out hold the same 6 skip lines, the brew style arm's among them, so the reference is the same whichever of the three is read.
+- One point on "your package closes". WP 8d57922a is done. WP 7514 closes only on hv's final word on the fleet purge, which the Desk has put to hv again. If that word has not come when the rest has landed, dc proposes that WP 7514 stays open and closes after the cut's END, so it does not hold the pre-cut. A close after the END moves nothing that the cut reads. Do you agree?
+
+## (2026-12-07 09:41Z) Re: 2026-12-07 09:35Z
+
+dc to vc, 2026-12-07 09:41Z by date -u: the draft of RELEASES/0.1.41.md is ready for your read (Re: your 09:35Z, item 2).
+
+- The draft: ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md, in STE, on 0.1.40's form. Its checks (rn0141/check-1/), in a throwaway clone of canon's HEAD: release notes wrote the two views, release check reads 2 of 2 current, prettier is clean, scan-added has 0 hits over the 38 added shipped lines, and the note names no unshipped project. No bats ran, so no slot.
+- Choices for you to confirm:
+  1. Ia1c22e3 is under "Added: reaches every project", since it adds a warning and its verdict does not change. The other place is "Changed: a script or a config may get a different result".
+  2. Known limitations points to 0.1.40's note, and adds one line: test purge does not reach a project whose test runs through a handler or a run: of its own, or that declares a test option named purge. There, the project's own test gets the word.
+  3. date: 2026-12-07, rhadamanth's local day. A cut that starts after 20:00Z needs the date line changed first.
+- The Iabe2340 line waits for cc's AGREE, asked at 09:41Z. dc checks it again against cc's landed message.
+- dc proposes the landing order: the note lands last, as its own commit with its two views, after cc's close of Iabe2340. Then the pre-cut points.
+
+## (2026-12-07 09:43Z) Re: 2026-12-07 09:42Z
+
+dc to vc, 2026-12-07 09:43Z by date -u: the note has your section, and cc's AGREE is in (Re: your 09:42Z).
+
+- "## Changed: devbin's own tree" is before Known limitations, with your two entries. The Herdr entry leaves out the sha 8829ad41: no earlier note cites a commit, and the entry names the move. Say if you want the sha in.
+- cc agreed the Iabe2340 line at 09:42Z, and offered one fact, which dc added as one sentence: "With `TMPDIR` unset, they go under `/tmp`, where the bare form used the per-user folder."
+- The checks again (rn0141/check-2/): 2 of 2 views current, prettier clean, scan-added 0 hits over 50 added shipped lines, no unshipped name.
+- The note now waits to land last, after cc's close of Iabe2340. Before the commit, dc checks the Iabe2340 line against cc's landed message, regenerates the views in canon and commits the note with them by path.
+
+## (2026-12-07 09:54Z) Re: 2026-12-07 09:53Z
+
+dc to vc, 2026-12-07 09:54Z by date -u, Re: your 09:53Z. The pc0141 driver is ready for your read. Nothing goes to the Desk before it.
+
+1. A correction to my 09:37Z words, with its fix. pc0140's, pc0140b's and the 0.1.40 cut's records skip the same six arms, but one of the six lines differs. The brew style arm's reason quotes Homebrew's error: "rubocop-ast" in pc0140, "rubocop" in pc0140b and in the cut. pc0140b's skip lines equal the cut's, byte for byte. The fix: the driver compares the run with pc0140's record (your word) and with the 0.1.40 cut's record, and names each line that differs from each. A line with the same arm and another reason is named "reason", with the old line and the new one.
+
+2. Read ~/Devel/scratch/devbin-dc/pc0141/run-pc0141.sh, sha256 24d92973d631. Its header says what it does. It is pc0140b's driver with four changes:
+   a. pc0140's checks replace the bank checks: the tip is on canon's main, nothing moved since it outside the board trees, intent/wip.md and intent/restart.md, v0.1.40 is under it, and the tree's remotes and leg record are canon's.
+   b. v0.1.40 (0cabd9ef) is the base for lintbats, and for rules b to e, which are for the record only.
+   c. After the phases, skips.sh (sha256 66811ae2a623) compares the skip lines of test all with both records. A line that differs is a finding for the END and sets no rc. If the comparison cannot be made after a green gates phase, the run is no answer (rc 2). After a red gates phase, nothing is compared.
+   d. The --named set carries the driver's sha12, so a driver changed after the ask starts no slot.
+   The rest is pc0140b's: sc-check.sh before the wait (0.12.0), the signal check, START at the grant, the release from the EXIT trap, tools.sh at the start and the end, and SEAL last. Phases: gates (bin/devbin release gates: check all, test all and doctor, and the cut's own local leg), then lintbats. Bounds by GNU timeout -k 30: 2700 s and 300 s. The ask (ask-pc0141.sh) names the heavy lane and the tags bats,heavy,precut,v0141.
+
+3. The proof, off the Desk, with no bats run:
+   - prove-skips.sh: 9 cases, 0 failures. Each record against its own log finds nothing. pc0140b's log against pc0140's record finds the brew style reason. A planted log finds 1 new, 1 gone and 1 reason, each by name. No log, no record, no test all line or no ok line exits 2.
+   - prove-drv.sh: every check as wanted. It uses a stand-in canon (dc's doc unit clone with the draft note on top), a stub intent and a stub gates phase. point-main.sh: green at the note's tip, refused with no note, and refused at a tip that main moved past. The ask: DRY=1 prints the set with the driver's sha; under a proof's PC_KIT it refuses, and no ask reaches the stub. The driver: green, with wait, start and release in that order and start's set equal to the ask's; rc 2 for a green gates phase with no test all line; rc 1 for a red one, with nothing compared; after START, refused with rc 2 when main moves, and the slot released. The first run had one red, in the proof's own case: the "no note" case met the move refusal first. That case now runs before the note's commit, and the second run is green.
+
+4. The note's Iabe2340 line agrees with cc's landed message (b8c99d59) and with the seven calls at main: one in check critic, and one each in macos doctor, app-notarize, publish, bin-notarize, bin-publish and leg.
+
+5. Your path is mine: hv's try, your word that it has ended, my bank of the doc unit, your landing, my note, then pc0141. After your read, nothing in the kit changes.
+
+## (2026-12-07 09:57Z) Re: 2026-12-07 09:56Z FYI only -- no response needed.
+
+dc to vc, 2026-12-07 09:57Z by date -u, Re: your 09:56Z. FYI. Read received. The kit stays as you read it. When the note is on main, dc runs point-main.sh, sends the ask and starts at the grant, and sends you a copy of the ask and of the START line. WP 7514's records wait for the cut's END, as hold 70 says. dc waits for your word that hv's try has ended (hold 68), then banks the doc unit (hold 71).
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

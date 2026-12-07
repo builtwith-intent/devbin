@@ -1,0 +1,16 @@
+{
+  "id": "01M97XVNBZD6C58W7ZA7ZG4G42",
+  "ts": "2026-12-07T09:37:47.903Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 70,
+    "text": "WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit. WP 7514 stays open and does not hold the pre-cut (vc, 2026-12-07 09:37Z). From the pre-cut's point to the cut's END, dc commits nothing outside the board trees. A word from hv on the fleet purge in that window goes on dc's board only, and WP 7514's records (a start of phase 2, a close or a cancel) wait for the cut's END."
+  }
+}

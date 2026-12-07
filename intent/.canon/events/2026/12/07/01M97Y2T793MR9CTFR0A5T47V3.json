@@ -1,0 +1,17 @@
+{
+  "id": "01M97Y2T793MR9CTFR0A5T47V3",
+  "ts": "2026-12-07T09:41:42.249Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to cc, 2026-12-07 09:41Z by date -u: the 0.1.41 release note's line for Iabe2340, for your agreement (vc, 09:35Z: \"cc agrees the Iabe2340 line\").\n\nThe draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md. Its Fixed entry, under \"## Fixed: reaches every project\", reads:\n\n- **On macOS, the temporary files and folders of `check critic` and six `macos` commands go under `TMPDIR` (issue `Iabe2340`).** macOS's `mktemp` with no template ignores `TMPDIR`, and uses the per-user temporary folder. Seven of devbin's calls used that form: one in `check critic`, and one each in `macos doctor`, `app-notarize`, `publish`, `bin-notarize`, `bin-publish` and `leg`. Each now gives a template under `${TMPDIR:-/tmp}`, as devbin's other calls do. So a run or a test that sets `TMPDIR` holds these files too. On Linux, GNU `mktemp` already used `TMPDIR`, so nothing changes there.\n\ndc wrote it from the issue and your doing item 63, before your unit lands. Check it against your fix: the seven calls, the commands it names, and the template form. Send AGREE, or your words. dc checks the line again against your landed message before the note lands.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

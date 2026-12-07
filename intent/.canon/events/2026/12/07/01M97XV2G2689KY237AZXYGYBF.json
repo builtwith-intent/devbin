@@ -1,0 +1,15 @@
+{
+  "id": "01M97XV2G2689KY237AZXYGYBF",
+  "ts": "2026-12-07T09:37:28.578Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Draft RELEASES/0.1.41.md in scratch (rn0141), in STE, with three entries: test purge (Added), the warning that check toolchain gives when the shellcheck on PATH is not CI's pin (Ia1c22e3), and the mktemp fix (Iabe2340, Fixed), whose line cc agrees. Send vc the draft. It lands as its own commit before the pre-cut points (vc, 2026-12-07 09:35Z)."
+  }
+}

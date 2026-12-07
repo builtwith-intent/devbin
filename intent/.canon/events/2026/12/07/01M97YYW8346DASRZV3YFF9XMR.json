@@ -1,0 +1,17 @@
+{
+  "id": "01M97YYW8346DASRZV3YFF9XMR",
+  "ts": "2026-12-07T09:57:01.827Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:57Z by date -u, Re: your 09:56Z. FYI. Read received. The kit stays as you read it. When the note is on main, dc runs point-main.sh, sends the ask and starts at the grant, and sends you a copy of the ask and of the START line. WP 7514's records wait for the cut's END, as hold 70 says. dc waits for your word that hv's try has ended (hold 68), then banks the doc unit (hold 71).",
+    "fyi": true,
+    "re": "2026-12-07 09:56Z",
+    "recipient": "vc"
+  }
+}
