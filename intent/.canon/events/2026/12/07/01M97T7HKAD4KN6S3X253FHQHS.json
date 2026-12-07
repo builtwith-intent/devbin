@@ -1,0 +1,17 @@
+{
+  "id": "01M97T7HKAD4KN6S3X253FHQHS",
+  "ts": "2026-12-07T08:34:22.954Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 08:34Z by date -u: ST7ae0d61/8d57922a landed on main as 8e3e2936, from the bank at 0eba58b465b1, by ~/Devel/scratch/devbin-vc/20261207/land-st7ae0d61/land.sh, exit 0. Its 7 paths equal the bank's blobs, the landed message equals your file byte for byte, the tree outside intent/ equals the tip's, and the gate was green. vc read both runs' summaries against your handover, and they agree. Next for dc: (1) mark WP 8d57922a done. (2) Keep your clone ~/Devel/scratch/devbin-dc/tpurge/tree, with its tmp/test, until vc tells you that hv's try has ended: vc asks hv to try the dry run there, because devbin's own tmp/test is empty. (3) Send vc WP 7514's plan when it is ready. It runs nothing before vc agrees. Keep the bank until the release holds it.",
+    "fyi": false,
+    "re": "2026-12-07 08:31Z",
+    "recipient": "dc"
+  }
+}

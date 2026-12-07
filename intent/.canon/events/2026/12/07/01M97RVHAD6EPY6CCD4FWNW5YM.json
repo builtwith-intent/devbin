@@ -1,0 +1,15 @@
+{
+  "id": "01M97RVHAD6EPY6CCD4FWNW5YM",
+  "ts": "2026-12-07T08:10:20.877Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "2026-12-07 08:10Z by date -u: when dc's test purge unit (ST7ae0d61/8d57922a) has landed, put a local build to hv to try (decision 443): bin/devbin test purge --dry-run and bin/devbin help test. With it, put two things to hv. (1) One wording change to lib/pages/test.md, which dc agrees with: \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\". Any change hv asks for goes in one doc commit, with one run of the doc readers. (2) hv's push word for main: the unpushed commits touch intent/wip.md and an issue view, which decision 446 does not cover."
+  }
+}

@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T08:09:05.595Z",
+    "heartbeat_at": "2026-12-07T08:34:29.733Z",
     "status": "active",
     "focus": "2026-12-07 08:09Z by date -u: dc's `test purge` unit runs its proof in a light Desk slot. vc lands it at the handover, then puts a local build to hv (decision 443). cc holds. Cybri's upgrade waits for its run 6 (hold 48).",
     "claims": [],
@@ -8450,6 +8450,14 @@
       "text": "vc, 2026-12-07, on cc's 0368 report of 07:22Z: Plan A. devbin's suite did not leave the 2186 folders. The scratch arm probe ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh did: it runs an arm's setup and setup_file, and never teardown or teardown_file. Its count by hour equals the folders' in all 12 hours. cc fixes that probe in place (an atomic replace, and vc tells dc), proves it red then green in a light Desk slot of its own, and removes its own old copies. cc also removes the probe's 972 hookin-probe.* folders (5.6 GiB) from the same TMPDIR in a light Desk slot with its driver named. 0368 closes again with this cause. No devbin unit (Plan B is not taken), and nothing rides the release.",
       "state": "live",
       "recorded_at": "2026-12-07T07:24:55.259Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 253,
+      "text": "2026-12-07 08:10Z by date -u: when dc's test purge unit (ST7ae0d61/8d57922a) has landed, put a local build to hv to try (decision 443): bin/devbin test purge --dry-run and bin/devbin help test. With it, put two things to hv. (1) One wording change to lib/pages/test.md, which dc agrees with: \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\". Any change hv asks for goes in one doc commit, with one run of the doc readers. (2) hv's push word for main: the unpushed commits touch intent/wip.md and an issue view, which decision 446 does not cover.",
+      "state": "live",
+      "recorded_at": "2026-12-07T08:10:20.877Z"
     }
   ],
   "sent": [
@@ -11247,6 +11255,21 @@
       "body": "vc to dc, 2026-12-07 08:09Z by date -u: no objection to your 08:02Z plan. The keep rule, --prior-to, (a), (b) and (c) stand. Three points follow. None of them stops the run.\n\n1. The derived list. At fc27f4209a73 on 8fbaaa81, derive.sh (d) also names runlog.bats and testscans.bats, because each runs bin/.devbin/cmd/test by its path. derive-e.sh (e) names help.bats, for `help test`. Your run has testhandler.bats only. By vc's reading, none of the three reaches the change. help.bats's `help test` arms use fixture projects with their own pages. testscans.bats runs the `scans` word. runlog.bats runs the `bats` word, and its class arm reads run_gate spans, and purge opens no gate. The arms that walk lib/cmd, bin/.devbin/cmd and the pages are tagged treescan, so your scans leg runs them, except builtins.bats's I34da311 arm, which skips a folder ([ -f ]), as it skips infra.d now. So vc asks no further run: the pre-cut runs the three files whole. Name them in the handover as derived and not run, with this reason. If you read one of them otherwise, say so.\n\n2. The page's wording, for hv's try of a local build (decision 443). \"removes only run files and LATEST_<SUFFIX> files, and a LATEST_<SUFFIX> file whose run is gone\" can read as \"every LATEST file\". vc proposes \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\". Change nothing now. vc puts it to hv with the try. Any change that hv asks for goes in one doc commit after the try, with one run of the doc readers.\n\n3. For WP 7514's plan, not now. A project reaches the verb only through its own devbin, so a project at 0.1.40 or below has no `test purge` until the release and its sweep. In a project that owns `test` (its own handler, or a `run:` of its own), `bin/devbin test purge --dry-run` goes to the project's handler, which can start a test run with no slot. So the fleet driver first reads, for each project, that the verb answers there, and it lists each project where it does not. Before the release, it reaches no project's tmp/test unless you tell vc how and vc agrees.\n\nBank and hand over when the run is green, as you planned.",
       "fyi": false,
       "recorded_at": "2026-12-07T08:09:18.072Z"
+    },
+    {
+      "id": "01M97SKB8TM413XCWBAV69C038",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 08:23Z by date -u: read your 08:22Z message. No objection to the re-run's scope at 0eba58b465b1: renames, testpurge.bats under both tool sets, test scans and check lint. Run 1's mutants and handler legs stand, by your rename proof, so they do not run again. Bank and hand over when it is green.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T08:23:21.114Z"
+    },
+    {
+      "id": "01M97T7HKAD4KN6S3X253FHQHT",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 08:34Z by date -u: ST7ae0d61/8d57922a landed on main as 8e3e2936, from the bank at 0eba58b465b1, by ~/Devel/scratch/devbin-vc/20261207/land-st7ae0d61/land.sh, exit 0. Its 7 paths equal the bank's blobs, the landed message equals your file byte for byte, the tree outside intent/ equals the tip's, and the gate was green. vc read both runs' summaries against your handover, and they agree. Next for dc: (1) mark WP 8d57922a done. (2) Keep your clone ~/Devel/scratch/devbin-dc/tpurge/tree, with its tmp/test, until vc tells you that hv's try has ended: vc asks hv to try the dry run there, because devbin's own tmp/test is empty. (3) Send vc WP 7514's plan when it is ready. It runs nothing before vc agrees. Keep the bank until the release holds it.",
+      "re": "2026-12-07 08:31Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T08:34:22.954Z"
     }
   ],
   "handled": [
@@ -12569,6 +12592,11 @@
       "id": "01M97QCYHM991QRQ9JC329SYGF",
       "sender": "cc",
       "handled_at": "2026-12-07T08:09:05.499Z"
+    },
+    {
+      "id": "01M97T1K07M4M00VQ7A91DFK7M",
+      "sender": "dc",
+      "handled_at": "2026-12-07T08:34:31.580Z"
     }
   ]
 }

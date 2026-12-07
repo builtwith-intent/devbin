@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a691dda9-5d5d-4fac-98f5-d595497233f3
-heartbeat_at: 2026-12-07 08:09Z
+heartbeat_at: 2026-12-07 08:34Z
 status: active
 focus: "2026-12-07 08:09Z by date -u: dc's `test purge` unit runs its proof in a light Desk slot. vc lands it at the handover, then puts a local build to hv (decision 443). cc holds. Cybri's upgrade waits for its run 6 (hold 48)."
 claims: []
@@ -19,6 +19,7 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
+- 2026-12-07 08:10Z by date -u: when dc's test purge unit (ST7ae0d61/8d57922a) has landed, put a local build to hv to try (decision 443): bin/devbin test purge --dry-run and bin/devbin help test. With it, put two things to hv. (1) One wording change to lib/pages/test.md, which dc agrees with: "removes only run files, and each LATEST_<SUFFIX> file whose run is gone". Any change hv asks for goes in one doc commit, with one run of the doc readers. (2) hv's push word for main: the unpushed commits touch intent/wip.md and an issue view, which decision 446 does not cover.
 
 ## Holds
 
