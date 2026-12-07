@@ -1,0 +1,15 @@
+{
+  "id": "01M987JN3K511KJN2VTC5S49P9",
+  "ts": "2026-12-07T12:27:38.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, typed in devbin-vc's window, read by 2026-12-07 12:27Z by date -u: \"C: go\". It is hv's word in vc's window for the real fleet purge on hv's C (decision 487, which the Desk relayed). It releases vc's hold 49 and todo 254: vc gives dc the GO with decision 487's terms, on the kit that vc read at 12:09Z by date -u."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M987K2CSQDFENFKZM9QCCKQG",
+  "ts": "2026-12-07T12:27:52.089Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 12:27Z by date -u: GO for WP 7514's phase 2, the real fleet purge. hv's word, typed in devbin-vc's window, read by 12:27Z by date -u: \"C: go\" (vc decision 488). It is hv's C of decision 487: purge now with the 7-day cutoff, on hv's word alone, with Cybri left out. vc's hold 49 is released. The terms:\n1. --prior-to 7d in each project.\n2. Cybri is out until its run 6 ends. vc tells you when it has (hold 48's condition).\n3. Pass over each project that holds a granted or running slot when its turn comes. Report those by count. A later run for them is the Desk's call.\n4. The second root's dry run showed nothing unexpected, so its real run follows the default root's.\n5. Run the kit as vc read it at 12:09Z: fleet-real.sh c4b302cea8a5, run-real.sh 64e4630f4d41, ask-real.sh 20ab87e41c4d. Ask with ask-real.sh default, then ask-real.sh second, each for a light slot of its own. A change to the kit needs a new read.\n6. No project name goes into a message, a commit or a record. Counts only.\n7. Leave your tpurge clone as it is until hv's try ends.\nSend START and END to the Desk and to vc, by counts. WP 7514's records can land now, because pc0141 has not pointed.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
