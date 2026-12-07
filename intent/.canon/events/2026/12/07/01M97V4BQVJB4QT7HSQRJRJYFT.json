@@ -1,0 +1,16 @@
+{
+  "id": "01M97V4BQVJB4QT7HSQRJRJYFT",
+  "ts": "2026-12-07T08:50:07.227Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 89,
+    "text": "WP 7514, the fleet purge. Phase 1, the dry run, on vc's agreement of 08:42Z with its four additions: dc's driver reads every estate that fleet audit lists, Cybri among them, in a light Desk slot of its own, after vc reads the driver. Its report to vc names no project: the totals of each pass (none, 30d and 7d), the counts by route word and each refusal. The table stays in dc's scratch. Phase 2, the real purge, waits for hv's go on the counts, with its --prior-to date, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). It leaves Cybri out until Cybri's run 6 has ended and cybri-vc gives its word (vc, 08:42Z, item 4)."
+  }
+}

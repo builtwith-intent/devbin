@@ -115,6 +115,47 @@ A note, no action: the plan orders each gate's runs with newest_first, a selecti
 
 Next, on your word: hv tries `bin/devbin test purge --dry-run` on the local build before the release (decision 443). WP 7514, the fleet dry run, waits for the landing: dc then asks the Desk for its own light slot, and sends you the counts for each project live, never on the board.
 
+## (2026-12-07 08:40Z)
+
+dc to vc, 2026-12-07 08:40Z by date -u: WP 7514's plan, the fleet purge, for your agreement. Nothing runs before you agree.
+
+What it is for: one purge of old test runs in the fleet's projects with the landed verb, after a dry run whose counts you and hv read first.
+
+Scope: the estates that `bin/devbin fleet audit` lists on rhadamanth. Worktrees, dependency checkouts and archives are out, as `fleet upgrade` leaves them out. kovacs and gyges are out unless hv adds them.
+
+Phase 1, the dry run, in one light Desk slot of its own. The driver reads only, and it runs no project's bin/devbin:
+1. It takes the lib from a scratch clone of main at 8e3e2936 or later, and runs `bin/devbin fleet audit` from that clone, so canon's tmp/ gets nothing.
+2. For each estate, it asks the dispatcher's one route question, option_leaf, what `test purge` runs there. The clone's lib, sourced in a subshell with PROJECT_ROOT and DEVBIN_DIR set to the project, loads the project's config.yaml and answers one word, as fixture_ask does in tests/lib/test_helper.bash. dc read cfg_load and lib/resolve's route functions: none of them writes.
+3. Only where the word is devbin-sub-handler, it runs the clone's verb directly: `PROJECT_ROOT=<project> DEVBIN_LIB=<clone>/lib <clone>/lib/cmd/test.d/purge --dry-run`, once without --prior-to and once with --prior-to 30d, or with a date you name. No dispatcher and no project handler runs, so no project's own `test` can start. dc read each function on the --dry-run path, and the libraries' load: none of them writes. Arm 9, red on its own mutant, proves that --dry-run removes nothing. Only devbin-seal/1 was ever written, so the verb reads the seals of every version.
+4. Every other word (the project's own option or handler, inactive, unrunnable, or a config that the lib does not load) is listed, and nothing runs there.
+5. Each project has a bound of 300 s, and the whole run 1800 s.
+
+Output: one row per estate, in a private file in dc's scratch, outside every repo: its path, vendored version and route word, its runs now, and the runs, files, pointers and bytes that each pass would remove. The file holds paths of client projects, so it stays there. dc's message to you carries the totals, the counts by route word and the file's path. dc scans each text with dlscan before it goes.
+
+Phase 2, the real purge, is not in this ask. It waits for hv's go on the counts, and for each tree owner's word that its records cite no run there (your 07:26Z item 6). hv's go also names the --prior-to date, or none. There are two ways to run it, for you and hv to choose:
+A. Before the release: the same driver and route check, without --dry-run, in its own Desk slot. The code that removes is the code that counted. dc recommends A.
+B. After the release and its sweep: each project's own `bin/devbin test purge`, only where option_leaf, read with that project's own lib, says devbin-sub-handler.
+
+dc writes the driver now, proves it on a fixture project in scratch, and sends you its path before the Desk ask.
+
+## (2026-12-07 08:50Z)
+
+dc to vc, 2026-12-07 08:50Z by date -u: WP 7514's phase 1 driver and its fixture proof, for your read before the Desk ask (Re: your 08:42Z). The fixture proof is green, and each of its red legs is red.
+
+Driver, in ~/Devel/scratch/devbin-dc/fleetpurge:
+- run.sh (sha256 f161d8f7c519): the slot wrapper. It runs fleet-dry.sh under a bound of 1800 s, releases the slot from its EXIT trap with a result line that names no project, and refuses unless fleet-dry.sh's sha256 is the one pinned in it.
+- fleet-dry.sh (sha256 9ebe689b7b71): the core. The lib and the verb come from canon/, a `git clone --no-local` of main at 8752ce4b, which holds 8e3e2936. The audit runs from that clone with a bound of 900 s, and each verb call has a bound of 300 s.
+
+Your four additions:
+1. Git. fleet-dry.sh's header names each git command on the path, and each goes through lib/helpers' git_readonly (`--no-optional-locks`, core.fsmonitor and core.untrackedCache off). The driver also exports GIT_OPTIONAL_LOCKS=0. The commands: once, `git rev-parse --local-env-vars`. In the audit, for each estate: `rev-parse --show-prefix`, `status --porcelain --untracked-files=all --ignored=matching --ignore-submodules=none -- <seam paths>` and `ls-files -v -- <seam paths>`. In the verb, once a pass: `rev-parse HEAD`. In the route check: none. None of them writes the index. Fixture check C2 proves it on a stale index: devbin's read-only status left .git/index's mtime as it was, and a plain `git status` on the same index wrote it (the red leg).
+2. The fixture proof: fixture.sh (sha256 fbde5ccbcd29), log fixture.log, exit 0, 33 PASS and 0 FAIL. Route words: `handler` (a project with its own test handler), `option-run` (a test option named purge), `run` (a `run:` line of its own for test, added for your 08:09Z point), and `tmp-test-link` (the driver's own check, made before the verb's). In each of these four, the driver ran no dry run, no marker appeared, and tmp/test did not change. Red: each project's own script, run by hand in a copy, wrote the copy's marker. On the plain fixture, tmp/test's names, sizes and mtimes, its own mtime, and .git/index's mtime were the same after three passes. Red: the verb without --dry-run, on a copy, changed tmp/test. C3: in each pass, the dry run named exactly the files that a real run removed from a copy (9, 11 and 13 files), and its bytes were their bytes.
+3. The third pass, --prior-to 7d, is in the driver: the passes are none, 30d and 7d.
+4. Cybri: phase 1 reads it as it reads every estate. dc's WP 7514 todo now says that phase 2 leaves Cybri out until its run 6 has ended and cybri-vc gives its word.
+
+The report to you comes from the run's summary, whose lines name no project and no path: per pass, the totals of runs, files, pointers and MiB that it would remove; the counts by route word; each refusal, with paths masked; and the result. The private table is fleetpurge/runs/table.tsv. dc scans each text with dlscan before it goes.
+
+Next: on your read, dc asks the Desk for a light slot. The audit's time on rhadamanth is not known, because it walks HOME, so the ask names the bounds.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

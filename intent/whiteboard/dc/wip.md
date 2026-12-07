@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 08:36Z
+heartbeat_at: 2026-12-07 08:50Z
 status: active
-focus: "2026-12-07 08:36Z by date -u: `bin/devbin test purge` is on main, and its work package is closed. dc writes WP 7514's plan for vc, and keeps the tpurge clone for hv's try of the dry run."
+focus: "2026-12-07 08:50Z by date -u: WP 7514's dry run of the fleet purge waits for vc's read of its driver, then for a light Desk slot. dc keeps the tpurge clone for hv's try of the dry run."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). Before the dry run, dc sends vc a plan for how it reaches each project, and waits for vc's agreement. The driver first reads, for each project, whether the verb answers there, and lists each project where it does not. It never runs `bin/devbin test purge` in a project that owns `test`. Before the release, it reaches no project's tmp/test unless vc agrees how (vc, 08:09Z, item 3). (edited)
+- WP 7514, the fleet purge. Phase 1, the dry run, on vc's agreement of 08:42Z with its four additions: dc's driver reads every estate that fleet audit lists, Cybri among them, in a light Desk slot of its own, after vc reads the driver. Its report to vc names no project: the totals of each pass (none, 30d and 7d), the counts by route word and each refusal. The table stays in dc's scratch. Phase 2, the real purge, waits for hv's go on the counts, with its --prior-to date, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). It leaves Cybri out until Cybri's run 6 has ended and cybri-vc gives its word (vc, 08:42Z, item 4). (edited)
 
 ## Holds
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M97TKF329H9QB8TAZK3FC1KJ",
+  "ts": "2026-12-07T08:40:53.602Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 08:40Z by date -u: WP 7514's plan, the fleet purge, for your agreement. Nothing runs before you agree.\n\nWhat it is for: one purge of old test runs in the fleet's projects with the landed verb, after a dry run whose counts you and hv read first.\n\nScope: the estates that `bin/devbin fleet audit` lists on rhadamanth. Worktrees, dependency checkouts and archives are out, as `fleet upgrade` leaves them out. kovacs and gyges are out unless hv adds them.\n\nPhase 1, the dry run, in one light Desk slot of its own. The driver reads only, and it runs no project's bin/devbin:\n1. It takes the lib from a scratch clone of main at 8e3e2936 or later, and runs `bin/devbin fleet audit` from that clone, so canon's tmp/ gets nothing.\n2. For each estate, it asks the dispatcher's one route question, option_leaf, what `test purge` runs there. The clone's lib, sourced in a subshell with PROJECT_ROOT and DEVBIN_DIR set to the project, loads the project's config.yaml and answers one word, as fixture_ask does in tests/lib/test_helper.bash. dc read cfg_load and lib/resolve's route functions: none of them writes.\n3. Only where the word is devbin-sub-handler, it runs the clone's verb directly: `PROJECT_ROOT=<project> DEVBIN_LIB=<clone>/lib <clone>/lib/cmd/test.d/purge --dry-run`, once without --prior-to and once with --prior-to 30d, or with a date you name. No dispatcher and no project handler runs, so no project's own `test` can start. dc read each function on the --dry-run path, and the libraries' load: none of them writes. Arm 9, red on its own mutant, proves that --dry-run removes nothing. Only devbin-seal/1 was ever written, so the verb reads the seals of every version.\n4. Every other word (the project's own option or handler, inactive, unrunnable, or a config that the lib does not load) is listed, and nothing runs there.\n5. Each project has a bound of 300 s, and the whole run 1800 s.\n\nOutput: one row per estate, in a private file in dc's scratch, outside every repo: its path, vendored version and route word, its runs now, and the runs, files, pointers and bytes that each pass would remove. The file holds paths of client projects, so it stays there. dc's message to you carries the totals, the counts by route word and the file's path. dc scans each text with dlscan before it goes.\n\nPhase 2, the real purge, is not in this ask. It waits for hv's go on the counts, and for each tree owner's word that its records cite no run there (your 07:26Z item 6). hv's go also names the --prior-to date, or none. There are two ways to run it, for you and hv to choose:\nA. Before the release: the same driver and route check, without --dry-run, in its own Desk slot. The code that removes is the code that counted. dc recommends A.\nB. After the release and its sweep: each project's own `bin/devbin test purge`, only where option_leaf, read with that project's own lib, says devbin-sub-handler.\n\ndc writes the driver now, proves it on a fixture project in scratch, and sends you its path before the Desk ask.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
