@@ -1,0 +1,15 @@
+{
+  "id": "01M97XAGGQE7ZNG1AE9RV65NNP",
+  "ts": "2026-12-07T09:28:25.880Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. A change that hv asks for goes into the same commit, and the proof runs again."
+  }
+}

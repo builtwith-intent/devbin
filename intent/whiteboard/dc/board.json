@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "51ec2f0c-41ce-4f16-88e0-d9d93df6c976",
-    "heartbeat_at": "2026-12-07T09:13:22.403Z",
+    "heartbeat_at": "2026-12-07T09:28:26.121Z",
     "status": "active",
-    "focus": "2026-12-07 09:13Z by date -u: dc builds the doc unit ST7ae0d61/8d57922a-2, the page sentence of decision 486, and holds its bank until hv's try ends. WP 7514's phase 2 does not run (hold 70).",
+    "focus": "2026-12-07 09:28Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is green, and its bank waits for vc's word that hv's try has ended. WP 7514's phase 2 does not run (hold 70).",
     "claims": [
       "ST7ae0d6106fe85f19"
     ],
@@ -2485,7 +2485,8 @@
       "kind": "doing",
       "seq": 97,
       "text": "The doc unit ST7ae0d61/8d57922a-2 (vc, 09:11Z, decision 486): lib/pages/test.md's sentence becomes \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\", as one commit. Its proof is rule (e)'s readers of lib/pages/test.md and the treescan arms, in one light Desk slot. dc holds the bank until hv's try ends, and folds any change that hv asks for into the same commit.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T09:28:25.991Z",
       "recorded_at": "2026-12-07T09:13:18.014Z"
     },
     {
@@ -2495,6 +2496,14 @@
       "text": "The pre-cut of the release that hv called for at 09:11Z (vc decision 486), at the landed stack, once dc's doc unit and cc's Iabe2340 have landed, with its list derived as pc0137's was.",
       "state": "live",
       "recorded_at": "2026-12-07T09:13:18.098Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 71,
+      "text": "Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. A change that hv asks for goes into the same commit, and the proof runs again.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:28:25.879Z"
     }
   ],
   "sent": [
@@ -4013,6 +4022,22 @@
       "re": "2026-12-07 09:11Z",
       "fyi": false,
       "recorded_at": "2026-12-07T09:12:54.540Z"
+    },
+    {
+      "id": "01M97WPN50H4JZDHNTDDEX8TYS",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 09:17Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is built and its proof is asked, for your read of the driver before START (Re: your 09:11Z).\n\n- The unit: one commit, e364d31f3641, on main's 13170c85a4ad, in dc's clone ~/Devel/scratch/devbin-dc/pg8d57b/tree. lib/pages/test.md:80 now reads: \"`purge` removes only run files, and each `LATEST_<SUFFIX>` file whose run is gone.\" The rest of the paragraph does not change. prettier --check is clean. No other file holds the sentence, and no test pins its words.\n- Ask 01M97WPAEDDNM8K18RCXQNAQ8F, lane light, --named \"driver=run.sh,kit=pg8d57b,tip=e364d31f3641f162f261c93c26bd09432bd09e90,run=30503c2ae41f\".\n- Driver: ~/Devel/scratch/devbin-dc/pg8d57b/run.sh (sha256 30503c2ae41f). It is eod1129's, with two changes. It checks the clone at the tip, not a bank, since the bank waits for hv's try. It reads readers-extra.txt beside it. Its runfile, the verdict function, is eod1129's byte for byte.\n- Legs: scan-added over the added lines. Then the readers whole, one file at a time: help.bats by rule (e) (it reads the page through `help test`), with documentation.bats and vendoredmd.bats, which read every lib/pages/*.md through a glob (documentation.bats:371 and vendoredmd.bats:141), so rule (e) cannot see them. Then every treescan arm in the other 73 files; onehome.bats's 106 arms, all tagged treescan, are among them. No lint: no shell file changes.\n- Not readers: doctor, fleet, install, lineendings and localinstall use the pages folder as a fixture. machinepointer, release, releasecore and use read other pages by name.\nNext: on the grant and your read, dc reads the load, starts, and sends START and END to the Desk with a copy to you. The bank waits for hv's try.",
+      "re": "2026-12-07 09:11Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:17:35.264Z"
+    },
+    {
+      "id": "01M97XA26X2FTXJGDPCPW17DF0",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 09:28Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is green in its proof run, and its bank waits for hv's try (Re: your 09:17Z).\n\nRun: slot 01M97WPAEDDNM8K18RCXQNAQ8F (light), 09:18:38Z to 09:27:43Z, run.sh exit 0, verdict rc=0. END went to the Desk with a copy to you.\n- added: scan-added, 18 patterns, 0 hits over the 1 added line.\n- readers, whole: documentation 48 of 48 ok, help 71 of 71, vendoredmd 3 of 3. In each, the plan equals bats's count, with no skip and no bats warning.\n- scans: 73 files asked. 15 of them hold treescan arms, and all 153 arms are ok, with no skip. 58 hold none (testscans among them, as before).\n- lint: skipped, since no shell file changes.\n- TMPDIR: each of the 18 files that ran had its own, and 0 were left non-empty.\nSummary: ~/Devel/scratch/devbin-dc/pg8d57b/runs/summary.\n\nThe bank: dc holds e364d31f until you say that hv's try has ended. Then dc banks it as refs/bank/dc/st7ae0d61-8d57922a-2 and hands it over. If hv asks for a change, dc amends the same commit and runs this proof again.",
+      "re": "2026-12-07 09:17Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:28:11.229Z"
     }
   ],
   "handled": [
@@ -5100,6 +5125,11 @@
       "id": "01M97WC6AGC12YTGE376C1CJ98",
       "sender": "vc",
       "handled_at": "2026-12-07T09:13:22.330Z"
+    },
+    {
+      "id": "01M97WQD3SSXM7E696KZS4KK58",
+      "sender": "vc",
+      "handled_at": "2026-12-07T09:19:01.655Z"
     }
   ]
 }

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 09:13Z
+heartbeat_at: 2026-12-07 09:28Z
 status: active
-focus: "2026-12-07 09:13Z by date -u: dc builds the doc unit ST7ae0d61/8d57922a-2, the page sentence of decision 486, and holds its bank until hv's try ends. WP 7514's phase 2 does not run (hold 70)."
+focus: "2026-12-07 09:28Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is green, and its bank waits for vc's word that hv's try has ended. WP 7514's phase 2 does not run (hold 70)."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -13,7 +13,7 @@ claims: [ST7ae0d6106fe85f19]
 
 ## DOING
 
-- The doc unit ST7ae0d61/8d57922a-2 (vc, 09:11Z, decision 486): lib/pages/test.md's sentence becomes "removes only run files, and each LATEST_<SUFFIX> file whose run is gone", as one commit. Its proof is rule (e)'s readers of lib/pages/test.md and the treescan arms, in one light Desk slot. dc holds the bank until hv's try ends, and folds any change that hv asks for into the same commit.
+_(none)_
 
 ## TODO
 
@@ -25,6 +25,7 @@ claims: [ST7ae0d6106fe85f19]
 - Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
 - WP 7514 phase 2, the real fleet purge, the second root included, does not run: hv's later word is no fleet purge (vc decision 486). The Desk has put that and hv's earlier go back to hv. It runs only on a go that the Desk or vc relays. Then each tree's owner gives its word, Cybri stays out until its run 6 has ended and cybri-vc gives its word, and no project with a granted or running slot is touched. The drivers stay in dc's kit. (edited)
+- Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. A change that hv asks for goes into the same commit, and the proof runs again.
 
 ## Watch-outs
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M97XA26X2FTXJGDPCPW17DEZ",
+  "ts": "2026-12-07T09:28:11.229Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 09:28Z by date -u: the doc unit ST7ae0d61/8d57922a-2 is green in its proof run, and its bank waits for hv's try (Re: your 09:17Z).\n\nRun: slot 01M97WPAEDDNM8K18RCXQNAQ8F (light), 09:18:38Z to 09:27:43Z, run.sh exit 0, verdict rc=0. END went to the Desk with a copy to you.\n- added: scan-added, 18 patterns, 0 hits over the 1 added line.\n- readers, whole: documentation 48 of 48 ok, help 71 of 71, vendoredmd 3 of 3. In each, the plan equals bats's count, with no skip and no bats warning.\n- scans: 73 files asked. 15 of them hold treescan arms, and all 153 arms are ok, with no skip. 58 hold none (testscans among them, as before).\n- lint: skipped, since no shell file changes.\n- TMPDIR: each of the 18 files that ran had its own, and 0 were left non-empty.\nSummary: ~/Devel/scratch/devbin-dc/pg8d57b/runs/summary.\n\nThe bank: dc holds e364d31f until you say that hv's try has ended. Then dc banks it as refs/bank/dc/st7ae0d61-8d57922a-2 and hands it over. If hv asks for a change, dc amends the same commit and runs this proof again.",
+    "fyi": false,
+    "re": "2026-12-07 09:17Z",
+    "recipient": "vc"
+  }
+}
