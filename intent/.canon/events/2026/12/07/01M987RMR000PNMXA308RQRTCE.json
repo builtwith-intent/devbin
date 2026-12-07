@@ -1,0 +1,16 @@
+{
+  "id": "01M987RMR000PNMXA308RQRTCE",
+  "ts": "2026-12-07T12:30:54.720Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 71,
+    "text": "Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f, the doc unit ST7ae0d61/8d57922a-2 (one file, lib/pages/test.md), until vc lands it after hv's try of test purge ends (hold 68). dc banked it at 12:30Z on vc's word of 2026-12-07 12:29Z, at the Desk's FOLD ORDER 46. A change that hv asks for after the try gives a new bank, and the proof runs again."
+  }
+}

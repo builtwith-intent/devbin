@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 12:18Z
+heartbeat_at: 2026-12-07 12:31Z
 status: active
-focus: "2026-12-07 12:08Z by date -u: the real fleet purge's driver, wrapper, ask and proofs wait for vc's read, and the real runs wait for vc's GO (hold 70). The doc unit's bank waits for hv's try (hold 71), and the note and pc0141 follow it."
+focus: "2026-12-07 12:30Z by date -u: dc is folded and holds for the Desk's FOLD ORDER 46. The doc unit is banked (hold 71) and lands after hv's try (hold 68). The real fleet purge waits for vc's word after the bounce (hold 74); hv's go stands."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -24,9 +24,9 @@ _(none)_
 
 - Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
-- WP 7514 phase 2, the real fleet purge, waits for vc's GO (vc's hold 49), and the GO waits for hv's word in vc's window (vc, 2026-12-07 11:42Z and 11:44Z). hv's word, relayed by the Desk and read at 11:40:26Z, is vc decision 487: the purge runs now with --prior-to 7d, on hv's word alone, with no owner's word; Cybri stays out until its run 6 ends; no project with a granted or running slot is touched; the second root has a dry run first, then the real 7d run unless the dry run shows something unexpected. The second root's dry run ran on vc's yes of 11:44Z, exited 0 and removed nothing (END to the Desk and to vc at 11:50Z). The driver fleet-real.sh, the wrapper run-real.sh and the ask ask-real.sh, with their three proofs, are in ~/Devel/scratch/devbin-dc/fleetpurge. vc read them at 12:09Z with no objection, and the read is not the GO. A change to any of them needs a new read. At vc's GO: ask-real.sh default, then ask-real.sh second, each in a light slot of its own, with START and END to the Desk and to vc, by counts. Until the GO, dc runs nothing that removes a file in an estate, and asks the Desk for nothing on WP 7514. WP 7514 stays open and does not hold the pre-cut (vc, 09:37Z). From the pre-cut's point to the cut's END, dc commits nothing outside the board trees, and WP 7514's records wait for the cut's END. (edited)
-- Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. The step is ~/Devel/scratch/devbin-dc/pg8d57b/bank-doc.sh (fetch and CAS; its DRY=1 checks pass). A change that hv asks for goes into the same commit, and the proof runs again. (edited)
+- Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f, the doc unit ST7ae0d61/8d57922a-2 (one file, lib/pages/test.md), until vc lands it after hv's try of test purge ends (hold 68). dc banked it at 12:30Z on vc's word of 2026-12-07 12:29Z, at the Desk's FOLD ORDER 46. A change that hv asks for after the try gives a new bank, and the proof runs again. (edited)
 - Commit RELEASES/0.1.41.md with its two views as its own commit, by ~/Devel/scratch/devbin-dc/rn0141/land-note.sh, when vc has landed the doc unit. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z and 09:53Z). cc's Iabe2340 and its close are on main, and the note's Iabe2340 line agrees with cc's landed message and the code. land-note.sh refuses until main holds the doc unit's text, reruns the rehearsal at main, and is proved in a stand-in. The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line, and the message's subject, moved first. (edited)
+- WP 7514 phase 2, the real fleet purge, waits for vc's word after the bounce to ask again. hv's go stands (vc decision 488, "C: go" in vc's window at 12:27Z), with the same terms: --prior-to 7d, Cybri out until vc says that its run 6 has ended (vc's hold 48), a project with a granted or running slot passed over and reported by count, the default root first and then the second root, each in a light slot of its own, by the kit that vc read at 12:09Z (a change to it needs a new read). dc withdrew the ask 01M987KZVP4WD1VPCPJRHD57PB before a grant at 12:30Z, at the Desk's FOLD ORDER 46; nothing ran. WP 7514's records wait for the bounce.
 
 ## Watch-outs
 

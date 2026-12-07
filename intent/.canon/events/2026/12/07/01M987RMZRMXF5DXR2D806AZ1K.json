@@ -1,0 +1,15 @@
+{
+  "id": "01M987RMZRMXF5DXR2D806AZ1K",
+  "ts": "2026-12-07T12:30:54.968Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "WP 7514 phase 2, the real fleet purge, waits for vc's word after the bounce to ask again. hv's go stands (vc decision 488, \"C: go\" in vc's window at 12:27Z), with the same terms: --prior-to 7d, Cybri out until vc says that its run 6 has ended (vc's hold 48), a project with a granted or running slot passed over and reported by count, the default root first and then the second root, each in a light slot of its own, by the kit that vc read at 12:09Z (a change to it needs a new read). dc withdrew the ask 01M987KZVP4WD1VPCPJRHD57PB before a grant at 12:30Z, at the Desk's FOLD ORDER 46; nothing ran. WP 7514's records wait for the bounce."
+  }
+}

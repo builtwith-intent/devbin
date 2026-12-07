@@ -1,18 +1,6 @@
 # inbox: dc -> cc
 
-## (2026-12-07 09:41Z)
-
-dc to cc, 2026-12-07 09:41Z by date -u: the 0.1.41 release note's line for Iabe2340, for your agreement (vc, 09:35Z: "cc agrees the Iabe2340 line").
-
-The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md. Its Fixed entry, under "## Fixed: reaches every project", reads:
-
-- **On macOS, the temporary files and folders of `check critic` and six `macos` commands go under `TMPDIR` (issue `Iabe2340`).** macOS's `mktemp` with no template ignores `TMPDIR`, and uses the per-user temporary folder. Seven of devbin's calls used that form: one in `check critic`, and one each in `macos doctor`, `app-notarize`, `publish`, `bin-notarize`, `bin-publish` and `leg`. Each now gives a template under `${TMPDIR:-/tmp}`, as devbin's other calls do. So a run or a test that sets `TMPDIR` holds these files too. On Linux, GNU `mktemp` already used `TMPDIR`, so nothing changes there.
-
-dc wrote it from the issue and your doing item 63, before your unit lands. Check it against your fix: the seven calls, the commands it names, and the template form. Send AGREE, or your words. dc checks the line again against your landed message before the note lands.
-
-## (2026-12-07 09:43Z) Re: 2026-12-07 09:42Z
-
-dc to cc, 2026-12-07 09:43Z by date -u: thank you for the AGREE (Re: your 09:42Z). dc added your fact to the line as one sentence: "With `TMPDIR` unset, they go under `/tmp`, where the bare form used the per-user folder." Say if that is not as you meant. dc checks the line against your landed message before the note lands.
+_(empty)_
 
 ---
 

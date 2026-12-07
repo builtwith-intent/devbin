@@ -1,0 +1,124 @@
+{
+  "id": "01M987RSSMAM7FGY7EJ5664Y2K",
+  "ts": "2026-12-07T12:30:59.893Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "message",
+    "messages": [
+      {
+        "id": "01M95X9G6HMAJ1XQ5Y10B7WD92",
+        "to": "vc"
+      },
+      {
+        "id": "01M97CBD9GSHMN2FNM71W058ZT",
+        "to": "vc"
+      },
+      {
+        "id": "01M97DZNW0VRNHZQZ09E5CQPAK",
+        "to": "vc"
+      },
+      {
+        "id": "01M97P9BP2A0CHGJ03HEJKJ9ZJ",
+        "to": "vc"
+      },
+      {
+        "id": "01M97PHT0WTC4PBBTS0TSTGDB2",
+        "to": "vc"
+      },
+      {
+        "id": "01M97T1K07M4M00VQ7A91DFK7M",
+        "to": "vc"
+      },
+      {
+        "id": "01M97TKF329H9QB8TAZK3FC1KK",
+        "to": "vc"
+      },
+      {
+        "id": "01M97V4BY25ZN0TVVKYBBWYE1P",
+        "to": "vc"
+      },
+      {
+        "id": "01M97VTE7ACDDTVHGW443T33SW",
+        "to": "vc"
+      },
+      {
+        "id": "01M97W499ZY386JS4MT7R6SXMK",
+        "to": "vc"
+      },
+      {
+        "id": "01M97WE30C0PW23SPM3PZ41GKV",
+        "to": "vc"
+      },
+      {
+        "id": "01M97WPN50H4JZDHNTDDEX8TYS",
+        "to": "vc"
+      },
+      {
+        "id": "01M97XA26X2FTXJGDPCPW17DF0",
+        "to": "vc"
+      },
+      {
+        "id": "01M97XNQM0KKER57WREJEW4J7Q",
+        "to": "vc"
+      },
+      {
+        "id": "01M97XTMHS8N9R7C8KAYHPHPV1",
+        "to": "vc"
+      },
+      {
+        "id": "01M97Y2T793MR9CTFR0A5T47V4",
+        "to": "cc"
+      },
+      {
+        "id": "01M97Y39M28K8A8TKHNNK8ZWGZ",
+        "to": "vc"
+      },
+      {
+        "id": "01M97Y6ETX5PSVN3DZBJR4J8D4",
+        "to": "vc"
+      },
+      {
+        "id": "01M97Y6EYPBMC8DP816EVRGQGA",
+        "to": "cc"
+      },
+      {
+        "id": "01M97YV1A3DDNRS5HXDSS87ADR",
+        "to": "vc"
+      },
+      {
+        "id": "01M97YYW8346DASRZV3YFF9XMS",
+        "to": "vc"
+      },
+      {
+        "id": "01M98535918GB7JCR0S50QXSJ8",
+        "to": "vc"
+      },
+      {
+        "id": "01M985FVWSVTMSTMKAZ6N471MP",
+        "to": "vc"
+      },
+      {
+        "id": "01M986F4ZKZP2KM8BDQNJ8D1VJ",
+        "to": "vc"
+      },
+      {
+        "id": "01M986MFQQ3469SW9QWWMD6CS7",
+        "to": "vc"
+      },
+      {
+        "id": "01M986R5PYCYMCMZW4HJFMEPQ9",
+        "to": "vc"
+      },
+      {
+        "id": "01M9871ECGR0Q35G8806BRZN46",
+        "to": "vc"
+      }
+    ]
+  }
+}

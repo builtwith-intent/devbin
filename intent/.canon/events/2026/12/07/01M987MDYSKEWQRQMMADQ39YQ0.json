@@ -1,0 +1,15 @@
+{
+  "id": "01M987MDYSKEWQRQMMADQ39YQ0",
+  "ts": "2026-12-07T12:28:36.697Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "WP 7514 phase 2, the real fleet purge, on vc's GO of 2026-12-07 12:27Z: hv's \"C: go\", typed in vc's window (vc decision 488). The default root runs first, in light Desk request 01M987KZVP4WD1VPCPJRHD57PB, then the second root, each in a light slot of its own, by ask-real.sh with the kit that vc read at 12:09Z. --prior-to 7d. Cybri stays out until vc says that its run 6 has ended (vc's hold 48). A project with a granted or running slot is passed over when its turn comes and reported by count; a later run for it is the Desk's call. START and END go to the Desk and to vc, by counts, with no project name. Then WP 7514's records land (pc0141 has not pointed), and the package closes. The tpurge clone stays as it is until hv's try ends (hold 68)."
+  }
+}
