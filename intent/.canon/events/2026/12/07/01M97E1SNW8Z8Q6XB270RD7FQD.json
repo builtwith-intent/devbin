@@ -1,0 +1,15 @@
+{
+  "id": "01M97E1SNW8Z8Q6XB270RD7FQD",
+  "ts": "2026-12-07T05:01:31.708Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Cybri and agentic-engineering run devbin 0.1.39, frozen at the 0.1.40 sweep (decision 471); every other estate in the fleet frame runs 0.1.40 (fleet audit, run on 2026-12-07 between 04:53Z and 04:55Z by date -u). After 04:55Z by date -u, vc put to hv: agentic-engineering now and Cybri after its run 6 (vc recommends), both now, or neither. Each upgrade takes a light slot from the Desk and its team vc's word."
+  }
+}

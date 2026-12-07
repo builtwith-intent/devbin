@@ -1,0 +1,17 @@
+{
+  "id": "01M97DPX8M7ZACZBE6NAJ4C485",
+  "ts": "2026-12-07T04:55:34.932Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv's word, by dialog in devbin-vc's window, read by 04:52Z by date -u: the team holds (\"Hold (Recommended)\" for next work). main is pushed on hv's word: local and upstream are at 01b81f27 since 04:53Z. hv now asks vc about a release; vc answers hv first, and any work comes from vc. Hold until then.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}

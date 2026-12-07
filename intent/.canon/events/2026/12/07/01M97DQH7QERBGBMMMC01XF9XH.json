@@ -1,0 +1,15 @@
+{
+  "id": "01M97DQH7QERBGBMMMC01XF9XH",
+  "ts": "2026-12-07T04:55:55.383Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, read by 2026-12-07 04:52Z by date -u, on the Desk's plan items 7 and 8 (hv approved the day's plan at 04:49Z, relayed by gladstone-desk: \"Plan looks ok, bounce the teams with it.\"). (1) Push of main: \"Push now (Recommended)\". devbin-vc pushed 01b81f27 to local, then to upstream, at 04:53:16Z, as a fast-forward from 2c82ae4a, after a clean scan by both scanners. (2) Todo 250: \"A (Recommended)\". dc removes the generated lists from todo66, fold-20261118 and 0373, and keeps wp16's critic tree. (3) Next work: \"Hold (Recommended)\". cc and dc hold, and ST30b816f and ST0006 stay parked (decision 479)."
+  }
+}

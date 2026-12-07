@@ -1,0 +1,15 @@
+{
+  "id": "01M97E1SJFMC4CCCETZ7PYD8MA",
+  "ts": "2026-12-07T05:01:31.599Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "devbin's upstream carries two tags that devbin did not push: cybri/howto-run1 (b75db8b4) and cybri/howto-run2 (2e26e194), the commits of todo 233's keep refs. A fetch at 2026-12-07 04:52Z by date -u brought them into canon. Both commits scan clean with both scanners. After 04:55Z by date -u, vc asked cybri-vc who pushed them and whether Cybri's tests need them on upstream. A delete on upstream is a push: it needs hv's word in devbin-vc's window."
+  }
+}

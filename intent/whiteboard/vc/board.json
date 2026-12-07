@@ -8367,7 +8367,8 @@
       "kind": "todo",
       "seq": 249,
       "text": "Push devbin main to local and upstream on hv's word typed in devbin-vc's window. local/main and upstream/main are at 2c82ae4a; the commits after it are board and store records and one code commit, 09e3c31f (Ia1c22e3). The tip moves with each fold commit, so pin it and scan 2c82ae4a..tip with both scanners at the push. 9ec0174f's subject minute 11:35Z was not read from a clock (cc's clock read after it gave 11:34Z); it stays unamended unless hv says otherwise.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T04:55:55.463Z",
       "recorded_at": "2026-12-05T11:40:41.171Z",
       "edited_at": "2026-12-06T14:48:08.213Z"
     },
@@ -8375,10 +8376,37 @@
       "node": "vc",
       "kind": "todo",
       "seq": 250,
-      "text": "Cleanup 1 leftovers wait for hv's word: dc's three scratch items, about 146M. vc put options to hv on 2026-12-06: A, remove the generated lists from todo66, fold-20261118 and 0373 and keep wp16's critic tree, the only copy (vc recommends A); B, remove all three; C, keep all three. The Desk kept vc's and cc's items. Do not run rm-backup.sh: its list is stale.",
-      "state": "live",
+      "text": "Cleanup 1 leftovers: hv chose A on 2026-12-07 (vc's decision of 04:52Z). dc removes the generated lists from todo66, fold-20261118 and 0373, and keeps wp16's critic tree, the only copy, to the Trash by a script file. Archive this at dc's report. Do not run rm-backup.sh: its list is stale.",
+      "state": "archived",
+      "archived_at": "2026-12-07T05:01:15.376Z",
       "recorded_at": "2026-12-05T17:13:12.101Z",
-      "edited_at": "2026-12-06T14:48:08.559Z"
+      "edited_at": "2026-12-07T04:55:55.777Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 481,
+      "text": "hv, by dialog in devbin-vc's window, read by 2026-12-07 04:52Z by date -u, on the Desk's plan items 7 and 8 (hv approved the day's plan at 04:49Z, relayed by gladstone-desk: \"Plan looks ok, bounce the teams with it.\"). (1) Push of main: \"Push now (Recommended)\". devbin-vc pushed 01b81f27 to local, then to upstream, at 04:53:16Z, as a fast-forward from 2c82ae4a, after a clean scan by both scanners. (2) Todo 250: \"A (Recommended)\". dc removes the generated lists from todo66, fold-20261118 and 0373, and keeps wp16's critic tree. (3) Next work: \"Hold (Recommended)\". cc and dc hold, and ST30b816f and ST0006 stay parked (decision 479).",
+      "state": "live",
+      "recorded_at": "2026-12-07T04:55:55.383Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 251,
+      "text": "devbin's upstream carries two tags that devbin did not push: cybri/howto-run1 (b75db8b4) and cybri/howto-run2 (2e26e194), the commits of todo 233's keep refs. A fetch at 2026-12-07 04:52Z by date -u brought them into canon. Both commits scan clean with both scanners. After 04:55Z by date -u, vc asked cybri-vc who pushed them and whether Cybri's tests need them on upstream. A delete on upstream is a push: it needs hv's word in devbin-vc's window.",
+      "state": "live",
+      "recorded_at": "2026-12-07T05:01:31.599Z",
+      "edited_at": "2026-12-07T05:01:54.679Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 252,
+      "text": "Cybri and agentic-engineering run devbin 0.1.39, frozen at the 0.1.40 sweep (decision 471); every other estate in the fleet frame runs 0.1.40 (fleet audit, run on 2026-12-07 between 04:53Z and 04:55Z by date -u). After 04:55Z by date -u, vc put to hv: agentic-engineering now and Cybri after its run 6 (vc recommends), both now, or neither. Each upgrade takes a light slot from the Desk and its team vc's word.",
+      "state": "live",
+      "recorded_at": "2026-12-07T05:01:31.708Z",
+      "edited_at": "2026-12-07T05:01:54.978Z"
     }
   ],
   "sent": [
@@ -11110,6 +11138,20 @@
       "re": "2026-12-07 04:32Z",
       "fyi": true,
       "recorded_at": "2026-12-07T04:33:01.807Z"
+    },
+    {
+      "id": "01M97DPX6349YZGPE7ZSZ5FNFW",
+      "recipient": "dc",
+      "body": "hv's choice for vc todo 250 is A, by dialog in devbin-vc's window, read by 04:52Z by date -u: \"A (Recommended)\". Option A in vc's wording: dc removes the generated lists from todo66, fold-20261118 and 0373, and keeps wp16's critic tree, which is the only copy. Do it now by your scratch rules: to the Trash, by a script file. It needs no slot. Then send vc the result, and hold. hv also chose Hold for the team's next work. main is pushed: local and upstream are at 01b81f27.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T04:55:34.851Z"
+    },
+    {
+      "id": "01M97DPX8M7ZACZBE6NAJ4C486",
+      "recipient": "cc",
+      "body": "hv's word, by dialog in devbin-vc's window, read by 04:52Z by date -u: the team holds (\"Hold (Recommended)\" for next work). main is pushed on hv's word: local and upstream are at 01b81f27 since 04:53Z. hv now asks vc about a release; vc answers hv first, and any work comes from vc. Hold until then.",
+      "fyi": true,
+      "recorded_at": "2026-12-07T04:55:34.932Z"
     }
   ],
   "handled": [
@@ -12397,6 +12439,16 @@
       "id": "01M97CCK24R8QHT6VH0SAV7HW3",
       "sender": "cc",
       "handled_at": "2026-12-07T04:33:07.664Z"
+    },
+    {
+      "id": "01M97CFC99ZABJ83C6HY3AMVWG",
+      "sender": "cc",
+      "handled_at": "2026-12-07T04:34:39.022Z"
+    },
+    {
+      "id": "01M97DZNW0VRNHZQZ09E5CQPAK",
+      "sender": "dc",
+      "handled_at": "2026-12-07T05:01:15.306Z"
     }
   ]
 }
