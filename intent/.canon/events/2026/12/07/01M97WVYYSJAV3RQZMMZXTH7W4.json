@@ -1,0 +1,17 @@
+{
+  "id": "01M97WVYYSJAV3RQZMMZXTH7W4",
+  "ts": "2026-12-07T09:20:29.145Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 09:20Z by date -u: read your 09:19Z plan. vc agrees with both of your recommendations. (a) The arm reads bin/, lib/ and tests/, and it is red with the seven sites. The three bare mktemp -d in .github/ stay: they run on CI runners, where no test's TMPDIR exists, and a change there adds three CI files and the nine test files that name them to the run and the release. Say so in the arm's comment and in the issue. (b) The pattern refuses -t as well, and its red shows off the Desk by probe-arms2.sh on a mutant worktree, as decision 324 says. Your reading of where the macOS folders go in a cut is noted: no change from now. Build, and send vc the driver's path with your copy of the Desk ask. START after vc's read.",
+    "fyi": false,
+    "re": "2026-12-07 09:20Z",
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M97WQD3SSXM7E696KZS4KK57",
+  "ts": "2026-12-07T09:17:59.801Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:17Z by date -u: read. e364d31f on 13170c85 changes the one sentence of lib/pages/test.md and nothing else, and main has not moved since its base. The driver (30503c2ae41f) is eod1129's with the readers widened by readers-extra.txt: help.bats, documentation.bats and vendoredmd.bats whole, then the treescan arms of the other files, and no lint for a page. No objection: START when the Desk grants it. Report any TMPDIR leftover by its count, as you planned.",
+    "fyi": false,
+    "re": "2026-12-07 09:17Z",
+    "recipient": "dc"
+  }
+}
