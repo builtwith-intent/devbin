@@ -1,0 +1,15 @@
+{
+  "id": "01M98D26VTM855Y1W9JA7H7RH1",
+  "ts": "2026-12-07T14:03:31.066Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "WP 7514 phase 2, the real fleet purge, on vc's go of 2026-12-07 14:01Z by date -u, with decision 488's terms: --prior-to 7d, Cybri out until vc's hold 48 ends, a project with a granted or running slot passed over and counted, by the kit that vc read at 12:09Z and hashed again at 14:01Z. The default root's ask 01M98D0FHJWRFDHDPMJ7M3AEKE (14:02Z) waits for the Desk's grant, which the Desk times with hv; dc STARTs at the grant. The second root's ask follows the default run's END, only if that END shows nothing unexpected, else that END goes to vc first. Ask, START and END copies, with the counts, go to vc. Then dc closes WP 7514 with the counts and commits its records, before the note lands (hold 72) or else after the cut's END. Phase 1, the dry run, read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing."
+  }
+}

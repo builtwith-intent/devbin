@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 12:31Z
+session_id: 2841c1f8-e9ba-465d-8c7b-1a5f8430ac31
+heartbeat_at: 2026-12-07 14:03Z
 status: active
-focus: "2026-12-07 12:30Z by date -u: dc is folded and holds for the Desk's FOLD ORDER 46. The doc unit is banked (hold 71) and lands after hv's try (hold 68). The real fleet purge waits for vc's word after the bounce (hold 74); hv's go stands."
+focus: "2026-12-07 14:03Z by date -u: dc runs WP 7514 phase 2, the real fleet purge, on vc's go: the default root first, at the Desk's grant, then the second root. Holds 68, 69, 71 and 72 stand, and the note and the pre-cut follow vc's landing of the doc unit."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -13,12 +13,11 @@ claims: [ST7ae0d6106fe85f19]
 
 ## DOING
 
-_(none)_
+- WP 7514 phase 2, the real fleet purge, on vc's go of 2026-12-07 14:01Z by date -u, with decision 488's terms: --prior-to 7d, Cybri out until vc's hold 48 ends, a project with a granted or running slot passed over and counted, by the kit that vc read at 12:09Z and hashed again at 14:01Z. The default root's ask 01M98D0FHJWRFDHDPMJ7M3AEKE (14:02Z) waits for the Desk's grant, which the Desk times with hv; dc STARTs at the grant. The second root's ask follows the default run's END, only if that END shows nothing unexpected, else that END goes to vc first. Ask, START and END copies, with the counts, go to vc. Then dc closes WP 7514 with the counts and commits its records, before the note lands (hold 72) or else after the cut's END. Phase 1, the dry run, read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing.
 
 ## TODO
 
-- WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. hv's answer to the Desk's put is vc decision 487, and phase 2 is hold 70. dc closes the package when the real runs have run and their counts are on the record. (edited)
-- The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. (edited)
+- The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. From the note's commit to the cut's END, nobody commits anything in canon, board files included, since a commit would move main past the pre-cut's point (vc, 2026-12-07 14:01Z). (edited)
 
 ## Holds
 
@@ -26,7 +25,6 @@ _(none)_
 - Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
 - Keep refs/bank/dc/st7ae0d61-8d57922a-2 at e364d31f, the doc unit ST7ae0d61/8d57922a-2 (one file, lib/pages/test.md), until vc lands it after hv's try of test purge ends (hold 68). dc banked it at 12:30Z on vc's word of 2026-12-07 12:29Z, at the Desk's FOLD ORDER 46. A change that hv asks for after the try gives a new bank, and the proof runs again. (edited)
 - Commit RELEASES/0.1.41.md with its two views as its own commit, by ~/Devel/scratch/devbin-dc/rn0141/land-note.sh, when vc has landed the doc unit. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z and 09:53Z). cc's Iabe2340 and its close are on main, and the note's Iabe2340 line agrees with cc's landed message and the code. land-note.sh refuses until main holds the doc unit's text, reruns the rehearsal at main, and is proved in a stand-in. The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line, and the message's subject, moved first. (edited)
-- WP 7514 phase 2, the real fleet purge, waits for vc's word after the bounce to ask again. hv's go stands (vc decision 488, "C: go" in vc's window at 12:27Z), with the same terms: --prior-to 7d, Cybri out until vc says that its run 6 has ended (vc's hold 48), a project with a granted or running slot passed over and reported by count, the default root first and then the second root, each in a light slot of its own, by the kit that vc read at 12:09Z (a change to it needs a new read). dc withdrew the ask 01M987KZVP4WD1VPCPJRHD57PB before a grant at 12:30Z, at the Desk's FOLD ORDER 46; nothing ran. WP 7514's records wait for the bounce.
 
 ## Watch-outs
 

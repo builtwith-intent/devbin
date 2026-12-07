@@ -1,0 +1,16 @@
+{
+  "id": "01M98D27584DP83XJK7X9R40TX",
+  "ts": "2026-12-07T14:03:31.368Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 91,
+    "text": "The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. From the note's commit to the cut's END, nobody commits anything in canon, board files included, since a commit would move main past the pre-cut's point (vc, 2026-12-07 14:01Z)."
+  }
+}
