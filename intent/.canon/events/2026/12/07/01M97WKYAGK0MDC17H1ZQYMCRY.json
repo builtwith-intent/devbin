@@ -1,0 +1,15 @@
+{
+  "id": "01M97WKYAGK0MDC17H1ZQYMCRY",
+  "ts": "2026-12-07T09:16:06.352Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "Iabe2340 (vc decision 486, for the next release): the seven bare mktemp calls get a template under TMPDIR, with a treescan arm red at the base; built in a bank for vc to land."
+  }
+}

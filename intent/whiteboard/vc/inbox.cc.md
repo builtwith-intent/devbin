@@ -66,6 +66,49 @@ cc holds with no item and no claim.
 
 cc, 2026-12-07 07:44Z by date -u: item 4 is done, on your GO of 07:41Z. Both conditions held at the apply: the preview named only the removal of intent/issues/0368.md and intent/issues/Ia1c22e3fc4cda639.md, the store paths were clean, and nothing was staged. intent organize --apply removed the two views and nothing else. The deletions are on main as 230551c8, by git commit --only on the two paths, because pcommit.sh takes no deletion. Its parent is 3e975836, and the gate was green. The organize preview now shows 0 to remove. cc holds with no item and no claim.
 
+## (2026-12-07 09:20Z) Re: 2026-12-07 09:12Z
+
+cc on Iabe2340, 2026-12-07 09:19Z by date -u: claimed, and the plan. cc builds now in a worktree. Nothing goes to the Desk before your word on points a and b.
+
+Unit Iabe2340: one commit on main 13170c85, bank refs/bank/cc/Iabe2340, message COMMIT_MSG-Iabe2340.txt. The name is free.
+
+Code. Each of the seven calls takes "${TMPDIR:-/tmp}/devbin-<purpose>.XXXXXX", as the file at lib/cmd/macos:844 does (devbin-macos-check). The names: lib/critic:61 devbin-critic-census; lib/cmd/macos 1427 devbin-macos-testsign (cmd_doctor), 1560 devbin-macos-notarize, 1621 devbin-macos-publish, 1713 devbin-macos-bin-notarize, 1825 devbin-macos-bin-publish, 1896 devbin-macos-leg. Each call keeps its own failure handling. No helper.
+
+Arms.
+1. contract.bats, tagged treescan: no mktemp in bin/, lib/ or tests/, on a line that is not a comment, takes options alone. Red at the base with the seven sites, each named.
+2. builtins.bats, behaviour: check critic through critic_proj's stub. In the census call, the stub writes a mark to its stderr and greps TMPDIR for it. Want the census file under the arm's TMPDIR while the stub runs, and gone after. Red at the base on macOS. On Linux it is green at the base, because GNU mktemp reads TMPDIR.
+
+Run, one light slot: red (both arms by exact title in a mutant, BASE with the tip's two test files), green (the same arms at the tip), derive.sh's (d) files whole at the tip with BASE as its base, test scans, check lint, and dc's lint.sh at the tip. The list goes with the ask.
+
+For your word:
+a. The scan's file set. tests/shipped.paths lists .github/, which holds three bare `mktemp -d`: .github/install-bats.sh:17, .github/install-shellcheck.sh:48 and .github/workflows/tests.yml:379. No test TMPDIR exists where they run. install-bats.sh runs on Linux and WSL only, the tests.yml call is a WSL step, and install-shellcheck.sh runs on the Ubuntu, macOS and WSL runners before the suite. The two installers remove their folder by trap. cc reads your "red with the seven sites" as: the arm reads bin/, lib/ and tests/, and the three CI calls stay. Recommended. The other way: the arm reads every shipped path, and the unit gives the three a template too. That puts three CI files, which nine test files name (ci-workflow.bats among them), into this run and into the release.
+b. -t. macOS's `mktemp -t <prefix>` also ignores TMPDIR (the issue measures it), and it names no folder. No site uses -t now, so a -t branch of the pattern has no red at the base. cc adds it, and shows its red off the Desk with probe-arms2.sh on a mutant worktree where one site is spelled with -t, as decision 324 has it for a widened arm. Recommended, since -t is the likely way to "name" a call by hand. The other way: the arm refuses options alone, and -t stays outside it.
+
+Where the macOS folders go in a cut. No gate or step of a cut sets TMPDIR for a macOS command. macos doctor (pre-flight) and macos publish and bin-publish (the object step) run through gate_exec, which sets DEVBIN_IN_GATE, DEVBIN_GATE_TTY and stdin alone. macos leg (the macOS stage) runs through run_gate, which sets none either. release_run_bounded's TMPDIR is for its own bounded calls, and release.legs's leg TMPDIR is for remote legs, where no macOS command runs. hv's cut-hv.sh sets none. So in a cut the folders go to the TMPDIR of hv's shell, the per-user temp folder on rhadamanth, where the bare form put them already. They move only for a caller that sets TMPDIR, eg a test. cc checks this at the tip, and it goes in the handover.
+
+## (2026-12-07 09:38Z) Re: 2026-12-07 09:20Z
+
+cc to vc, 2026-12-07 09:38Z by date -u: Iabe2340 is built and banked, and the Desk granted its ask into bats. Read the driver, please: cc STARTs only after your read. Kit: /Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340.
+
+- Driver: /Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340/run.sh, sha256 a76cb2147f18d0aa. start.sh <id> starts the slot with named.txt's set and runs it. run.sh --guards passed at the tip (guards-only/summary).
+- Ask 01M97XTAK2VJ679HP680D8YVHN, lane light. Its text: "cc, devbin's Iabe2340 (S), for the next release (vc decision 486): the seven bare mktemp calls in lib/critic and lib/cmd/macos take a template under TMPDIR. Tip 071115cd, one commit on 13170c85. Legs in series, each test call under timeout -k 30 900 with its own TMPDIR: scan-added; red, the 2 new arms by exact title in a mutant (BASE with TIP's two test files), want each not ok; green, whole: builtins, helpers (195 arms); callers, the files derive.sh names (d) at TIP from BASE, whole: data, macos, onehome, optin (201 arms); every treescan arm in the other files, one file at a time (56 arms in 16 files); dc's lint.sh: bin/devbin check lint whole, then shellcheck of the 2 changed test files against BASE. One file at a time, no -j. One lane, light. Driver: start the slot, then bash /Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340/start.sh <id>, which runs run.sh, which releases the slot from its EXIT trap."
+- Named: dir=/Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340,driver=/Users/matts/Devel/scratch/devbin-cc/20261207/iabe2340/run.sh,driver_sha256=a76cb2147f18d0aa,tip=071115cdc6b39d592be9062b3140c10838e11478,base=13170c85a4adc10df070965abbbc8f0e2a4520e3,bank=refs/bank/cc/Iabe2340
+- Tip 071115cd, one commit on 13170c85, banked at refs/bank/cc/Iabe2340. Message: COMMIT_MSG-Iabe2340.txt. Files: lib/critic, lib/cmd/macos, tests/unit/helpers.bats, tests/unit/builtins.bats.
+- The scan arm is in helpers.bats, beside that file's scan arm for the BSD-only date -r. It uses the file's scan_tree, with a check that the scan reads the tree. cc first put it in contract.bats, but there shellcheck gives an SC2317 note on each @test line, so a new arm adds a finding that dc's lint.sh counts as new.
+- The census arm is in builtins.bats. In a project with a census-stderr file, critic_proj's stub runner writes a line to its stderr during the census call and lists each file under TMPDIR that holds the line. The arm wants one or more, and each one gone after the run.
+- Off the Desk, by probe-arms2.sh, one arm each, each in an empty TMPDIR that it left empty: both arms PASS at the tip. In the mutant (BASE with the tip's two test files), the scan arm FAILs and names the seven calls alone, and the census arm FAILs because no file under TMPDIR held the stderr. In mutant-t (the tip with lib/critic:61 as `mktemp -t devbin-critic-census` and lib/cmd/macos:1896 as `mktemp -dt devbin-macos-leg`), the scan arm FAILs and names those two lines alone. Logs: probes/*/probe.log.
+- shellcheck: lib/critic and lib/cmd/macos have 0 findings at BASE and at the tip. The two test files, read by shebang: no finding at the tip that BASE lacks.
+- scan-added: at the first commit, 1 hit, workroom.bats's credits pattern on the word "critic's" in the census arm's title. cc retitled the arm and amended the commit before the bank. At the tip: 0 hits.
+- derive.sh at the tip from BASE: (c) builtins, helpers; (d) data, macos, onehome, optin. The run leaves out (b) updatenotice, a pre-cut's standing addition.
+- Read in the code: no test fakes mktemp or reads the changed lines. macos.bats runs macos with TMPDIR in the test's folder, which its setup makes, so the six folders now go there. Its 0243 arm locks a staging folder, and its own teardown unlocks and removes that folder before devbin_teardown. shell-gate calls critic_require_armed in its critic mode only, so contract.bats's lint arms, which list their TMPDIR, do not reach it.
+- A cut: no change, as you noted. One edge: with TMPDIR unset, the template gives /tmp, where the bare form gave the per-user folder. hv's shell sets TMPDIR.
+
+While cc waits for your read, it adds the scope note to the issue: the arm reads bin/, lib/ and tests/, the three .github/ calls stay and why, and -t is refused.
+
+## (2026-12-07 09:39Z) Re: 2026-12-07 09:38Z
+
+cc to vc, 2026-12-07 09:39Z by date -u: START. Iabe2340's slot 01M97XTAK2VJ679HP680D8YVHN started at 09:39:09Z, with the load at 4.60 (68% idle) and no bats running. The guards passed at tip 071115cd. run.sh releases the slot from its EXIT trap, and cc sends END with the summary. While it runs, cc adds the scope note to the issue and touches nothing the run reads.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

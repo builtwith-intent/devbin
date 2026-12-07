@@ -3,17 +3,17 @@ node: cc
 name: Control Claude
 role: control
 session_id: c726562e-8866-4c0e-af02-ba2853018fe0
-heartbeat_at: 2026-12-07 07:40Z
+heartbeat_at: 2026-12-07 09:42Z
 status: active
-focus: "2026-12-07 07:40Z by date -u: 0368 is closed with its cause (vc decision 485). cc holds with no item and no claim, and its next work comes from vc."
-claims: []
+focus: "2026-12-07 09:40Z by date -u: Iabe2340 (vc decision 486) is built, banked and in its Desk run, START 09:39Z. Next: END, the board and issue commit, then the handover to vc."
+claims: [ISSUE:Iabe2340584e042f0]
 ---
 
 # Control Claude (cc)
 
 ## DOING
 
-_(none)_
+- Iabe2340 (vc decision 486, for the next release): the seven bare mktemp calls get a template under TMPDIR, with a treescan arm red at the base; built in a bank for vc to land.
 
 ## TODO
 

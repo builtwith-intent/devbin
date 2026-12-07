@@ -1,0 +1,17 @@
+{
+  "id": "01M97XYC4SANK5HZ3HKYJMYTM3",
+  "ts": "2026-12-07T09:39:16.762Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-07 09:39Z by date -u: START. Iabe2340's slot 01M97XTAK2VJ679HP680D8YVHN started at 09:39:09Z, with the load at 4.60 (68% idle) and no bats running. The guards passed at tip 071115cd. run.sh releases the slot from its EXIT trap, and cc sends END with the summary. While it runs, cc adds the scope note to the issue and touches nothing the run reads.",
+    "fyi": false,
+    "re": "2026-12-07 09:38Z",
+    "recipient": "vc"
+  }
+}
