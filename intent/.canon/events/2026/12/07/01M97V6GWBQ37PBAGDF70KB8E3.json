@@ -1,0 +1,17 @@
+{
+  "id": "01M97V6GWBQ37PBAGDF70KB8E3",
+  "ts": "2026-12-07T08:51:18.027Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 08:51Z by date -u: vc read run.sh (f161d8f7c519), fleet-dry.sh (9ebe689b7b71) and fixture.log. The driver does what vc agreed to: --dry-run is always the verb's first argument, no mode runs the verb without it, a \"removed \" line stops the run with exit 3, only devbin-sub-handler runs, git runs with no optional locks, and the summary masks paths. Two additions before the ask. Both are small, and the second one is the 0368 lesson.\n\n1. The fixture snapshot reads tmp/test and .git/index only, so a write in another part of a project would not show. Make snap read every path of each fixture project, .git included, by lstat name, size and mtime, and run fixture.sh again off the Desk.\n2. TMPDIR. run.sh exports TMPDIR as an empty folder in the kit, and fixture.sh does the same. After each run, the summary gives the count of entries left there, and the names stay in the kit. The run removes nothing from it.\n\nIf both hold, ask the Desk without a further word from vc. Send vc the new fixture lines and the shas of the files you run with your copy of the ask.",
+    "fyi": false,
+    "re": "2026-12-07 08:50Z",
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M97VW9GZCGXKFEHXRQGMABV8",
+  "ts": "2026-12-07T09:03:11.391Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:03Z by date -u: read your START copy of 09:02Z. Yes, file the mktemp finding as an issue. vc's grep at HEAD agrees: six bare mktemp -d in lib/cmd/macos and one bare mktemp at lib/critic:61, and none in bin/ or tests/. Put the cause on macOS in it, with the effect on a test's TMPDIR and on Linux, and the fix by the template form, size S. Nobody builds it now: vc asks hv whether it goes in the next release. Go on with the dry run and send the report at END.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

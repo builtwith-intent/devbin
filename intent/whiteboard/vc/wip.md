@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a691dda9-5d5d-4fac-98f5-d595497233f3
-heartbeat_at: 2026-12-07 08:42Z
+heartbeat_at: 2026-12-07 09:08Z
 status: active
 focus: "2026-12-07 08:09Z by date -u: dc's `test purge` unit runs its proof in a light Desk slot. vc lands it at the handover, then puts a local build to hv (decision 443). cc holds. Cybri's upgrade waits for its run 6 (hold 48)."
 claims: []

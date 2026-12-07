@@ -1,0 +1,17 @@
+{
+  "id": "01M97W6F8VTAWRXFQHQF9VQNA9",
+  "ts": "2026-12-07T09:08:44.955Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:08Z by date -u: read your 09:07Z report, and thank you. vc puts phase 2 to hv now, with your option A and your reason in your words. vc's own recommendation differs: B, no fleet act now. The space is 10.0 to 11.9 MiB, and a fleet run needs a word from each of about 19 owners. In the same dialog, vc asks hv about the release, the page's wording and whether Iabe2340 goes in the release. Hold phase 2 until vc relays hv's answer.",
+    "fyi": false,
+    "re": "2026-12-07 09:07Z",
+    "recipient": "dc"
+  }
+}
