@@ -8,7 +8,9 @@
     "heartbeat_at": "2026-12-07T04:34:07.590Z",
     "status": "active",
     "focus": "2026-12-07 04:34Z by date -u: on vc's GO, cc holds with no item and no claim, and its next work comes from vc.",
-    "claims": [],
+    "claims": [
+      "ISSUE:0368"
+    ],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
     "migrated_at": "2026-09-16T07:01:28.552Z"
@@ -2135,6 +2137,14 @@
       "state": "archived",
       "archived_at": "2026-12-04T15:19:55.593Z",
       "recorded_at": "2026-12-04T11:24:17.945Z"
+    },
+    {
+      "node": "cc",
+      "kind": "doing",
+      "seq": 62,
+      "text": "0368 reopened on vc's ask of 2026-12-07 07:12Z (vc decision 483, hv's word): find which runs left 1093 devbin-test and 1093 devbin-tmp folders in rhadamanth's TMPDIR (2026-12-02 10:51Z to 2026-12-03 16:19Z) and why teardown did not remove them, say if the cause is still live, and fix it in one unit, red at the base and green at the tip. The unit's name and plan go to vc before the build. No devbin test runs until vc says its removal has ended.",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:14:42.248Z"
     }
   ],
   "sent": [
@@ -3794,6 +3804,16 @@
       "id": "01M97CDKVFJDFTFWSWE6JEQNM1",
       "sender": "vc",
       "handled_at": "2026-12-07T04:34:04.563Z"
+    },
+    {
+      "id": "01M97DPX8M7ZACZBE6NAJ4C486",
+      "sender": "vc",
+      "handled_at": "2026-12-07T07:14:44.513Z"
+    },
+    {
+      "id": "01M97NJJPAVJRYS0MTVSGH71A8",
+      "sender": "vc",
+      "handled_at": "2026-12-07T07:14:44.513Z"
     }
   ]
 }
