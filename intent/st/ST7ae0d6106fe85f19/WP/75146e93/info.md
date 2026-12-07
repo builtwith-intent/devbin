@@ -2,7 +2,7 @@
 wp_id: WP-7514
 title: One purge of the fleet's projects with the landed verb, on a light Desk slot
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-7514: One purge of the fleet's projects with the landed verb, on a light Desk slot

@@ -1,0 +1,9 @@
+{
+  "id": "AC-75146e93.1",
+  "text": "75146e93: One real purge of the fleet's projects on rhadamanth, with the landed `bin/devbin test purge` at `--prior-to 7d`, on hv's word C (vc decision 487), which replaced the word of each owner. Each removal equals its estate's dry pass, Cybri stays out, and a project where a granted or running slot works is passed over and counted. The counts are on the record.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "Desk slot 01M98D0FHJWRFDHDPMJ7M3AEKE, default root, exit 0: 28 estates read; 438 runs, 874 files, 74 pointers and 11.9 MiB removed in 16 estates. Desk slot 01M98DDCRZKXAP20H16V710E7G, second root, exit 0: 33 estates read; 21 runs, 42 files, 6 pointers and 0.04 MiB removed in 2 estates. Plan lines left: 0 in each. 2 estates passed over for their slots keep 33 runs, 66 files and 8 pointers. Phase 1's dry run: Desk slot 01M97VRCVMA75KM2WA4XWGJZG0. vc read the counts at 2026-12-07 14:12Z by date -u."
+  }
+}

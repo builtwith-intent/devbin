@@ -1,0 +1,14 @@
+{
+  "id": "01M98DMBAHMFCM204ARNB73ZCQ",
+  "ts": "2026-12-07T14:13:25.458Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7ae0d6106fe85f19/AC-75146e93.1"
+  },
+  "payload": {
+    "evidence": "Desk slot 01M98D0FHJWRFDHDPMJ7M3AEKE, default root, exit 0: 28 estates read; 438 runs, 874 files, 74 pointers and 11.9 MiB removed in 16 estates. Desk slot 01M98DDCRZKXAP20H16V710E7G, second root, exit 0: 33 estates read; 21 runs, 42 files, 6 pointers and 0.04 MiB removed in 2 estates. Plan lines left: 0 in each. 2 estates passed over for their slots keep 33 runs, 66 files and 8 pointers. Phase 1's dry run: Desk slot 01M97VRCVMA75KM2WA4XWGJZG0. vc read the counts at 2026-12-07 14:12Z by date -u."
+  }
+}
