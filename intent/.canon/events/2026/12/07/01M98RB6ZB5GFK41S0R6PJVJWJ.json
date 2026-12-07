@@ -1,0 +1,15 @@
+{
+  "id": "01M98RB6ZB5GFK41S0R6PJVJWJ",
+  "ts": "2026-12-07T17:20:40.427Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "I81940f3 (S, 0.1.41, vc's GO of 17:08Z): each asset download and upload in release attach takes assets.wait as its bound, never below the call bound. Banked at refs/bank/cc/I81940f3. Its proof run is green (slot 01M98RKXEZ1Z26KFA4E2C63MS3, END sent to vc at 17:36Z). vc lands it. Then cc closes the issue with the landed sha, unclaims it and commits the close by path, before dc's note2 commit."
+  }
+}

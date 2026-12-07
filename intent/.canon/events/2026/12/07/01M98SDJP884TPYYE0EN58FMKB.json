@@ -1,0 +1,15 @@
+{
+  "id": "01M98SDJP884TPYYE0EN58FMKB",
+  "ts": "2026-12-07T17:39:26.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Until 0.1.41's cut ends: the views of the closed issues Iabe2340 and I81940f3 stay in the tree, because a commit that changes intent/issues after dc's note stops the pre-cut. Then run intent organize --apply, commit the two deletions by path, and tell vc."
+  }
+}

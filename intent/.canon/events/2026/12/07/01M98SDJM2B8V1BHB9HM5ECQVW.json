@@ -1,0 +1,15 @@
+{
+  "id": "01M98SDJM2B8V1BHB9HM5ECQVW",
+  "ts": "2026-12-07T17:39:26.466Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Until the release holds 6218959e: keep refs/bank/cc/I81940f3, then delete it after a patch-id match with main, and tell vc."
+  }
+}
