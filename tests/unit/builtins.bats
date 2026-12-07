@@ -904,6 +904,9 @@ YAML
 # which lib/critic asks first with --format json, arms one rule, so the gate goes
 # on to the run; a language with a census file answers that, at exit CENSUS_RC.
 # A project with an answer file prints that in place of the two lines (I11ab868).
+# In a project with a census-stderr file, the census call writes a line to the
+# stderr it is given, and puts in that file the path of each file under TMPDIR
+# that holds the line, while it runs (Iabe2340).
 critic_proj() {
   local proj scan="${1:-none}"
   local -a langs=(elixir)
@@ -926,6 +929,10 @@ if [ "\$2" = --languages ]; then printf '%s\n' ${langs[*]}; exit 0; fi
 census="$proj/census.\$2"
 case " \$* " in
   *" --format json "*)
+    if [ -f "$proj/census-stderr" ]; then
+      printf 'census stderr\n' >&2
+      grep -rlF 'census stderr' "\$TMPDIR" >"$proj/census-stderr" || :
+    fi
     [ -f "\$census" ] || { printf '{"armed": 1}\n'; exit 0; }
     cat "\$census"
     exit "\${CENSUS_RC:-0}"
@@ -1246,6 +1253,22 @@ assert_zero_unread() {
   assert_zero_unread "0 \`armed\`, and no \`disabled\`"
   run_lua_census "$proj" '.census |= map(.rule)'
   assert_zero_unread "0 \`armed\`, and no row that reads"
+}
+
+@test "Iabe2340: the census call of check critic puts the runner's stderr in a file under TMPDIR, and removes the file" {
+  # macOS's mktemp, given no template, put that file in the per-user temp
+  # folder whatever TMPDIR said, so a test's TMPDIR never held it. The stub
+  # names each file under TMPDIR that holds what it wrote to its stderr.
+  local proj where f
+  proj="$(critic_proj)"
+  : >"$proj/census-stderr"
+  PATH="$proj/fakebin:$PATH" run devbin_run "$proj" check critic
+  assert_success
+  where="$(cat "$proj/census-stderr")"
+  [ -n "$where" ] || fail "while the census call ran, no file under TMPDIR ($TMPDIR) held the runner's stderr"
+  while IFS= read -r f; do
+    [ ! -e "$f" ] || fail "the census call's stderr file was left at $f"
+  done <<<"$where"
 }
 
 @test "I70f93a5: test shell handed a path runs that path alone, as devbin's own test bats does, and adds tests/ only when no argument is a path" {

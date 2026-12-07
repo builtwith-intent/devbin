@@ -714,6 +714,29 @@ $hits"
 }
 
 # bats test_tags=treescan
+@test "every mktemp names its folder in a template, so macOS puts the file under TMPDIR as GNU does (Iabe2340)" {
+  # macOS's mktemp(1), given no template or -d alone, acts as if given
+  # `-t tmp`, and with -t it names the file from the per-user temp folder
+  # whatever TMPDIR says. GNU mktemp reads TMPDIR in both forms. So a bare
+  # call put its file outside the TMPDIR a test gave it on macOS alone, where
+  # a check that lists that TMPDIR could not see it, and the test's teardown
+  # did not remove it. A template that names its folder, as
+  # "${TMPDIR:-/tmp}/devbin-<purpose>.XXXXXX" does, is read the same way by
+  # both, and so is a -p folder. Refused: a call whose words after mktemp are
+  # options alone, or that takes -t. .github/ is not read: its bare calls run
+  # on CI's runners, before or outside the suite, where no test's TMPDIR
+  # exists.
+  local seen
+  seen="$(scan_tree '(^|[^A-Za-z0-9_.-])mktemp[[:space:]]' | grep -c . || true)"
+  [ "$seen" -gt 0 ] || fail "the scan found no mktemp at all, so it is not reading the tree"
+
+  local hits
+  hits="$(scan_tree '(^|[^A-Za-z0-9_.-])mktemp([[:space:]]+-[A-Za-z]+)*([[:space:]]*($|[)|;&])|[[:space:]]+-[A-Za-z]*t[A-Za-z]*([[:space:]]|$))' || true)"
+  [ -z "$hits" ] || fail "a mktemp names no folder in a template, or takes -t, so on macOS its file is not under TMPDIR:
+$hits"
+}
+
+# bats test_tags=treescan
 @test "the runtime's mv lines are exactly the known mv -f lines, so no replace can stop on a terminal prompt or quietly not replace" {
   # `bin/devbin test all` from a terminal printed its last `ok` line and then
   # nothing for 8h13m. The read-only replace_file arm below had reached
