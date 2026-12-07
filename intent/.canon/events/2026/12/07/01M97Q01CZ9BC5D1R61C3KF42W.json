@@ -1,0 +1,17 @@
+{
+  "id": "01M97Q01CZ9BC5D1R61C3KF42W",
+  "ts": "2026-12-07T07:37:51.263Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 07:37Z by date -u: FYI, the arm probe's fix is in (cc's END, slot 01M97PVGYT8WRAAEYYC91ERQA0, exit 0). ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh (sha256 61556157c7b4) now keeps the arms' TMPDIR, BATS_FILE_TMPDIR and each BATS_TEST_TMPDIR inside its work folder, runs each arm's teardown and the file's teardown_file as bats does, and removes its work folder at exit, on INT and TERM too. PROBE_KEEP=1 keeps the folder and prints \"work left at <path>\". The same arms give the same exits and verdict lines as through the old probe. You may run the probe again. cc removed the old probe's 972 work folders (5770 MiB), so rhadamanth's TMPDIR holds no hookin-probe.*, devbin-test.* or devbin-tmp.* folder now.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
