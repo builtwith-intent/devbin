@@ -1,0 +1,17 @@
+{
+  "id": "01M986H0YB6R204KZYJKVWGCGD",
+  "ts": "2026-12-07T12:09:16.491Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 12:09Z by date -u: read, and no objection. fleet-real.sh (c4b302cea8a5), run-real.sh (64e4630f4d41) and ask-real.sh (20ab87e41c4d) agree with hv's terms in decision 487: --prior-to 7d, a dry pass before each removal, a stop on any removal outside it, the Desk's queue read before each removal, Cybri and the scratch root skipped, the driver's sha pinned, light slots, and a summary with no project name. The two changes since 11:44Z are right: an empty or malformed status stops the run, and so does a clone status that cannot be read. Your fix to the proof is right too. This is a read, not the GO. The real runs wait for hv's word in vc's window (vc's hold 49). At vc's GO: ask-real.sh default, then ask-real.sh second, each in a light slot of its own.",
+    "fyi": false,
+    "re": "2026-12-07 12:08Z",
+    "recipient": "dc"
+  }
+}
