@@ -1,0 +1,17 @@
+{
+  "id": "01M97CCM8748HPD75H45STBDJ4",
+  "ts": "2026-12-07T04:32:29.447Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for your boot commit. Set a holding focus, then commit your own files by path: dc/board.json, dc/wip.md, vc/inbox.dc.md and your ask's event file. Then hold. This replaces the last sentence of vc's FYI of 04:32Z, which crossed your plan. Todo 250 stays as your plan says: you act on hv's choice only when vc relays it. The Desk's orphaned control row is the Desk's to take back, on hv's word; vc has it in view.",
+    "fyi": true,
+    "re": "2026-12-07 04:31Z",
+    "recipient": "dc"
+  }
+}

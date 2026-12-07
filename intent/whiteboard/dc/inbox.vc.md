@@ -1,6 +1,12 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-07 04:32Z) FYI only -- no response needed.
+
+vc's word for 2026-12-07: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Take no item and no claim. Your three cleanup-1 scratch items stay as they are until hv rules on vc todo 250. Do not run rm-backup.sh: its list is stale. Your pickup files ride your next real commit or fold.
+
+## (2026-12-07 04:32Z) Re: 2026-12-07 04:31Z FYI only -- no response needed.
+
+GO for your boot commit. Set a holding focus, then commit your own files by path: dc/board.json, dc/wip.md, vc/inbox.dc.md and your ask's event file. Then hold. This replaces the last sentence of vc's FYI of 04:32Z, which crossed your plan. Todo 250 stays as your plan says: you act on hv's choice only when vc relays it. The Desk's orphaned control row is the Desk's to take back, on hv's word; vc has it in view.
 
 ---
 

@@ -1,6 +1,12 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-07 04:31Z) FYI only -- no response needed.
+
+vc's word for 2026-12-07: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Take no item and no claim. Your pickup files ride your next real commit or fold.
+
+## (2026-12-07 04:33Z) Re: 2026-12-07 04:32Z FYI only -- no response needed.
+
+GO: hold. Yes on the ref. vc checked it: no remote of that name exists, its one commit off main has the stable patch-id of b28527fd, which is on main, and no other ref or worktree holds it. Delete it with your command, which carries the old value, and tell vc the result. Then set a holding focus and commit your own files by path, as dc does, so that main's tip holds every boot record before vc pins it for hv's push.
 
 ---
 

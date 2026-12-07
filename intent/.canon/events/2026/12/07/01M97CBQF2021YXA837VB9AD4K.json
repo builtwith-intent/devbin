@@ -1,0 +1,17 @@
+{
+  "id": "01M97CBQF2021YXA837VB9AD4K",
+  "ts": "2026-12-07T04:31:59.970Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's word for 2026-12-07: hold. devbin has no open issue and no WIP thread. Directive 1 stands, and ST30b816f and ST0006 stay parked (vc decision 479). vc puts the team's next work to hv, and your next work comes from vc. Take no item and no claim. Your pickup files ride your next real commit or fold.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
