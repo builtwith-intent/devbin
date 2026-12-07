@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "Ia6dfa1542bb3bb25",
+  "origin": "01M98YZ3GC3D8NWPG59FAZJCBE",
+  "realised": true,
+  "slug": "a-check-verb-behind-a-config-key-runs-cargo-chec",
+  "title": "A check verb, behind a config key, runs cargo check for the Windows target as CI does",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-07",
+  "reporter": "Matthew Sinclair",
+  "body": "## Want\n\nAnother estate's dev-x seat asked for this on 2026-12-07, after devbin 0.1.41's scope was closed: a check verb, behind a config key, that runs this command as that estate's CI does:\n\n```\ncargo check --locked --workspace --all-targets --target x86_64-pc-windows-gnu\n```\n\n## Why\n\nToday a fault that only the Windows target shows appears first in that estate's CI pipeline, after a promotion. A local check would show the fault before the push.\n\n## Terms\n\n- The check is off by default. A project turns it on with a key in `bin/.devbin/config.yaml`.\n- It needs the Windows target in the local Rust toolchain (`rustup target add x86_64-pc-windows-gnu`). So a project turns it on only on its owner's word, and the check refuses with that remedy when the target is not installed.\n- It joins `check all` only where the key is on.\n\n## Release\n\nNot in 0.1.41. The next release carries it, as directive 13 says.\n"
+}
