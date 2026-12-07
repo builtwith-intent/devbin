@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a691dda9-5d5d-4fac-98f5-d595497233f3
-heartbeat_at: 2026-12-07 11:43Z
+heartbeat_at: 2026-12-07 11:44Z
 status: active
 focus: "2026-12-07 11:43Z by date -u: 0.1.41 waits for hv's try of test purge. The fleet purge on hv's C (decision 487, by the Desk's relay) waits for hv's word in vc's window."
 claims: []
@@ -20,6 +20,7 @@ _(none)_
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
 - 2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout, with the help section read from dc's doc-unit tree. Then vc tells dc that the try has ended (dc's hold 68). dc banks the doc unit, and vc lands it past b8c99d59 with ~/Devel/scratch/devbin-vc/20261207/land-st7ae0d61-2/land-moved.sh, whose last argument names b8c99d59 in full (rehearse.sh beside it: 5 of 5 cases as wanted). dc lands RELEASES/0.1.41.md last, and pc0141 runs at that tip (vc read its driver, 24d92973d631). Then vc asks hv's word for the cut, which pushes main. (edited)
+- FOR hv: the GO for the real fleet purge on hv's C (decision 487) needs hv's word typed in devbin-vc's window, eg "C: go". devbin-vc's permission check refused vc's GO to dc on the Desk's relay (hold 49), and a refused relay stays refused.
 
 ## Holds
 

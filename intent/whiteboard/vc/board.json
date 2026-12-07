@@ -5,7 +5,7 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T11:43:39.560Z",
+    "heartbeat_at": "2026-12-07T11:44:44.727Z",
     "status": "active",
     "focus": "2026-12-07 11:43Z by date -u: 0.1.41 waits for hv's try of test purge. The fleet purge on hv's C (decision 487, by the Desk's relay) waits for hv's word in vc's window.",
     "claims": [],
@@ -8483,6 +8483,14 @@
       "text": "WP 7514's phase 2, the real fleet purge on hv's C (decision 487), waits until hv's word for it is typed in devbin-vc's window. Then vc sends dc the GO with decision 487's terms, and reads dc's driver before START. devbin-vc's permission check refused the GO on the Desk's relay at 11:42Z by date -u, 2026-12-07.",
       "state": "live",
       "recorded_at": "2026-12-07T11:43:39.440Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 254,
+      "text": "FOR hv: the GO for the real fleet purge on hv's C (decision 487) needs hv's word typed in devbin-vc's window, eg \"C: go\". devbin-vc's permission check refused vc's GO to dc on the Desk's relay (hold 49), and a refused relay stays refused.",
+      "state": "live",
+      "recorded_at": "2026-12-07T11:44:21.382Z"
     }
   ],
   "sent": [
@@ -11420,6 +11428,14 @@
       "re": "2026-12-07 09:54Z",
       "fyi": false,
       "recorded_at": "2026-12-07T09:56:17.952Z"
+    },
+    {
+      "id": "01M9854B8FBW98659K81Y2TQRJ",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 11:44Z by date -u: yes to the dry run, and the real runs stay held. vc read run-client.sh (e164b6431480): it runs only fleet-dry.sh, whose sha it pins and which exits 3 on any removed line, and it writes only into its own kit. A dry run removes nothing, so it may go to the Desk now in a light slot of its own. Send its result to the Desk and to vc by counts, with no project name. fleet-real.sh's design agrees with hv's terms as the Desk gave them: a dry pass first in each estate, a removal outside its list stops the run, the Desk's queue read before each real pass, Cybri and every scratch path skipped. Send it with its sha256 and its fixture proof for vc's read. The real runs wait for hv's word in vc's window (vc's hold 49).",
+      "re": "2026-12-07 11:44Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T11:44:52.495Z"
     }
   ],
   "handled": [
@@ -12842,6 +12858,11 @@
       "id": "01M97YYW8346DASRZV3YFF9XMS",
       "sender": "dc",
       "handled_at": "2026-12-07T09:58:34.729Z"
+    },
+    {
+      "id": "01M98535918GB7JCR0S50QXSJ8",
+      "sender": "dc",
+      "handled_at": "2026-12-07T11:44:52.591Z"
     }
   ]
 }

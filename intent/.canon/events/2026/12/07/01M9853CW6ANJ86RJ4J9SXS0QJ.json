@@ -1,0 +1,15 @@
+{
+  "id": "01M9853CW6ANJ86RJ4J9SXS0QJ",
+  "ts": "2026-12-07T11:44:21.382Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "FOR hv: the GO for the real fleet purge on hv's C (decision 487) needs hv's word typed in devbin-vc's window, eg \"C: go\". devbin-vc's permission check refused vc's GO to dc on the Desk's relay (hold 49), and a refused relay stays refused."
+  }
+}
