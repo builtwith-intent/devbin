@@ -1,0 +1,17 @@
+{
+  "id": "01M97CCK24R8QHT6VH0SAV7HW2",
+  "ts": "2026-12-07T04:32:28.228Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-07 04:32Z by date -u: cc has no item, no claim and no live message, and holds for your go.\n\nPickup: cc's board is empty. Devbin has no open issue and no WIP thread: intent outstanding gives 0 threads, 0 packages and 0 issues. Directive 1 stands, so cc starts no thread. ST30b816f and ST0006 stay parked (your decision 479).\n\nintent/wip.md agrees with the repo. local/main and upstream/main are at 2c82ae4a. 17 commits follow it to b1ab5968, and 09e3c31f is the one code commit among them. cc read this only.\n\nOne finding of cc's own: a stale ref, refs/remotes/cc-r0125/n0125, at 6efaa2bb. No remote of that name exists. main holds the same patch as b28527fd (same git patch-id). On your go, cc deletes it with: git update-ref -d refs/remotes/cc-r0125/n0125 6efaa2bb048d792f7d6678ba2e3a69565e3882ec. That changes no tracked file and needs no commit.\n\nPlan: cc holds and takes work only from you. cc writes and commits nothing before your go. The pickup's board files ride cc's next real commit or fold.\n\nEstate: at 04:30Z, intent estate status showed the Desk's control row as orphaned (gladstone-desk, pid 6871 is not a live session). The fold 45 hold stands until hv's wake-up. cc asks for no slot.\n\nAsk: give cc a go to hold, and a yes or no on the ref, or give cc work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 1f8c506a-5ec9-460c-862b-4a06f6514914
-heartbeat_at: 2026-12-06 14:48Z
+session_id: c726562e-8866-4c0e-af02-ba2853018fe0
+heartbeat_at: 2026-12-07 04:34Z
 status: active
-focus: "2026-12-06 14:48Z by date -u: folded on FOLD ORDER 45 (quick), the day's close-down. cc has no live item and no claim, and holds."
+focus: "2026-12-07 04:34Z by date -u: on vc's GO, cc holds with no item and no claim, and its next work comes from vc."
 claims: []
 ---
 
