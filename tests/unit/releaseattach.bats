@@ -411,16 +411,63 @@ calls_since() {
 
 # AT-8.2
 @test "an upload cut off at its bound stops the attach, and its stop line names the upload as one that may have happened, never as nothing uploaded" {
-  proj="$(attach_project)"
+  # An upload moves an asset's bytes, so its bound is assets.wait, 3s, and not
+  # the call bound, 2s: the stop line names the bound that applied.
+  proj="$(attach_project 3s)"
   one_run_ships "$proj"
   : >"$DEVBIN_TEST_TMPDIR/gh.hang.upload"
   local start=$SECONDS
   DEVBIN_RELEASE_CALL_SECONDS=2 run release_in "$proj" attach v1.0.0
   assert_failure
-  assert_output_matches 'upload +FAILED +gh release upload demo-arm\.tar\.gz did not finish within 2s and was stopped -- whether it took effect is unknown'
+  assert_output_matches 'upload +FAILED +gh release upload demo-arm\.tar\.gz did not finish within 3s and was stopped -- whether it took effect is unknown'
   assert_output_contains "This run may have uploaded demo-arm.tar.gz, whose upload was cut off at its bound."
   refute_output_contains "uploaded nothing"
   [ $((SECONDS - start)) -lt 30 ] || fail "the hung upload held the attach for $((SECONDS - start))s"
+}
+
+# AT-8.2
+@test "a run download slower than the call bound finishes within assets.wait, the bound of a call that moves an asset's bytes, and the attach uploads every file" {
+  proj="$(attach_project 10s)"
+  one_run_ships "$proj"
+  printf '3\n' >"$DEVBIN_TEST_TMPDIR/gh.slow.run.download"
+  DEVBIN_RELEASE_CALL_SECONDS=2 run release_in "$proj" attach v1.0.0
+  assert_success
+  assert_output_matches 'download +done +'
+  [ "$(asset v1.0.0 demo-x86.tar.gz)" = "x86 from 101" ] || fail "demo-x86.tar.gz is not run 101's: $(asset v1.0.0 demo-x86.tar.gz)"
+  [ "$(asset v1.0.0 demo-arm.tar.gz)" = "arm from 101" ] || fail "demo-arm.tar.gz is not run 101's"
+}
+
+# AT-8.2
+@test "an upload slower than the call bound finishes within assets.wait, and SHA256SUMS is written over the uploads" {
+  proj="$(attach_project 10s)"
+  one_run_ships "$proj"
+  printf '3\n' >"$DEVBIN_TEST_TMPDIR/gh.slow.release.upload"
+  DEVBIN_RELEASE_CALL_SECONDS=2 run release_in "$proj" attach v1.0.0
+  assert_success
+  assert_output_matches 'upload +done +'
+  [ "$(asset v1.0.0 SHA256SUMS)" = "$(sums_of v1.0.0 demo-arm.tar.gz demo-x86.tar.gz)" ] || fail "SHA256SUMS: $(asset v1.0.0 SHA256SUMS)"
+}
+
+# AT-8.2
+@test "a release asset with no GitHub digest, downloaded slower than the call bound to compare, is read within assets.wait" {
+  proj="$(attach_project 10s)"
+  one_run_ships "$proj"
+  gh_asset v1.0.0 demo-x86.tar.gz "x86 from 101"
+  printf 'none\n' >"$DEVBIN_TEST_TMPDIR/gh.digest.v1.0.0.demo-x86.tar.gz"
+  printf '3\n' >"$DEVBIN_TEST_TMPDIR/gh.slow.release.download"
+  DEVBIN_RELEASE_CALL_SECONDS=2 run release_in "$proj" attach v1.0.0
+  assert_success
+  assert_output_matches 'upload +done +1 uploaded and read back \(demo-arm\.tar\.gz\), 1 already'
+}
+
+# AT-8.2
+@test "an assets.wait shorter than the call bound never cuts a download off sooner: the run download takes the call bound" {
+  proj="$(attach_project 1s)"
+  one_run_ships "$proj"
+  printf '2\n' >"$DEVBIN_TEST_TMPDIR/gh.slow.run.download"
+  DEVBIN_RELEASE_CALL_SECONDS=4 run release_in "$proj" attach v1.0.0
+  assert_success
+  assert_output_matches 'download +done +'
 }
 
 # AT-8.2

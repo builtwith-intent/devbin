@@ -189,6 +189,10 @@ echo "prompt=\${GH_PROMPT_DISABLED-unset} \$*" >>"$DEVBIN_TEST_TMPDIR/gh.env"
 # A gh that HANGS on a verb: $DEVBIN_TEST_TMPDIR/gh.hang.<verb> (view, create,
 # edit) makes that verb sleep, as a stalled network call does.
 if [ "\$1" = release ] && [ -f "$DEVBIN_TEST_TMPDIR/gh.hang.\$2" ]; then sleep 60; fi
+# A gh that is SLOW on a call: $DEVBIN_TEST_TMPDIR/gh.slow.<cmd>.<verb> (eg
+# gh.slow.run.download, gh.slow.release.upload) holds a number of seconds, and
+# that call sleeps them before it does its work, as a large transfer takes.
+if [ -f "$DEVBIN_TEST_TMPDIR/gh.slow.\$1.\$2" ]; then sleep "\$(cat "$DEVBIN_TEST_TMPDIR/gh.slow.\$1.\$2")"; fi
 # RUNS, ARTIFACTS AND RELEASE ASSETS are gh-more's (ST0008 WP-08), beside this.
 case "\$1 \$2" in
   "run list" | "run view" | "run download" | "release upload" | "release download" | "workflow run")
