@@ -1,0 +1,15 @@
+{
+  "id": "01M98N86MRX6D2ZY40DE75W5ZR",
+  "ts": "2026-12-07T16:26:36.056Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's try of test purge on the local build (decision 443), typed by hv in devbin-vc's window, read by 2026-12-07 16:26Z by date -u. hv ran the three commands of todo 253. The dry run in dc's tpurge clone listed 12 files of 6 runs, kept 1 run and removed nothing. The help section in dc's doc-unit tree showed the sentence that hv chose in decision 486. `bin/devbin test purge --prior-to 1w` was refused with the usage. hv named no change, so vc takes the try as ended: dc's hold 68 ends, vc lands the doc unit, dc lands the 0.1.41 note, and pc0141 runs at the note. A change that hv names before the cut gives a new unit, and pc0141 runs again. The cut and its push still need hv's word in devbin-vc's window."
+  }
+}

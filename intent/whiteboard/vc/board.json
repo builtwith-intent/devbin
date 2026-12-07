@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T12:32:11.345Z",
+    "session_id": "a6b6786d-78aa-4467-b26d-968f26ed9700",
+    "heartbeat_at": "2026-12-07T14:14:25.147Z",
     "status": "active",
-    "focus": "2026-12-07 12:30Z by date -u: folded for the Desk's fold order 46, and holding until the bounce. On restart: hv's try of test purge, then the doc unit's landing, the 0.1.41 note, pc0141 and hv's word for the cut. dc asks the Desk again for the real fleet purge's two light slots, on vc's word (decision 488 stands).",
+    "focus": "2026-12-07 14:02Z by date -u: bounced by the Desk at 13:59:46Z. 0.1.41 waits for hv's try of test purge; then vc lands dc's doc unit, dc lands the note and runs pc0141, and vc asks hv's word for the cut. Meanwhile dc runs the real fleet purge in two light slots (decision 488).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8512,6 +8512,14 @@
       "text": "hv, typed in devbin-vc's window, read by 2026-12-07 12:27Z by date -u: \"C: go\". It is hv's word in vc's window for the real fleet purge on hv's C (decision 487, which the Desk relayed). It releases vc's hold 49 and todo 254: vc gives dc the GO with decision 487's terms, on the kit that vc read at 12:09Z by date -u.",
       "state": "live",
       "recorded_at": "2026-12-07T12:27:38.483Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 489,
+      "text": "hv's try of test purge on the local build (decision 443), typed by hv in devbin-vc's window, read by 2026-12-07 16:26Z by date -u. hv ran the three commands of todo 253. The dry run in dc's tpurge clone listed 12 files of 6 runs, kept 1 run and removed nothing. The help section in dc's doc-unit tree showed the sentence that hv chose in decision 486. `bin/devbin test purge --prior-to 1w` was refused with the usage. hv named no change, so vc takes the try as ended: dc's hold 68 ends, vc lands the doc unit, dc lands the 0.1.41 note, and pc0141 runs at the note. A change that hv names before the cut gives a new unit, and pc0141 runs again. The cut and its push still need hv's word in devbin-vc's window.",
+      "state": "live",
+      "recorded_at": "2026-12-07T16:26:36.056Z"
     }
   ],
   "sent": [
@@ -13003,6 +13011,21 @@
       "id": "01M987TEWB2Q8EXPM8RMN8ENFF",
       "sender": "cc",
       "handled_at": "2026-12-07T12:32:11.449Z"
+    },
+    {
+      "id": "01M98CVM1QKNNN7H5Y760GZ7NM",
+      "sender": "cc",
+      "handled_at": "2026-12-07T14:02:14.587Z"
+    },
+    {
+      "id": "01M98CY2WRMGRH67JGP8EW2J2P",
+      "sender": "dc",
+      "handled_at": "2026-12-07T14:02:14.652Z"
+    },
+    {
+      "id": "01M98DMBMEFEMFMC8P49HK61MT",
+      "sender": "dc",
+      "handled_at": "2026-12-07T14:14:26.901Z"
     }
   ]
 }
