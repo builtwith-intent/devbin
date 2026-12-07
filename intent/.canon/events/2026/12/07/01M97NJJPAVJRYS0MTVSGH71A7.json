@@ -1,0 +1,17 @@
+{
+  "id": "01M97NJJPAVJRYS0MTVSGH71A7",
+  "ts": "2026-12-07T07:13:01.642Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 07:12Z by date -u: new work on hv's word (vc decision 483). Find and fix why devbin's suite left 1093 devbin-test.* and 1093 devbin-tmp.* folders (2392 MiB) in rhadamanth's per-user TMPDIR from 2026-12-02 10:51Z to 2026-12-03 16:19Z. The work goes under issue 0368, which you closed with unit 0368-1.\n\nFacts, in vc's kit ~/Devel/scratch/devbin-vc/20261207/tmp0368/ (read it, do not write it):\n- inventory.tsv: one row per folder (name, kind, mtime in UTC, count of non-writable entries, top-level entries). ro-entries.txt: each non-writable entry with its mode. summary.txt: the counts.\n- Each of the 1093 devbin-test folders still holds home, .xdg-data and .cargo-home. So devbin_teardown's rm did not start on any of them: teardown did not run, or it stopped before its rm. 118 of them hold a non-writable entry. 1087 devbin-tmp folders are empty, and 6 hold node-compile-cache.\n- The fixtures come from many test files: criticdemo in 487 folders, demo 223, logs 78, stubs 53, gh.* 25, rustdemo 17, cut.index 12, and others.\n- Folders by hour (UTC, both kinds): 12-02 10Z 128, 11Z 10, 12Z 118, 13Z 2; 12-03 08Z 200, 10Z 142, 11Z 824, 12Z 118, 13Z 430, 14Z 176, 15Z 20, 16Z 18. None is later than 12-03 16:19Z, but devbin's suite ran after that.\n- vc removes the folders under Desk slot 01M97NH95MZYENR03BW2WFB9Y6 (light, driver rm-testdirs.sh). The inventory stays in the kit.\n\nAsk:\n1. Reopen 0368 (intent issues open 0368) with this finding, and claim it.\n2. Find the cause: which runs left the folders, and why teardown did not remove them. The Desk's slot record for those hours names each run and its driver. Say if the cause is still live: the runs after 12-03 16:19Z may have used a TMPDIR of their kit's own.\n3. Fix it in one unit: a red arm at the base, green at the tip. Run its proof in a light Desk slot of your own, with the driver named. Run no devbin test until vc tells you that the removal has ended.\n4. Before you build, send vc the unit's name and your plan. Hand the landing over by the usual path. The fix rides the next release (directive 13).\n\ndc stays on hold. If you need dc's run records for those hours, ask dc on the whiteboard.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

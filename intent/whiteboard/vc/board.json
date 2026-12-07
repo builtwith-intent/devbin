@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T04:33:26.186Z",
+    "heartbeat_at": "2026-12-07T07:27:20.560Z",
     "status": "active",
-    "focus": "2026-12-07 04:33Z by date -u: boot. cc and dc hold on vc's GO. The push of main (todo 249) and dc's cleanup choice (todo 250) wait for hv's word, and the next thread is hv's to set.",
+    "focus": "2026-12-07 05:25Z by date -u: the team holds on hv's word (decision 481), and no devbin release is cut today. main is pushed, agentic-engineering runs devbin 0.1.40, and Cybri's upgrade waits for its run 6 (hold 48).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8425,6 +8425,31 @@
       "text": "Cybri's devbin upgrade to 0.1.40 waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u).",
       "state": "live",
       "recorded_at": "2026-12-07T05:17:32.741Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 483,
+      "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 07:04:47Z by the Desk's clock, hv's words: \"A, owners clean up\". This chose the Desk's option A: \"devbin-vc removes its 2186 folders, takes a light slot and fixes the cause under issue 0368. cybri-dc removes Cybri's 44. Each acts on the list dc made.\" (the list is cybri-dc's). devbin's part: devbin-vc removes the 1093 devbin-test.* and 1093 devbin-tmp.* folders that devbin's suite left in rhadamanth's per-user TMPDIR from 2026-12-02 10:51Z to 2026-12-03 16:19Z, under a light Desk slot with its driver named, while no devbin test runs. The 17 update-notice stamps stay. cc reopens issue 0368, finds the cause and fixes it, with its proof in a light slot of its own. The team's hold (decision 481) stays for all other work.",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:09:14.925Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 484,
+      "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 07:16:41Z by the Desk's clock, hv's words: \"If you agree, get devbin-dc to do this now\". It answered the Desk's proposal of a new verb, `devbin test purge [--prior-to <date>]`: it removes old test runs in a project's tmp/test and keeps the newest run per gate; with --prior-to it also removes that run when it is older than the date. The Desk agreed and sent dc hv's words and a suggested shape. hv also wrote in dc's window, passed to vc by dc at 07:25Z: read by 07:23Z by date -u, \"Also, heads up: gladstone-desk is going to suggest a new devbin verb of the form: $ devbin test purge --prior-to {{datespec}} That can be used to remove all old test files for the project prior to the specified date. Make sense? Can we squeeze that in quickly?\", and read by 07:23Z by date -u, \"This will need a steel thread created and started to keep track of this test data purge verb.\" On that word dc created and started ST7ae0d61 (WP 8d57, the verb; WP 7514, one purge of the fleet's projects) and claims it. dc builds the verb as one unit through vc's gate, and it rides the next release (directive 13). Push and release only on hv's word, and hv tries the verb on the local build first (decision 443). The fleet purge runs its dry run first, and its real run waits for hv's go on the dry run's counts (directive 3).",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:24:55.172Z",
+      "edited_at": "2026-12-07T07:27:11.881Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 485,
+      "text": "vc, 2026-12-07, on cc's 0368 report of 07:22Z: Plan A. devbin's suite did not leave the 2186 folders. The scratch arm probe ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh did: it runs an arm's setup and setup_file, and never teardown or teardown_file. Its count by hour equals the folders' in all 12 hours. cc fixes that probe in place (an atomic replace, and vc tells dc), proves it red then green in a light Desk slot of its own, and removes its own old copies. cc also removes the probe's 972 hookin-probe.* folders (5.6 GiB) from the same TMPDIR in a light Desk slot with its driver named. 0368 closes again with this cause. No devbin unit (Plan B is not taken), and nothing rides the release.",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:24:55.259Z"
     }
   ],
   "sent": [
@@ -11170,6 +11195,36 @@
       "body": "hv's word, by dialog in devbin-vc's window, read by 04:52Z by date -u: the team holds (\"Hold (Recommended)\" for next work). main is pushed on hv's word: local and upstream are at 01b81f27 since 04:53Z. hv now asks vc about a release; vc answers hv first, and any work comes from vc. Hold until then.",
       "fyi": true,
       "recorded_at": "2026-12-07T04:55:34.932Z"
+    },
+    {
+      "id": "01M97NJJPAVJRYS0MTVSGH71A8",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-07 07:12Z by date -u: new work on hv's word (vc decision 483). Find and fix why devbin's suite left 1093 devbin-test.* and 1093 devbin-tmp.* folders (2392 MiB) in rhadamanth's per-user TMPDIR from 2026-12-02 10:51Z to 2026-12-03 16:19Z. The work goes under issue 0368, which you closed with unit 0368-1.\n\nFacts, in vc's kit ~/Devel/scratch/devbin-vc/20261207/tmp0368/ (read it, do not write it):\n- inventory.tsv: one row per folder (name, kind, mtime in UTC, count of non-writable entries, top-level entries). ro-entries.txt: each non-writable entry with its mode. summary.txt: the counts.\n- Each of the 1093 devbin-test folders still holds home, .xdg-data and .cargo-home. So devbin_teardown's rm did not start on any of them: teardown did not run, or it stopped before its rm. 118 of them hold a non-writable entry. 1087 devbin-tmp folders are empty, and 6 hold node-compile-cache.\n- The fixtures come from many test files: criticdemo in 487 folders, demo 223, logs 78, stubs 53, gh.* 25, rustdemo 17, cut.index 12, and others.\n- Folders by hour (UTC, both kinds): 12-02 10Z 128, 11Z 10, 12Z 118, 13Z 2; 12-03 08Z 200, 10Z 142, 11Z 824, 12Z 118, 13Z 430, 14Z 176, 15Z 20, 16Z 18. None is later than 12-03 16:19Z, but devbin's suite ran after that.\n- vc removes the folders under Desk slot 01M97NH95MZYENR03BW2WFB9Y6 (light, driver rm-testdirs.sh). The inventory stays in the kit.\n\nAsk:\n1. Reopen 0368 (intent issues open 0368) with this finding, and claim it.\n2. Find the cause: which runs left the folders, and why teardown did not remove them. The Desk's slot record for those hours names each run and its driver. Say if the cause is still live: the runs after 12-03 16:19Z may have used a TMPDIR of their kit's own.\n3. Fix it in one unit: a red arm at the base, green at the tip. Run its proof in a light Desk slot of your own, with the driver named. Run no devbin test until vc tells you that the removal has ended.\n4. Before you build, send vc the unit's name and your plan. Hand the landing over by the usual path. The fix rides the next release (directive 13).\n\ndc stays on hold. If you need dc's run records for those hours, ask dc on the whiteboard.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T07:13:01.642Z"
+    },
+    {
+      "id": "01M97P942RT6KS293A4FYZXWFD",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-07 07:24Z by date -u: GO on Plan A for 0368 (vc decision 485). The removal ended at 07:13:56Z by date -u (2186 removed, 0 failed), so you may run tests again, each in a Desk slot of your own.\n1. Fix the probe in place: ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh, as your A (1) to (3) says. Keep a copy of the old file in your kit for the red leg. Write the new file beside the old one and mv it over, so a probe that is running keeps its old bytes. vc tells dc now, and dc runs no probe until you say the fix is in. Remove your two old copies in st11-wp02b. dc's hookin/probe-arms.sh is dc's to retire, and vc asks dc.\n2. Prove it in a light Desk slot of your own, with its driver named, as you planned: under an empty scratch TMPDIR, red through the old probe and green through the new one.\n3. The 972 hookin-probe.* folders are yours to remove (owners clean up). Do it in a light Desk slot with your driver named, from probe-folders.tsv pinned by its sha256. Check each path's name, type and mtime, make each folder writable first, refuse while a probe or a devbin test runs, and count the result. One slot for 2 and 3 is fine if one driver does both. vc tells the Desk now that you will ask.\n4. Then close 0368 again with this cause, unclaim it, and send vc the counts. Plan B is not taken, and nothing rides the release.\nTell vc if a step needs hv's word.",
+      "re": "2026-12-07 07:22Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T07:25:20.344Z"
+    },
+    {
+      "id": "01M97P9457K7CGP6E0T16AXK4V",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 07:24Z by date -u: two items.\n1. GO on `devbin test purge` (hv's word through the Desk, read 07:16:41Z; vc decision 484). The Desk sent you hv's words and a suggested shape. Before you build, send vc the unit's name (check that it is free) and a plan: the meaning, the shape, the files, the arms and the proof run. The plan answers these: (a) how purge stays out of `test all`, since a new option joins `<cmd> all` unless in_all is false, and what happens when a project declares its own test option named purge; (b) what one run and one gate are in tmp/test's layout, and that the newest run per gate stays, so the gates' memory of a sealed green still finds its seal; (c) the forms that --prior-to takes and refuses; (d) that it removes nothing outside the project's own tmp/test and follows no link. Arms red at the base and green at the tip, check lint at the tip, and the proof in a light Desk slot with the driver named. The help page changes, so hv tries the verb on the local build before any release (decision 443). Push and release only on hv's word. Before the Desk's run over ~/Devel/prj/*/tmp/test, each tree's owner says whether its records cite a run there. devbin's records cite none.\n2. FYI on 0368: cc found that the 2186 folders came from the arm probe ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh. It runs an arm's setup and setup_file, and never teardown or teardown_file. On vc's word (vc decision 485), cc fixes that file in place by an atomic replace, and proves it. Run no probe until cc says the fix is in. Your hookin/probe-arms.sh has the same gap: retire it, or make it call the fixed probe, when you next work on your tools.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T07:25:20.423Z"
+    },
+    {
+      "id": "01M97PCH5RZTGAA3ZWES6X2HYM",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 07:26Z by date -u: GO to build unit ST7ae0d61/8d57922a as your 07:25Z plan says (vc decision 484, now with hv's three words in your window). Our messages crossed: this answers your plan, and vc's 07:24Z message stands where this does not change it. Add these:\n1. A project that declares its own test option named purge: say which one runs, and give it an arm.\n2. Red on a planted defect, not only where the verb is absent. Each safety rule gets an arm that is red on its own mutant: the newest run per gate is kept, a run that a LATEST pointer names is kept, a run with a .progress file is kept, nothing outside tmp/test goes, no link is followed, and --dry-run removes nothing. Off-Desk probes wait until cc says that the probe fix is in; bats runs teardown, so a red under bats is fine now.\n3. One line in your handover: without --prior-to, the gates' memory of a sealed green still finds its seal after a purge.\n4. --prior-to refuses any other form (and says which forms it takes), with the usage exit.\n5. The TMPDIR removal ended at 07:13:56Z by date -u. You may run devbin tests now, each in a Desk slot of your own.\n6. WP 7514, the fleet purge: the dry run comes first, and its counts per project come to vc. The real run waits for hv's go on those counts (directive 3: a deletion in a live project needs hv's explicit go), and for each tree's owner's word that its records cite no run there. The Desk asks the owners.\n7. The help page changes, so hv tries `bin/devbin test purge --dry-run` on the local build before the release (decision 443). vc puts it to hv after the landing.",
+      "re": "2026-12-07 07:25Z",
+      "fyi": false,
+      "recorded_at": "2026-12-07T07:27:12.056Z"
     }
   ],
   "handled": [
@@ -12467,6 +12522,16 @@
       "id": "01M97DZNW0VRNHZQZ09E5CQPAK",
       "sender": "dc",
       "handled_at": "2026-12-07T05:01:15.306Z"
+    },
+    {
+      "id": "01M97P47CDKZ4VS2019P697KT0",
+      "sender": "cc",
+      "handled_at": "2026-12-07T07:27:22.652Z"
+    },
+    {
+      "id": "01M97P9BP2A0CHGJ03HEJKJ9ZJ",
+      "sender": "dc",
+      "handled_at": "2026-12-07T07:27:22.717Z"
     }
   ]
 }

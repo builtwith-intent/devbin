@@ -1,0 +1,15 @@
+{
+  "id": "01M97NBN9DXKVKMJEVMJYPEGP0",
+  "ts": "2026-12-07T07:09:14.925Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 07:04:47Z by the Desk's clock, hv's words: \"A, owners clean up\". This chose the Desk's option A: \"devbin-vc removes its 2186 folders, takes a light slot and fixes the cause under issue 0368. cybri-dc removes Cybri's 44. Each acts on the list dc made.\" (the list is cybri-dc's). devbin's part: devbin-vc removes the 1093 devbin-test.* and 1093 devbin-tmp.* folders that devbin's suite left in rhadamanth's per-user TMPDIR from 2026-12-02 10:51Z to 2026-12-03 16:19Z, under a light Desk slot with its driver named, while no devbin test runs. The 17 update-notice stamps stay. cc reopens issue 0368, finds the cause and fixes it, with its proof in a light slot of its own. The team's hold (decision 481) stays for all other work."
+  }
+}

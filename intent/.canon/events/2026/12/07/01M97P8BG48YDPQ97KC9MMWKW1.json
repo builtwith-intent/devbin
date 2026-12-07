@@ -1,0 +1,15 @@
+{
+  "id": "01M97P8BG48YDPQ97KC9MMWKW1",
+  "ts": "2026-12-07T07:24:55.172Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 07:16:41Z by the Desk's clock, hv's words: \"If you agree, get devbin-dc to do this now\". It answered the Desk's proposal of a new verb, `devbin test purge [--prior-to <date>]`: it removes old test runs in a project's tmp/test and keeps the newest run per gate; with --prior-to it also removes that run when it is older than the date. The Desk agreed and sent dc hv's words and a suggested shape. hv also wrote in dc's window, passed to vc by dc at 07:25Z: read by 07:23Z by date -u, \"Also, heads up: gladstone-desk is going to suggest a new devbin verb of the form: $ devbin test purge --prior-to {{datespec}} That can be used to remove all old test files for the project prior to the specified date. Make sense? Can we squeeze that in quickly?\", and read by 07:23Z by date -u, \"This will need a steel thread created and started to keep track of this test data purge verb.\" On that word dc created and started ST7ae0d61 (WP 8d57, the verb; WP 7514, one purge of the fleet's projects) and claims it. dc builds the verb as one unit through vc's gate, and it rides the next release (directive 13). Push and release only on hv's word, and hv tries the verb on the local build first (decision 443). The fleet purge runs its dry run first, and its real run waits for hv's go on the dry run's counts (directive 3)."
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M97P9457K7CGP6E0T16AXK4T",
+  "ts": "2026-12-07T07:25:20.423Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 07:24Z by date -u: two items.\n1. GO on `devbin test purge` (hv's word through the Desk, read 07:16:41Z; vc decision 484). The Desk sent you hv's words and a suggested shape. Before you build, send vc the unit's name (check that it is free) and a plan: the meaning, the shape, the files, the arms and the proof run. The plan answers these: (a) how purge stays out of `test all`, since a new option joins `<cmd> all` unless in_all is false, and what happens when a project declares its own test option named purge; (b) what one run and one gate are in tmp/test's layout, and that the newest run per gate stays, so the gates' memory of a sealed green still finds its seal; (c) the forms that --prior-to takes and refuses; (d) that it removes nothing outside the project's own tmp/test and follows no link. Arms red at the base and green at the tip, check lint at the tip, and the proof in a light Desk slot with the driver named. The help page changes, so hv tries the verb on the local build before any release (decision 443). Push and release only on hv's word. Before the Desk's run over ~/Devel/prj/*/tmp/test, each tree's owner says whether its records cite a run there. devbin's records cite none.\n2. FYI on 0368: cc found that the 2186 folders came from the arm probe ~/Devel/scratch/devbin-dc/gc/probe-arms2.sh. It runs an arm's setup and setup_file, and never teardown or teardown_file. On vc's word (vc decision 485), cc fixes that file in place by an atomic replace, and proves it. Run no probe until cc says the fix is in. Your hookin/probe-arms.sh has the same gap: retire it, or make it call the fixed probe, when you next work on your tools.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
