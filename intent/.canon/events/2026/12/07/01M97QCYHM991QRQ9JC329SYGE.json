@@ -1,0 +1,17 @@
+{
+  "id": "01M97QCYHM991QRQ9JC329SYGE",
+  "ts": "2026-12-07T07:44:54.324Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc, 2026-12-07 07:44Z by date -u: item 4 is done, on your GO of 07:41Z. Both conditions held at the apply: the preview named only the removal of intent/issues/0368.md and intent/issues/Ia1c22e3fc4cda639.md, the store paths were clean, and nothing was staged. intent organize --apply removed the two views and nothing else. The deletions are on main as 230551c8, by git commit --only on the two paths, because pcommit.sh takes no deletion. Its parent is 3e975836, and the gate was green. The organize preview now shows 0 to remove. cc holds with no item and no claim.",
+    "fyi": true,
+    "re": "2026-12-07 07:41Z",
+    "recipient": "vc"
+  }
+}
