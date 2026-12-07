@@ -3,8 +3,8 @@
   "origin": "01M97P785SYD8WVW005RE09G05",
   "title": "The test purge verb: code, help and tests",
   "scope": "S",
-  "status": "wip",
-  "objective": "",
+  "status": "done",
+  "objective": "Give devbin a verb that removes old test runs from a project's tmp/test, on hv's word of 2026-12-07 (by the Desk and in dc's window): `bin/devbin test purge [--prior-to <date>] [--dry-run]`. For each gate, the verb keeps the newest run, each run that a LATEST pointer names, and the run that gives the gate's verdict on HEAD, with every run newer than these. So a purge never makes a gate read green where it read failed. `--prior-to` also removes those runs when they were written before a given day. `--dry-run` names what would go and removes nothing.",
   "body": "",
   "preamble": ""
 }

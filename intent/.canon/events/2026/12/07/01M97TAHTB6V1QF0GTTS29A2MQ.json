@@ -1,0 +1,14 @@
+{
+  "id": "01M97TAHTB6V1QF0GTTS29A2MQ",
+  "ts": "2026-12-07T08:36:01.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST7ae0d6106fe85f19/AC-8d57922a.1"
+  },
+  "payload": {
+    "evidence": "8e3e2936 on main, landed by vc from bank 0eba58b4; proof in Desk slots 01M97RCJCM8Q6YX7ZGVA0XYPAB (mutants 9 of 9 as wanted) and 01M97SP3GD6D3CJXV4GAPV4K8X (green at 0eba58b4)"
+  }
+}

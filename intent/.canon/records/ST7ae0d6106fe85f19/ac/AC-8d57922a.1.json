@@ -1,0 +1,9 @@
+{
+  "id": "AC-8d57922a.1",
+  "text": "8d57922a: `bin/devbin test purge` removes old runs from tmp/test as lib/pages/test.md says. Each safety rule has an arm that is red on its own mutant, the 15 arms of tests/unit/testpurge.bats are green under macOS and GNU tools, and the change is on main.",
+  "kind": "non-test",
+  "state": {
+    "is": "satisfied",
+    "evidence": "8e3e2936 on main, landed by vc from bank 0eba58b4; proof in Desk slots 01M97RCJCM8Q6YX7ZGVA0XYPAB (mutants 9 of 9 as wanted) and 01M97SP3GD6D3CJXV4GAPV4K8X (green at 0eba58b4)"
+  }
+}

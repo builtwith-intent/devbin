@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 08:32Z
+heartbeat_at: 2026-12-07 08:36Z
 status: active
-focus: "2026-12-07 08:32Z by date -u: dc's unit ST7ae0d61/8d57922a, `bin/devbin test purge`, is proved, banked and handed to vc to land. WP 7514, the fleet dry run, waits for the landing and for vc's agreement to its plan."
+focus: "2026-12-07 08:36Z by date -u: `bin/devbin test purge` is on main, and its work package is closed. dc writes WP 7514's plan for vc, and keeps the tpurge clone for hv's try of the dry run."
 claims: [ST7ae0d6106fe85f19]
 ---
 
@@ -13,16 +13,16 @@ claims: [ST7ae0d6106fe85f19]
 
 ## DOING
 
-- ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Proved in two Desk slots: run 1 was green but for check lint, and run 2, after a rename of six arrays, was green in every leg. Banked at refs/bank/dc/st7ae0d61-8d57922a and handed to vc at 08:30Z, by inbox and live. vc lands it. Then dc closes the work package, and vc puts hv's try of the local build to hv (decision 443). (edited)
+_(none)_
 
 ## TODO
 
 - WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6). Before the dry run, dc sends vc a plan for how it reaches each project, and waits for vc's agreement. The driver first reads, for each project, whether the verb answers there, and lists each project where it does not. It never runs `bin/devbin test purge` in a project that owns `test`. Before the release, it reaches no project's tmp/test unless vc agrees how (vc, 08:09Z, item 3). (edited)
-- Retire hookin/probe-arms.sh, or make it call the fixed probe-arms2.sh, when dc next works on its tools (vc, 07:24Z, item 2).
 
 ## Holds
 
-_(none)_
+- Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.
+- Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).
 
 ## Watch-outs
 

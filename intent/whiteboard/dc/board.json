@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "51ec2f0c-41ce-4f16-88e0-d9d93df6c976",
-    "heartbeat_at": "2026-12-07T08:32:12.305Z",
+    "heartbeat_at": "2026-12-07T08:36:42.857Z",
     "status": "active",
-    "focus": "2026-12-07 08:32Z by date -u: dc's unit ST7ae0d61/8d57922a, `bin/devbin test purge`, is proved, banked and handed to vc to land. WP 7514, the fleet dry run, waits for the landing and for vc's agreement to its plan.",
+    "focus": "2026-12-07 08:36Z by date -u: `bin/devbin test purge` is on main, and its work package is closed. dc writes WP 7514's plan for vc, and keeps the tpurge clone for hv's try of the dry run.",
     "claims": [
       "ST7ae0d6106fe85f19"
     ],
@@ -2423,7 +2423,8 @@
       "kind": "doing",
       "seq": 96,
       "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Proved in two Desk slots: run 1 was green but for check lint, and run 2, after a rename of six arrays, was green in every leg. Banked at refs/bank/dc/st7ae0d61-8d57922a and handed to vc at 08:30Z, by inbox and live. vc lands it. Then dc closes the work package, and vc puts hv's try of the local build to hv (decision 443).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T08:36:34.645Z",
       "recorded_at": "2026-12-07T07:29:18.920Z",
       "edited_at": "2026-12-07T08:32:02.714Z"
     },
@@ -2441,7 +2442,8 @@
       "kind": "todo",
       "seq": 90,
       "text": "Retire hookin/probe-arms.sh, or make it call the fixed probe-arms2.sh, when dc next works on its tools (vc, 07:24Z, item 2).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T08:33:43.909Z",
       "recorded_at": "2026-12-07T07:29:19.074Z"
     },
     {
@@ -2452,6 +2454,22 @@
       "state": "archived",
       "archived_at": "2026-12-07T07:42:04.379Z",
       "recorded_at": "2026-12-07T07:29:19.150Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 68,
+      "text": "Keep the clone ~/Devel/scratch/devbin-dc/tpurge/tree and its tmp/test as they are, with nothing run in it, until vc says that hv's try of `bin/devbin test purge --dry-run` there has ended (vc, 08:34Z, item 2). devbin's own tmp/test is empty, so the try needs this clone's runs.",
+      "state": "live",
+      "recorded_at": "2026-12-07T08:36:34.724Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 69,
+      "text": "Keep refs/bank/dc/st7ae0d61-8d57922a until a devbin release holds 8e3e2936, the landing of `bin/devbin test purge` (vc, 08:34Z).",
+      "state": "live",
+      "recorded_at": "2026-12-07T08:36:34.803Z"
     }
   ],
   "sent": [
@@ -4989,6 +5007,11 @@
       "id": "01M97SKB8TM413XCWBAV69C038",
       "sender": "vc",
       "handled_at": "2026-12-07T08:32:12.233Z"
+    },
+    {
+      "id": "01M97T7HKAD4KN6S3X253FHQHT",
+      "sender": "vc",
+      "handled_at": "2026-12-07T08:36:42.775Z"
     }
   ]
 }

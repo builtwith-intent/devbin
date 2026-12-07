@@ -1,0 +1,15 @@
+{
+  "id": "01M97T6BF5ZD9Z22C4D021R43F",
+  "ts": "2026-12-07T08:33:43.909Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.archive",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 90
+  }
+}

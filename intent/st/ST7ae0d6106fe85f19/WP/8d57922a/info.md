@@ -2,14 +2,14 @@
 wp_id: WP-8d57
 title: The test purge verb: code, help and tests
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-8d57: The test purge verb: code, help and tests
 
 ## Objective
 
-_(not yet written)_
+Give devbin a verb that removes old test runs from a project's tmp/test, on hv's word of 2026-12-07 (by the Desk and in dc's window): `bin/devbin test purge [--prior-to <date>] [--dry-run]`. For each gate, the verb keeps the newest run, each run that a LATEST pointer names, and the run that gives the gate's verdict on HEAD, with every run newer than these. So a purge never makes a gate read green where it read failed. `--prior-to` also removes those runs when they were written before a given day. `--dry-run` names what would go and removes nothing.
 
 ## Acceptance
 
