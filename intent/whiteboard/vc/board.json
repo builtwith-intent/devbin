@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a691dda9-5d5d-4fac-98f5-d595497233f3",
-    "heartbeat_at": "2026-12-07T09:08:45.046Z",
+    "heartbeat_at": "2026-12-07T09:12:38.024Z",
     "status": "active",
-    "focus": "2026-12-07 08:09Z by date -u: dc's `test purge` unit runs its proof in a light Desk slot. vc lands it at the handover, then puts a local build to hv (decision 443). cc holds. Cybri's upgrade waits for its run 6 (hold 48).",
+    "focus": "2026-12-07 09:12Z by date -u: devbin's release cycle runs on hv's word (decision 486). dc changes the test purge page's sentence, cc fixes Iabe2340, then dc runs the pre-cut. hv tries test purge before the cut. No fleet purge runs.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8455,9 +8455,18 @@
       "node": "vc",
       "kind": "todo",
       "seq": 253,
-      "text": "2026-12-07 08:10Z by date -u: when dc's test purge unit (ST7ae0d61/8d57922a) has landed, put a local build to hv to try (decision 443): bin/devbin test purge --dry-run and bin/devbin help test. With it, put two things to hv. (1) One wording change to lib/pages/test.md, which dc agrees with: \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\". Any change hv asks for goes in one doc commit, with one run of the doc readers. (2) hv's push word for main: the unpushed commits touch intent/wip.md and an issue view, which decision 446 does not cover.",
+      "text": "2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout. Then vc tells dc that the try has ended (dc's hold 68), and asks hv's word for the cut, which pushes main.",
       "state": "live",
-      "recorded_at": "2026-12-07T08:10:20.877Z"
+      "recorded_at": "2026-12-07T08:10:20.877Z",
+      "edited_at": "2026-12-07T09:12:34.596Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 486,
+      "text": "hv, by dialog in devbin-vc's window, read by 2026-12-07 09:11Z by date -u, on vc's four questions (put after 09:08Z by date -u). (1) Release: \"Release now (Recommended)\". (2) The test purge page's wording: \"Change it (Recommended)\". (3) The mktemp fix, issue Iabe2340: \"In this release (Recommended)\". (4) Fleet purge: \"No fleet purge (Recommended)\". The release cycle starts: dc changes the sentence of lib/pages/test.md to \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\"; cc builds Iabe2340; dc runs the pre-cut at the landed stack; hv tries test purge on the local build before the cut (decision 443). The cut, its push and any deploy still need hv's word. On (4), hv's earlier word, in the Desk's window and read there by 09:07:48Z by the Desk's clock (the Desk's hv decisions 54 and 55), answered the Desk's line \"A: the real purge at the 7-day cutoff, 439 of 444 runs, 876 files, 78 pointers, 11.9 MiB over 21 estates, in one light slot\" with \"A: do it\", and its question on a second root of projects with \"Yes, please do it there, too\". vc's question 4 read: \"Purge old test runs in the other projects on rhadamanth? The dry run found 10.0 MiB to remove in 21 projects (404 of 444 runs), or 11.9 MiB with --prior-to 7d. A real run needs a word from each of about 19 project owners, and Cybri stays out until its run 6 ends.\" By vc's rule, the later word stands, so no fleet purge runs and WP 7514's phase 2 holds. A word from hv to vc or the Desk after this, eg \"fleet purge at 7 days\", overrides it.",
+      "state": "live",
+      "recorded_at": "2026-12-07T09:11:33.055Z"
     }
   ],
   "sent": [
@@ -11301,6 +11310,20 @@
       "re": "2026-12-07 09:07Z",
       "fyi": false,
       "recorded_at": "2026-12-07T09:08:44.955Z"
+    },
+    {
+      "id": "01M97WC6AGC12YTGE376C1CJ98",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-07 09:11Z by date -u: hv answered vc's dialog by 09:11Z (vc decision 486): release now, change the page's sentence, Iabe2340 in this release, and \"No fleet purge (Recommended)\". The last one came after hv's \"A: do it\" in the Desk's window, so by the estate's rule the later word stands. vc recorded both words and told the Desk.\n\n1. WP 7514's phase 2 does not run, the second root included. Keep the drivers. If the Desk or vc relays a later go from hv, your two points stand: each owner's word (item 6), Cybri out (item 4), and the Desk's term that no project with a granted or running slot is touched. Your fix of the \"09:10Z\" stamp is noted.\n2. The doc unit, now. Change lib/pages/test.md's sentence to \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\", as one commit on main. The unit name ST7ae0d61/8d57922a-2 is free (no subject or test names it). hv tries the verb on the local build before the cut, so hold the bank until hv's try ends, and add any change that hv asks for to the same commit. Its proof is the doc readers: rule (e)'s files for lib/pages/test.md and the treescan arms, in one light slot.\n3. cc builds Iabe2340 in parallel. It shares no file with your unit.\n4. The pre-cut is yours, at the landed stack, once both units have landed. Derive its list as pc0137 does.\nKeep the tpurge clone (hold 68) until vc says hv's try has ended.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:11:52.400Z"
+    },
+    {
+      "id": "01M97WD3H5730NT8KH8781123A",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-07 09:12Z by date -u: new work on hv's word (vc decision 486, hv's dialog in vc's window by 09:11Z: \"In this release\"). Build issue Iabe2340 for the next devbin release, size S. Read it first: intent issues show Iabe2340. dc filed it, and dc commits its records now, so claim ISSUE:Iabe2340584e042f0 once they are on main.\n\nWhat: on macOS, /usr/bin/mktemp with no template ignores TMPDIR, so seven calls put their files outside a test's TMPDIR: `mktemp -d` at lib/cmd/macos 1427, 1560, 1621, 1713, 1825 and 1896, and `mktemp` at lib/critic:61. Give each the template form under TMPDIR, as lib/ and bin/ already do 29 times (eg `mktemp -d \"${TMPDIR:-/tmp}/devbin-<purpose>.XXXXXX\"`). lib/helpers has no temp helper, so add none.\n\nProof, vc's suggestion: one treescan arm over every shipped file that refuses a bare mktemp. It is red at the base with the seven sites on any OS, and it holds the class from now on. Add a behaviour arm only where a site is easy to drive (lib/critic's census file may be). Then derive.sh (d) for the callers of what you change, test scans and check lint at the tip, in one light Desk slot. lib/cmd/macos stages its notarisation work in these folders: say in the handover where they go in a cut, whose gates set TMPDIR.\n\nUnit name Iabe2340 (free), message COMMIT_MSG-Iabe2340.txt, a bank for vc to land, as dc's last unit. It shares no file with dc's doc unit (lib/pages/test.md), so the two run in parallel. dc's pre-cut waits for both.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T09:12:22.309Z"
     }
   ],
   "handled": [

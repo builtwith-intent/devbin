@@ -1,0 +1,15 @@
+{
+  "id": "01M97WBKDZX6DZ2KEF3VN86512",
+  "ts": "2026-12-07T09:11:33.055Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, read by 2026-12-07 09:11Z by date -u, on vc's four questions (put after 09:08Z by date -u). (1) Release: \"Release now (Recommended)\". (2) The test purge page's wording: \"Change it (Recommended)\". (3) The mktemp fix, issue Iabe2340: \"In this release (Recommended)\". (4) Fleet purge: \"No fleet purge (Recommended)\". The release cycle starts: dc changes the sentence of lib/pages/test.md to \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\"; cc builds Iabe2340; dc runs the pre-cut at the landed stack; hv tries test purge on the local build before the cut (decision 443). The cut, its push and any deploy still need hv's word. On (4), hv's earlier word, in the Desk's window and read there by 09:07:48Z by the Desk's clock (the Desk's hv decisions 54 and 55), answered the Desk's line \"A: the real purge at the 7-day cutoff, 439 of 444 runs, 876 files, 78 pointers, 11.9 MiB over 21 estates, in one light slot\" with \"A: do it\", and its question on a second root of projects with \"Yes, please do it there, too\". vc's question 4 read: \"Purge old test runs in the other projects on rhadamanth? The dry run found 10.0 MiB to remove in 21 projects (404 of 444 runs), or 11.9 MiB with --prior-to 7d. A real run needs a word from each of about 19 project owners, and Cybri stays out until its run 6 ends.\" By vc's rule, the later word stands, so no fleet purge runs and WP 7514's phase 2 holds. A word from hv to vc or the Desk after this, eg \"fleet purge at 7 days\", overrides it."
+  }
+}

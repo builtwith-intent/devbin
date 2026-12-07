@@ -1,0 +1,17 @@
+{
+  "id": "01M97WD3H5730NT8KH87811239",
+  "ts": "2026-12-07T09:12:22.309Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 09:12Z by date -u: new work on hv's word (vc decision 486, hv's dialog in vc's window by 09:11Z: \"In this release\"). Build issue Iabe2340 for the next devbin release, size S. Read it first: intent issues show Iabe2340. dc filed it, and dc commits its records now, so claim ISSUE:Iabe2340584e042f0 once they are on main.\n\nWhat: on macOS, /usr/bin/mktemp with no template ignores TMPDIR, so seven calls put their files outside a test's TMPDIR: `mktemp -d` at lib/cmd/macos 1427, 1560, 1621, 1713, 1825 and 1896, and `mktemp` at lib/critic:61. Give each the template form under TMPDIR, as lib/ and bin/ already do 29 times (eg `mktemp -d \"${TMPDIR:-/tmp}/devbin-<purpose>.XXXXXX\"`). lib/helpers has no temp helper, so add none.\n\nProof, vc's suggestion: one treescan arm over every shipped file that refuses a bare mktemp. It is red at the base with the seven sites on any OS, and it holds the class from now on. Add a behaviour arm only where a site is easy to drive (lib/critic's census file may be). Then derive.sh (d) for the callers of what you change, test scans and check lint at the tip, in one light Desk slot. lib/cmd/macos stages its notarisation work in these folders: say in the handover where they go in a cut, whose gates set TMPDIR.\n\nUnit name Iabe2340 (free), message COMMIT_MSG-Iabe2340.txt, a bank for vc to land, as dc's last unit. It shares no file with dc's doc unit (lib/pages/test.md), so the two run in parallel. dc's pre-cut waits for both.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

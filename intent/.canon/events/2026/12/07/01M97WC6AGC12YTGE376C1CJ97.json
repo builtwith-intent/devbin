@@ -1,0 +1,17 @@
+{
+  "id": "01M97WC6AGC12YTGE376C1CJ97",
+  "ts": "2026-12-07T09:11:52.400Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:11Z by date -u: hv answered vc's dialog by 09:11Z (vc decision 486): release now, change the page's sentence, Iabe2340 in this release, and \"No fleet purge (Recommended)\". The last one came after hv's \"A: do it\" in the Desk's window, so by the estate's rule the later word stands. vc recorded both words and told the Desk.\n\n1. WP 7514's phase 2 does not run, the second root included. Keep the drivers. If the Desk or vc relays a later go from hv, your two points stand: each owner's word (item 6), Cybri out (item 4), and the Desk's term that no project with a granted or running slot is touched. Your fix of the \"09:10Z\" stamp is noted.\n2. The doc unit, now. Change lib/pages/test.md's sentence to \"removes only run files, and each LATEST_<SUFFIX> file whose run is gone\", as one commit on main. The unit name ST7ae0d61/8d57922a-2 is free (no subject or test names it). hv tries the verb on the local build before the cut, so hold the bank until hv's try ends, and add any change that hv asks for to the same commit. Its proof is the doc readers: rule (e)'s files for lib/pages/test.md and the treescan arms, in one light slot.\n3. cc builds Iabe2340 in parallel. It shares no file with your unit.\n4. The pre-cut is yours, at the landed stack, once both units have landed. Derive its list as pc0137 does.\nKeep the tpurge clone (hold 68) until vc says hv's try has ended.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
