@@ -1,0 +1,16 @@
+{
+  "id": "01M98YXBY1GGSTFNJK38TZ8FXB",
+  "ts": "2026-12-07T19:15:26.785Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 48,
+    "text": "Cybri's devbin upgrade waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u). Cybri was frozen in the 0.1.41 sweep."
+  }
+}

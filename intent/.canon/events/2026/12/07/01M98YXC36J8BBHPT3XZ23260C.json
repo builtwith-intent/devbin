@@ -1,0 +1,15 @@
+{
+  "id": "01M98YXC36J8BBHPT3XZ23260C",
+  "ts": "2026-12-07T19:15:26.950Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Gtools' devbin upgrade to 0.1.41 waits until intent-vc's Intent 3.6.3 upgrade, which is staged in Gtools' index, is committed there (the Desk, 2026-12-07 18:43Z, which froze Gtools in the 0.1.41 sweep); gtools-vc or the Desk tells devbin-vc. Then devbin-vc sweeps Gtools alone under a light slot from the Desk, on gtools-vc's word. No push: Gtools pushes on hv's word in gtools-vc's window."
+  }
+}

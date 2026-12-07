@@ -1,0 +1,15 @@
+{
+  "id": "01M98ZEXWR1DK9WSDHAJW7CHZM",
+  "ts": "2026-12-07T19:25:02.232Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Intent's devbin 0.1.41 sweep commit waits for intent-vc. Intent's own gate (id_pattern_check.sh) refused devbin's new date check at bin/.devbin/lib/helpers:3392 as an id pattern, so the sweep's 11 files sit in Intent's tree, written and not committed (2026-12-07 19:21Z by date -u). intent-vc either commits them with a census row for that vendored line, or restores bin/.devbin to HEAD; intent-vc tells devbin-vc which, with the sha. devbin-vc touches Intent's tree no more until then."
+  }
+}

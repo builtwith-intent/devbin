@@ -1,0 +1,15 @@
+{
+  "id": "01M98YXC5YA306XVV7WBN642M6",
+  "ts": "2026-12-07T19:15:27.038Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Laksa's devbin upgrade to 0.1.41 waits until Laksa's own hold 19 has ended and the security fix that laksa-cc has in flight has landed (the Desk, 2026-12-07 18:43Z, which froze Laksa in the 0.1.41 sweep); laksa-vc or the Desk tells devbin-vc. Then devbin-vc sweeps Laksa alone under a light slot from the Desk, on laksa-vc's word."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M98YWZ8RFJ3ZF4ETFHRM2CBN",
+  "ts": "2026-12-07T19:15:13.816Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's words, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 18:02:12Z by date -u: \"Keep going as far as we can with the molt, intent, devbin, and devvm releases. The other stuff can wait until to tommorrow now. Don't stop anything that is running or can be simply done in the gaps, but don't worry about and new big jobs outside getting those above that I mentioned closed out.\" And, read there by 18:17:20Z by date -u: \"do devbin now\". vc's reading: tonight devbin cuts 0.1.41, brews it and sweeps it. Work that is not small waits for tomorrow."
+  }
+}

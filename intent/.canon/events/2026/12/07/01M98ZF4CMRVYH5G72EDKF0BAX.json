@@ -1,0 +1,15 @@
+{
+  "id": "01M98ZF4CMRVYH5G72EDKF0BAX",
+  "ts": "2026-12-07T19:25:08.884Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, logged by the session at 2026-12-07 18:17:21Z: \"Go: I run it now (Recommended)\". The option read, in part: \"Your word also covers the steps after the cut: brew upgrade and use brew on rhadamanth, and the fleet sweep with Cybri and Laksa frozen. The gyges and kovacs upgrades stay yours.\" hv ran the cut in Herdr from 18:21:40Z, and it exited 0 at 19:06:19Z. devbin v0.1.41 is commit 95e7e92e763f, tag object 74ac9b5df530, on local and upstream. Its local, candidate (CI run 47889880813) and kovacs legs were green, and the tap's main is b452cc2c7b97. vc brewed rhadamanth at 19:10:49Z by date -u, from devbin's tap alone, so Homebrew 7.0.20 and every other formula did not move. The sweep, in light slot 01M98YRYF97V018HBZ5BFPRETH from 19:13:46Z to 19:23Z, committed 0.1.41 in 24 projects and pushed none. Intent's own gate refused its commit (hold 52). Cybri, Gtools and Laksa were frozen on the Desk's word (holds 48, 50 and 51), and agentic-engineering joined on its vc's GO. gyges and kovacs stay hv's."
+  }
+}
