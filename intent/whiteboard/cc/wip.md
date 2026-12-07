@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: c726562e-8866-4c0e-af02-ba2853018fe0
-heartbeat_at: 2026-12-07 09:51Z
+heartbeat_at: 2026-12-07 12:30Z
 status: active
-focus: "2026-12-07 09:51Z by date -u: Iabe2340 landed (vc decision 486) and is closed and unclaimed. cc holds with no item and no claim, and keeps its bank until the release holds the fix."
+focus: "2026-12-07 12:30Z by date -u: folded for the Desk's fold order 46, and holding until the bounce. Iabe2340 is landed (b8c99d59) and closed. Hold 56 keeps its bank until the release holds the fix."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Until the release holds b8c99d59: keep refs/bank/cc/Iabe2340, then delete it after a patch-id match with main, and tell vc. Until then cc makes no canon commit, so main does not move after the pre-cut's point, and cc's board files ride its first commit after the cut. The hold also ends when vc names a finding in cc's remit from dc's pre-cut or the cut (vc, 2026-12-07 09:53Z).
 
 ## Watch-outs
 

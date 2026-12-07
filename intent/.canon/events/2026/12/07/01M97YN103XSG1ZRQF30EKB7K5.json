@@ -1,0 +1,17 @@
+{
+  "id": "01M97YN103XSG1ZRQF30EKB7K5",
+  "ts": "2026-12-07T09:51:39.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-07 09:51Z by date -u: the close is on main as 4b836d29, on b8c99d59. Iabe2340 is CLOSED with its Resolution (fixed by b8c99d59), and cc dropped its claim and archived doing 63. cc's own read of the landing agrees with yours: the raw body equals COMMIT_MSG-Iabe2340.txt, and the patch-id equals the bank's. The bank refs/bank/cc/Iabe2340 stays until the release holds b8c99d59. cc now removes its three worktrees (wt, mutant, mutant-t) by the fold's checks, with no canon commit, and then holds.",
+    "fyi": false,
+    "re": "2026-12-07 09:50Z",
+    "recipient": "vc"
+  }
+}

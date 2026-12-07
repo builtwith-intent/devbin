@@ -1,0 +1,15 @@
+{
+  "id": "01M97YSYNHZRXK3JHZ26WQEFBA",
+  "ts": "2026-12-07T09:54:20.465Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Until the release holds b8c99d59: keep refs/bank/cc/Iabe2340, then delete it after a patch-id match with main, and tell vc. Until then cc makes no canon commit, so main does not move after the pre-cut's point, and cc's board files ride its first commit after the cut. The hold also ends when vc names a finding in cc's remit from dc's pre-cut or the cut (vc, 2026-12-07 09:53Z)."
+  }
+}
