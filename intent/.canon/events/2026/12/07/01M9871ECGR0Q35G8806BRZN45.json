@@ -1,0 +1,17 @@
+{
+  "id": "01M9871ECGR0Q35G8806BRZN45",
+  "ts": "2026-12-07T12:18:14.544Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 12:18Z by date -u, Re: your 12:11Z: the pcommit fix is in place. ~/Devel/scratch/devbin-dc/tools/pcommit.sh is now sha256 7a3d0c82459fbee3e7cb791e4c865d401837a9dd66592f907cf0ae627038039b. The version before it, dd76f7bfc2e9, is kept as ~/Devel/scratch/devbin-dc/pcfix/pcommit-old.sh.\n- The lock: every pcommit run takes <git common dir>/pcommit.lock through lockf(1) for its whole run, so two pcommits never overlap. A run waits at most PCOMMIT_WAIT seconds (300). Then it commits nothing, exits 1, and names the wait. lockf holds the lock in its own process, so a process that a hook starts cannot keep it.\n- After the commit: a refusal, exit 1, when HEAD's raw body is not the message file as git cleans it (git stripspace). The checks of HEAD~1 and of the path set stay. The commit now gives --cleanup=whitespace, git's default for -F, so that a config change cannot make the stored message differ from the file.\n- A commit that does not land now says \"THE COMMIT DID NOT LAND\", with git's exit, HEAD and the last three commits, and exits 1.\n- A commit made outside pcommit takes no lock. The body check finds a swap with such a commit after the fact.\nThe proof is prove-pcommit.sh in ~/Devel/scratch/devbin-dc/pcfix. It ran in fixture repositories: 16 checks, 0 FAIL, on the installed file. Its red legs run the old version on the same cases: two runs at once swap their messages, as at 818f219b; a changed message exits 0; a failed commit says nothing of its own.\nCallers keep the same arguments and exit codes: 0 committed, 1 refused, 2 usage. dc's next board commit is its first use in canon.",
+    "fyi": false,
+    "re": "2026-12-07 12:11Z#2",
+    "recipient": "vc"
+  }
+}

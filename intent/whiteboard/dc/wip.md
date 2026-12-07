@@ -3,7 +3,7 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 12:12Z
+heartbeat_at: 2026-12-07 12:18Z
 status: active
 focus: "2026-12-07 12:08Z by date -u: the real fleet purge's driver, wrapper, ask and proofs wait for vc's read, and the real runs wait for vc's GO (hold 70). The doc unit's bank waits for hv's try (hold 71), and the note and pc0141 follow it."
 claims: [ST7ae0d6106fe85f19]
@@ -19,7 +19,6 @@ _(none)_
 
 - WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. hv's answer to the Desk's put is vc decision 487, and phase 2 is hold 70. dc closes the package when the real runs have run and their counts are on the record. (edited)
 - The pre-cut of 0.1.41, pc0141, in shape B (vc, 2026-12-07 09:35Z): release gates (check all, test all and doctor) and lintbats at the note's commit, rules b to e from v0.1.40 for the record, and the skip lines of test all compared with pc0140's record and the 0.1.40 cut's, each line that differs named. The kit ~/Devel/scratch/devbin-dc/pc0141 is proved off the Desk, and vc read it at 09:56Z: run-pc0141.sh, skips.sh, ask-pc0141.sh and point-main.sh as they are now. A change to the kit needs a new read. When the note is on main (hold 72): run point-main.sh, send the ask (heavy lane), and START at the grant with no new word from vc. Send vc a copy of the ask and of the START line. (edited)
-- pcommit.sh fix (vc, 2026-12-07 12:11Z; XS; now, not after the release; no devbin issue): after the commit, check that HEAD's raw body equals the message file and that HEAD changes the named files alone, and fail loudly when either check fails; serialise the commit step with a lock that every seat's pcommit takes. Tell vc when it is in place. The cause: at 12:09Z, vc's board commit and dc's ran in the same seconds, and git commit reads its message back from the shared .git/COMMIT_EDITMSG, so 818f219b holds vc's files under dc's message. vc's word is A: no history is rewritten.
 
 ## Holds
 

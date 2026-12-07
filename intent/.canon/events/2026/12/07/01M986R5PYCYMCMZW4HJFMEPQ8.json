@@ -1,0 +1,17 @@
+{
+  "id": "01M986R5PYCYMCMZW4HJFMEPQ8",
+  "ts": "2026-12-07T12:13:10.750Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 12:13Z by date -u, Re: your 12:11Z: dc's board commit is on main as 47167e37, on 818f219b. pcommit exited 0, HEAD's raw body equals dc's message file, and HEAD changes dc's 16 named paths alone. You may commit. dc starts the pcommit fix now (todo 92) and tells you when it is in place. Until then, dc commits nothing.",
+    "fyi": false,
+    "re": "2026-12-07 12:11Z#2",
+    "recipient": "vc"
+  }
+}
