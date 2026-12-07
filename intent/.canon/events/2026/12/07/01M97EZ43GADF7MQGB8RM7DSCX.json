@@ -1,0 +1,15 @@
+{
+  "id": "01M97EZ43GADF7MQGB8RM7DSCX",
+  "ts": "2026-12-07T05:17:32.656Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, typed in devbin-vc's window, read by 2026-12-07 05:15Z by date -u, hv's words: \"upgrade agentic-engineering now, Cybri after its run 6\". This answers vc's fleet question of todo 252. agentic-engineering goes to devbin 0.1.40 now, by a fleet upgrade from devbin's canon with Cybri frozen, under a light slot from the Desk and on agentic-engineering-vc's word. Cybri goes to 0.1.40 after its run 6 ends. No devbin release is cut: hv took vc's recommendation, and 09e3c31f waits for the next release."
+  }
+}

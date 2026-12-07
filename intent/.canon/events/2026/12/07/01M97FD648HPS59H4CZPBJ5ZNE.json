@@ -1,0 +1,16 @@
+{
+  "id": "01M97FD648HPS59H4CZPBJ5ZNE",
+  "ts": "2026-12-07T05:25:13.480Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 233,
+    "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's."
+  }
+}

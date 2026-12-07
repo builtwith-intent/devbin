@@ -6909,10 +6909,10 @@
       "node": "vc",
       "kind": "todo",
       "seq": 233,
-      "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word.",
+      "text": "Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's.",
       "state": "live",
       "recorded_at": "2026-11-27T16:47:19.334Z",
-      "edited_at": "2026-12-03T15:37:08.332Z"
+      "edited_at": "2026-12-07T05:25:13.480Z"
     },
     {
       "node": "vc",
@@ -8395,7 +8395,8 @@
       "kind": "todo",
       "seq": 251,
       "text": "devbin's upstream carries two tags that devbin did not push: cybri/howto-run1 (b75db8b4) and cybri/howto-run2 (2e26e194), the commits of todo 233's keep refs. A fetch at 2026-12-07 04:52Z by date -u brought them into canon. Both commits scan clean with both scanners. After 04:55Z by date -u, vc asked cybri-vc who pushed them and whether Cybri's tests need them on upstream. A delete on upstream is a push: it needs hv's word in devbin-vc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T05:25:13.665Z",
       "recorded_at": "2026-12-07T05:01:31.599Z",
       "edited_at": "2026-12-07T05:01:54.679Z"
     },
@@ -8404,9 +8405,26 @@
       "kind": "todo",
       "seq": 252,
       "text": "Cybri and agentic-engineering run devbin 0.1.39, frozen at the 0.1.40 sweep (decision 471); every other estate in the fleet frame runs 0.1.40 (fleet audit, run on 2026-12-07 between 04:53Z and 04:55Z by date -u). After 04:55Z by date -u, vc put to hv: agentic-engineering now and Cybri after its run 6 (vc recommends), both now, or neither. Each upgrade takes a light slot from the Desk and its team vc's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-07T05:25:13.753Z",
       "recorded_at": "2026-12-07T05:01:31.708Z",
       "edited_at": "2026-12-07T05:01:54.978Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 482,
+      "text": "hv, typed in devbin-vc's window, read by 2026-12-07 05:15Z by date -u, hv's words: \"upgrade agentic-engineering now, Cybri after its run 6\". This answers vc's fleet question of todo 252. agentic-engineering goes to devbin 0.1.40 now, by a fleet upgrade from devbin's canon with Cybri frozen, under a light slot from the Desk and on agentic-engineering-vc's word. Cybri goes to 0.1.40 after its run 6 ends. No devbin release is cut: hv took vc's recommendation, and 09e3c31f waits for the next release.",
+      "state": "live",
+      "recorded_at": "2026-12-07T05:17:32.656Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 48,
+      "text": "Cybri's devbin upgrade to 0.1.40 waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u).",
+      "state": "live",
+      "recorded_at": "2026-12-07T05:17:32.741Z"
     }
   ],
   "sent": [

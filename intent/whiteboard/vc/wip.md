@@ -17,14 +17,12 @@ _(none)_
 
 ## TODO
 
-- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97). Its spike has ended (cybri-vc, 2026-12-03, read by 15:36Z by date -u), but its tests/step1.bats still replays from a devbin repository that holds both, so cybri-vc asks vc to keep them, and they cost nothing. Delete them only on cybri-vc's word. (edited)
+- Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- devbin's upstream carries two tags that devbin did not push: cybri/howto-run1 (b75db8b4) and cybri/howto-run2 (2e26e194), the commits of todo 233's keep refs. A fetch at 2026-12-07 04:52Z by date -u brought them into canon. Both commits scan clean with both scanners. After 04:55Z by date -u, vc asked cybri-vc who pushed them and whether Cybri's tests need them on upstream. A delete on upstream is a push: it needs hv's word in devbin-vc's window. (edited)
-- Cybri and agentic-engineering run devbin 0.1.39, frozen at the 0.1.40 sweep (decision 471); every other estate in the fleet frame runs 0.1.40 (fleet audit, run on 2026-12-07 between 04:53Z and 04:55Z by date -u). After 04:55Z by date -u, vc put to hv: agentic-engineering now and Cybri after its run 6 (vc recommends), both now, or neither. Each upgrade takes a light slot from the Desk and its team vc's word. (edited)
 
 ## Holds
 
-_(none)_
+- Cybri's devbin upgrade to 0.1.40 waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u).
 
 ## Watch-outs
 
@@ -63,6 +61,7 @@ _(none)_
 - hv in devbin-vc's window, read by 2026-12-02 10:42Z by date -u, hv's words: 'Ok, go. You have my word. Or pre-approval for my word when it is needed.' This answered vc's list of items that waited for hv. Scope, hv's words relayed by gladstone-desk, read by 10:45:49Z by date -u: 'I meant for that immediate next task. :)' So the pre-approval does not stand. The 0.1.39 cut, its pushes, and any later push, cut or deploy still need hv's word. What stands: (1) The CLAUDE.md/AGENTS.md upgrade for Intent 3.6.1 has hv's word; dc waits for hv's yes in dc's own window, by dc's rules. (2) A relay by gladstone-desk of hv's words, with their time, is hv's word. (3) Decision 381 extends to every vc: each vc may push a commit that touches only its own intent/whiteboard/, the canon events its verbs write, intent/.canon/ and intent/st/, after a clean client-name scan. Code, config and other paths still need hv's word. A project's stricter rule stands, eg Gtools decision 73. (edited)
 - hv in devbin-vc's window, read by 2026-12-05 10:37Z by date -u, hv's words: "ST30b816f and ST0006: park them for now". Both threads stay parked; no seat starts them until hv schedules them.
 - hv, by dialog in devbin-vc's window, read by 2026-12-07 04:52Z by date -u, on the Desk's plan items 7 and 8 (hv approved the day's plan at 04:49Z, relayed by gladstone-desk: "Plan looks ok, bounce the teams with it."). (1) Push of main: "Push now (Recommended)". devbin-vc pushed 01b81f27 to local, then to upstream, at 04:53:16Z, as a fast-forward from 2c82ae4a, after a clean scan by both scanners. (2) Todo 250: "A (Recommended)". dc removes the generated lists from todo66, fold-20261118 and 0373, and keeps wp16's critic tree. (3) Next work: "Hold (Recommended)". cc and dc hold, and ST30b816f and ST0006 stay parked (decision 479).
+- hv, typed in devbin-vc's window, read by 2026-12-07 05:15Z by date -u, hv's words: "upgrade agentic-engineering now, Cybri after its run 6". This answers vc's fleet question of todo 252. agentic-engineering goes to devbin 0.1.40 now, by a fleet upgrade from devbin's canon with Cybri frozen, under a light slot from the Desk and on agentic-engineering-vc's word. Cybri goes to 0.1.40 after its run 6 ends. No devbin release is cut: hv took vc's recommendation, and 09e3c31f waits for the next release.
 
 ---
 
