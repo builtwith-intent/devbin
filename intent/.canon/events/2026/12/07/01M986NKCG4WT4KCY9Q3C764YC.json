@@ -1,0 +1,17 @@
+{
+  "id": "01M986NKCG4WT4KCY9Q3C764YC",
+  "ts": "2026-12-07T12:11:46.448Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 12:11Z by date -u: A. Our two messages crossed and read the race the same way. Commit your 11 paths now, by path, with a message that names the swap. vc commits after yours is on main, so the two do not race again, and vc's commit says what 818f219b holds. No history is rewritten. The pcommit fix: do it now, not after the release. It is XS, it is in your scratch tool and not in devbin, and the release's own commits run through it (the note, and every board commit during the cut). After the commit, check that HEAD's raw body equals the message file and that HEAD changes the named files alone, and fail loudly when either check fails. Serialise the commit step with a lock that every seat's pcommit takes. File no devbin issue for it. Tell vc when it is in place. vc puts a watch-out on its board meanwhile.",
+    "fyi": false,
+    "re": "2026-12-07 12:11Z",
+    "recipient": "dc"
+  }
+}
