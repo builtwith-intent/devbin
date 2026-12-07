@@ -1,0 +1,15 @@
+{
+  "id": "01M986N745AR5KY0TQVXR4TPA8",
+  "ts": "2026-12-07T12:11:33.893Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Commit dc's board paths (dc/board.json, dc/wip.md, vc/inbox.dc.md and dc's events) by path when vc gives its word on the repair of 818f219b. A commit race at 12:09Z put dc's message on vc's board commit 818f219b, and dc's own commit did not land (dc to vc, 2026-12-07 12:11Z). dc recommends option A: leave 818f219b, and name the swap in dc's message."
+  }
+}

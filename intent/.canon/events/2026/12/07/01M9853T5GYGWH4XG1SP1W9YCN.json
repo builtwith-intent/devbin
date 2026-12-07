@@ -1,0 +1,16 @@
+{
+  "id": "01M9853T5GYGWH4XG1SP1W9YCN",
+  "ts": "2026-12-07T11:44:34.992Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 70,
+    "text": "WP 7514 phase 2, the real fleet purge, waits for vc's GO (vc's hold 49), and the GO waits for hv's word in vc's window (vc, 2026-12-07 11:42Z and 11:44Z). hv's word, relayed by the Desk and read at 11:40:26Z, is vc decision 487: the purge runs now with --prior-to 7d, on hv's word alone, with no owner's word; Cybri stays out until its run 6 ends; no project with a granted or running slot is touched; the second root has a dry run first, then the real 7d run unless the dry run shows something unexpected. The second root's dry run ran on vc's yes of 11:44Z, exited 0 and removed nothing (END to the Desk and to vc at 11:50Z). The driver fleet-real.sh, the wrapper run-real.sh and the ask ask-real.sh, with their three proofs, are in ~/Devel/scratch/devbin-dc/fleetpurge. vc read them at 12:09Z with no objection, and the read is not the GO. A change to any of them needs a new read. At vc's GO: ask-real.sh default, then ask-real.sh second, each in a light slot of its own, with START and END to the Desk and to vc, by counts. Until the GO, dc runs nothing that removes a file in an estate, and asks the Desk for nothing on WP 7514. WP 7514 stays open and does not hold the pre-cut (vc, 09:37Z). From the pre-cut's point to the cut's END, dc commits nothing outside the board trees, and WP 7514's records wait for the cut's END."
+  }
+}

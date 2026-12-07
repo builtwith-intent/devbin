@@ -1,0 +1,16 @@
+{
+  "id": "01M97Z93AFBDYYP477XRC9DDRS",
+  "ts": "2026-12-07T10:02:36.751Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 71,
+    "text": "Bank the doc unit ST7ae0d61/8d57922a-2, green in light Desk slot 01M97WPAEDDNM8K18RCXQNAQ8F, as refs/bank/dc/st7ae0d61-8d57922a-2 from dc's pg8d57b clone, and hand it to vc, when vc says that hv's try of test purge has ended. The step is ~/Devel/scratch/devbin-dc/pg8d57b/bank-doc.sh (fetch and CAS; its DRY=1 checks pass). A change that hv asks for goes into the same commit, and the proof runs again."
+  }
+}

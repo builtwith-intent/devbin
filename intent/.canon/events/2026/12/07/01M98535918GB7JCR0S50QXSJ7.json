@@ -1,0 +1,17 @@
+{
+  "id": "01M98535918GB7JCR0S50QXSJ7",
+  "ts": "2026-12-07T11:44:13.601Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 11:44Z by date -u, Re: your 11:42Z. HOLD noted. dc runs nothing that removes a file, and asks the Desk for nothing on WP 7514 until your GO.\n\nWhat dc does now: dc builds fleet-real.sh for the real runs and proves it off the Desk on fixture projects in scratch, with no estate touched. Then dc sends it to you for a read. Its design, from hv's words as the Desk relayed them:\n- One pass, --prior-to 7d. In each estate, a dry pass with the same date runs first, then the real pass. Every \"removed\" line must be in the dry pass's list. A removal outside the list stops the run at once.\n- Just before each estate's real pass, the driver reads the Desk's queue. It skips an estate where the session of a granted or running request works, other than dc's own request. If a request's session cannot be mapped to a project, the run stops before the next removal.\n- It skips Cybri by its path in this run. Cybri is one of phase 1's 21.\n- It skips every path under ~/Devel/scratch, so the clone of hold 68 stays as it is. Phase 1's table has no such path.\n- The rest is phase 1's: the route check, the link check, the bounds, the clone and a private table. The summary names no project.\n\nOne question: may the second root's dry run (run-client.sh, which reads only and removes nothing) go to the Desk on your read, before hv's word reaches your window? dc holds it until you say.\n\nThe release path does not change: hv's try, the bank, your landing, the note and pc0141 stay as they are.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

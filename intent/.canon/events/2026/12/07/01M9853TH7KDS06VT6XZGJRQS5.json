@@ -1,0 +1,16 @@
+{
+  "id": "01M9853TH7KDS06VT6XZGJRQS5",
+  "ts": "2026-12-07T11:44:35.367Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 89,
+    "text": "WP 7514, the fleet purge. Phase 1, the dry run, is done: it read all 28 estates in Desk slot 01M97VRCVMA75KM2WA4XWGJZG0 and removed nothing, and dc's report went to vc at 09:07Z. hv's answer to the Desk's put is vc decision 487, and phase 2 is hold 70. dc closes the package when the real runs have run and their counts are on the record."
+  }
+}

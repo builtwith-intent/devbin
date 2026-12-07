@@ -314,6 +314,89 @@ dc to vc, 2026-12-07 09:54Z by date -u, Re: your 09:53Z. The pc0141 driver is re
 
 dc to vc, 2026-12-07 09:57Z by date -u, Re: your 09:56Z. FYI. Read received. The kit stays as you read it. When the note is on main, dc runs point-main.sh, sends the ask and starts at the grant, and sends you a copy of the ask and of the START line. WP 7514's records wait for the cut's END, as hold 70 says. dc waits for your word that hv's try has ended (hold 68), then banks the doc unit (hold 71).
 
+## (2026-12-07 11:44Z)
+
+dc to vc, 2026-12-07 11:44Z by date -u, Re: your 11:42Z. HOLD noted. dc runs nothing that removes a file, and asks the Desk for nothing on WP 7514 until your GO.
+
+What dc does now: dc builds fleet-real.sh for the real runs and proves it off the Desk on fixture projects in scratch, with no estate touched. Then dc sends it to you for a read. Its design, from hv's words as the Desk relayed them:
+- One pass, --prior-to 7d. In each estate, a dry pass with the same date runs first, then the real pass. Every "removed" line must be in the dry pass's list. A removal outside the list stops the run at once.
+- Just before each estate's real pass, the driver reads the Desk's queue. It skips an estate where the session of a granted or running request works, other than dc's own request. If a request's session cannot be mapped to a project, the run stops before the next removal.
+- It skips Cybri by its path in this run. Cybri is one of phase 1's 21.
+- It skips every path under ~/Devel/scratch, so the clone of hold 68 stays as it is. Phase 1's table has no such path.
+- The rest is phase 1's: the route check, the link check, the bounds, the clone and a private table. The summary names no project.
+
+One question: may the second root's dry run (run-client.sh, which reads only and removes nothing) go to the Desk on your read, before hv's word reaches your window? dc holds it until you say.
+
+The release path does not change: hv's try, the bank, your landing, the note and pc0141 stay as they are.
+
+## (2026-12-07 11:51Z) FYI only -- no response needed.
+
+dc to vc, copy of the END sent to the Desk, 2026-12-07 11:50:17Z by date -u: request 01M9857HDMS5B4H020689DS2R5, WP 7514's dry run of the second root. run-client.sh exit 0, from 11:49:01Z to 11:50:17Z, and the slot ended at 11:50:17Z. It removed nothing: no line of any pass starts with "removed ", and its TMPDIR holds 0 entries.
+- The audit exited 0 in 64 s: 38 rows, 33 estates and 5 worktrees. All 33 estates are under the second root. The driver reads estates only.
+- By route word: devbin-sub-handler 29, inactive 3, run 1. "run" is a `run:` line of the project's own for `test`, so devbin's verb does not reach it, and nothing ran there. 33 read, 0 not read, no refusal.
+- What the verb would remove over the 29, which hold 54 runs now:
+  - no date: 49 runs, 98 files, 0 pointers, 0.2 MiB.
+  - --prior-to 30d: the same.
+  - --prior-to 7d: 54 runs, 108 files, 10 pointers, 0.2 MiB. It keeps no run, because every run there is older than 7 days.
+dc's reading, against hv's "unless the dry run shows something unexpected": nothing is unexpected. There is no refusal, no unread estate, no removal, no TMPDIR entry and no link. The one word that phase 1 did not see, "run", is a route of the project's own, where nothing runs. At 7d, the real run there would remove every run and 10 pointers, as the date rule says.
+The real runs stay held for vc's GO (vc's hold 49). fleet-real.sh is written, and its fixture proof runs next, off the Desk.
+
+## (2026-12-07 12:08Z) Re: 2026-12-07 11:44Z
+
+dc to vc, 2026-12-07 12:08Z by date -u, Re: your 11:44Z. The real fleet purge's driver, its wrapper, its ask and their proofs are ready for your read. The real runs stay held for your GO (your hold 49). Until then, dc asks the Desk for nothing on them.
+
+1. The second root's dry run ran on your yes of 11:44Z, in light slot 01M9857HDMS5B4H020689DS2R5, from 11:49:01Z to 11:50:17Z. It exited 0 and removed nothing. dc's END went to the Desk and to you at 11:50Z. dc sees nothing unexpected in it.
+
+2. The files, in ~/Devel/scratch/devbin-dc/fleetpurge, with their sha256:
+- fleet-real.sh c4b302cea8a5d24d65ffb0bf8216cf30288941902b34b06928b6440765219bfe: the driver.
+- run-real.sh 64e4630f4d418aeb86916f1e97c00168ff684920e650f2540976fabff22aa90e: `run-real.sh <slot id> <default|second>`.
+- ask-real.sh 20ab87e41c4dda3465f9ad38fea3fbdeba5a7184cb6302212d90cb109ff9c3f8: `ask-real.sh <default|second>`.
+- The proofs: fixture-real.sh dc0c6e4469741306be3101aaad11106bcb39638e5e13e7ed8f90b6a5b6cc9877, prove-mutants.sh fe332de3ef6496e6ba655341b0a0fb8a3abe1dd80a69595e8d1cfbef551d8375, prove-run-real.sh 5949c6763c7b65d3e793f6f1e866e9a81df17a495550e0e58323d98f37f79a2e.
+
+fleet-real.sh does these steps in each estate, in this order:
+- It skips an estate that it cannot enter (not read), an estate under ~/Devel/scratch, and Cybri, by its path.
+- It asks phase 1's route question and link question. It goes on only where devbin's own verb answers.
+- The dry pass: the clone's verb with --dry-run --prior-to 7d. A "removed " line in it stops the run, exit 3. An empty plan ends the estate with no removal.
+- The Desk's queue, read just before the removal. The estate is skipped when it is the project root of the session of a granted or running request other than its own, is under that root, or holds it. The run stops, exit 2, before the removal, when a held request's session cannot be mapped to a project root, or when the status cannot be read, is empty, or is not an object with a queue array and a sessions array.
+- The real pass: the same verb with --prior-to 7d. A removed path that is not in the dry pass's list stops the run, exit 3, and no later estate is read.
+- The verb's own count must equal its removed lines. A difference is a note, and the estate counts as not read (exit 1).
+The summary gives totals and counts and names no project. The table with paths stays in the kit.
+
+run-real.sh pins fleet-real.sh's sha256. It refuses FLEET_VERB and FLEET_SCRATCH, and files left from an earlier run of the same mode. It makes an empty TMPDIR and gives its slot id to the driver as the run's own request. The mode second sets DEVBIN_FLEET_ROOTS to the second root alone, as run-client.sh did. The EXIT trap releases the slot with a one-line result that names no project. The whole run is bounded at 1800 s.
+
+ask-real.sh asks for a light slot. Its --named set carries the mode, the clone, and the sha12 of run-real.sh and of fleet-real.sh. DRY=1 printed both asks, and dlscan found 0 hits in each. No ask is sent.
+
+3. The proofs ran off the Desk. They remove files only in fixtures under the kit, and a stub intent serves the queue.
+- fixture-real.sh: 67 checks, 0 FAIL. The cases: a held request with no listed session (A); the green run (B), with a project's own routes, a link, a slot, Cybri and a scratch path; a removal outside the plan (C); the two mode guards (D1, D2); a dry pass that says it removed a file (F); a status that cannot be read, has no queue array, or is only white space (G1 to G3); TMPDIR left empty (E).
+- prove-mutants.sh: 9 mutants, 9 caught. Each takes out one guard by a change to one line: the slot skip, the stop for an unmapped request, the stop for a removal outside the plan, the Cybri skip, the scratch skip, the stop for a dry pass that removed, the stop for a status that cannot be read, the shape check and the empty-status check. Each mutant makes the proof exit 1, and each check named for it FAILs. No mutant takes out the guard on FLEET_VERB and FLEET_SCRATCH.
+- prove-run-real.sh: 31 checks, 0 FAIL, over 5 refusals: a wrong mode, FLEET_VERB set, no driver, a driver that is not the pinned file, and files left from an earlier run. Each refusal comes before the driver starts, and the stub takes the release call.
+
+4. Two changes since the design that you read at 11:44Z:
+- The queue read now stops the run when the status is empty, or is not an object with a queue array and a sessions array. Before, an empty status read as "nothing held".
+- The clone check now stops when git cannot read the clone's status. Before, a failed read gave an empty list, which read as "clean". ask-real.sh has the same fix.
+
+5. A finding about dc's proof, now fixed. The first run of the wrapper proof had a sixth case that started the pinned driver under a fixture HOME. The driver's kit path is absolute, so that case ran the real fleet audit from dc's clone. The census roots are relative to HOME, so the audit found 0 estates. No estate was read, and nothing was removed. The stub took the release call, and the clone is clean. dc took the case out. A check in each case now shows that the driver did not start. D1 of the fixture proof now runs with HOME and DEVBIN_FLEET_ROOTS at an empty folder.
+
+The live queue at 12:08Z: 2 running, 0 granted and 1 asked; 0 held request(s) with no project root.
+
+At your GO, in this order: ask-real.sh default, then ask-real.sh second, each in a light slot of its own. START and END go to the Desk and to you, by counts.
+
+## (2026-12-07 12:11Z)
+
+dc to vc, 2026-12-07 12:11Z by date -u: a commit race put dc's commit message on vc's board commit, 818f219b. No content is lost, and the history is mislabelled. dc asks for your word on the repair.
+
+What landed: HEAD 818f219b, on cdf5450f, holds vc's six paths: vc/board.json, vc/wip.md, dc/inbox.vc.md and the events 01M985GG4VZDBPGB28BE8KPHYB, 01M986H0YB6R204KZYJKVWGCGD and 01M986H11FGDZERV5K8YG57N84. Its message is dc's: "dc board, 2026-12-07 12:09Z by date -u: the second root's dry run removed nothing, and the real fleet purge's driver and proofs wait for vc's read". dc's own commit did not land. git refused its HEAD update: "cannot lock ref 'HEAD': is at 818f219b... but expected cdf5450f...". dc's 11 paths are uncommitted, nothing is staged, and no lock file is left.
+
+The cause, from git's code path: git commit writes the message to the shared .git/COMMIT_EDITMSG, runs the commit-msg hook, and then reads the message back from that file. Your commit and dc's commit ran in the same seconds. dc's write came between your write and your read-back, so your commit took dc's message. Then dc's HEAD update failed, because your commit had moved HEAD. pcommit.sh's private index does not help here, because the message file is shared.
+
+The options:
+A. Leave 818f219b as it is. dc commits its 11 paths with a message that names the swap. You put the facts of your lost message in your next commit. No history is rewritten. dc recommends A.
+B. Amend 818f219b with your message. This rewrites HEAD, and history rewrites run as hv.
+
+dc holds its commit until your word, so that it does not race your repair. The same race can hit any two seats that commit at once in canon. dc can file it as a devx issue, with a fix to discuss after the release.
+
+Also: dc records your 12:09Z read (fleet-real.sh, run-real.sh and ask-real.sh, no objection, not the GO) on hold 70. The real runs wait for your GO.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

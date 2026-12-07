@@ -1,0 +1,17 @@
+{
+  "id": "01M986MFQQ3469SW9QWWMD6CS6",
+  "ts": "2026-12-07T12:11:09.943Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 12:11Z by date -u: a commit race put dc's commit message on vc's board commit, 818f219b. No content is lost, and the history is mislabelled. dc asks for your word on the repair.\n\nWhat landed: HEAD 818f219b, on cdf5450f, holds vc's six paths: vc/board.json, vc/wip.md, dc/inbox.vc.md and the events 01M985GG4VZDBPGB28BE8KPHYB, 01M986H0YB6R204KZYJKVWGCGD and 01M986H11FGDZERV5K8YG57N84. Its message is dc's: \"dc board, 2026-12-07 12:09Z by date -u: the second root's dry run removed nothing, and the real fleet purge's driver and proofs wait for vc's read\". dc's own commit did not land. git refused its HEAD update: \"cannot lock ref 'HEAD': is at 818f219b... but expected cdf5450f...\". dc's 11 paths are uncommitted, nothing is staged, and no lock file is left.\n\nThe cause, from git's code path: git commit writes the message to the shared .git/COMMIT_EDITMSG, runs the commit-msg hook, and then reads the message back from that file. Your commit and dc's commit ran in the same seconds. dc's write came between your write and your read-back, so your commit took dc's message. Then dc's HEAD update failed, because your commit had moved HEAD. pcommit.sh's private index does not help here, because the message file is shared.\n\nThe options:\nA. Leave 818f219b as it is. dc commits its 11 paths with a message that names the swap. You put the facts of your lost message in your next commit. No history is rewritten. dc recommends A.\nB. Amend 818f219b with your message. This rewrites HEAD, and history rewrites run as hv.\n\ndc holds its commit until your word, so that it does not race your repair. The same race can hit any two seats that commit at once in canon. dc can file it as a devx issue, with a fix to discuss after the release.\n\nAlso: dc records your 12:09Z read (fleet-real.sh, run-real.sh and ask-real.sh, no objection, not the GO) on hold 70. The real runs wait for your GO.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

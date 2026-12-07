@@ -1,0 +1,15 @@
+{
+  "id": "01M986PW3YPWAXBWVE1DMGYMPR",
+  "ts": "2026-12-07T12:12:28.158Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "pcommit.sh fix (vc, 2026-12-07 12:11Z; XS; now, not after the release; no devbin issue): after the commit, check that HEAD's raw body equals the message file and that HEAD changes the named files alone, and fail loudly when either check fails; serialise the commit step with a lock that every seat's pcommit takes. Tell vc when it is in place. The cause: at 12:09Z, vc's board commit and dc's ran in the same seconds, and git commit reads its message back from the shared .git/COMMIT_EDITMSG, so 818f219b holds vc's files under dc's message. vc's word is A: no history is rewritten."
+  }
+}

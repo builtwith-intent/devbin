@@ -1,0 +1,17 @@
+{
+  "id": "01M985FVWSVTMSTMKAZ6N471MN",
+  "ts": "2026-12-07T11:51:09.977Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, copy of the END sent to the Desk, 2026-12-07 11:50:17Z by date -u: request 01M9857HDMS5B4H020689DS2R5, WP 7514's dry run of the second root. run-client.sh exit 0, from 11:49:01Z to 11:50:17Z, and the slot ended at 11:50:17Z. It removed nothing: no line of any pass starts with \"removed \", and its TMPDIR holds 0 entries.\n- The audit exited 0 in 64 s: 38 rows, 33 estates and 5 worktrees. All 33 estates are under the second root. The driver reads estates only.\n- By route word: devbin-sub-handler 29, inactive 3, run 1. \"run\" is a `run:` line of the project's own for `test`, so devbin's verb does not reach it, and nothing ran there. 33 read, 0 not read, no refusal.\n- What the verb would remove over the 29, which hold 54 runs now:\n  - no date: 49 runs, 98 files, 0 pointers, 0.2 MiB.\n  - --prior-to 30d: the same.\n  - --prior-to 7d: 54 runs, 108 files, 10 pointers, 0.2 MiB. It keeps no run, because every run there is older than 7 days.\ndc's reading, against hv's \"unless the dry run shows something unexpected\": nothing is unexpected. There is no refusal, no unread estate, no removal, no TMPDIR entry and no link. The one word that phase 1 did not see, \"run\", is a route of the project's own, where nothing runs. At 7d, the real run there would remove every run and 10 pointers, as the date rule says.\nThe real runs stay held for vc's GO (vc's hold 49). fleet-real.sh is written, and its fixture proof runs next, off the Desk.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}

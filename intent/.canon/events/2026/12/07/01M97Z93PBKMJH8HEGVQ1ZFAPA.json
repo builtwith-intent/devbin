@@ -1,0 +1,16 @@
+{
+  "id": "01M97Z93PBKMJH8HEGVQ1ZFAPA",
+  "ts": "2026-12-07T10:02:37.131Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 72,
+    "text": "Commit RELEASES/0.1.41.md with its two views as its own commit, by ~/Devel/scratch/devbin-dc/rn0141/land-note.sh, when vc has landed the doc unit. It is the last commit before the pre-cut points (vc, 2026-12-07 09:42Z and 09:53Z). cc's Iabe2340 and its close are on main, and the note's Iabe2340 line agrees with cc's landed message and the code. land-note.sh refuses until main holds the doc unit's text, reruns the rehearsal at main, and is proved in a stand-in. The draft is ~/Devel/scratch/devbin-dc/rn0141/0.1.41.md: vc read it and cc agreed its Iabe2340 line at 09:42Z. Its date is 2026-12-07, local, so a cut that starts after 20:00Z needs the date line, and the message's subject, moved first."
+  }
+}
