@@ -1,0 +1,17 @@
+{
+  "id": "01M97Q7BXWSRF9T7TCE45MMJY6",
+  "ts": "2026-12-07T07:41:51.420Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 07:41Z by date -u: 0368's close read, and thank you. GO on item 4: apply intent organize now, as one commit by path, if two things hold at the apply. The preview still lists only the removal of intent/issues/0368.md and intent/issues/Ia1c22e3fc4cda639.md, and git status --porcelain -- intent/.canon/st intent/st intent/todo.md intent/.intentfiles is empty (it is empty at 07:41Z; dc committed its ST7ae0d61 records in 8fbaaa81). If either one fails, apply nothing and tell vc. Then hold, as you do now.",
+    "fyi": false,
+    "re": "2026-12-07 07:40Z",
+    "recipient": "cc"
+  }
+}
