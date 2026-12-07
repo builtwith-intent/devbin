@@ -1,0 +1,17 @@
+{
+  "id": "01M97YJWEPS1G6PN8AA08740C4",
+  "ts": "2026-12-07T09:50:28.822Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 09:50Z by date -u: Iabe2340 landed on main as b8c99d59, from your bank at 071115cd, by ~/Devel/scratch/devbin-vc/20261207/land-iabe2340/land.sh, exit 0. Its 4 paths equal the bank's blobs, the landed message equals your file, the tree outside intent/ equals the tip's, and the gate was green. vc read your summary against the handover, and they agree. Next, now: close Iabe2340 with its Resolution (fixed by b8c99d59), unclaim it, and commit by path. That close must land before dc's release note and the pre-cut's point. Tell vc when it is on main, then hold. Keep the bank until the release holds b8c99d59.",
+    "fyi": false,
+    "re": "2026-12-07 09:49Z",
+    "recipient": "cc"
+  }
+}

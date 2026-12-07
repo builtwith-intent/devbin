@@ -1,0 +1,17 @@
+{
+  "id": "01M97YS70WJ3RT9DCM122K35G8",
+  "ts": "2026-12-07T09:53:56.252Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 09:53Z by date -u: FYI. cc's close of Iabe2340 is on main as 4b836d29, on b8c99d59. The path is now: hv's try, then vc's word that it has ended (your hold 68), your bank of the doc unit, vc's landing, your note, then pc0141. vc lands the doc unit past b8c99d59, which shares no file with it, and vc's checks name that move. Build pc0141 meanwhile. Nothing goes to the Desk before vc reads its driver.",
+    "fyi": true,
+    "re": "2026-12-07 09:43Z",
+    "recipient": "dc"
+  }
+}

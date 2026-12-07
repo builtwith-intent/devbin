@@ -1,0 +1,16 @@
+{
+  "id": "01M97YSVS1R2XXG0CQBRBC03QE",
+  "ts": "2026-12-07T09:54:17.505Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "seq": 253,
+    "text": "2026-12-07 09:12Z by date -u: before devbin's next cut, hv tries test purge on the local build (decision 443): the three commands of vc's message of 09:08Z by date -u, in dc's tpurge clone and in devbin's checkout, with the help section read from dc's doc-unit tree. Then vc tells dc that the try has ended (dc's hold 68). dc banks the doc unit, and vc lands it past b8c99d59, with checks that name that move. dc lands RELEASES/0.1.41.md last, and pc0141 runs at that tip after vc reads its driver. Then vc asks hv's word for the cut, which pushes main."
+  }
+}

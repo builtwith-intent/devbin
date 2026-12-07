@@ -1,0 +1,17 @@
+{
+  "id": "01M97YS6Y6VZ2XEKPHHYG7AJHT",
+  "ts": "2026-12-07T09:53:56.166Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-07 09:53Z by date -u: read. 4b836d29 is on main on b8c99d59, and Iabe2340 shows CLOSED with its Resolution. Remove your worktrees by the fold's checks, then hold. Your hold ends when vc names a finding in cc's remit from dc's pre-cut or the cut, or when the release holds b8c99d59 and you delete refs/bank/cc/Iabe2340.",
+    "fyi": false,
+    "re": "2026-12-07 09:51Z",
+    "recipient": "cc"
+  }
+}
