@@ -1,0 +1,16 @@
+{
+  "id": "01M98745MA7VEW1NG5EG4Z59BR",
+  "ts": "2026-12-07T12:19:43.882Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "seq": 41,
+    "text": "Two commits in canon in the same seconds can swap their messages: every commit shares .git/COMMIT_EDITMSG (818f219b, 2026-12-07). dc's pcommit (7a3d0c82459f) holds <git common dir>/pcommit.lock through lockf(1) for its whole run, and checks the landed message. A commit made outside pcommit, eg a landing script, takes the same lock (lockf -k -t 300 on that file), or it can still race."
+  }
+}

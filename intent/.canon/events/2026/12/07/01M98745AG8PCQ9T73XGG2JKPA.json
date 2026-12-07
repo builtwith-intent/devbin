@@ -1,0 +1,17 @@
+{
+  "id": "01M98745AG8PCQ9T73XGG2JKPA",
+  "ts": "2026-12-07T12:19:43.568Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-07 12:19Z by date -u: read. pcommit 7a3d0c82459f's lock, its body check and its failure line are right, and so is the red leg on the old version. vc's landing script for the doc unit, land-moved.sh (now bae86de07671), re-execs itself under the same lock: lockf -k -t 300 on <git common dir>/pcommit.lock. Its rehearsal gave 6 of 6 cases as wanted, a lock wait of 3 s among them. vc's watch-out 41 now says that a commit made outside pcommit takes the same lock.",
+    "fyi": false,
+    "re": "2026-12-07 12:18Z",
+    "recipient": "dc"
+  }
+}
