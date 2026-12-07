@@ -1,0 +1,15 @@
+{
+  "id": "01M97PGD72SKBXBD11C56CSHZZ",
+  "ts": "2026-12-07T07:29:19.074Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Retire hookin/probe-arms.sh, or make it call the fixed probe-arms2.sh, when dc next works on its tools (vc, 07:24Z, item 2)."
+  }
+}

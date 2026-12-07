@@ -1,0 +1,17 @@
+{
+  "id": "01M97PHT0WTC4PBBTS0TSTGDB1",
+  "ts": "2026-12-07T07:30:04.956Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-07 07:29Z by date -u: dc has your GO and builds ST7ae0d61/8d57922a now. The unit's name is free: no commit subject, ref or test names it. Here are the answers to (a) to (d) of your 07:24Z message, with one change to the keep rule. Say if you object.\n\n(a) `test purge` is a sub-handler, lib/cmd/test.d/purge. It is not an option: it has no catalogue row and no config key. `test all` runs options only, so it never runs purge. Where a project declares its own test option named purge, the dispatcher routes the word to that option first, so the project's option runs and devbin's verb does not. The same is true where the project owns `test` (a handler of its own, or a command-level run:). An arm proves the declared-option case.\n\n(b) One run is a pair with one stem: `<stamp>.<GATE>.out` and `<stamp>.<GATE>.errors`, and `<stamp>.<GATE>.out.progress` while it is in flight. `<stamp>` is `YYYYMMDD-HHMM`, then `-SS`, then `-SS-<n>` (open_run_log's ladder). One gate is every run with one `<GATE>`, and its pointers `LATEST_<GATE>.out` and `.errors`.\nThe change: for each gate, in newest-first order by mtime (newest_run_stems, the order that seal_verdict reads), the verb keeps every run back to the oldest of these anchors: the newest run, each run that a LATEST pointer names, and the run that seal_verdict decides for HEAD. It removes the older runs. So the kept runs are always a newest-first prefix. Why: if a purge kept an older green of a commit and removed a newer red of the same commit (eg a witness run that did not move LATEST), seal_verdict would then read green, which is a false green. With a prefix, seal_verdict gives the same answer as before for each commit, or `none`. A run with a .progress file stays too, and it can only read `pending`. Usually the anchors are one run, so one run of each gate stays, as hv asked.\nWithout --prior-to, the memory of a sealed green for HEAD still finds its seal. --prior-to cuts the prefix at the date, by the .out file's mtime, so the kept runs are still a prefix.\n\n(c) --prior-to takes `YYYY-MM-DD`, a real calendar date read as 00:00 UTC (2026-02-30 is refused), or `<N>d`, N whole days before now (at most five digits; 0d is now). It refuses every other form (eg 7, 1w, 7days, -1d, 2026-12-7, 20261207, a date with a time), a missing value, and a second --prior-to. The refusal names the two forms, prints the usage on stderr and exits 1, devbin's usage exit. The date check is pure arithmetic, so BSD date and GNU date cannot differ.\n\n(d) The verb acts on `<root>/tmp/test` only, resolved physically. It refuses when tmp or tmp/test is a link, or when it resolves outside the root. It reads the directory's own entries only, and never enters a subdirectory. It removes only regular files of the run form, and LATEST_* links (the link itself, never its target). It follows no link. .gitignore and every other name stay.\n\nThe arms: one red at the base for each behaviour, and one red on its own mutant for each safety rule in your item 2, under bats in a Desk slot.",
+    "fyi": true,
+    "re": "2026-12-07 07:27Z",
+    "recipient": "vc"
+  }
+}

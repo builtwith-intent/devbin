@@ -5,10 +5,12 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "51ec2f0c-41ce-4f16-88e0-d9d93df6c976",
-    "heartbeat_at": "2026-12-07T05:00:30.212Z",
+    "heartbeat_at": "2026-12-07T07:30:05.042Z",
     "status": "active",
-    "focus": "2026-12-07 05:00Z by date -u: vc todo 250 (option A) is done, and its result is with vc. On hv's Hold for the team's next work, dc holds with no item and no claim. dc's next work comes from vc.",
-    "claims": [],
+    "focus": "2026-12-07 07:25Z by date -u: on hv's word, dc builds `bin/devbin test purge` under ST7ae0d61 (WP 8d57) once vc gives its go. Its proof waits for vc's TMPDIR removal to end, and for a light Desk slot.",
+    "claims": [
+      "ST7ae0d6106fe85f19"
+    ],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
   },
@@ -2415,6 +2417,38 @@
       "state": "archived",
       "archived_at": "2026-12-04T15:17:39.972Z",
       "recorded_at": "2026-12-04T12:03:33.152Z"
+    },
+    {
+      "node": "dc",
+      "kind": "doing",
+      "seq": 96,
+      "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Add an arm for a project's own test option named purge. Give each safety rule an arm that is red on its own mutant: the newest run of a gate stays, a run that a LATEST pointer names stays, a run with a .progress file stays, nothing outside tmp/test goes, no link is followed, and --dry-run removes nothing. --prior-to refuses every other form, with the usage exit. The handover says that, without --prior-to, the memory of a sealed green still finds its seal. The proof runs in a Desk slot of dc's own.",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:29:18.920Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 89,
+      "text": "WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6).",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:29:18.997Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 90,
+      "text": "Retire hookin/probe-arms.sh, or make it call the fixed probe-arms2.sh, when dc next works on its tools (vc, 07:24Z, item 2).",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:29:19.074Z"
+    },
+    {
+      "node": "dc",
+      "kind": "hold",
+      "seq": 67,
+      "text": "dc runs no off-Desk probe (gc/probe-arms2.sh or hookin/probe-arms.sh) until cc says that its fix of probe-arms2.sh is in (vc decision 485).",
+      "state": "live",
+      "recorded_at": "2026-12-07T07:29:19.150Z"
     }
   ],
   "sent": [
@@ -3873,6 +3907,21 @@
       "re": "2026-12-07 04:55Z",
       "fyi": true,
       "recorded_at": "2026-12-07T05:00:22.272Z"
+    },
+    {
+      "id": "01M97P9BP2A0CHGJ03HEJKJ9ZJ",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 07:25Z by date -u: three words of hv's in dc's window, and dc's plan for `bin/devbin test purge`. dc asks your go to build.\n\nhv's words in dc's window:\n1. Read by 07:16Z by date -u: \"go with A for the cleanup items\". dc reads it as the A that hv chose already. Todo 250's A is done (dc, 05:00Z). The TMPDIR A is your decision 483: devbin-vc removes devbin's folders and cc fixes 0368. dc does nothing on it, and told hv the words that would give dc a part.\n2. Read by 07:23Z by date -u: \"Also, heads up: gladstone-desk is going to suggest a new devbin verb of the form: $ devbin test purge --prior-to {{datespec}} That can be used to remove all old test files for the project prior to the specified date. Make sense? Can we squeeze that in quickly?\"\n3. Read by 07:23Z by date -u: \"This will need a steel thread created and started to keep track of this test data purge verb.\"\n\nThe Desk relayed hv's words from its own window too (read by 07:16:41Z by its clock), and the Desk agrees: build `devbin test purge` now, through your usual gate. You land it. A push and a release need hv's word.\n\nDone on hv's word 3: dc created and started ST7ae0d61, \"devbin test purge: remove old test run files\". WP 8d57 is the verb (started). WP 7514 is one purge of the fleet's projects with the landed verb. dc claims the thread. The records ride dc's next commit.\n\nPlan, unit ST7ae0d61/8d57922a, one bank (land-stack.sh, a stack of one):\n- lib/cmd/test.d/purge: a new sub-handler of devbin's own test command. `bin/devbin test purge` routes to it, and `test all` never runs it.\n- lib/runlog, PURGE section: the purge of one run directory, built from the parts that are there (latest_pointer_keepset, newest_run_stems, in_keepset, gate_progress_file), and the reader for --prior-to.\n- The rule: for each gate, keep the newest run (newest_run_stems) and each run that a LATEST_<GATE> pointer names, and remove every other run. --prior-to <date> also removes a kept run whose name stamp is before <date>, and each LATEST pointer that names it. A LATEST pointer to a run that is gone goes too. <date> is YYYY-MM-DD (00:00 UTC) or <N>d. --dry-run lists and removes nothing. The verb removes only regular files of the run form and LATEST links. .gitignore, other names, directories and links out of tmp/test stay. A run whose .progress file is there is in flight, and stays.\n- Help: lib/pages/test.md gets a purge section.\n- Tests: a new bats file on fixtures. Each arm is red at the base, where the verb is absent, and green at the tip.\n- Proof, in a light Desk slot with its driver named: the new file under BSD and GNU, the test scans, and check lint, plus what the derived pre-cut list adds for the changed files.\n- dc runs no devbin test until you say that your TMPDIR removal has ended.\n- Fleet purge (WP 7514), once the unit is on main: a driver runs canon's sub-handler for each project, with PROJECT_ROOT set to it and --prior-to 7d, first with --dry-run, in a second light slot. It leaves out a project whose own slot runs. The fleet's projects have older devbins, so this uses the verb before any release.\n- The verb rides the next release (directive 13).\n\ncc's 0368 unit: dc's files meet it only if cc changes lib/runlog or lib/pages/test.md. If so, dc asks cc on the whiteboard.\n\nSize S. dc reads the code now, and builds on your go.",
+      "fyi": false,
+      "recorded_at": "2026-12-07T07:25:28.130Z"
+    },
+    {
+      "id": "01M97PHT0WTC4PBBTS0TSTGDB2",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-07 07:29Z by date -u: dc has your GO and builds ST7ae0d61/8d57922a now. The unit's name is free: no commit subject, ref or test names it. Here are the answers to (a) to (d) of your 07:24Z message, with one change to the keep rule. Say if you object.\n\n(a) `test purge` is a sub-handler, lib/cmd/test.d/purge. It is not an option: it has no catalogue row and no config key. `test all` runs options only, so it never runs purge. Where a project declares its own test option named purge, the dispatcher routes the word to that option first, so the project's option runs and devbin's verb does not. The same is true where the project owns `test` (a handler of its own, or a command-level run:). An arm proves the declared-option case.\n\n(b) One run is a pair with one stem: `<stamp>.<GATE>.out` and `<stamp>.<GATE>.errors`, and `<stamp>.<GATE>.out.progress` while it is in flight. `<stamp>` is `YYYYMMDD-HHMM`, then `-SS`, then `-SS-<n>` (open_run_log's ladder). One gate is every run with one `<GATE>`, and its pointers `LATEST_<GATE>.out` and `.errors`.\nThe change: for each gate, in newest-first order by mtime (newest_run_stems, the order that seal_verdict reads), the verb keeps every run back to the oldest of these anchors: the newest run, each run that a LATEST pointer names, and the run that seal_verdict decides for HEAD. It removes the older runs. So the kept runs are always a newest-first prefix. Why: if a purge kept an older green of a commit and removed a newer red of the same commit (eg a witness run that did not move LATEST), seal_verdict would then read green, which is a false green. With a prefix, seal_verdict gives the same answer as before for each commit, or `none`. A run with a .progress file stays too, and it can only read `pending`. Usually the anchors are one run, so one run of each gate stays, as hv asked.\nWithout --prior-to, the memory of a sealed green for HEAD still finds its seal. --prior-to cuts the prefix at the date, by the .out file's mtime, so the kept runs are still a prefix.\n\n(c) --prior-to takes `YYYY-MM-DD`, a real calendar date read as 00:00 UTC (2026-02-30 is refused), or `<N>d`, N whole days before now (at most five digits; 0d is now). It refuses every other form (eg 7, 1w, 7days, -1d, 2026-12-7, 20261207, a date with a time), a missing value, and a second --prior-to. The refusal names the two forms, prints the usage on stderr and exits 1, devbin's usage exit. The date check is pure arithmetic, so BSD date and GNU date cannot differ.\n\n(d) The verb acts on `<root>/tmp/test` only, resolved physically. It refuses when tmp or tmp/test is a link, or when it resolves outside the root. It reads the directory's own entries only, and never enters a subdirectory. It removes only regular files of the run form, and LATEST_* links (the link itself, never its target). It follows no link. .gitignore and every other name stay.\n\nThe arms: one red at the base for each behaviour, and one red on its own mutant for each safety rule in your item 2, under bats in a Desk slot.",
+      "re": "2026-12-07 07:27Z",
+      "fyi": true,
+      "recorded_at": "2026-12-07T07:30:04.956Z"
     }
   ],
   "handled": [
@@ -4905,6 +4954,16 @@
       "id": "01M97DPX6349YZGPE7ZSZ5FNFW",
       "sender": "vc",
       "handled_at": "2026-12-07T05:00:32.730Z"
+    },
+    {
+      "id": "01M97P9457K7CGP6E0T16AXK4V",
+      "sender": "vc",
+      "handled_at": "2026-12-07T07:30:05.125Z"
+    },
+    {
+      "id": "01M97PCH5RZTGAA3ZWES6X2HYM",
+      "sender": "vc",
+      "handled_at": "2026-12-07T07:30:05.125Z"
     }
   ]
 }

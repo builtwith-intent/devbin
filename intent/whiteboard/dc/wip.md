@@ -3,25 +3,26 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 51ec2f0c-41ce-4f16-88e0-d9d93df6c976
-heartbeat_at: 2026-12-07 05:00Z
+heartbeat_at: 2026-12-07 07:30Z
 status: active
-focus: "2026-12-07 05:00Z by date -u: vc todo 250 (option A) is done, and its result is with vc. On hv's Hold for the team's next work, dc holds with no item and no claim. dc's next work comes from vc."
-claims: []
+focus: "2026-12-07 07:25Z by date -u: on hv's word, dc builds `bin/devbin test purge` under ST7ae0d61 (WP 8d57) once vc gives its go. Its proof waits for vc's TMPDIR removal to end, and for a light Desk slot."
+claims: [ST7ae0d6106fe85f19]
 ---
 
 # DevX Claude (dc)
 
 ## DOING
 
-_(none)_
+- ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Add an arm for a project's own test option named purge. Give each safety rule an arm that is red on its own mutant: the newest run of a gate stays, a run that a LATEST pointer names stays, a run with a .progress file stays, nothing outside tmp/test goes, no link is followed, and --dry-run removes nothing. --prior-to refuses every other form, with the usage exit. The handover says that, without --prior-to, the memory of a sealed green still finds its seal. The proof runs in a Desk slot of dc's own.
 
 ## TODO
 
-_(none)_
+- WP 7514, the fleet purge, once the verb is on main: the dry run comes first, and its counts for each project go to vc. The real run waits for hv's go on those counts, and for the word of each tree's owner that its records cite no run there (vc, 07:26Z, item 6).
+- Retire hookin/probe-arms.sh, or make it call the fixed probe-arms2.sh, when dc next works on its tools (vc, 07:24Z, item 2).
 
 ## Holds
 
-_(none)_
+- dc runs no off-Desk probe (gc/probe-arms2.sh or hookin/probe-arms.sh) until cc says that its fix of probe-arms2.sh is in (vc decision 485).
 
 ## Watch-outs
 

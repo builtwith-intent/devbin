@@ -1,0 +1,15 @@
+{
+  "id": "01M97PGD28VBHDB17AD5E6FE2W",
+  "ts": "2026-12-07T07:29:18.920Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "doing",
+    "text": "ST7ae0d61/8d57922a, `bin/devbin test purge`, on vc's GO of 07:26Z (vc decision 484). Add an arm for a project's own test option named purge. Give each safety rule an arm that is red on its own mutant: the newest run of a gate stays, a run that a LATEST pointer names stays, a run with a .progress file stays, nothing outside tmp/test goes, no link is followed, and --dry-run removes nothing. --prior-to refuses every other form, with the usage exit. The handover says that, without --prior-to, the memory of a sealed green still finds its seal. The proof runs in a Desk slot of dc's own."
+  }
+}
