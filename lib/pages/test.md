@@ -77,7 +77,7 @@ A line is the verdict of one gate, and devbin's exit is the verdict of the whole
 
 `--dry-run` prints each file that `purge` would remove, and removes nothing.
 
-`purge` removes only run files and `LATEST_<SUFFIX>` files, and a `LATEST_<SUFFIX>` file whose run is gone. It never removes another file, never enters a directory under `tmp/test`, and never follows a link: it refuses a `tmp/test` that is a link or is reached through one. It is not an option of `test`, so `test all` never runs it. In a project that declares a `test` option named `purge`, or that runs `test` through a handler or a `run:` of its own, the project's own runs in its place.
+`purge` removes only run files, and each `LATEST_<SUFFIX>` file whose run is gone. It never removes another file, never enters a directory under `tmp/test`, and never follows a link: it refuses a `tmp/test` that is a link or is reached through one. It is not an option of `test`, so `test all` never runs it. In a project that declares a `test` option named `purge`, or that runs `test` through a handler or a `run:` of its own, the project's own runs in its place.
 
 ## Adding, replacing and dropping options
 
