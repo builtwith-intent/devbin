@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f26d79d8-97fb-415c-813e-8b0fbf5c8f03
-heartbeat_at: 2026-12-08 11:36Z
+heartbeat_at: 2026-12-08 11:53Z
 status: active
-focus: "2026-12-08 11:36Z by date -u: FOLDED for the Desk's fold order 48 (quick), and HOLDING. Resume: after the compact, run /in-session and read this line. Hold 56: the 15 CI pushes wait for hv's word in devbin-vc's window, and vc runs plan.sh again before the push. Holds 48 (Cybri) and 50 (Gtools) wait as they say. cc and dc hold. No push until hv's word."
+focus: "2026-12-08 11:53Z by date -u: the Desk bounced fold 48 at 11:49Z, and vc puts the open items to hv in devbin-vc's window. Hold 56: the 15 CI pushes wait for hv's word; vc read the plan again at 11:50Z and no tree moved. devbin main's 8 board commits, the CI follow-ups (2 docs, Lamplight's push rule, release keys in 11 repos, Ccusage's macOS builds) and holds 48 and 50 wait for hv or as they say. cc and dc hold. No push until hv's word."
 claims: []
 ---
 
