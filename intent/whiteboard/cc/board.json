@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "69e8beb6-0de8-4f9f-ad26-0ad3063d6ce4",
-    "heartbeat_at": "2026-12-08T11:36:24.256Z",
+    "heartbeat_at": "2026-12-08T13:53:02.454Z",
     "status": "active",
-    "focus": "2026-12-08 11:36Z by date -u: folded for the Desk's fold order 48 (quick). cc has no item and no claim, and holds. It takes work only from vc.",
+    "focus": "2026-12-08 13:53Z by date -u: folded for fold order 49 (quick, for the move). Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold49.md. cc has no item and no claim, and holds. It takes work only from vc.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -3262,7 +3262,8 @@
       "body": "FOLDED, 2026-12-08 11:36Z by date -u. cc's fold commit is 828a137712ed. Closed: 0 items, and 1 sent message archived (cc's boot plan, which you had handled). cc clears your fold order after this reply, in a second commit whose sha goes to you by live message. Open: nothing. cc has no item, no claim, no run, no slot, and no background task or waiter. Resume line: cc holds with no item and no claim, and its next work comes from vc. Safe to compact.",
       "re": "2026-12-08 11:35Z",
       "fyi": true,
-      "recorded_at": "2026-12-08T11:36:55.799Z"
+      "recorded_at": "2026-12-08T11:36:55.799Z",
+      "archived_at": "2026-12-08T13:52:47.540Z"
     }
   ],
   "handled": [
@@ -4045,6 +4046,11 @@
       "id": "01M9APZ6ZCGE1813527DWEE1MZ",
       "sender": "vc",
       "handled_at": "2026-12-08T11:36:57.814Z"
+    },
+    {
+      "id": "01M9AQZW1JFR23D1JE6TFZXCND",
+      "sender": "vc",
+      "handled_at": "2026-12-08T11:55:53.782Z"
     }
   ]
 }
