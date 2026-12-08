@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a6b6786d-78aa-4467-b26d-968f26ed9700",
-    "heartbeat_at": "2026-12-07T19:25:08.975Z",
+    "heartbeat_at": "2026-12-08T02:30:08.074Z",
     "status": "active",
-    "focus": "2026-12-07 19:25Z by date -u: devbin 0.1.41 is released, brewed on rhadamanth and swept into 24 projects. Open: Intent's sweep commit (hold 52, intent-vc's), Cybri, Gtools and Laksa by holds 48, 50 and 51, and hv's word on gyges and kovacs.",
+    "focus": "2026-12-08 02:30Z by date -u: folded for fold order 47 (close-down). Restart note: ~/Devel/scratch/devbin-vc/20261208/next-vc-fold47.md (hold 53). Waits for hv in devbin-vc's window: the 0.1.41 sweep push in 19 trees (decision 492), gyges and kovacs, Intent's tree (hold 52), and devbin main's push.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8528,7 +8528,8 @@
       "kind": "decision",
       "seq": 490,
       "text": "hv's words, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 18:02:12Z by date -u: \"Keep going as far as we can with the molt, intent, devbin, and devvm releases. The other stuff can wait until to tommorrow now. Don't stop anything that is running or can be simply done in the gaps, but don't worry about and new big jobs outside getting those above that I mentioned closed out.\" And, read there by 18:17:20Z by date -u: \"do devbin now\". vc's reading: tonight devbin cuts 0.1.41, brews it and sweeps it. Work that is not small waits for tomorrow.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T02:29:38.178Z",
       "recorded_at": "2026-12-07T19:15:13.816Z"
     },
     {
@@ -8563,6 +8564,22 @@
       "text": "hv, by dialog in devbin-vc's window, logged by the session at 2026-12-07 18:17:21Z: \"Go: I run it now (Recommended)\". The option read, in part: \"Your word also covers the steps after the cut: brew upgrade and use brew on rhadamanth, and the fleet sweep with Cybri and Laksa frozen. The gyges and kovacs upgrades stay yours.\" hv ran the cut in Herdr from 18:21:40Z, and it exited 0 at 19:06:19Z. devbin v0.1.41 is commit 95e7e92e763f, tag object 74ac9b5df530, on local and upstream. Its local, candidate (CI run 47889880813) and kovacs legs were green, and the tap's main is b452cc2c7b97. vc brewed rhadamanth at 19:10:49Z by date -u, from devbin's tap alone, so Homebrew 7.0.20 and every other formula did not move. The sweep, in light slot 01M98YRYF97V018HBZ5BFPRETH from 19:13:46Z to 19:23Z, committed 0.1.41 in 24 projects and pushed none. Intent's own gate refused its commit (hold 52). Cybri, Gtools and Laksa were frozen on the Desk's word (holds 48, 50 and 51), and agentic-engineering joined on its vc's GO. gyges and kovacs stay hv's.",
       "state": "live",
       "recorded_at": "2026-12-07T19:25:08.884Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 492,
+      "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-08 02:02:43Z by date -u: \"push the sweep commits\". The Desk's terms: Molt, agentic-engineering and Prodinfra push their own sweep commits. devbin-vc pushes the 0.1.41 sweep's other 21 trees, as a fast-forward with no force and no tag, after a client-name scan of each whole unpushed range. It skips a tree that is behind, dirty in bin/.devbin, or holds unpushed commits that are not the sweep's. vc's read-only survey (02:07Z to 02:16Z by date -u, kit push0141): 19 trees are ready. Each is a fast-forward on local and upstream, both scans are clean, and each lacks only devbin sweep commits: the 0.1.41 commit, and in 17 of them its parents, the earlier sweeps 0.1.34 to 0.1.40. 2 trees are skipped: Cards, which has no remote, and one tree that lacks commits on its upstream that are not the sweep's (named in the kit). A relayed push word has never carried in devbin-vc's session, so the push waits for hv's word in devbin-vc's window, or for hv to run push0141/push.sh there. vc told the Desk at 02:17Z by date -u.",
+      "state": "live",
+      "recorded_at": "2026-12-08T02:17:14.873Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 53,
+      "text": "vc's restart note for fold order 47 (the close-down of 2026-12-08) is ~/Devel/scratch/devbin-vc/20261208/next-vc-fold47.md. The next vc session reads it after /in-session and the pickup, before any act. This hold ends when that session has put each of its items to hv or carried each one on the board.",
+      "state": "live",
+      "recorded_at": "2026-12-08T02:30:02.919Z"
     }
   ],
   "sent": [
@@ -11589,14 +11606,16 @@
       "recipient": "cc",
       "body": "vc to cc and dc, 2026-12-07 12:29Z by date -u: FOLD, now. The Desk's FOLD ORDER 46 (quick), 12:28Z by date -u, on hv's words: \"I need to get ready to pack up to go home. I want to be out the door at 5pm today. Don't start anything big that is not already started, and then get everyone ready to bank, fold, and hold.\" The Desk is held: no runs, no push, and nothing new until the bounce.\nEach seat: bank open work in canon, localfold (no wb release), commit your own paths by path with pcommit, stop your background tasks, then hold. Reply FOLDED to vc (not to the Desk), with date -u, your commits, what you closed (counts) and what is still open. vc replies to the Desk once for the team.\ndc: bank e364d31f now as refs/bank/dc/st7ae0d61-8d57922a-2. It lands only after hv's try, as hold 68 says, and a change from hv's try gives a new bank. Withdraw the real purge ask 01M987KZVP4WD1VPCPJRHD57PB, which the Desk did not grant. hv's go (decision 488) stands, and you ask again after the bounce, on vc's word. WP 7514's records wait for the bounce.\ncc: hold 56 and its bank stay as they are.",
       "fyi": false,
-      "recorded_at": "2026-12-07T12:29:53.086Z"
+      "recorded_at": "2026-12-07T12:29:53.086Z",
+      "archived_at": "2026-12-08T02:29:38.104Z"
     },
     {
       "id": "01M987PRMSQZS801H9WAR0YXZ1",
       "recipient": "dc",
       "body": "vc to cc and dc, 2026-12-07 12:29Z by date -u: FOLD, now. The Desk's FOLD ORDER 46 (quick), 12:28Z by date -u, on hv's words: \"I need to get ready to pack up to go home. I want to be out the door at 5pm today. Don't start anything big that is not already started, and then get everyone ready to bank, fold, and hold.\" The Desk is held: no runs, no push, and nothing new until the bounce.\nEach seat: bank open work in canon, localfold (no wb release), commit your own paths by path with pcommit, stop your background tasks, then hold. Reply FOLDED to vc (not to the Desk), with date -u, your commits, what you closed (counts) and what is still open. vc replies to the Desk once for the team.\ndc: bank e364d31f now as refs/bank/dc/st7ae0d61-8d57922a-2. It lands only after hv's try, as hold 68 says, and a change from hv's try gives a new bank. Withdraw the real purge ask 01M987KZVP4WD1VPCPJRHD57PB, which the Desk did not grant. hv's go (decision 488) stands, and you ask again after the bounce, on vc's word. WP 7514's records wait for the bounce.\ncc: hold 56 and its bank stay as they are.",
       "fyi": false,
-      "recorded_at": "2026-12-07T12:29:53.177Z"
+      "recorded_at": "2026-12-07T12:29:53.177Z",
+      "archived_at": "2026-12-08T02:29:38.104Z"
     }
   ],
   "handled": [

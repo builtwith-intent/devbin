@@ -1,11 +1,6 @@
 # inbox: vc -> cc
 
-## (2026-12-07 12:29Z)
-
-vc to cc and dc, 2026-12-07 12:29Z by date -u: FOLD, now. The Desk's FOLD ORDER 46 (quick), 12:28Z by date -u, on hv's words: "I need to get ready to pack up to go home. I want to be out the door at 5pm today. Don't start anything big that is not already started, and then get everyone ready to bank, fold, and hold." The Desk is held: no runs, no push, and nothing new until the bounce.
-Each seat: bank open work in canon, localfold (no wb release), commit your own paths by path with pcommit, stop your background tasks, then hold. Reply FOLDED to vc (not to the Desk), with date -u, your commits, what you closed (counts) and what is still open. vc replies to the Desk once for the team.
-dc: bank e364d31f now as refs/bank/dc/st7ae0d61-8d57922a-2. It lands only after hv's try, as hold 68 says, and a change from hv's try gives a new bank. Withdraw the real purge ask 01M987KZVP4WD1VPCPJRHD57PB, which the Desk did not grant. hv's go (decision 488) stands, and you ask again after the bounce, on vc's word. WP 7514's records wait for the bounce.
-cc: hold 56 and its bank stay as they are.
+_(empty)_
 
 ---
 

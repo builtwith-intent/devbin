@@ -1,0 +1,15 @@
+{
+  "id": "01M99QS4X7N8MV9G8MYY35Z95F",
+  "ts": "2026-12-08T02:30:02.919Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "vc's restart note for fold order 47 (the close-down of 2026-12-08) is ~/Devel/scratch/devbin-vc/20261208/next-vc-fold47.md. The next vc session reads it after /in-session and the pickup, before any act. This hold ends when that session has put each of its items to hv or carried each one on the board."
+  }
+}
