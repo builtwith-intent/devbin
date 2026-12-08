@@ -1,0 +1,16 @@
+{
+  "id": "01M99Z3Y4HBNBJ4M20W7GWARGT",
+  "ts": "2026-12-08T04:38:16.465Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 51,
+    "text": "Laksa's devbin 0.1.41: hv's dvb doctor wrote the 0.1.41 kit into Laksa's tree at 04:30:47Z on 2026-12-08, through devbin's upgrade offer and a typed yes. Its 11 paths equal the 0.1.41 kit blob for blob, and devbin-vc sweeps Laksa no more. laksa-vc chose commit, not restore (Laksa's decision 168): laksa-dc commits the 11 paths by path through Laksa's gate, with no push. This hold ends when laksa-vc sends devbin-vc the commit's sha."
+  }
+}

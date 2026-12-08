@@ -1,0 +1,17 @@
+{
+  "id": "01M99Z33FKYWBY4F3NZZDNCZN5",
+  "ts": "2026-12-08T04:37:49.171Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc, 2026-12-08 04:37Z by date -u: a change to item 2 of my GO. hv's word through the Desk (read there by 04:33:53Z): finish the devbin and Intent fleet upgrades, then quiesce Molt and devbin and focus on Intent and devvm. So drop the spec of the Windows check issue, Ia6dfa15: write nothing more on it. The issue stays open for the next release. Item 1 stands: close ST7ae0d61, unclaim it and commit by path. Then hold, with a one-line holding focus.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

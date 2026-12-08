@@ -1,0 +1,15 @@
+{
+  "id": "01M99Z3XW4SG4NW0ZH26P2F9G4",
+  "ts": "2026-12-08T04:38:16.196Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-08 04:33:53Z by date -u, hv's words: \"I also noticed when doing that that laksa hadn't been devbin updated. What's left to do? We need to run the fleet upgrade for devbin and intent. Then I am hoping we can quiesce molt and devbin now and just focus on Intent properly using it's index, and getting the latest devvm shipped.\" \"That\" was hv's own run in Laksa at 04:30Z: molt doctor, dvb devbin version, dvb doctor and intent doctor. vc's reading: finish devbin 0.1.41 over the fleet, then devbin quiesces. Laksa: hv's dvb doctor wrote the 0.1.41 kit through devbin's upgrade offer and a typed yes, and laksa-vc commits or restores it (hold 51). Intent: Intent's dc fixes the guard, then intent-vc commits the 11 paths (hold 52). gyges and kovacs already ran devbin 0.1.41 and Intent 3.6.3 (the Desk, read at 04:37Z by vc's text), so hold 55 ends. The pushes wait for hv's word in devbin-vc's window (hold 54). cc holds, dc closes ST7ae0d61 and drops the Windows check spec, and vc folds after the pushes."
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "id": "01M99Z3YF434X6F1WQNH7WSFZT",
+  "ts": "2026-12-08T04:38:16.805Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 52,
+    "text": "Intent's devbin 0.1.41: the 0.1.41 sweep's 11 paths in Intent's tree are not committed, because Intent's id-pattern guard refused the commit (Intent#Ic77f9a1). They equal the 0.1.41 kit blob for blob. Intent's dc fixes the guard, then intent-vc commits the 11 paths by path as they stand: a sweep reads Intent as level and would commit nothing (vc to intent-vc, 2026-12-08 04:37Z by date -u). This hold ends when intent-vc gives devbin-vc the commit's sha."
+  }
+}
