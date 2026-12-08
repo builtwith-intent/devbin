@@ -1,0 +1,15 @@
+{
+  "id": "01M9ACTPR1G0ZDCSER7263JBF7",
+  "ts": "2026-12-08T08:37:54.049Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-08 08:25:10Z by date -u, hv's words: \"They can all be pushed.\" It answered the Desk's list of pushes that waited for hv. devbin-vc's part was the 0.1.41 sweep commits in 19 trees (decision 492) and devbin main. A relayed push word has never carried in devbin-vc's session, so vc put the word to hv in devbin-vc's window at 08:29Z by date -u, with two pinned scripts in kit push0141. hv ran both scripts in the Desk's window, and the Desk reported the result at 08:34Z by date -u. push.sh, 08:29:51Z to 08:33:57Z by date -u: 19 trees pushed to local and upstream, 0 skipped, 0 failed. push-main.sh, 08:32:00Z to 08:32:13Z by date -u: devbin main is c6388e350db0 on local and upstream. It is a fast-forward of 10 board commits from 8f7d0dca758c, whose paths are all under intent/, and both scanners read it clean at 08:28:41Z by date -u. vc read every remote back at 08:34:36Z by date -u. In each of the 19 trees and in devbin, main on local and upstream is the pinned tip, and each tree's tip is the sha that the Desk reported (push0141/readback.out). Hold 54 ends. Cards, which has no remote, and the tree that decision 492 skipped stay unpushed. devbin quiesces (decision 493): cc and dc hold, and vc folds."
+  }
+}
