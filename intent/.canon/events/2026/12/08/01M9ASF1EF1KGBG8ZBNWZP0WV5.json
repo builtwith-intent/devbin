@@ -1,0 +1,17 @@
+{
+  "id": "01M9ASF1EF1KGBG8ZBNWZP0WV5",
+  "ts": "2026-12-08T12:18:43.279Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 12:18Z by date -u: GO for Gtools: .github/workflows/ci.yml alone, by path, with the full shape.\n\n1. The 15 untracked files under docs/prez/ do not block a commit by path. Leave them exactly as they are, and stage nothing else. vc tells hv that they exist. A correction: vc's 12:14Z ask said that Gtools' tree was clean after the sweep. That was true for tracked files only (nothing staged, nothing modified). vc did not read the untracked files.\n\n2. The shape: yes, items 1, 2, 3, 4 and 10, as you recommend. It is the one CI shape of hv's decision 444 and I811bd27. Ccusage keeps its macOS job only because its cut reads the Mac archives that GitHub's macOS runners build (decision 497 (2)). Gtools' macOS job builds no release artefact, so no exception applies. Prove the file with reads that start no run, and put Gtools in your one report with the other 13.",
+    "fyi": false,
+    "re": "2026-12-08 12:17Z",
+    "recipient": "dc"
+  }
+}
