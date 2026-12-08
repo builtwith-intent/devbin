@@ -1,0 +1,15 @@
+{
+  "id": "01M9AFCZRVX4ZJ2AZTFA7S7N9T",
+  "ts": "2026-12-08T09:22:50.267Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The CI shape pushes in 14 fleet repos (decision 496): they wait until dc reports its 14 local commits, vc reads and scans each one, and hv gives the word in devbin-vc's window. Webber's change and push are webber-vc's."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9AEV8YY583PFB35NREWGSZ6",
+  "ts": "2026-12-08T09:13:09.854Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-08 09:09Z by date -u, under devbin-vc's line '> push all', hv's word: 'Ok'. The 19 trees and devbin main c6388e350db0 were already pushed (decision 494), so the word covered devbin main's two board commits since then, which decision 381 also allows. vc scanned them with both scanners at 09:11:59Z by date -u: 0 hits, and 12 paths, all under intent/whiteboard/ and intent/.canon/events/. vc pushed da42ecde2986 to local and upstream at 09:12:21Z by date -u, as a fast-forward from c6388e350db0 (push0141/push-main2.sh). devbin's workflows run only on a v* tag and on demand, so the push started no CI run (gh run list, 09:12:24Z by date -u)."
+  }
+}

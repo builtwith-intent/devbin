@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f26d79d8-97fb-415c-813e-8b0fbf5c8f03",
-    "heartbeat_at": "2026-12-08T08:38:00.173Z",
+    "heartbeat_at": "2026-12-08T09:22:50.355Z",
     "status": "active",
-    "focus": "2026-12-08 08:37Z by date -u: devbin 0.1.41 is pushed in 19 trees and devbin main is pushed (decision 494). devbin quiesces (decision 493). Cybri and Gtools wait as holds 48 and 50 say. cc and dc hold.",
+    "focus": "2026-12-08 09:23Z by date -u: on hv's A (decision 496), dc applies the one CI shape in 14 fleet repos and webber-vc in Webber, so that CI runs only on a release tag or when asked. The 14 pushes wait for vc's read and hv's word. Cybri and Gtools wait as holds 48 and 50 say. cc holds.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8619,6 +8619,30 @@
       "text": "hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-08 08:25:10Z by date -u, hv's words: \"They can all be pushed.\" It answered the Desk's list of pushes that waited for hv. devbin-vc's part was the 0.1.41 sweep commits in 19 trees (decision 492) and devbin main. A relayed push word has never carried in devbin-vc's session, so vc put the word to hv in devbin-vc's window at 08:29Z by date -u, with two pinned scripts in kit push0141. hv ran both scripts in the Desk's window, and the Desk reported the result at 08:34Z by date -u. push.sh, 08:29:51Z to 08:33:57Z by date -u: 19 trees pushed to local and upstream, 0 skipped, 0 failed. push-main.sh, 08:32:00Z to 08:32:13Z by date -u: devbin main is c6388e350db0 on local and upstream. It is a fast-forward of 10 board commits from 8f7d0dca758c, whose paths are all under intent/, and both scanners read it clean at 08:28:41Z by date -u. vc read every remote back at 08:34:36Z by date -u. In each of the 19 trees and in devbin, main on local and upstream is the pinned tip, and each tree's tip is the sha that the Desk reported (push0141/readback.out). Hold 54 ends. Cards, which has no remote, and the tree that decision 492 skipped stay unpushed. devbin quiesces (decision 493): cc and dc hold, and vc folds.",
       "state": "live",
       "recorded_at": "2026-12-08T08:37:54.049Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 495,
+      "text": "hv in devbin-vc's window, read by 2026-12-08 09:09Z by date -u, under devbin-vc's line '> push all', hv's word: 'Ok'. The 19 trees and devbin main c6388e350db0 were already pushed (decision 494), so the word covered devbin main's two board commits since then, which decision 381 also allows. vc scanned them with both scanners at 09:11:59Z by date -u: 0 hits, and 12 paths, all under intent/whiteboard/ and intent/.canon/events/. vc pushed da42ecde2986 to local and upstream at 09:12:21Z by date -u, as a fast-forward from c6388e350db0 (push0141/push-main2.sh). devbin's workflows run only on a v* tag and on demand, so the push started no CI run (gh run list, 09:12:24Z by date -u).",
+      "state": "live",
+      "recorded_at": "2026-12-08T09:13:09.854Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 496,
+      "text": "hv, typed in devbin-vc's window, read by 2026-12-08 09:20Z by date -u, hv's words: \"A: do it\". It chose vc's option A on fleet CI that still starts a run on a push: \"devbin's team makes the change now, in one batch. dc edits the 15 workflow files, with one commit per repo. I read and scan each commit, and the 15 pushes wait for your word here. Size S, and devbin goes quiet after it. This means devbin's team edits other projects' repos, which decision 450 left to each project's own vc.\" The finding: 15 fleet repos with a workflow never got the one CI shape of issue I811bd27 (vc decisions 450 and 451), because no vc session ran in them. Each still starts a run on a push to main and on a pull request. The push of the 0.1.41 sweep started 15 runs, from 08:30Z to 08:33Z by date -u: 7 passed and 8 failed. devbin, Intent, Molt and Laksa have the shape. Webber now has a live vc, so webber-vc applies the shape in its own tree (decision 450), and devbin-dc applies it in the other 14, under a light slot from the Desk. Each push still needs hv's word in devbin-vc's window. devbin quiesces after it.",
+      "state": "live",
+      "recorded_at": "2026-12-08T09:21:54.714Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 56,
+      "text": "The CI shape pushes in 14 fleet repos (decision 496): they wait until dc reports its 14 local commits, vc reads and scans each one, and hv gives the word in devbin-vc's window. Webber's change and push are webber-vc's.",
+      "state": "live",
+      "recorded_at": "2026-12-08T09:22:50.267Z"
     }
   ],
   "sent": [
@@ -11681,6 +11705,13 @@
       "fyi": false,
       "recorded_at": "2026-12-08T04:37:49.171Z",
       "archived_at": "2026-12-08T08:37:56.746Z"
+    },
+    {
+      "id": "01M9AFC14XPK7K5AWK1KNXASJF",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 09:22Z by date -u: GO on hv's ruling A (vc decision 496). Apply the one CI shape of devbin issue I811bd27 to 14 fleet repos, so that their CI runs only on a release tag or when asked.\n\nWhy: no vc session ran in these 14 repos, so none got the shape. Each starts a CI run on a push to main and on a pull request, and today's sweep push started 15 runs. Webber is not yours: webber-vc is live and applies the shape in its own tree.\n\nThe 14 repos and their workflow files. Their dirs are in ~/Devel/scratch/devbin-vc/20261208/push0141/plan.txt, and their triggers now are in ~/Devel/scratch/devbin-vc/20261208/ci/survey.out.\nex: ci.yml. arca_cli: ci_cd.yml. arca_config: ci.yml. arca_example: ci.yml. Baize: ci_cd.yml. Ccusage: build.yml. Cdtempl: ci.yml. Cldr: build.yml. Conflab: ci.yml (its release.yml is tag-only already). Lamplight: ci.yml. Pplr: tests.yml. Prolix: ci.yml. Riffle: ci.yml. Utilz: tests.yml, and delete pr-checks.yml (item 7).\n\nIn each repo:\n1. Apply \"The one shape\" (intent issues show I811bd27, items 1 to 10). on: holds a push of the project's release tag filter only where the project cuts releases, and workflow_dispatch with inputs.macos. Remove the branch push, the pull_request and their path filters.\n2. A macOS job or matrix entry runs only on a dispatch with macos true, and a summary job allows for it (items 2 and 3). Set concurrency as item 4 says. Rewrite each comment that names the old triggers (item 10).\n3. Where the project cuts releases with devbin and its workflow is not tests.yml, apply item 6 too, and name that change in your report.\n4. Each edited workflow passes /opt/homebrew/bin/actionlint.\n5. Make one commit per repo, by path, through pcommit.sh, with only the workflow files (and item 6's key where it is needed). Commit Utilz's deletion by git commit --only after pcommit's checks. Follow each repo's last commits for the (C) line. Both scanners read each commit clean.\n6. Before you write in a repo, check that no session works in it (intent estate status), that its workflow files are clean and that HEAD is main. Skip a repo that fails a check, and give the reason.\n7. Ask the Desk for a light slot for the edit and commit run, with your driver named. Push nothing.\n\nReport to vc for each repo: the commit sha, its files, the new on: block, the actionlint and scan results, or the reason you skipped it. vc reads each commit, then puts the 14 pushes to hv.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T09:22:18.909Z"
     }
   ],
   "handled": [

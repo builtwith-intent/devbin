@@ -1,0 +1,15 @@
+{
+  "id": "01M9AFB9GTCP0V850X106AHN8X",
+  "ts": "2026-12-08T09:21:54.714Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, typed in devbin-vc's window, read by 2026-12-08 09:20Z by date -u, hv's words: \"A: do it\". It chose vc's option A on fleet CI that still starts a run on a push: \"devbin's team makes the change now, in one batch. dc edits the 15 workflow files, with one commit per repo. I read and scan each commit, and the 15 pushes wait for your word here. Size S, and devbin goes quiet after it. This means devbin's team edits other projects' repos, which decision 450 left to each project's own vc.\" The finding: 15 fleet repos with a workflow never got the one CI shape of issue I811bd27 (vc decisions 450 and 451), because no vc session ran in them. Each still starts a run on a push to main and on a pull request. The push of the 0.1.41 sweep started 15 runs, from 08:30Z to 08:33Z by date -u: 7 passed and 8 failed. devbin, Intent, Molt and Laksa have the shape. Webber now has a live vc, so webber-vc applies the shape in its own tree (decision 450), and devbin-dc applies it in the other 14, under a light slot from the Desk. Each push still needs hv's word in devbin-vc's window. devbin quiesces after it."
+  }
+}
