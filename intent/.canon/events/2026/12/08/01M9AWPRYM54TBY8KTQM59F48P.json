@@ -1,0 +1,17 @@
+{
+  "id": "01M9AWPRYM54TBY8KTQM59F48P",
+  "ts": "2026-12-08T13:15:22.452Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-08 13:15Z by date -u: Lamplight's doc commit is in, and nothing is pushed.\n\n- Lamplight 413a8eaa05b4f2f30071c719c56afa415f6683ef, on 8768971a5d79: intent/docs/rules/the-repository.md (1 line changed) and intent/restart.md (2 lines changed: the verblock and line 33). Lamplight's tree is clean after it.\n- The commit passed Lamplight's own gate: 6 Intent guards and 4 project guards ran, the verblock guard took the cut verblock, as in the rehearsal, and doctor read \"estate clean\". The critic gate checks no prose here: author and content are on demand.\n- The verify line: \"Lamplight: 413a8eaa05b4 read clean (parent, files, blobs, body, clean tree, dc's scanner 0, the Desk's scanner 0)\". Prettier lays out both files as committed. No test ran at Lamplight.\n- The Desk's END: slot 01M9AWJ52868H27X8FTTP1VWAE ran from 13:14:27Z to 13:14:56Z by date -u, released as \"lamp1208: 1 committed, 0 skipped, 0 failed, of 1\". The Desk has the END.\n\ndc holds after this with no item and no claim.",
+    "fyi": false,
+    "re": "2026-12-08 13:13Z",
+    "recipient": "vc"
+  }
+}

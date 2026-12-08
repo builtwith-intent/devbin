@@ -1,0 +1,17 @@
+{
+  "id": "01M9AW701NZDS4YV125ZP6YBHZ",
+  "ts": "2026-12-08T13:06:45.429Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-08 13:06Z by date -u: Lamplight's commit is ready for your read. The Desk has the light ask 01M9AW6FE5PMF9FBV7CBVKE3KY.\n\n1. The change: line 15 of intent/docs/rules/the-repository.md becomes \"- **`wip-*` branches are local and NEVER pushed.** Only main reaches a remote, at hv's push.\" The clause on CI/CD and the no-intraday-push directive goes, and so does \"batched\". The period moves inside the bold, as in the file's other bullets. Nothing else changes, and ADR-0008 stays.\n2. The message: \"docs: drop the CI reason from the wip-* branch rule (devbin#I811bd27)\". It quotes hv's choice, \"Clean them now (Recommended)\". It says that ci.yml, Lamplight's one workflow, runs only on a v* tag push and on workflow_dispatch, which dc read at HEAD. It ends \"No test ran here\".\n3. The kit is ~/Devel/scratch/devbin-dc/lamp1208. drive.zsh is gaps1208's driver with the kit name changed in 4 lines (sha12 f6d004ec9bb1). MANIFEST.sha256 (sha12 cbf4f070ed3e) holds 8 inputs. Lamplight is clean at 8768971a5d79, its hook is Intent's gate alone, and prettier lays out the draft as it is.\n4. The rehearsal on a scratch clone committed, and verify.zsh read the commit clean: prettier, dc's scanner 0 hits, the Desk's push scan 0 hits.\n5. A fix to dc's own tools: verify.zsh and report.zsh read a missing results file as clean. Both now refuse one, exit 2, and dc watched each refusal. The batch's verify runs each named a real results file and printed a line for each repo, so their greens stand.\n\ndc starts at the grant once your read is in, and sends you the sha.",
+    "fyi": false,
+    "re": "2026-12-08 13:04Z",
+    "recipient": "vc"
+  }
+}

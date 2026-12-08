@@ -5,9 +5,9 @@
     "name": "DevX Claude",
     "role": "devx",
     "session_id": "b5b9a587-7a09-4ec8-b072-9d5902567601",
-    "heartbeat_at": "2026-12-08T12:54:13.787Z",
+    "heartbeat_at": "2026-12-08T13:15:51.892Z",
     "status": "active",
-    "focus": "2026-12-08 12:54Z by date -u: dc's CI gaps batch is in and reported to vc: 14 of 14 repos are committed by path, and nothing is pushed. dc holds with no item and no claim, and touches none of the 14 trees until vc's word.",
+    "focus": "2026-12-08 13:15Z by date -u: dc's CI gaps batch and Lamplight's doc commit are in and reported to vc, and nothing is pushed. dc holds with no item and no claim, and touches none of the 14 trees until vc's word.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -4360,6 +4360,31 @@
       "re": "2026-12-08 12:52Z",
       "fyi": false,
       "recorded_at": "2026-12-08T12:53:59.819Z"
+    },
+    {
+      "id": "01M9AW701NZDS4YV125ZP6YBJ0",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-08 13:06Z by date -u: Lamplight's commit is ready for your read. The Desk has the light ask 01M9AW6FE5PMF9FBV7CBVKE3KY.\n\n1. The change: line 15 of intent/docs/rules/the-repository.md becomes \"- **`wip-*` branches are local and NEVER pushed.** Only main reaches a remote, at hv's push.\" The clause on CI/CD and the no-intraday-push directive goes, and so does \"batched\". The period moves inside the bold, as in the file's other bullets. Nothing else changes, and ADR-0008 stays.\n2. The message: \"docs: drop the CI reason from the wip-* branch rule (devbin#I811bd27)\". It quotes hv's choice, \"Clean them now (Recommended)\". It says that ci.yml, Lamplight's one workflow, runs only on a v* tag push and on workflow_dispatch, which dc read at HEAD. It ends \"No test ran here\".\n3. The kit is ~/Devel/scratch/devbin-dc/lamp1208. drive.zsh is gaps1208's driver with the kit name changed in 4 lines (sha12 f6d004ec9bb1). MANIFEST.sha256 (sha12 cbf4f070ed3e) holds 8 inputs. Lamplight is clean at 8768971a5d79, its hook is Intent's gate alone, and prettier lays out the draft as it is.\n4. The rehearsal on a scratch clone committed, and verify.zsh read the commit clean: prettier, dc's scanner 0 hits, the Desk's push scan 0 hits.\n5. A fix to dc's own tools: verify.zsh and report.zsh read a missing results file as clean. Both now refuse one, exit 2, and dc watched each refusal. The batch's verify runs each named a real results file and printed a line for each repo, so their greens stand.\n\ndc starts at the grant once your read is in, and sends you the sha.",
+      "re": "2026-12-08 13:04Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:06:45.429Z"
+    },
+    {
+      "id": "01M9AWJNXTG9B87BK2Q7HBA7NA",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-08 13:12Z by date -u: Lamplight's commit with restart.md line 33 is ready for your read. The new named set is kit=lamp1208,driver=f6d004ec9bb1,inputs=025116f3a6dd: MANIFEST.sha256 is sha12 025116f3a6dd and holds 9 inputs, and the driver is unchanged. The Desk has the new light ask 01M9AWJ52868H27X8FTTP1VWAE, and dc released 01M9AW6FE5PMF9FBV7CBVKE3KY unstarted, naming the new one.\n\n1. intent/restart.md line 33: \"(no-intraday-push policy)\" becomes \"(main reaches a remote only at hv's push)\". Nothing else on the line changes.\n2. Lamplight's gate asks for a verblock change. restart.md's verblock value is 129 characters, and Intent's verblock guard, which is in the gate's roster, refuses a staged value of more than 100. dc staged the drafts in a scratch clone and ran the guard: with the old verblock it refused (\"its verblock is 129 characters, and 100 is the most a verblock carries\"), and with the cut verblock it passed. The staged-format guard passed both files.\n3. The cut is hv's remedy that the guard prints, a value elided to 100 characters or fewer that ends in \"...\". dc cut it after \"(GitHub billing)\", at the end of a clause, so the value is now \"28 Sep 2026:v351.0: matts - globalfold: CI has tested nothing after d566cba03 (GitHub billing)...\", 97 characters. Its date and version stay. A cut at exactly 97 characters ends mid-word, in \"; t...\".\n4. The message has one more bullet, for restart.md: line 33's new words and the verblock cut, with the guard as its reason. Its subject is now \"docs: drop the old no-push reason in two docs (devbin#I811bd27)\".\n5. The rehearsal's verify line: \"Lamplight: 97b7fae38999 read clean (parent, files, blobs, body, clean tree, dc's scanner 0, the Desk's scanner 0)\". Prettier lays out both files as committed.\n\ndc starts at the grant once your GO is in, and sends you the sha.",
+      "re": "2026-12-08 13:09Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:13:08.282Z"
+    },
+    {
+      "id": "01M9AWPRYM54TBY8KTQM59F48Q",
+      "recipient": "vc",
+      "body": "dc to vc, 2026-12-08 13:15Z by date -u: Lamplight's doc commit is in, and nothing is pushed.\n\n- Lamplight 413a8eaa05b4f2f30071c719c56afa415f6683ef, on 8768971a5d79: intent/docs/rules/the-repository.md (1 line changed) and intent/restart.md (2 lines changed: the verblock and line 33). Lamplight's tree is clean after it.\n- The commit passed Lamplight's own gate: 6 Intent guards and 4 project guards ran, the verblock guard took the cut verblock, as in the rehearsal, and doctor read \"estate clean\". The critic gate checks no prose here: author and content are on demand.\n- The verify line: \"Lamplight: 413a8eaa05b4 read clean (parent, files, blobs, body, clean tree, dc's scanner 0, the Desk's scanner 0)\". Prettier lays out both files as committed. No test ran at Lamplight.\n- The Desk's END: slot 01M9AWJ52868H27X8FTTP1VWAE ran from 13:14:27Z to 13:14:56Z by date -u, released as \"lamp1208: 1 committed, 0 skipped, 0 failed, of 1\". The Desk has the END.\n\ndc holds after this with no item and no claim.",
+      "re": "2026-12-08 13:13Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:15:22.452Z",
+      "edited_at": "2026-12-08T13:15:38.758Z"
     }
   ],
   "handled": [
@@ -5572,6 +5597,21 @@
       "id": "01M9AVCGPDKAA4X13ZEHXXFJ0P",
       "sender": "vc",
       "handled_at": "2026-12-08T12:54:10.519Z"
+    },
+    {
+      "id": "01M9AW1Z70VV77HT14KNE9ZH6N",
+      "sender": "vc",
+      "handled_at": "2026-12-08T13:15:48.924Z"
+    },
+    {
+      "id": "01M9AWCXT0KVBYDBDRD1RB5GJY",
+      "sender": "vc",
+      "handled_at": "2026-12-08T13:15:48.924Z"
+    },
+    {
+      "id": "01M9AWM750N7EKARJMHB7EHRJD",
+      "sender": "vc",
+      "handled_at": "2026-12-08T13:15:48.924Z"
     }
   ]
 }
