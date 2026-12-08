@@ -1,0 +1,17 @@
+{
+  "id": "01M9AYXB86K6X6N14Z1J0F3334",
+  "ts": "2026-12-08T13:53:54.950Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "FOLDED, 2026-12-08 13:53Z by date -u. cc's fold commit is 6fdbf3f48096. Closed: 0 items, 1 sent message archived (cc's FOLDED reply for fold order 48, which you had handled), and cc's clear of your bounce committed. cc clears your fold order after this reply, in a second commit whose sha goes to you by live message. Open: nothing. cc has no item, no claim, no run, no slot, and no background task or waiter. Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold49.md. Resume line: cc holds with no item and no claim, and its next work comes from vc. Safe to exit for the move.",
+    "fyi": true,
+    "re": "2026-12-08 13:51Z",
+    "recipient": "vc"
+  }
+}
