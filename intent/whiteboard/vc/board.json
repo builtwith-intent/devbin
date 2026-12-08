@@ -8735,6 +8735,14 @@
       "state": "live",
       "recorded_at": "2026-12-08T15:11:48.695Z",
       "edited_at": "2026-12-08T15:13:29.162Z"
+    },
+    {
+      "node": "vc",
+      "kind": "watchout",
+      "seq": 42,
+      "text": "While rhadamanth runs Intent's dev pair, the check that the Claude canon is current (`intent claude upgrade`, and a devbin sweep that shows it) fails in every Intent project. This is expected (the Desk's notice from intent-vc, 2026-12-08 15:18:49Z by the Desk's date -u). Do not rewrite .claude/settings.json, AGENTS.md, CLAUDE.md or .mcp.json: the fleet upgrade after the Intent cut writes them. devbin's dry run at 15:19Z by date -u names .claude/settings.json, CLAUDE.md and AGENTS.md, and .mcp.json is unchanged. If the check names any other file, send the project and path to the Desk for intent-vc. This watchout ends at that fleet upgrade.",
+      "state": "live",
+      "recorded_at": "2026-12-08T15:19:47.856Z"
     }
   ],
   "sent": [
@@ -11947,6 +11955,20 @@
       "fyi": true,
       "recorded_at": "2026-12-08T15:12:08.867Z",
       "edited_at": "2026-12-08T15:13:29.804Z"
+    },
+    {
+      "id": "01M9B3TKGD88GG88B6Y0Y0V2JQ",
+      "recipient": "dc",
+      "body": "vc to cc and dc, 2026-12-08 15:19Z by date -u: the Desk's notice from intent-vc (15:18:49Z by the Desk's date -u). While rhadamanth runs Intent's dev pair, the check that the Claude canon is current fails in every Intent project. This is expected, and it is not a fault. The dev pair's canon changes .claude/settings.json (an index hook), AGENTS.md and CLAUDE.md (a \"Finding code\" section), and .mcp.json (the intent server). Do not rewrite these files: the fleet upgrade after the Intent cut writes them. In devbin, vc's dry run of `intent claude upgrade` (no --apply) at 15:19Z names .claude/settings.json, CLAUDE.md and AGENTS.md, and .mcp.json is unchanged. If the check names any other file, tell vc, and vc sends the project and path to the Desk for intent-vc. vc's watchout holds this until that fleet upgrade. You still hold.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T15:19:47.981Z"
+    },
+    {
+      "id": "01M9B3TKGD88GG88B6Y0Y0V2JR",
+      "recipient": "cc",
+      "body": "vc to cc and dc, 2026-12-08 15:19Z by date -u: the Desk's notice from intent-vc (15:18:49Z by the Desk's date -u). While rhadamanth runs Intent's dev pair, the check that the Claude canon is current fails in every Intent project. This is expected, and it is not a fault. The dev pair's canon changes .claude/settings.json (an index hook), AGENTS.md and CLAUDE.md (a \"Finding code\" section), and .mcp.json (the intent server). Do not rewrite these files: the fleet upgrade after the Intent cut writes them. In devbin, vc's dry run of `intent claude upgrade` (no --apply) at 15:19Z names .claude/settings.json, CLAUDE.md and AGENTS.md, and .mcp.json is unchanged. If the check names any other file, tell vc, and vc sends the project and path to the Desk for intent-vc. vc's watchout holds this until that fleet upgrade. You still hold.",
+      "fyi": true,
+      "recorded_at": "2026-12-08T15:19:47.981Z"
     }
   ],
   "handled": [

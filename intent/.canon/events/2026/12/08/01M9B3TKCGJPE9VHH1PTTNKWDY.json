@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3TKCGJPE9VHH1PTTNKWDY",
+  "ts": "2026-12-08T15:19:47.856Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "watchout",
+    "text": "While rhadamanth runs Intent's dev pair, the check that the Claude canon is current (`intent claude upgrade`, and a devbin sweep that shows it) fails in every Intent project. This is expected (the Desk's notice from intent-vc, 2026-12-08 15:18:49Z by the Desk's date -u). Do not rewrite .claude/settings.json, AGENTS.md, CLAUDE.md or .mcp.json: the fleet upgrade after the Intent cut writes them. devbin's dry run at 15:19Z by date -u names .claude/settings.json, CLAUDE.md and AGENTS.md, and .mcp.json is unchanged. If the check names any other file, send the project and path to the Desk for intent-vc. This watchout ends at that fleet upgrade."
+  }
+}

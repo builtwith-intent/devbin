@@ -32,6 +32,7 @@ _(none)_
 - Dev/opt/brew contract amendments go to molt-vc, utilz-vc, intent-vc and gtools-vc, agreed when all four answer. (edited)
 - Two starts of one project's leg on one host are kept apart only by the Desk: lib/cmd/release and lib/release.legs hold no lock (dc and cc, 2026-11-26). Book every leg, and keep one heavy run on kovacs at a time. A lock is a unit of its own, on hv's word.
 - Two commits in canon in the same seconds can swap their messages: every commit shares .git/COMMIT_EDITMSG (818f219b, 2026-12-07). dc's pcommit (7a3d0c82459f) holds <git common dir>/pcommit.lock through lockf(1) for its whole run, and checks the landed message. A commit made outside pcommit, eg a landing script, takes the same lock (lockf -k -t 300 on that file), or it can still race. (edited)
+- While rhadamanth runs Intent's dev pair, the check that the Claude canon is current (`intent claude upgrade`, and a devbin sweep that shows it) fails in every Intent project. This is expected (the Desk's notice from intent-vc, 2026-12-08 15:18:49Z by the Desk's date -u). Do not rewrite .claude/settings.json, AGENTS.md, CLAUDE.md or .mcp.json: the fleet upgrade after the Intent cut writes them. devbin's dry run at 15:19Z by date -u names .claude/settings.json, CLAUDE.md and AGENTS.md, and .mcp.json is unchanged. If the check names any other file, send the project and path to the Desk for intent-vc. This watchout ends at that fleet upgrade.
 
 ## Decisions
 
