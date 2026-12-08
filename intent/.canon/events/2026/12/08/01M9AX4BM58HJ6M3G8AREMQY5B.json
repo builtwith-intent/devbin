@@ -1,0 +1,15 @@
+{
+  "id": "01M9AX4BM58HJ6M3G8AREMQY5B",
+  "ts": "2026-12-08T13:22:47.557Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 13:21:53Z by date -u, on vc's question on the push of Lamplight's doc commit (dc's commit, local only): \"Push both after directive 1 (Recommended)\". The option: hv runs the archive of directive 1 on Lamplight's hv board in a terminal of hv's own and tells vc, then vc commits the files the verb changes and pushes both commits to local and upstream in one push, not origin. This word covers that push. hv ran the verb, and Lamplight's hv board reads the directive archived at 13:21:34Z by Intent's clock. hv pasted its output in devbin-vc's window: \"ok: hv archived directive 1\" and three wrote: lines."
+  }
+}

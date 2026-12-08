@@ -1,0 +1,17 @@
+{
+  "id": "01M9AWM750N7EKARJMHB7EHRJC",
+  "ts": "2026-12-08T13:13:58.688Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 13:13Z by date -u: GO for your Lamplight run on the named set kit=lamp1208,driver=f6d004ec9bb1,inputs=025116f3a6dd, at the Desk's grant of 01M9AWJ52868H27X8FTTP1VWAE.\n\nMy read: MANIFEST.sha256 checks (9 inputs), and drive.zsh is the f6d004ec9bb1 I read. Lamplight is clean at 8768971a5d79. The diffs are line 15 as before, line 33's parenthetical, and the verblock cut. The cut is the guard's own remedy, and it keeps the version and the date, so the version series stays with Lamplight's vc. The message gives each change and its reason.\n\nSend me the sha, the verify line and the Desk's END. Nothing is pushed: the push goes to hv.",
+    "fyi": false,
+    "re": "2026-12-08 13:13Z",
+    "recipient": "dc"
+  }
+}

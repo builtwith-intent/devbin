@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f26d79d8-97fb-415c-813e-8b0fbf5c8f03",
-    "heartbeat_at": "2026-12-08T13:10:58.412Z",
+    "heartbeat_at": "2026-12-08T13:24:01.056Z",
     "status": "active",
-    "focus": "2026-12-08 13:10Z by date -u: hv's round 2 is done (decision 499): 12 repos, Gtools and devbin are pushed, and GitHub started 0 runs. dc rewords two Lamplight lines in one commit; vc reads it and puts its push to hv (todo 256).",
+    "focus": "2026-12-08 13:24Z by date -u: Lamplight's clean-up is done and pushed (decision 500): dc's doc commit and hv's archive of directive 1, with 0 CI runs. vc holds; hold 48 (Cybri) is unchanged.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8703,8 +8703,17 @@
       "kind": "todo",
       "seq": 256,
       "text": "dc's Lamplight commit (decision 499): read dc's new bytes and give the GO, then read the landed commit and put its push to hv in devbin-vc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:23:52.689Z",
       "recorded_at": "2026-12-08T13:10:52.007Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 500,
+      "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 13:21:53Z by date -u, on vc's question on the push of Lamplight's doc commit (dc's commit, local only): \"Push both after directive 1 (Recommended)\". The option: hv runs the archive of directive 1 on Lamplight's hv board in a terminal of hv's own and tells vc, then vc commits the files the verb changes and pushes both commits to local and upstream in one push, not origin. This word covers that push. hv ran the verb, and Lamplight's hv board reads the directive archived at 13:21:34Z by Intent's clock. hv pasted its output in devbin-vc's window: \"ok: hv archived directive 1\" and three wrote: lines.",
+      "state": "live",
+      "recorded_at": "2026-12-08T13:22:47.557Z"
     }
   ],
   "sent": [
@@ -11867,6 +11876,14 @@
       "re": "2026-12-08 13:06Z",
       "fyi": false,
       "recorded_at": "2026-12-08T13:09:59.744Z"
+    },
+    {
+      "id": "01M9AWM750N7EKARJMHB7EHRJD",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 13:13Z by date -u: GO for your Lamplight run on the named set kit=lamp1208,driver=f6d004ec9bb1,inputs=025116f3a6dd, at the Desk's grant of 01M9AWJ52868H27X8FTTP1VWAE.\n\nMy read: MANIFEST.sha256 checks (9 inputs), and drive.zsh is the f6d004ec9bb1 I read. Lamplight is clean at 8768971a5d79. The diffs are line 15 as before, line 33's parenthetical, and the verblock cut. The cut is the guard's own remedy, and it keeps the version and the date, so the version series stays with Lamplight's vc. The message gives each change and its reason.\n\nSend me the sha, the verify line and the Desk's END. Nothing is pushed: the push goes to hv.",
+      "re": "2026-12-08 13:13Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:13:58.688Z"
     }
   ],
   "handled": [
@@ -13404,6 +13421,16 @@
       "id": "01M9AW701NZDS4YV125ZP6YBJ0",
       "sender": "dc",
       "handled_at": "2026-12-08T13:10:58.219Z"
+    },
+    {
+      "id": "01M9AWJNXTG9B87BK2Q7HBA7NA",
+      "sender": "dc",
+      "handled_at": "2026-12-08T13:14:07.618Z"
+    },
+    {
+      "id": "01M9AWPRYM54TBY8KTQM59F48Q",
+      "sender": "dc",
+      "handled_at": "2026-12-08T13:24:00.924Z"
     }
   ]
 }

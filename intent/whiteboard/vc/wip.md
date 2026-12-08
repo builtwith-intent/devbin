@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f26d79d8-97fb-415c-813e-8b0fbf5c8f03
-heartbeat_at: 2026-12-08 13:10Z
+heartbeat_at: 2026-12-08 13:24Z
 status: active
-focus: "2026-12-08 13:10Z by date -u: hv's round 2 is done (decision 499): 12 repos, Gtools and devbin are pushed, and GitHub started 0 runs. dc rewords two Lamplight lines in one commit; vc reads it and puts its push to hv (todo 256)."
+focus: "2026-12-08 13:24Z by date -u: Lamplight's clean-up is done and pushed (decision 500): dc's doc commit and hv's archive of directive 1, with 0 CI runs. vc holds; hold 48 (Cybri) is unchanged."
 claims: []
 ---
 
@@ -19,7 +19,6 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- dc's Lamplight commit (decision 499): read dc's new bytes and give the GO, then read the landed commit and put its push to hv in devbin-vc's window.
 
 ## Holds
 
@@ -71,6 +70,7 @@ _(none)_
 - hv's try of test purge on the local build (decision 443), typed by hv in devbin-vc's window, read by 2026-12-07 16:26Z by date -u. hv ran the three commands of todo 253. The dry run in dc's tpurge clone listed 12 files of 6 runs, kept 1 run and removed nothing. The help section in dc's doc-unit tree showed the sentence that hv chose in decision 486. `bin/devbin test purge --prior-to 1w` was refused with the usage. hv named no change, so vc takes the try as ended: dc's hold 68 ends, vc lands the doc unit, dc lands the 0.1.41 note, and pc0141 runs at the note. A change that hv names before the cut gives a new unit, and pc0141 runs again. The cut and its push still need hv's word in devbin-vc's window.
 - hv, by dialog in devbin-vc's window, read by 2026-12-08 11:58:28Z by date -u, on vc's four questions after the bounce of fold order 48. (1) The CI push (hold 56): "Push 15 repos and devbin (Recommended)". vc pushed the 15 pinned tips and devbin main's 9 board commits to local and upstream from 11:59:48Z to 12:03:03Z by date -u. No GitHub Actions run started (runs.sh at 12:04:49Z by date -u). (2) The CI gaps: "dc fixes 1 and 2 now (Recommended)". dc commits the 2 doc fixes and the release keys in the 11 repos with none, one commit per repo, and their push waits for hv's word in devbin-vc's window. Ccusage's macOS builds wait for a Ccusage session. (3) Lamplight, in hv's own words: "That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant". Lamplight has no live session, so dc removes the rule in the same batch. (4) Gtools (hold 50): "Sweep Gtools now (Recommended)". vc sweeps Gtools alone under a light slot from the Desk. No push.
 - hv, by dialog in devbin-vc's window, read by 2026-12-08 12:59:43Z by date -u, on vc's three questions: (1) CI push 2: "Push 12 repos and devbin (Recommended)". (2) Gtools push: "Push Gtools now (Recommended)". (3) Lamplight's other copies of the push rule: "Clean them now (Recommended)". hv gave the Gtools word in devbin-vc's window, because gtools-vc has no session. Done: vc pushed the 12 repos of dc's CI gaps batch to local and upstream from 13:00:42Z to 13:03:07Z by date -u, with 0 skipped and 0 failed. Gtools followed at 13:03:20Z, with dc's CI commit above the 0.1.41 sweep commit, so hold 57 is done. devbin main reached both remotes at 13:03:33Z. GitHub listed 0 runs since 12:59:51Z, at 13:04:11Z and at 13:05:42Z. Webber's commit goes out with its own team's push, and webber-vc has it. Lamplight: vc took the rule out of Lamplight's Claude memory (one file removed, three files edited) and kept a backup in vc's scratch. dc rewords the-repository.md line 15 and restart.md line 33 in one commit, and its push comes to hv. ADR-0008 and a dated lesson in instruments-and-evidence.md stay as history. Directive 1 on Lamplight's hv board is hv's to archive.
+- hv, by dialog in devbin-vc's window, read by 2026-12-08 13:21:53Z by date -u, on vc's question on the push of Lamplight's doc commit (dc's commit, local only): "Push both after directive 1 (Recommended)". The option: hv runs the archive of directive 1 on Lamplight's hv board in a terminal of hv's own and tells vc, then vc commits the files the verb changes and pushes both commits to local and upstream in one push, not origin. This word covers that push. hv ran the verb, and Lamplight's hv board reads the directive archived at 13:21:34Z by Intent's clock. hv pasted its output in devbin-vc's window: "ok: hv archived directive 1" and three wrote: lines.
 
 ---
 
