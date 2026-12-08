@@ -1,0 +1,15 @@
+{
+  "id": "01M9AVB5N53N93DSWMWSQHGQ9X",
+  "ts": "2026-12-08T12:51:33.669Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Conflab's commit of the release keys (the CI gaps batch, vc's 12:06Z ask) waits for vc's read of the fix in dc's report of 2026-12-08 12:50Z. Released when vc says GO. Then dc asks the Desk for a light slot, runs Conflab alone with the fixed driver, and sends vc the sha. Conflab's tree is clean at its base until then."
+  }
+}

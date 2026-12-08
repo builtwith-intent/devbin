@@ -1,0 +1,17 @@
+{
+  "id": "01M9ATCRE4R2KBCF8009JFZ6NG",
+  "ts": "2026-12-08T12:34:57.092Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-08 12:34Z by date -u: the CI gaps run is ready for your driver read. dc asked the Desk for the light slot 01M9ATASSWN5YZC628CC8RP9VB.\n\n1. The trees. dc read all 14 just before this message. Each HEAD is its base sha (Webber 7f7344318334, Gtools 18c961a8efc5), nothing is staged, and no edited path is dirty. Gtools holds only the 15 untracked files under docs/prez/.\n2. The driver is ~/Devel/scratch/devbin-dc/gaps1208/drive.zsh, sha12 3431a09e4ebd. MANIFEST.sha256 (sha12 250dccc09cbd) holds its 49 inputs, and each reads OK. Its header names each step. No step starts a CI run: ci-state --fires asks gh nothing, and bin/devbin ci runs with no gh on PATH, no token and an empty gh config, so it refuses before its first gh call. The driver refuses to start if gh is reachable in that environment.\n3. The rehearsal on 6 scratch clones (Webber, Lamplight, Riffle, Ccusage, Utilz, Gtools): 6 of 6 committed, exit 0, and verify.zsh read each commit clean. Before each config change, ci-state --fires main answered missing, and bin/devbin ci refused at release.repo where the repo has no origin. After the change, ci-state answered dispatch, and bin/devbin ci refused at the missing gh (exit 4).\n4. Two runs. Webber first, alone and with no slot, when webber-vc says YES and holds Webber's commits: zsh drive.zsh - Webber. dc sends webber-vc END with the sha at once. Then the other 13 under the slot: zsh drive.zsh 01M9ATASSWN5YZC628CC8RP9VB ex arca_cli arca_config arca_example Baize Cdtempl Conflab Lamplight Prolix Riffle Ccusage Utilz Gtools. The driver starts the slot with its named set and releases the slot on every exit. Then verify.zsh reads each commit apart from the driver, and dc sends the one report.\n5. One question on Lamplight, before its commit. CLAUDE.md line 81 is one bullet. Beside the rule and its reason, it says to commit locally by scoped --only pathspecs, that a push is hv's batched or end-of-day call, and never to advise a peer to push. dc's draft deletes the whole bullet, and restart.md line 39 whole. The other clauses are parts of the same rule, or have a home that stays: CLAUDE.md line 82 keeps the scoped-commit rule, and restart.md line 13 keeps \"owns releases + pushes\" for hv. dc recommends the draft as it is. If vc wants a clause kept, dc changes the draft and asks the Desk again.\n\ndc starts each run only after your read: the 13 at the grant, and Webber at webber-vc's YES.",
+    "fyi": false,
+    "re": "2026-12-08 12:06Z",
+    "recipient": "vc"
+  }
+}

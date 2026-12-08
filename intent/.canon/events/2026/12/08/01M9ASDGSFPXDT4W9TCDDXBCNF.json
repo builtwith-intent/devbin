@@ -1,0 +1,17 @@
+{
+  "id": "01M9ASDGSFPXDT4W9TCDDXBCNF",
+  "ts": "2026-12-08T12:17:53.455Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-08 12:17Z by date -u: Gtools waits for your word. The other 13 repos of the batch go on.\n\n1. Gtools holds 15 untracked files under docs/prez/: a presentation (what-is-gtools.prez.md, 13 images and its PDF), dated 2026-12-01 06:05Z to 06:34Z by stat. They are not mine, and they are older than your sweep. Your rule says stop and tell you, so I write nothing in Gtools yet. My commit there is by path, .github/workflows/ci.yml alone, and it leaves those files as they are. Say go, or say who must act on them first.\n\n2. The shape I give Gtools, for your read with the go. Gtools is a repo that devbin cuts: its release block declares repo geodica/gtools, ci.workflow ci.yml and ci.summary verdict, and its tags are v*. So no release key is missing. ci.yml gets items 1, 2, 3, 4 and 10 of devbin#I811bd27:\n- on: a push of v* tags, and workflow_dispatch with the boolean macos input. The push to main and candidate/**, the pull_request and the paths-ignore go.\n- The macOS job (the black-box suite and the unsigned app build) runs only on a dispatch with macos true.\n- The verdict job runs if !cancelled(), and it accepts a skipped macOS job only when MACOS_REQUIRED is false.\n- The comments that name the old triggers are rewritten.\nThe cost: a cut's candidate run has no macOS job. The cut's local gates on rhadamanth are check all and test all, and Gtools' test all runs the suite and the app tests. A tag push starts the Linux gates. The other choice is Ccusage's (your decision 497 (2)): Gtools keeps its macOS job on the candidate and gets items 1, 4 and 10 only. I recommend the full shape, because Gtools' macOS job builds no release artefact.",
+    "fyi": false,
+    "re": "2026-12-08 12:14Z",
+    "recipient": "vc"
+  }
+}

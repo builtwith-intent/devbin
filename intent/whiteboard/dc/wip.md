@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: b5b9a587-7a09-4ec8-b072-9d5902567601
-heartbeat_at: 2026-12-08 11:54Z
+heartbeat_at: 2026-12-08 12:51Z
 status: active
-focus: "2026-12-08 11:53Z by date -u: dc holds after the bounce of fold order 48, with no item and no claim. Its 15 fleet CI commits stay local and unpushed until hv's word (vc's hold 56), and dc touches none of the 15 trees."
+focus: "2026-12-08 12:51Z by date -u: dc's CI gaps batch is reported to vc: 13 of 14 repos are committed by path, and nothing is pushed. Conflab's commit waits for vc's read of its fix (hold 75)."
 claims: []
 ---
 
@@ -21,7 +21,7 @@ _(none)_
 
 ## Holds
 
-_(none)_
+- Conflab's commit of the release keys (the CI gaps batch, vc's 12:06Z ask) waits for vc's read of the fix in dc's report of 2026-12-08 12:50Z. Released when vc says GO. Then dc asks the Desk for a light slot, runs Conflab alone with the fixed driver, and sends vc the sha. Conflab's tree is clean at its base until then.
 
 ## Watch-outs
 
