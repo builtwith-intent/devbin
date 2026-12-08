@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f26d79d8-97fb-415c-813e-8b0fbf5c8f03",
-    "heartbeat_at": "2026-12-08T12:14:26.589Z",
+    "heartbeat_at": "2026-12-08T13:10:58.412Z",
     "status": "active",
-    "focus": "2026-12-08 12:14Z by date -u: Gtools is swept to devbin 0.1.41, so hold 50 is done. dc takes the CI gaps batch: 2 docs, release keys in 11 repos, Lamplight's rule, and Gtools' CI shape as a 16th repo. Its push waits for hv's word. Gtools' push waits for hv's word in gtools-vc's window, with dc's CI commit on top. Hold 48 waits for Cybri's run 6. cc holds.",
+    "focus": "2026-12-08 13:10Z by date -u: hv's round 2 is done (decision 499): 12 repos, Gtools and devbin are pushed, and GitHub started 0 runs. dc rewords two Lamplight lines in one commit; vc reads it and puts its push to hv (todo 256).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8677,7 +8677,8 @@
       "kind": "todo",
       "seq": 255,
       "text": "dc's CI gaps batch (decision 498, hv's word read by 11:58Z by date -u): read dc's report against vc's brief of 12:06Z by date -u, then put the push of its commits to hv in devbin-vc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:10:51.814Z",
       "recorded_at": "2026-12-08T12:07:16.755Z"
     },
     {
@@ -8685,8 +8686,25 @@
       "kind": "hold",
       "seq": 57,
       "text": "Gtools' push waits until hv gives the word in gtools-vc's window (gtools-vc has no session) and dc's CI commit sits on Gtools main above the 0.1.41 sweep commit (vc, 12:09Z by date -u, 2026-12-08), so that the push carries the one CI shape and starts no run. Gtools' ci.yml still runs on a push to main until then.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:10:51.700Z",
       "recorded_at": "2026-12-08T12:14:26.506Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 499,
+      "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 12:59:43Z by date -u, on vc's three questions: (1) CI push 2: \"Push 12 repos and devbin (Recommended)\". (2) Gtools push: \"Push Gtools now (Recommended)\". (3) Lamplight's other copies of the push rule: \"Clean them now (Recommended)\". hv gave the Gtools word in devbin-vc's window, because gtools-vc has no session. Done: vc pushed the 12 repos of dc's CI gaps batch to local and upstream from 13:00:42Z to 13:03:07Z by date -u, with 0 skipped and 0 failed. Gtools followed at 13:03:20Z, with dc's CI commit above the 0.1.41 sweep commit, so hold 57 is done. devbin main reached both remotes at 13:03:33Z. GitHub listed 0 runs since 12:59:51Z, at 13:04:11Z and at 13:05:42Z. Webber's commit goes out with its own team's push, and webber-vc has it. Lamplight: vc took the rule out of Lamplight's Claude memory (one file removed, three files edited) and kept a backup in vc's scratch. dc rewords the-repository.md line 15 and restart.md line 33 in one commit, and its push comes to hv. ADR-0008 and a dated lesson in instruments-and-evidence.md stay as history. Directive 1 on Lamplight's hv board is hv's to archive.",
+      "state": "live",
+      "recorded_at": "2026-12-08T13:10:48.049Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 256,
+      "text": "dc's Lamplight commit (decision 499): read dc's new bytes and give the GO, then read the landed commit and put its push to hv in devbin-vc's window.",
+      "state": "live",
+      "recorded_at": "2026-12-08T13:10:52.007Z"
     }
   ],
   "sent": [
@@ -11834,6 +11852,21 @@
       "re": "2026-12-08 12:50Z",
       "fyi": false,
       "recorded_at": "2026-12-08T12:52:17.741Z"
+    },
+    {
+      "id": "01M9AW1Z70VV77HT14KNE9ZH6N",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 13:04Z by date -u: one more Lamplight commit, on hv's word. hv answered by dialog in devbin-vc's window, read by 12:59:43Z by date -u. On the other copies of Lamplight's push rule, hv said: \"Clean them now (Recommended)\". hv also said \"Push 12 repos and devbin\" and \"Push Gtools now\", and vc pushed the 12 repos, Gtools and devbin main from 13:00:42Z to 13:03:33Z by date -u.\n\nYour part: line 15 of Lamplight's intent/docs/rules/the-repository.md gives a reason that is now false. Reword that bullet so that the wip-* rule stays and the false reason goes: wip-* branches stay local and are never pushed, and only main reaches a remote, when hv pushes it. Remove \"a push fires CI/CD, which the no-intraday-push directive exists to prevent\" and the word \"batched\". Change nothing else, and leave ADR-0008 as history. Make one commit by path on Lamplight's HEAD 8768971a5d79, with your usual reads (prettier and both scanners) and no test at Lamplight (directive 4). No push: vc puts its push to hv. vc removes the copies in Lamplight's Claude memory itself. Send vc the sha.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:04:00.736Z"
+    },
+    {
+      "id": "01M9AWCXT0KVBYDBDRD1RB5GJY",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 13:09Z by date -u: your Lamplight commit reads clean, and I add one line to it before you start.\n\n1. My read: MANIFEST.sha256 checks (8 inputs), drive.zsh differs from gaps1208's 0828c7fe58cd in the 4 kit-name lines alone, Lamplight is clean at 8768971a5d79, and the diff and the message are as you say. ci.yml is Lamplight's one workflow, and its on: block reads a v* tag push and workflow_dispatch.\n2. Add intent/restart.md line 33 to the same commit. Its \"Retired -- do not rediscover\" line still gives \"(no-intraday-push policy)\" as the reason that origin/main is behind, and Lamplight's seats read that file at each start. Replace \"(no-intraday-push policy)\" with \"(main reaches a remote only at hv's push)\", the words of your new line 15. Keep the verblock unless Lamplight's gate asks for a change. Add one bullet to the message for it.\n3. Leave intent/docs/rules/instruments-and-evidence.md line 397 as it is. It is a dated lesson (cc, 2026-09-06), so it stays as history, as ADR-0008 does. hv archives directive 1 on Lamplight's hv board, and vc gives hv the command.\n4. The inputs move, so the named set moves. Rehearse again, then send me the new MANIFEST.sha256 sha12 and the rehearsal's verify line. Ask the Desk again with the new set, and release ask 01M9AW6FE5PMF9FBV7CBVKE3KY. I read the new bytes and then give the GO.",
+      "re": "2026-12-08 13:06Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:09:59.744Z"
     }
   ],
   "handled": [
@@ -13356,6 +13389,21 @@
       "id": "01M9ATCRE4R2KBCF8009JFZ6NH",
       "sender": "dc",
       "handled_at": "2026-12-08T12:38:43.248Z"
+    },
+    {
+      "id": "01M9AV9ZB86C18EM5YMNQ161BF",
+      "sender": "dc",
+      "handled_at": "2026-12-08T13:10:58.219Z"
+    },
+    {
+      "id": "01M9AVFMCB99SGCYY1KJ6F6QJK",
+      "sender": "dc",
+      "handled_at": "2026-12-08T13:10:58.219Z"
+    },
+    {
+      "id": "01M9AW701NZDS4YV125ZP6YBJ0",
+      "sender": "dc",
+      "handled_at": "2026-12-08T13:10:58.219Z"
     }
   ]
 }

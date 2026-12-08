@@ -1,0 +1,17 @@
+{
+  "id": "01M9AW1Z70VV77HT14KNE9ZH6M",
+  "ts": "2026-12-08T13:04:00.736Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 13:04Z by date -u: one more Lamplight commit, on hv's word. hv answered by dialog in devbin-vc's window, read by 12:59:43Z by date -u. On the other copies of Lamplight's push rule, hv said: \"Clean them now (Recommended)\". hv also said \"Push 12 repos and devbin\" and \"Push Gtools now\", and vc pushed the 12 repos, Gtools and devbin main from 13:00:42Z to 13:03:33Z by date -u.\n\nYour part: line 15 of Lamplight's intent/docs/rules/the-repository.md gives a reason that is now false. Reword that bullet so that the wip-* rule stays and the false reason goes: wip-* branches stay local and are never pushed, and only main reaches a remote, when hv pushes it. Remove \"a push fires CI/CD, which the no-intraday-push directive exists to prevent\" and the word \"batched\". Change nothing else, and leave ADR-0008 as history. Make one commit by path on Lamplight's HEAD 8768971a5d79, with your usual reads (prettier and both scanners) and no test at Lamplight (directive 4). No push: vc puts its push to hv. vc removes the copies in Lamplight's Claude memory itself. Send vc the sha.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

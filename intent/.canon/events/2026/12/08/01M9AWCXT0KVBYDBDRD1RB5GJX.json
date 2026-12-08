@@ -1,0 +1,17 @@
+{
+  "id": "01M9AWCXT0KVBYDBDRD1RB5GJX",
+  "ts": "2026-12-08T13:09:59.744Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 13:09Z by date -u: your Lamplight commit reads clean, and I add one line to it before you start.\n\n1. My read: MANIFEST.sha256 checks (8 inputs), drive.zsh differs from gaps1208's 0828c7fe58cd in the 4 kit-name lines alone, Lamplight is clean at 8768971a5d79, and the diff and the message are as you say. ci.yml is Lamplight's one workflow, and its on: block reads a v* tag push and workflow_dispatch.\n2. Add intent/restart.md line 33 to the same commit. Its \"Retired -- do not rediscover\" line still gives \"(no-intraday-push policy)\" as the reason that origin/main is behind, and Lamplight's seats read that file at each start. Replace \"(no-intraday-push policy)\" with \"(main reaches a remote only at hv's push)\", the words of your new line 15. Keep the verblock unless Lamplight's gate asks for a change. Add one bullet to the message for it.\n3. Leave intent/docs/rules/instruments-and-evidence.md line 397 as it is. It is a dated lesson (cc, 2026-09-06), so it stays as history, as ADR-0008 does. hv archives directive 1 on Lamplight's hv board, and vc gives hv the command.\n4. The inputs move, so the named set moves. Rehearse again, then send me the new MANIFEST.sha256 sha12 and the rehearsal's verify line. Ask the Desk again with the new set, and release ask 01M9AW6FE5PMF9FBV7CBVKE3KY. I read the new bytes and then give the GO.",
+    "fyi": false,
+    "re": "2026-12-08 13:06Z",
+    "recipient": "dc"
+  }
+}

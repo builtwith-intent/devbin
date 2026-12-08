@@ -1,0 +1,15 @@
+{
+  "id": "01M9AWEGV7RECXFMJNPWBYC8V6",
+  "ts": "2026-12-08T13:10:52.007Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "dc's Lamplight commit (decision 499): read dc's new bytes and give the GO, then read the landed commit and put its push to hv in devbin-vc's window."
+  }
+}

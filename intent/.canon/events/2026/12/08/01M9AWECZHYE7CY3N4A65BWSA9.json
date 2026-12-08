@@ -1,0 +1,15 @@
+{
+  "id": "01M9AWECZHYE7CY3N4A65BWSA9",
+  "ts": "2026-12-08T13:10:48.049Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 12:59:43Z by date -u, on vc's three questions: (1) CI push 2: \"Push 12 repos and devbin (Recommended)\". (2) Gtools push: \"Push Gtools now (Recommended)\". (3) Lamplight's other copies of the push rule: \"Clean them now (Recommended)\". hv gave the Gtools word in devbin-vc's window, because gtools-vc has no session. Done: vc pushed the 12 repos of dc's CI gaps batch to local and upstream from 13:00:42Z to 13:03:07Z by date -u, with 0 skipped and 0 failed. Gtools followed at 13:03:20Z, with dc's CI commit above the 0.1.41 sweep commit, so hold 57 is done. devbin main reached both remotes at 13:03:33Z. GitHub listed 0 runs since 12:59:51Z, at 13:04:11Z and at 13:05:42Z. Webber's commit goes out with its own team's push, and webber-vc has it. Lamplight: vc took the rule out of Lamplight's Claude memory (one file removed, three files edited) and kept a backup in vc's scratch. dc rewords the-repository.md line 15 and restart.md line 33 in one commit, and its push comes to hv. ADR-0008 and a dated lesson in instruments-and-evidence.md stay as history. Directive 1 on Lamplight's hv board is hv's to archive."
+  }
+}
