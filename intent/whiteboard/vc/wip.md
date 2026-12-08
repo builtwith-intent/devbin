@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: f26d79d8-97fb-415c-813e-8b0fbf5c8f03
-heartbeat_at: 2026-12-08 12:07Z
+heartbeat_at: 2026-12-08 12:14Z
 status: active
-focus: "2026-12-08 12:07Z by date -u: hv's four answers are decision 498. The 15 CI pushes and devbin main are pushed, and no CI run started. dc takes the CI gaps batch (2 docs, release keys in 11 repos, Lamplight's rule), and its push waits for hv's word. vc sweeps Gtools alone under a light slot (hold 50), no push. Hold 48 waits for Cybri's run 6. cc holds."
+focus: "2026-12-08 12:14Z by date -u: Gtools is swept to devbin 0.1.41, so hold 50 is done. dc takes the CI gaps batch: 2 docs, release keys in 11 repos, Lamplight's rule, and Gtools' CI shape as a 16th repo. Its push waits for hv's word. Gtools' push waits for hv's word in gtools-vc's window, with dc's CI commit on top. Hold 48 waits for Cybri's run 6. cc holds."
 claims: []
 ---
 
@@ -24,7 +24,7 @@ _(none)_
 ## Holds
 
 - Cybri's devbin upgrade waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u). Cybri was frozen in the 0.1.41 sweep. (edited)
-- Gtools' devbin upgrade to 0.1.41: Intent 3.6.3 is committed in Gtools and nothing is staged there (vc's read, 2026-12-08 04:30Z by date -u), so the reason for its freeze is gone. The Gtools-only sweep waits for gtools-vc's word, or for the Desk's relay of hv's word (the Desk put it to hv on 2026-12-08). gtools-vc has no session. Then devbin-vc sweeps Gtools alone under a light slot from the Desk. No push: Gtools pushes on hv's word in gtools-vc's window. (edited)
+- Gtools' push waits until hv gives the word in gtools-vc's window (gtools-vc has no session) and dc's CI commit sits on Gtools main above the 0.1.41 sweep commit (vc, 12:09Z by date -u, 2026-12-08), so that the push carries the one CI shape and starts no run. Gtools' ci.yml still runs on a push to main until then.
 
 ## Watch-outs
 

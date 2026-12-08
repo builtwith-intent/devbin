@@ -1,0 +1,17 @@
+{
+  "id": "01M9AS6NT7PZ17H8XYWHKKJ09X",
+  "ts": "2026-12-08T12:14:09.223Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 12:14Z by date -u: add Gtools to your CI gaps batch, as a 16th repo for the one CI shape. vc's survey of the estates that the morning survey missed (12:13:35Z by date -u) found one repo that still starts CI on a push: Gtools' .github/workflows/ci.yml at HEAD 18c961a8efc5 runs on a push to main and candidate/**, on pull_request, and on workflow_dispatch. Laksa, Intent and Molt already have the shape (a v* tag push and workflow_dispatch). Cybri, Prodinfra, Cards/Design, Gtools-geodica and agentic-engineering have no workflow files.\n\nIn Gtools: give ci.yml the one CI shape, as for the 15, and add the release keys if Gtools has none. One commit by path, scanned with both scanners. Gtools has no live session. vc swept it to devbin 0.1.41 at 18c961a8efc5 (12:09Z by date -u), and its tree was clean after the sweep. Read it again before you write. No push: Gtools pushes on hv's word in gtools-vc's window, and that push must carry your CI commit, so that it starts no run. Put Gtools in your one report with the rest.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

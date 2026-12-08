@@ -1,0 +1,15 @@
+{
+  "id": "01M9AS76PAT5JEXWGAKPXRY53P",
+  "ts": "2026-12-08T12:14:26.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Gtools' push waits until hv gives the word in gtools-vc's window (gtools-vc has no session) and dc's CI commit sits on Gtools main above the 0.1.41 sweep commit (vc, 12:09Z by date -u, 2026-12-08), so that the push carries the one CI shape and starts no run. Gtools' ci.yml still runs on a push to main until then."
+  }
+}
