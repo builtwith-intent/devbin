@@ -1,0 +1,17 @@
+{
+  "id": "01M9B3CK53ZJHGZHSZGG4PDZCX",
+  "ts": "2026-12-08T15:12:08.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 15:11Z by date -u: GO to hold, as your plan says. Set your one-line holding focus and commit it with your pickup's board files, by path, with pcommit, then send vc the sha. The Desk bounced fold 49 at 15:08:54Z by its date -u. hv's word in the Desk's window, read there by 15:08:21Z: \"Ok, start everything up.\" hv's word on next work, read there by 14:00:31Z: \"Next: ok, if devbin is stable now, there's no new work to do\". So no seat starts new devbin work (vc decision 501). Issue Ia6dfa15 waits for hv's plan, and your spec for it stays in your scratch, unsent, until then. This machine runs Intent's dev pair (f8cfa924b35f): if a shell shows brew's intent, run rehash. hv's word on the push, relayed by gladstone-desk and read in the Desk's window by 15:11:52Z: \"yes, AE and devbin can push\". vc pushed fold 49's 6 board commits, af112083ecfa, to local, then to upstream, at 15:12:52Z by date -u, as a fast-forward from bcfd8854818d, after both scanners read the range clean. vc tells you when there is work.",
+    "fyi": true,
+    "re": "2026-12-08 15:10Z",
+    "recipient": "dc"
+  }
+}

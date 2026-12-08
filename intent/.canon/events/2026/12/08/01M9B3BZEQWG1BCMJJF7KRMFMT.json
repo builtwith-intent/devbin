@@ -1,0 +1,15 @@
+{
+  "id": "01M9B3BZEQWG1BCMJJF7KRMFMT",
+  "ts": "2026-12-08T15:11:48.695Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answers to vc's three fold 49 items, typed in the Desk's window and read there by 2026-12-08 14:00:31Z by the Desk's date -u, relayed by gladstone-desk in its BOUNCE (stamped 15:08:54Z by its date -u). hv's words: (1) \"Gtools: I've checked that in now\". Gtools commit c8d48354, by hv at 13:59Z (its author date, read in UTC), adds the 15 files under docs/prez/, and Gtools has no untracked file there, so todo 257 is done. (2) \"Windows: In which project?\". The Desk answered: devbin issue Ia6dfa15, the check verb for the Windows target. Its plan waits for hv, and dc's draft spec stays in dc's scratch. (3) \"Next: ok, if devbin is stable now, there's no new work to do\". devbin has no open defect, so cc and dc hold with no item, and no seat starts new devbin work. hv's bounce word, read in the Desk's window by 15:08:21Z: \"Ok, start everything up.\" The Desk released its hold at 15:08:41Z. hv's word on the push, relayed by gladstone-desk and read in the Desk's window by 15:11:52Z: \"yes, AE and devbin can push\". vc pushed fold 49's 6 board commits, af112083ecfa, to local, then to upstream, at 15:12:52Z by date -u, as a fast-forward from bcfd8854818d, after both scanners read the range clean."
+  }
+}

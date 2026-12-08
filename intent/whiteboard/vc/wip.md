@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: f26d79d8-97fb-415c-813e-8b0fbf5c8f03
-heartbeat_at: 2026-12-08 13:51Z
+session_id: 8cc0571d-3980-4416-9cf3-1cee8b0871bb
+heartbeat_at: 2026-12-08 15:14Z
 status: active
-focus: "2026-12-08 13:51Z by date -u: fold order 49 (quick) for the move. vc folded and holds until the Desk's bounce; restart note next-vc-fold49.md in vc's scratch. Open: hold 48 (Cybri) and todo 257 (Gtools' files)."
+focus: "2026-12-08 15:13Z by date -u: after fold 49's bounce, cc and dc hold on hv's word: no new devbin work (decision 501). Open: hold 48 (Cybri's upgrade waits for its run 6) and issue Ia6dfa15's plan (waits for hv)."
 claims: []
 ---
 
@@ -19,7 +19,6 @@ _(none)_
 
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
-- Gtools has 15 untracked files under docs/prez/. They wait for hv's word on who commits them (vc told hv on 2026-12-08).
 
 ## Holds
 
@@ -69,6 +68,7 @@ _(none)_
 - hv's word, relayed by gladstone-desk from the Desk's window, read there by 2026-12-07 11:40:26Z by the Desk's clock, hv's word: "C". It answered the Desk's question on the conflict between hv's "A: do it" (the Desk's window, read there by 09:07:48Z, the Desk's hv decisions 54 and 55) and hv's "No fleet purge (Recommended)" (decision 486, part 4). The Desk's options, in its order: A. No purge now (vc decision 486 stands). B. Purge now with no date, on hv's word alone. C. "Purge now with the 7-day cutoff, on your word alone. Frees 11.9 MB. It also removes the newest run when that run is more than a week old. Cybri is left out." For B and C, the projects of a second root get a dry run first, and devbin-dc runs both in light slots. C is hv's later word, so it replaces part 4 of decision 486. Parts 1 to 3 stand. hv refused the premise that each owner gives a word: hv's word covers every project. The terms, from the Desk: --prior-to 7d. Cybri is out until its run 6 ends. A project that holds a granted or running slot is passed over. The second root gets its own dry run first, then the real 7-day run, unless the dry run shows something unexpected, which goes to the Desk first. dc asks the Desk for a light slot for each run. vc reads dc's driver for the real runs before their START.
 - hv, typed in devbin-vc's window, read by 2026-12-07 12:27Z by date -u: "C: go". It is hv's word in vc's window for the real fleet purge on hv's C (decision 487, which the Desk relayed). It releases vc's hold 49 and todo 254: vc gives dc the GO with decision 487's terms, on the kit that vc read at 12:09Z by date -u.
 - hv's try of test purge on the local build (decision 443), typed by hv in devbin-vc's window, read by 2026-12-07 16:26Z by date -u. hv ran the three commands of todo 253. The dry run in dc's tpurge clone listed 12 files of 6 runs, kept 1 run and removed nothing. The help section in dc's doc-unit tree showed the sentence that hv chose in decision 486. `bin/devbin test purge --prior-to 1w` was refused with the usage. hv named no change, so vc takes the try as ended: dc's hold 68 ends, vc lands the doc unit, dc lands the 0.1.41 note, and pc0141 runs at the note. A change that hv names before the cut gives a new unit, and pc0141 runs again. The cut and its push still need hv's word in devbin-vc's window.
+- hv's answers to vc's three fold 49 items, typed in the Desk's window and read there by 2026-12-08 14:00:31Z by the Desk's date -u, relayed by gladstone-desk in its BOUNCE (stamped 15:08:54Z by its date -u). hv's words: (1) "Gtools: I've checked that in now". Gtools commit c8d48354, by hv at 13:59Z (its author date, read in UTC), adds the 15 files under docs/prez/, and Gtools has no untracked file there, so todo 257 is done. (2) "Windows: In which project?". The Desk answered: devbin issue Ia6dfa15, the check verb for the Windows target. Its plan waits for hv, and dc's draft spec stays in dc's scratch. (3) "Next: ok, if devbin is stable now, there's no new work to do". devbin has no open defect, so cc and dc hold with no item, and no seat starts new devbin work. hv's bounce word, read in the Desk's window by 15:08:21Z: "Ok, start everything up." The Desk released its hold at 15:08:41Z. hv's word on the push, relayed by gladstone-desk and read in the Desk's window by 15:11:52Z: "yes, AE and devbin can push". vc pushed fold 49's 6 board commits, af112083ecfa, to local, then to upstream, at 15:12:52Z by date -u, as a fast-forward from bcfd8854818d, after both scanners read the range clean. (edited)
 
 ---
 
