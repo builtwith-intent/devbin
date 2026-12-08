@@ -1,0 +1,16 @@
+{
+  "id": "01M99ZP62CX3GEMJN6RQ0ECRN5",
+  "ts": "2026-12-08T04:48:14.412Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 50,
+    "text": "Gtools' devbin upgrade to 0.1.41: Intent 3.6.3 is committed in Gtools and nothing is staged there (vc's read, 2026-12-08 04:30Z by date -u), so the reason for its freeze is gone. The Gtools-only sweep waits for gtools-vc's word, or for the Desk's relay of hv's word (the Desk put it to hv on 2026-12-08). gtools-vc has no session. Then devbin-vc sweeps Gtools alone under a light slot from the Desk. No push: Gtools pushes on hv's word in gtools-vc's window."
+  }
+}

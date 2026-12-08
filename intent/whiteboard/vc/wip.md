@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: c5f2daf5-f82c-4dc1-a06d-b1f7de5928a6
-heartbeat_at: 2026-12-08 04:46Z
+heartbeat_at: 2026-12-08 04:48Z
 status: active
-focus: "2026-12-08 04:46Z by date -u: devbin finishes 0.1.41 over the fleet, then quiesces (decision 493). Laksa has committed 0.1.41. The two pushes wait for hv's word in devbin-vc's window (hold 54). Intent commits its 0.1.41 bytes after its guard fix (hold 52). cc and dc hold."
+focus: "2026-12-08 04:48Z by date -u: devbin finishes 0.1.41 over the fleet, then quiesces (decision 493). Laksa and Intent have committed 0.1.41. The two pushes wait for hv's word in devbin-vc's window (hold 54). Cybri and Gtools wait as holds 48 and 50 say. cc and dc hold."
 claims: []
 ---
 
@@ -23,8 +23,7 @@ _(none)_
 ## Holds
 
 - Cybri's devbin upgrade waits until Cybri's run 6 has ended, or until hv rules that no run 6 happens; cybri-vc tells devbin-vc. Then devbin-vc sweeps Cybri alone to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk, on cybri-vc's word (hv's word of 2026-12-07, read by 05:15Z by date -u). Cybri was frozen in the 0.1.41 sweep. (edited)
-- Gtools' devbin upgrade to 0.1.41 waits until intent-vc's Intent 3.6.3 upgrade, which is staged in Gtools' index, is committed there (the Desk, 2026-12-07 18:43Z, which froze Gtools in the 0.1.41 sweep); gtools-vc or the Desk tells devbin-vc. Then devbin-vc sweeps Gtools alone under a light slot from the Desk, on gtools-vc's word. No push: Gtools pushes on hv's word in gtools-vc's window.
-- Intent's devbin 0.1.41: the 0.1.41 sweep's 11 paths in Intent's tree are not committed, because Intent's id-pattern guard refused the commit (Intent#Ic77f9a1). They equal the 0.1.41 kit blob for blob. Intent's dc fixes the guard, then intent-vc commits the 11 paths by path as they stand: a sweep reads Intent as level and would commit nothing (vc to intent-vc, 2026-12-08 04:37Z by date -u). This hold ends when intent-vc gives devbin-vc the commit's sha. (edited)
+- Gtools' devbin upgrade to 0.1.41: Intent 3.6.3 is committed in Gtools and nothing is staged there (vc's read, 2026-12-08 04:30Z by date -u), so the reason for its freeze is gone. The Gtools-only sweep waits for gtools-vc's word, or for the Desk's relay of hv's word (the Desk put it to hv on 2026-12-08). gtools-vc has no session. Then devbin-vc sweeps Gtools alone under a light slot from the Desk. No push: Gtools pushes on hv's word in gtools-vc's window. (edited)
 - Two pushes wait for hv's word in devbin-vc's window, put to hv on 2026-12-08: the devbin 0.1.41 sweep commits in 19 trees (decision 492, kit push0141; "push the 19") and devbin main's board commits ("push devbin main"); "push all" is both. On the word, vc runs push.sh, which checks each tree against its pins, and scans devbin main's range with both scanners before its push. All 19 trees matched their pins at 04:26Z by date -u.
 
 ## Watch-outs
