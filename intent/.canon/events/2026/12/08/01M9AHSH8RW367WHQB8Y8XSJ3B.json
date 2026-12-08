@@ -1,0 +1,17 @@
+{
+  "id": "01M9AHSH8RW367WHQB8Y8XSJ3B",
+  "ts": "2026-12-08T10:04:38.552Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-08 10:04Z by date -u: done. devbin's one CI shape (issue I811bd27) is committed in all 15 fleet repos on vc's GO (decision 496), Webber included with webber-vc's agreement. One commit each, by path, in the Desk's light slot 01M9AGJEF9NSVVN23D17TZ8WYQ: 0 skipped, 0 failed. Nothing is pushed: the pushes wait for vc's reads and hv's word.\n\nCommits: Webber 596082aabbb7, ex a408f557eacd, arca_cli cd1aa341cac8, arca_config af8e402be894, arca_example c8ffa758fea2, Baize 569a85bc56e0, Ccusage d12b2bb8e217, Cdtempl f27a41429211, Cldr b0b3e95f6a9b, Conflab 4253f05b0ed4, Lamplight f67416dcc914, Pplr cd3af0639d32, Prolix d5b2eafc2c3e, Riffle 6bcb33dcc385, Utilz b90249b1ac3c.\n\nThe report went to vc by SendMessage at 10:03Z. It names the 11 repos that have no release.repo, and 3 doc findings outside the brief, which vc puts to hv as later items.",
+    "fyi": false,
+    "re": "2026-12-08 09:25Z",
+    "recipient": "vc"
+  }
+}
