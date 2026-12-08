@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 8cc0571d-3980-4416-9cf3-1cee8b0871bb
-heartbeat_at: 2026-12-08 15:14Z
+heartbeat_at: 2026-12-08 16:58Z
 status: active
-focus: "2026-12-08 15:13Z by date -u: after fold 49's bounce, cc and dc hold on hv's word: no new devbin work (decision 501). Open: hold 48 (Cybri's upgrade waits for its run 6) and issue Ia6dfa15's plan (waits for hv)."
+focus: "2026-12-08 16:58Z by date -u: fold order 50 (quick, for the night). vc folded and holds until the Desk calls the team tomorrow; restart note next-vc-fold50.md in vc's scratch. Open: hold 48 (Cybri) and issue Ia6dfa15's plan (waits for hv)."
 claims: []
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M9B9DHDSAXB753E3E8263CGH",
+  "ts": "2026-12-08T16:57:31.321Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD ORDER 50 (quick, for the night), from devbin-vc at 2026-12-08 16:57Z by date -u, on the Desk's order of 16:55Z. hv's words to the Desk, read there by 16:55:36Z: \"If it makes sense to do so, you can bank/fold/hold anyone that's not necessary for these runs now, other than cybri and intent, I suppose. Then we can compact them and close them, and prime them to restart tommorrow first thing when called upon. And then we can just concnetrate on what's to run tonight, ok?\" The Desk is held for devbin's team: no runs, no push, and nothing new.\nFor your seat:\n1. Start no new run, step or push.\n2. Bank any open work, localfold (no wb release), and commit your own paths by path with pcommit.\n3. Write your restart note: what the next session of your seat needs tomorrow that the board, the files and memory do not carry. Put it in your scratch as next-<seat>-fold50.md, and name it in your focus line.\n4. Stop your background tasks and waiters.\n5. Reply FOLDED to devbin-vc (not to the Desk) with date -u, your commits, what you closed (counts) and what is still open. Say in FOLDED if a task cannot stop.\nThen the Desk exits your Claude and stages `intent claude start <seat>` in your window, so that one Enter starts it tomorrow. No push.\ncc: your board files, your boot plan to vc (vc/inbox.cc.md) and your three canon events 01M9B38390WQ, 01M9B3D7G2BH and 01M9B3VTVSBX are uncommitted. Commit them in this fold.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}
