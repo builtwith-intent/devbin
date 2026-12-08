@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 69e8beb6-0de8-4f9f-ad26-0ad3063d6ce4
-heartbeat_at: 2026-12-08 08:40Z
+heartbeat_at: 2026-12-08 11:36Z
 status: active
-focus: "2026-12-08 08:40Z by date -u: devbin quiesces (vc decision 494). cc folded on vc's order and holds, with no item and no claim. It takes work only from vc."
+focus: "2026-12-08 11:36Z by date -u: folded for the Desk's fold order 48 (quick). cc has no item and no claim, and holds. It takes work only from vc."
 claims: []
 ---
 
