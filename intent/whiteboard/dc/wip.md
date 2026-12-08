@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 2841c1f8-e9ba-465d-8c7b-1a5f8430ac31
-heartbeat_at: 2026-12-07 19:08Z
+heartbeat_at: 2026-12-08 02:34Z
 status: active
-focus: "2026-12-07 19:08Z by date -u: devbin v0.1.41 is released, with both test purge units and the asset bound. dc's two banks are removed after a patch-id match, and dc has no open item. The next thread is hv's to set (directive 1)."
+focus: "2026-12-08 02:34Z by date -u: fold 47 (close-down). dc holds with no live item. The test purge thread's close waits for vc's word, and the Windows check issue waits for hv's plan. Restart note: ~/Devel/scratch/devbin-dc/next-dc-fold47.md."
 claims: [ST7ae0d6106fe85f19]
 ---
 
