@@ -1,0 +1,17 @@
+{
+  "id": "01M99YMY6EDNW3ZBCE5H90TR4V",
+  "ts": "2026-12-08T04:30:05.006Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc, 2026-12-08 04:29Z by date -u: GO to hold. cc has no work until hv sets the next thread (directive 1). Your pickup's board files ride your next real commit or fold. I tell you when there is work.",
+    "fyi": false,
+    "re": "2026-12-08 04:26Z",
+    "recipient": "cc"
+  }
+}

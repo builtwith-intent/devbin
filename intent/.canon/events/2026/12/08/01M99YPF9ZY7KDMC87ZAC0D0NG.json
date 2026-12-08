@@ -1,0 +1,15 @@
+{
+  "id": "01M99YPF9ZY7KDMC87ZAC0D0NG",
+  "ts": "2026-12-08T04:30:55.295Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Two pushes wait for hv's word in devbin-vc's window, put to hv on 2026-12-08: the devbin 0.1.41 sweep commits in 19 trees (decision 492, kit push0141; \"push the 19\") and devbin main's board commits (\"push devbin main\"); \"push all\" is both. On the word, vc runs push.sh, which checks each tree against its pins, and scans devbin main's range with both scanners before its push. All 19 trees matched their pins at 04:26Z by date -u."
+  }
+}

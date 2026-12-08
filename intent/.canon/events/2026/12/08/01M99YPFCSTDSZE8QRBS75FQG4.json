@@ -1,0 +1,15 @@
+{
+  "id": "01M99YPFCSTDSZE8QRBS75FQG4",
+  "ts": "2026-12-08T04:30:55.386Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "The devbin 0.1.41 brews on gyges and kovacs wait for hv's word in devbin-vc's window (\"sysadms brew\"), put to hv on 2026-12-08. On the word, vc sends gyges-sysadm and kovacs-sysadm hv's words with the time: brew upgrade devbin, then devbin --version reads 0.1.41. kovacs-sysadm times it with the Desk around Cybri's run 6. Each reports to devbin-vc and the Desk."
+  }
+}

@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: a6b6786d-78aa-4467-b26d-968f26ed9700
-heartbeat_at: 2026-12-08 02:30Z
+session_id: c5f2daf5-f82c-4dc1-a06d-b1f7de5928a6
+heartbeat_at: 2026-12-08 04:31Z
 status: active
-focus: "2026-12-08 02:30Z by date -u: folded for fold order 47 (close-down). Restart note: ~/Devel/scratch/devbin-vc/20261208/next-vc-fold47.md (hold 53). Waits for hv in devbin-vc's window: the 0.1.41 sweep push in 19 trees (decision 492), gyges and kovacs, Intent's tree (hold 52), and devbin main's push."
+focus: "2026-12-08 04:30Z by date -u: booted after fold 47. cc holds; dc closes the test purge thread and sizes the Windows check issue in its scratch. Waits for hv's word in devbin-vc's window: two pushes (hold 54), the gyges and kovacs brews (hold 55) and Intent's tree (hold 52)."
 claims: []
 ---
 
@@ -26,7 +26,8 @@ _(none)_
 - Gtools' devbin upgrade to 0.1.41 waits until intent-vc's Intent 3.6.3 upgrade, which is staged in Gtools' index, is committed there (the Desk, 2026-12-07 18:43Z, which froze Gtools in the 0.1.41 sweep); gtools-vc or the Desk tells devbin-vc. Then devbin-vc sweeps Gtools alone under a light slot from the Desk, on gtools-vc's word. No push: Gtools pushes on hv's word in gtools-vc's window.
 - Laksa's devbin upgrade to 0.1.41 waits until Laksa's own hold 19 has ended and the security fix that laksa-cc has in flight has landed (the Desk, 2026-12-07 18:43Z, which froze Laksa in the 0.1.41 sweep); laksa-vc or the Desk tells devbin-vc. Then devbin-vc sweeps Laksa alone under a light slot from the Desk, on laksa-vc's word.
 - Intent stays at devbin 0.1.40 until its guard is fixed (intent-vc's answer, its option 2, read by 2026-12-07 19:28Z by date -u). The 0.1.41 sweep left 11 files of devbin's in Intent's tree, written and not committed (10 modified under bin/.devbin, and bin/.devbin/lib/cmd/test.d/purge untracked), because Intent's id_pattern_check.sh read devbin's date check at bin/.devbin/lib/helpers:3392 as an id shape. Their restore waits for hv: intent-vc's permission refused the discard, and devbin-vc touches Intent's tree no more. The guard's false positive is Intent#Ic77f9a1. Intent takes 0.1.41 by a sweep of Intent alone after that fix, before Intent's next cut, on intent-vc's word. (edited)
-- vc's restart note for fold order 47 (the close-down of 2026-12-08) is ~/Devel/scratch/devbin-vc/20261208/next-vc-fold47.md. The next vc session reads it after /in-session and the pickup, before any act. This hold ends when that session has put each of its items to hv or carried each one on the board.
+- Two pushes wait for hv's word in devbin-vc's window, put to hv on 2026-12-08: the devbin 0.1.41 sweep commits in 19 trees (decision 492, kit push0141; "push the 19") and devbin main's board commits ("push devbin main"); "push all" is both. On the word, vc runs push.sh, which checks each tree against its pins, and scans devbin main's range with both scanners before its push. All 19 trees matched their pins at 04:26Z by date -u.
+- The devbin 0.1.41 brews on gyges and kovacs wait for hv's word in devbin-vc's window ("sysadms brew"), put to hv on 2026-12-08. On the word, vc sends gyges-sysadm and kovacs-sysadm hv's words with the time: brew upgrade devbin, then devbin --version reads 0.1.41. kovacs-sysadm times it with the Desk around Cybri's run 6. Each reports to devbin-vc and the Desk.
 
 ## Watch-outs
 

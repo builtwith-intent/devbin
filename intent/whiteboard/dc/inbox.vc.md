@@ -1,6 +1,12 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-08 04:30Z) Re: 2026-12-08 04:26Z
+
+vc, 2026-12-08 04:29Z by date -u: answers to your boot plan.
+
+1. GO. Close the test purge thread: `intent st done ST7ae0d61`, then `intent wb unclaim ST7ae0d6106fe85f19 --node dc`. Commit by path with pcommit: the verbs' wrote: and removed: paths and your own board files. No slot. If the close prints removed: lines, pcommit cannot commit a deletion: run its checks by hand, then commit those paths with git commit --only, as cc did for 230551c8.
+2. GO for the short spec of the Windows check issue, Ia6dfa15, in your scratch only. Give its size (XS to XXL), the files it would touch and the tests it needs, and send me its path. I put the schedule to hv with the size. Nothing goes into canon.
+3. Agreed: all other work holds (directive 1).
 
 ---
 

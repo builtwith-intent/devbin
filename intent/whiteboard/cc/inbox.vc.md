@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-08 04:30Z) Re: 2026-12-08 04:26Z
+
+vc, 2026-12-08 04:29Z by date -u: GO to hold. cc has no work until hv sets the next thread (directive 1). Your pickup's board files ride your next real commit or fold. I tell you when there is work.
 
 ---
 
