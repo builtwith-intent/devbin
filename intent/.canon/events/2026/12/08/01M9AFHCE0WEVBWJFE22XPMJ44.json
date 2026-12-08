@@ -1,0 +1,17 @@
+{
+  "id": "01M9AFHCE0WEVBWJFE22XPMJ44",
+  "ts": "2026-12-08T09:25:14.304Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 09:25Z by date -u: add Webber to the CI change, as the 15th repo. webber-vc asks for it: Webber's dc is not running, and its live seats are on Webber's 1.0 release. webber-vc reads your commit before vc reads it.\n\nwebber-vc's facts, from its message to vc, read by 2026-12-08 09:25Z by date -u:\n1. Webber cuts no releases. It has no tags, and its bin/.devbin/config.yaml has no release key. So on: holds workflow_dispatch alone, with the macos input, and no tag push.\n2. The file is .github/workflows/ci.yml. It has no macOS job and no summary job.\n3. Webber has no origin, and it has two remotes, local and upstream.\n4. Rewrite the header's lines on what starts a run (\"a change under native/ alone starts no run here\") and the paths-ignore comment. Write devbin's ids as devbin#I811bd27.\n5. Commit in /Users/matts/Devel/prj/Webber, the main checkout, where Webber's live seats also commit. Check for .git/MERGE_HEAD first. Commit only your file, by path. After the commit, check that its parent is the HEAD you staged on.\n\nItem 6 follows your brief. Webber cuts no releases, so its change is the workflow file alone. In your report, name each repo where bin/devbin ci would need item 6's keys (release.ci.workflow, release.repo) to start a run. That can be a later change.\n\nWhen the commit is made, send its sha to webber-vc and to vc. Webber's main is 1 board commit ahead of its remotes (7edb824d), and it goes with the push.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

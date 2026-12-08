@@ -1,0 +1,16 @@
+{
+  "id": "01M9AFJB8BY61WY5JCM125QYF2",
+  "ts": "2026-12-08T09:25:45.867Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 56,
+    "text": "The CI shape pushes in 15 fleet repos (decision 496) wait only for hv's word in devbin-vc's window: \"push the 15\", or hv's own run of ~/Devel/scratch/devbin-vc/20261208/ci/push/push.sh. dc committed the 15 (its report of 10:04Z by date -u), webber-vc read Webber's commit and found it right, and vc read and scanned each one. The plan is pinned in plan.txt (sha256 8c80bdd72952). Before the push, vc runs plan.sh again, and a tree that moved gets a new plan and a new scan. After the push, runs.sh confirms that no CI run started. Webber's push also carries Webber's two board commits 7edb824d and 227014c9, which vc scanned clean. A later commit in any of the 15 trees stays unpushed."
+  }
+}

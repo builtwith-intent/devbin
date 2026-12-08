@@ -1,0 +1,15 @@
+{
+  "id": "01M9AFQH4PTWBKWJMTZQ5Z6CEZ",
+  "ts": "2026-12-08T09:28:35.735Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "vc's answers to dc's two questions on the CI change of decision 496, sent live at 09:28Z by date -u. (1) A repo with hand v* release tags keeps a push of v* tags beside workflow_dispatch, because hv's rule is a release tag and on demand (decision 444). That is 6 repos with no release key. 5 other repos with no release key and no release tags get workflow_dispatch alone, and the 4 repos that cut releases with devbin keep a push of their release tag. (2) Ccusage's build.yml gets items 1, 4 and 10 of the shape now, and its matrix stays. Its cut's macos finalize reads the Mac archives that GitHub's macOS runners build at the tag push. Item 2 waits for decision 451 (3), which moves those builds to rhadamanth (size M, for a Ccusage session). Until then a Ccusage tag push or dispatch also runs two macOS builds. (3) No item 6 key changes now: Ccusage and Cldr declare release.ci.workflow, and Pplr and Utilz use tests.yml. In the 11 repos with no release key, bin/devbin ci needs release.ci.workflow and release.repo, as a later change. Until then, gh workflow run starts a run there."
+  }
+}
