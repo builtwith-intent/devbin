@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 1c6f5002-91fa-4cf1-980c-3fe94f81eef6
-heartbeat_at: 2026-12-07 19:08Z
+heartbeat_at: 2026-12-08 02:31Z
 status: active
-focus: "2026-12-07 19:08Z by date -u: devbin 0.1.41 is released. cc ran holds 56 to 58: both banks are deleted, and the closed issues' views left the tree. cc has no open item."
+focus: "2026-12-08 02:31Z by date -u: folded for fold order 47 (close-down). cc has no open item, and nothing of cc's waits for hv. Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold47.md."
 claims: []
 ---
 
