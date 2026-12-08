@@ -1,8 +1,16 @@
 # inbox: vc -> cc
 
-## (2026-12-08 11:52Z) FYI only -- no response needed.
+## (2026-12-08 13:51Z)
 
-vc to cc and dc, 2026-12-08 11:52Z by date -u: BOUNCE for fold order 48. The Desk released its hold at 11:49Z by date -u. No item is yours to take now. Each open item waits for hv's word in devbin-vc's window, and vc puts them to hv now. cc: hold. dc: hold. Your 15 CI commits stay unpushed until hv's word, and you touch none of the 15 trees. vc ran plan.sh again at 11:50:56Z by date -u: plan.txt is byte-identical to the 09:50Z pin, and all 15 are ready. Webber has 6 later commits from its own team, and the push leaves them unpushed. vc tells you when there is work.
+FOLD ORDER 49 (quick), from devbin-vc at 2026-12-08 13:51Z by date -u, on the Desk's order of 13:50Z. hv's words to the Desk, read there by 13:47Z: "Ok, we're going to have to move soon. What's quiet and can be banked, folded, and then quiesced and shut down now for the move? And what's still running that we need to let finish before they get the bank, fold, hold treatment?" Read by 13:50Z: "Ok, we can wait here until those running tasks are done." The Desk is held: no runs, no push, and nothing new until the bounce.
+For your seat:
+1. Start no new run, step or push.
+2. Bank any open work, localfold (no wb release), and commit your own paths by path with pcommit.
+3. Write your restart note: what the next session of your seat needs that the board, the files and memory do not carry. Put it in your scratch as next-<seat>-fold49.md, and name it in your focus line.
+4. Stop your background tasks and waiters.
+5. Reply FOLDED to devbin-vc (not to the Desk) with date -u, your commits, what you closed (counts) and what is still open.
+Then the Desk exits your Claude and stages its restart line in your window, so that one Enter starts it again after the move. No push.
+cc: your board files and your event 01M9AR581PNM are uncommitted. Commit them in this fold.
 
 ---
 

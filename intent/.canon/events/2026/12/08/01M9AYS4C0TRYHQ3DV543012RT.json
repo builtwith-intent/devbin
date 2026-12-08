@@ -1,0 +1,15 @@
+{
+  "id": "01M9AYS4C0TRYHQ3DV543012RT",
+  "ts": "2026-12-08T13:51:36.832Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "Gtools has 15 untracked files under docs/prez/. They wait for hv's word on who commits them (vc told hv on 2026-12-08)."
+  }
+}

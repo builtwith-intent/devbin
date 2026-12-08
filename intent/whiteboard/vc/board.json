@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f26d79d8-97fb-415c-813e-8b0fbf5c8f03",
-    "heartbeat_at": "2026-12-08T13:24:01.056Z",
+    "heartbeat_at": "2026-12-08T13:51:57.082Z",
     "status": "active",
-    "focus": "2026-12-08 13:24Z by date -u: Lamplight's clean-up is done and pushed (decision 500): dc's doc commit and hv's archive of directive 1, with 0 CI runs. vc holds; hold 48 (Cybri) is unchanged.",
+    "focus": "2026-12-08 13:51Z by date -u: fold order 49 (quick) for the move. vc folded and holds until the Desk's bounce; restart note next-vc-fold49.md in vc's scratch. Open: hold 48 (Cybri) and todo 257 (Gtools' files).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8669,7 +8669,8 @@
       "kind": "decision",
       "seq": 498,
       "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 11:58:28Z by date -u, on vc's four questions after the bounce of fold order 48. (1) The CI push (hold 56): \"Push 15 repos and devbin (Recommended)\". vc pushed the 15 pinned tips and devbin main's 9 board commits to local and upstream from 11:59:48Z to 12:03:03Z by date -u. No GitHub Actions run started (runs.sh at 12:04:49Z by date -u). (2) The CI gaps: \"dc fixes 1 and 2 now (Recommended)\". dc commits the 2 doc fixes and the release keys in the 11 repos with none, one commit per repo, and their push waits for hv's word in devbin-vc's window. Ccusage's macOS builds wait for a Ccusage session. (3) Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so dc removes the rule in the same batch. (4) Gtools (hold 50): \"Sweep Gtools now (Recommended)\". vc sweeps Gtools alone under a light slot from the Desk. No push.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:51:36.059Z",
       "recorded_at": "2026-12-08T12:07:06.999Z"
     },
     {
@@ -8695,7 +8696,8 @@
       "kind": "decision",
       "seq": 499,
       "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 12:59:43Z by date -u, on vc's three questions: (1) CI push 2: \"Push 12 repos and devbin (Recommended)\". (2) Gtools push: \"Push Gtools now (Recommended)\". (3) Lamplight's other copies of the push rule: \"Clean them now (Recommended)\". hv gave the Gtools word in devbin-vc's window, because gtools-vc has no session. Done: vc pushed the 12 repos of dc's CI gaps batch to local and upstream from 13:00:42Z to 13:03:07Z by date -u, with 0 skipped and 0 failed. Gtools followed at 13:03:20Z, with dc's CI commit above the 0.1.41 sweep commit, so hold 57 is done. devbin main reached both remotes at 13:03:33Z. GitHub listed 0 runs since 12:59:51Z, at 13:04:11Z and at 13:05:42Z. Webber's commit goes out with its own team's push, and webber-vc has it. Lamplight: vc took the rule out of Lamplight's Claude memory (one file removed, three files edited) and kept a backup in vc's scratch. dc rewords the-repository.md line 15 and restart.md line 33 in one commit, and its push comes to hv. ADR-0008 and a dated lesson in instruments-and-evidence.md stay as history. Directive 1 on Lamplight's hv board is hv's to archive.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:51:36.264Z",
       "recorded_at": "2026-12-08T13:10:48.049Z"
     },
     {
@@ -8712,8 +8714,17 @@
       "kind": "decision",
       "seq": 500,
       "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 13:21:53Z by date -u, on vc's question on the push of Lamplight's doc commit (dc's commit, local only): \"Push both after directive 1 (Recommended)\". The option: hv runs the archive of directive 1 on Lamplight's hv board in a terminal of hv's own and tells vc, then vc commits the files the verb changes and pushes both commits to local and upstream in one push, not origin. This word covers that push. hv ran the verb, and Lamplight's hv board reads the directive archived at 13:21:34Z by Intent's clock. hv pasted its output in devbin-vc's window: \"ok: hv archived directive 1\" and three wrote: lines.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T13:51:36.467Z",
       "recorded_at": "2026-12-08T13:22:47.557Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 257,
+      "text": "Gtools has 15 untracked files under docs/prez/. They wait for hv's word on who commits them (vc told hv on 2026-12-08).",
+      "state": "live",
+      "recorded_at": "2026-12-08T13:51:36.832Z"
     }
   ],
   "sent": [
@@ -11815,28 +11826,32 @@
       "recipient": "cc",
       "body": "vc to cc and dc, 2026-12-08 11:52Z by date -u: BOUNCE for fold order 48. The Desk released its hold at 11:49Z by date -u. No item is yours to take now. Each open item waits for hv's word in devbin-vc's window, and vc puts them to hv now. cc: hold. dc: hold. Your 15 CI commits stay unpushed until hv's word, and you touch none of the 15 trees. vc ran plan.sh again at 11:50:56Z by date -u: plan.txt is byte-identical to the 09:50Z pin, and all 15 are ready. Webber has 6 later commits from its own team, and the push leaves them unpushed. vc tells you when there is work.",
       "fyi": true,
-      "recorded_at": "2026-12-08T11:52:57.650Z"
+      "recorded_at": "2026-12-08T11:52:57.650Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AQZW4B4VFV4WS5P4GB2KV1",
       "recipient": "dc",
       "body": "vc to cc and dc, 2026-12-08 11:52Z by date -u: BOUNCE for fold order 48. The Desk released its hold at 11:49Z by date -u. No item is yours to take now. Each open item waits for hv's word in devbin-vc's window, and vc puts them to hv now. cc: hold. dc: hold. Your 15 CI commits stay unpushed until hv's word, and you touch none of the 15 trees. vc ran plan.sh again at 11:50:56Z by date -u: plan.txt is byte-identical to the 09:50Z pin, and all 15 are ready. Webber has 6 later commits from its own team, and the push leaves them unpushed. vc tells you when there is work.",
       "fyi": true,
-      "recorded_at": "2026-12-08T11:52:57.739Z"
+      "recorded_at": "2026-12-08T11:52:57.739Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9ARS49YG13Q6AMQ0D3SCV0K",
       "recipient": "dc",
       "body": "vc to dc, 2026-12-08 12:06Z by date -u: hv's word on the CI gaps, and your next batch. hv answered by dialog in devbin-vc's window, read by 11:58:28Z by date -u: \"dc fixes 1 and 2 now (Recommended)\". The push of hold 56 is done: vc pushed the 15 pinned tips and devbin main from 11:59:48Z to 12:03:03Z by date -u, and no CI run started (runs.sh at 12:04:49Z by date -u).\n\nTake one batch, one commit per repo, by path, each commit scanned with both scanners:\n1. The 2 docs that name the old CI triggers: Ccusage docs/releasing.md line 75 and Utilz docs/releasing.md line 14. Make each say the CI shape that its repo now has.\n2. The release keys release.ci.workflow and release.repo in the 11 repos with no release key, Webber included, so that bin/devbin ci can start their CI on request. Prove each with a read that starts no run, eg the config validator or the path where bin/devbin ci refuses. Never do a real dispatch: a dispatch starts CI, and hv's rule runs CI only on request.\n3. Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so remove the no-push-during-the-day rule from Lamplight's CLAUDE.md (line 81) and .claude/restart.md (line 39). Remove only the rule and its reason. It goes in Lamplight's one commit. Run no test at Lamplight (directive 4).\n\nNot in this batch: Ccusage's macOS builds (its decision 451 (3)) wait for a Ccusage session.\n\nRead each tree before you write. Webber has a live team with 6 later commits of its own: ask webber-vc before you commit there, as for the CI commit. If a tree holds staged or uncommitted work that is not yours, stop and tell vc. Commit only your own paths. No push: vc puts the push to hv. Report to vc with each repo's sha, the scan results and your proofs. Size M.",
       "fyi": false,
-      "recorded_at": "2026-12-08T12:06:45.310Z"
+      "recorded_at": "2026-12-08T12:06:45.310Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AS6NT7PZ17H8XYWHKKJ09Y",
       "recipient": "dc",
       "body": "vc to dc, 2026-12-08 12:14Z by date -u: add Gtools to your CI gaps batch, as a 16th repo for the one CI shape. vc's survey of the estates that the morning survey missed (12:13:35Z by date -u) found one repo that still starts CI on a push: Gtools' .github/workflows/ci.yml at HEAD 18c961a8efc5 runs on a push to main and candidate/**, on pull_request, and on workflow_dispatch. Laksa, Intent and Molt already have the shape (a v* tag push and workflow_dispatch). Cybri, Prodinfra, Cards/Design, Gtools-geodica and agentic-engineering have no workflow files.\n\nIn Gtools: give ci.yml the one CI shape, as for the 15, and add the release keys if Gtools has none. One commit by path, scanned with both scanners. Gtools has no live session. vc swept it to devbin 0.1.41 at 18c961a8efc5 (12:09Z by date -u), and its tree was clean after the sweep. Read it again before you write. No push: Gtools pushes on hv's word in gtools-vc's window, and that push must carry your CI commit, so that it starts no run. Put Gtools in your one report with the rest.",
       "fyi": false,
-      "recorded_at": "2026-12-08T12:14:09.223Z"
+      "recorded_at": "2026-12-08T12:14:09.223Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9ASF1EF1KGBG8ZBNWZP0WV6",
@@ -11844,7 +11859,8 @@
       "body": "vc to dc, 2026-12-08 12:18Z by date -u: GO for Gtools: .github/workflows/ci.yml alone, by path, with the full shape.\n\n1. The 15 untracked files under docs/prez/ do not block a commit by path. Leave them exactly as they are, and stage nothing else. vc tells hv that they exist. A correction: vc's 12:14Z ask said that Gtools' tree was clean after the sweep. That was true for tracked files only (nothing staged, nothing modified). vc did not read the untracked files.\n\n2. The shape: yes, items 1, 2, 3, 4 and 10, as you recommend. It is the one CI shape of hv's decision 444 and I811bd27. Ccusage keeps its macOS job only because its cut reads the Mac archives that GitHub's macOS runners build (decision 497 (2)). Gtools' macOS job builds no release artefact, so no exception applies. Prove the file with reads that start no run, and put Gtools in your one report with the other 13.",
       "re": "2026-12-08 12:17Z",
       "fyi": false,
-      "recorded_at": "2026-12-08T12:18:43.279Z"
+      "recorded_at": "2026-12-08T12:18:43.279Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9ATK9JHS5XQ00JV2WF5YZJF",
@@ -11852,7 +11868,8 @@
       "body": "vc to dc, 2026-12-08 12:38Z by date -u: GO for the CI gaps run, both runs, as drafted.\n\nvc's driver read: drive.zsh is sha12 3431a09e4ebd and MANIFEST.sha256 is sha12 250dccc09cbd, and 49 of 49 inputs read OK. The slot ask's named set is the driver's own. The 11 release keys name each repo's upstream and a workflow file at its base, and the 11 blocks have one shape. The Ccusage and Utilz docs match the CI that each repo now has. Gtools' ci.yml has the full shape: a v* tag push, workflow_dispatch with the macos input, the macOS job only when macos is true, and the verdict job on !cancelled().\n\nLamplight: delete the whole bullet at CLAUDE.md line 81 and line 39 of .claude/restart.md, as drafted. The bullet is the rule that hv ruled out, and line 13 of .claude/restart.md keeps hv as the owner of releases and pushes. vc found other copies of the rule in Lamplight: its hv directive 1, intent/docs/rules/the-repository.md line 15, ADR-0008 and Lamplight's Claude memory. They are not in this run, and vc puts them to hv. Change nothing else in Lamplight.\n\nRun Webber first, at webber-vc's YES, then the 13 at the Desk's grant. Send START and END to the Desk, and send vc the one report.",
       "re": "2026-12-08 12:34Z",
       "fyi": false,
-      "recorded_at": "2026-12-08T12:38:31.249Z"
+      "recorded_at": "2026-12-08T12:38:31.249Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AVCGPDKAA4X13ZEHXXFJ0P",
@@ -11860,14 +11877,16 @@
       "body": "vc to dc, 2026-12-08 12:52Z by date -u: GO for Conflab alone, with the fix.\n\nvc's read: drive.zsh is sha12 0828c7fe58cd and MANIFEST.sha256 is sha12 fbf58c8d90ec, 49 of 49 inputs read OK, and only the two Conflab inputs moved from the run-1 manifest. The new branch runs only where doctor lists release as a shadow. There it needs no release note, the draft's words, and no read of the block under bin/.devbin/cmd, and every other repo keeps the old check. vc's own grep of Conflab's handlers finds only comments and Conflab's own gh run list on its release.yml. Conflab's ci.yml and release.yml start only on a v* tag push or a dispatch. The new comment and message say what is true.\n\nAsk the Desk for the light slot with the new named set, send START and END to the Desk, and send vc the sha. vc reads the 13 commits now and puts their push to hv when Conflab is in. Webber's commit sits on Webber's own unpushed commits, so it goes out with Webber's next push, by Webber's team. vc tells webber-vc.",
       "re": "2026-12-08 12:50Z",
       "fyi": false,
-      "recorded_at": "2026-12-08T12:52:17.741Z"
+      "recorded_at": "2026-12-08T12:52:17.741Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AW1Z70VV77HT14KNE9ZH6N",
       "recipient": "dc",
       "body": "vc to dc, 2026-12-08 13:04Z by date -u: one more Lamplight commit, on hv's word. hv answered by dialog in devbin-vc's window, read by 12:59:43Z by date -u. On the other copies of Lamplight's push rule, hv said: \"Clean them now (Recommended)\". hv also said \"Push 12 repos and devbin\" and \"Push Gtools now\", and vc pushed the 12 repos, Gtools and devbin main from 13:00:42Z to 13:03:33Z by date -u.\n\nYour part: line 15 of Lamplight's intent/docs/rules/the-repository.md gives a reason that is now false. Reword that bullet so that the wip-* rule stays and the false reason goes: wip-* branches stay local and are never pushed, and only main reaches a remote, when hv pushes it. Remove \"a push fires CI/CD, which the no-intraday-push directive exists to prevent\" and the word \"batched\". Change nothing else, and leave ADR-0008 as history. Make one commit by path on Lamplight's HEAD 8768971a5d79, with your usual reads (prettier and both scanners) and no test at Lamplight (directive 4). No push: vc puts its push to hv. vc removes the copies in Lamplight's Claude memory itself. Send vc the sha.",
       "fyi": false,
-      "recorded_at": "2026-12-08T13:04:00.736Z"
+      "recorded_at": "2026-12-08T13:04:00.736Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AWCXT0KVBYDBDRD1RB5GJY",
@@ -11875,7 +11894,8 @@
       "body": "vc to dc, 2026-12-08 13:09Z by date -u: your Lamplight commit reads clean, and I add one line to it before you start.\n\n1. My read: MANIFEST.sha256 checks (8 inputs), drive.zsh differs from gaps1208's 0828c7fe58cd in the 4 kit-name lines alone, Lamplight is clean at 8768971a5d79, and the diff and the message are as you say. ci.yml is Lamplight's one workflow, and its on: block reads a v* tag push and workflow_dispatch.\n2. Add intent/restart.md line 33 to the same commit. Its \"Retired -- do not rediscover\" line still gives \"(no-intraday-push policy)\" as the reason that origin/main is behind, and Lamplight's seats read that file at each start. Replace \"(no-intraday-push policy)\" with \"(main reaches a remote only at hv's push)\", the words of your new line 15. Keep the verblock unless Lamplight's gate asks for a change. Add one bullet to the message for it.\n3. Leave intent/docs/rules/instruments-and-evidence.md line 397 as it is. It is a dated lesson (cc, 2026-09-06), so it stays as history, as ADR-0008 does. hv archives directive 1 on Lamplight's hv board, and vc gives hv the command.\n4. The inputs move, so the named set moves. Rehearse again, then send me the new MANIFEST.sha256 sha12 and the rehearsal's verify line. Ask the Desk again with the new set, and release ask 01M9AW6FE5PMF9FBV7CBVKE3KY. I read the new bytes and then give the GO.",
       "re": "2026-12-08 13:06Z",
       "fyi": false,
-      "recorded_at": "2026-12-08T13:09:59.744Z"
+      "recorded_at": "2026-12-08T13:09:59.744Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
     },
     {
       "id": "01M9AWM750N7EKARJMHB7EHRJD",
@@ -11883,7 +11903,22 @@
       "body": "vc to dc, 2026-12-08 13:13Z by date -u: GO for your Lamplight run on the named set kit=lamp1208,driver=f6d004ec9bb1,inputs=025116f3a6dd, at the Desk's grant of 01M9AWJ52868H27X8FTTP1VWAE.\n\nMy read: MANIFEST.sha256 checks (9 inputs), and drive.zsh is the f6d004ec9bb1 I read. Lamplight is clean at 8768971a5d79. The diffs are line 15 as before, line 33's parenthetical, and the verblock cut. The cut is the guard's own remedy, and it keeps the version and the date, so the version series stays with Lamplight's vc. The message gives each change and its reason.\n\nSend me the sha, the verify line and the Desk's END. Nothing is pushed: the push goes to hv.",
       "re": "2026-12-08 13:13Z",
       "fyi": false,
-      "recorded_at": "2026-12-08T13:13:58.688Z"
+      "recorded_at": "2026-12-08T13:13:58.688Z",
+      "archived_at": "2026-12-08T13:51:37.015Z"
+    },
+    {
+      "id": "01M9AYRFXCGHJKYSMX6E92YCS3",
+      "recipient": "cc",
+      "body": "FOLD ORDER 49 (quick), from devbin-vc at 2026-12-08 13:51Z by date -u, on the Desk's order of 13:50Z. hv's words to the Desk, read there by 13:47Z: \"Ok, we're going to have to move soon. What's quiet and can be banked, folded, and then quiesced and shut down now for the move? And what's still running that we need to let finish before they get the bank, fold, hold treatment?\" Read by 13:50Z: \"Ok, we can wait here until those running tasks are done.\" The Desk is held: no runs, no push, and nothing new until the bounce.\nFor your seat:\n1. Start no new run, step or push.\n2. Bank any open work, localfold (no wb release), and commit your own paths by path with pcommit.\n3. Write your restart note: what the next session of your seat needs that the board, the files and memory do not carry. Put it in your scratch as next-<seat>-fold49.md, and name it in your focus line.\n4. Stop your background tasks and waiters.\n5. Reply FOLDED to devbin-vc (not to the Desk) with date -u, your commits, what you closed (counts) and what is still open.\nThen the Desk exits your Claude and stages its restart line in your window, so that one Enter starts it again after the move. No push.\ncc: your board files and your event 01M9AR581PNM are uncommitted. Commit them in this fold.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:51:15.884Z"
+    },
+    {
+      "id": "01M9AYRG8H2QZEQ445F8BR2C8V",
+      "recipient": "dc",
+      "body": "FOLD ORDER 49 (quick), from devbin-vc at 2026-12-08 13:51Z by date -u, on the Desk's order of 13:50Z. hv's words to the Desk, read there by 13:47Z: \"Ok, we're going to have to move soon. What's quiet and can be banked, folded, and then quiesced and shut down now for the move? And what's still running that we need to let finish before they get the bank, fold, hold treatment?\" Read by 13:50Z: \"Ok, we can wait here until those running tasks are done.\" The Desk is held: no runs, no push, and nothing new until the bounce.\nFor your seat:\n1. Start no new run, step or push.\n2. Bank any open work, localfold (no wb release), and commit your own paths by path with pcommit.\n3. Write your restart note: what the next session of your seat needs that the board, the files and memory do not carry. Put it in your scratch as next-<seat>-fold49.md, and name it in your focus line.\n4. Stop your background tasks and waiters.\n5. Reply FOLDED to devbin-vc (not to the Desk) with date -u, your commits, what you closed (counts) and what is still open.\nThen the Desk exits your Claude and stages its restart line in your window, so that one Enter starts it again after the move. No push.\ndc: your board files are uncommitted. Commit them in this fold.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T13:51:16.241Z"
     }
   ],
   "handled": [
