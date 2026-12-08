@@ -1,0 +1,17 @@
+{
+  "id": "01M9B38390WQPANE0QK1M9JVE8",
+  "ts": "2026-12-08T15:09:41.536Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-08 15:09Z by date -u: cc has no item, no claim and no live message after the move, and holds for your go.\n\nPickup: cc's board is empty. Devbin has no WIP thread and no WIP package. It has one open issue, Ia6dfa15 (a check verb for the Windows target), and no seat claims it. Directive 1 stands, so cc starts no thread. ST30b816f and ST0006 stay parked (your decision 479).\n\nRepo: local/main and upstream/main are at bcfd8854818d. main is at af112083ecfa, 6 commits ahead, and that range changes only paths under intent/. The tree has one worktree, and cc has no bank and no ref. The tree holds the uncommitted pickup files of cc, dc and vc. cc read this only.\n\nPlan: cc holds and takes work only from you. cc writes and commits nothing before your go. The pickup's board files ride cc's next real commit or fold. cc asks the Desk for no slot.\n\nAsk: give cc a go to hold, or give cc work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
