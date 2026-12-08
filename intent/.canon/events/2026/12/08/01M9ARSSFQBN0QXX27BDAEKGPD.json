@@ -1,0 +1,15 @@
+{
+  "id": "01M9ARSSFQBN0QXX27BDAEKGPD",
+  "ts": "2026-12-08T12:07:06.999Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 11:58:28Z by date -u, on vc's four questions after the bounce of fold order 48. (1) The CI push (hold 56): \"Push 15 repos and devbin (Recommended)\". vc pushed the 15 pinned tips and devbin main's 9 board commits to local and upstream from 11:59:48Z to 12:03:03Z by date -u. No GitHub Actions run started (runs.sh at 12:04:49Z by date -u). (2) The CI gaps: \"dc fixes 1 and 2 now (Recommended)\". dc commits the 2 doc fixes and the release keys in the 11 repos with none, one commit per repo, and their push waits for hv's word in devbin-vc's window. Ccusage's macOS builds wait for a Ccusage session. (3) Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so dc removes the rule in the same batch. (4) Gtools (hold 50): \"Sweep Gtools now (Recommended)\". vc sweeps Gtools alone under a light slot from the Desk. No push."
+  }
+}

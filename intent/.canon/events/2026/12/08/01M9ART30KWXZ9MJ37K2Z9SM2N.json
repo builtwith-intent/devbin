@@ -1,0 +1,15 @@
+{
+  "id": "01M9ART30KWXZ9MJ37K2Z9SM2N",
+  "ts": "2026-12-08T12:07:16.755Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "dc's CI gaps batch (decision 498, hv's word read by 11:58Z by date -u): read dc's report against vc's brief of 12:06Z by date -u, then put the push of its commits to hv in devbin-vc's window."
+  }
+}

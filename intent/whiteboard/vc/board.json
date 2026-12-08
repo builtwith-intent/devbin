@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "f26d79d8-97fb-415c-813e-8b0fbf5c8f03",
-    "heartbeat_at": "2026-12-08T11:53:27.929Z",
+    "heartbeat_at": "2026-12-08T12:07:16.840Z",
     "status": "active",
-    "focus": "2026-12-08 11:53Z by date -u: the Desk bounced fold 48 at 11:49Z, and vc puts the open items to hv in devbin-vc's window. Hold 56: the 15 CI pushes wait for hv's word; vc read the plan again at 11:50Z and no tree moved. devbin main's 8 board commits, the CI follow-ups (2 docs, Lamplight's push rule, release keys in 11 repos, Ccusage's macOS builds) and holds 48 and 50 wait for hv or as they say. cc and dc hold. No push until hv's word.",
+    "focus": "2026-12-08 12:07Z by date -u: hv's four answers are decision 498. The 15 CI pushes and devbin main are pushed, and no CI run started. dc takes the CI gaps batch (2 docs, release keys in 11 repos, Lamplight's rule), and its push waits for hv's word. vc sweeps Gtools alone under a light slot (hold 50), no push. Hold 48 waits for Cybri's run 6. cc holds.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8638,7 +8638,8 @@
       "kind": "decision",
       "seq": 496,
       "text": "hv, typed in devbin-vc's window, read by 2026-12-08 09:20Z by date -u, hv's words: \"A: do it\". It chose vc's option A on fleet CI that still starts a run on a push: \"devbin's team makes the change now, in one batch. dc edits the 15 workflow files, with one commit per repo. I read and scan each commit, and the 15 pushes wait for your word here. Size S, and devbin goes quiet after it. This means devbin's team edits other projects' repos, which decision 450 left to each project's own vc.\" The finding: 15 fleet repos with a workflow never got the one CI shape of issue I811bd27 (vc decisions 450 and 451), because no vc session ran in them. Each still starts a run on a push to main and on a pull request. The push of the 0.1.41 sweep started 15 runs, from 08:30Z to 08:33Z by date -u: 7 passed and 8 failed. devbin, Intent, Molt and Laksa have the shape. Webber now has live seats. Its dc is not running and its seats are on Webber's 1.0 release, so webber-vc asked devbin-dc to make Webber's change too (webber-vc's message, read by 09:25Z by date -u). devbin-dc applies the shape in all 15, under a light slot from the Desk, and webber-vc reads Webber's commit before vc reads it. Each push still needs hv's word in devbin-vc's window. devbin quiesces after it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T12:07:07.170Z",
       "recorded_at": "2026-12-08T09:21:54.714Z",
       "edited_at": "2026-12-08T09:25:45.492Z"
     },
@@ -8647,7 +8648,8 @@
       "kind": "hold",
       "seq": 56,
       "text": "The CI shape pushes in 15 fleet repos (decision 496) wait only for hv's word in devbin-vc's window: \"push the 15\", or hv's own run of ~/Devel/scratch/devbin-vc/20261208/ci/push/push.sh. dc committed the 15 (its report of 10:04Z by date -u), webber-vc read Webber's commit and found it right, and vc read and scanned each one. The plan is pinned in plan.txt (sha256 8c80bdd72952). Before the push, vc runs plan.sh again, and a tree that moved gets a new plan and a new scan. After the push, runs.sh confirms that no CI run started. Webber's push also carries Webber's two board commits 7edb824d and 227014c9, which vc scanned clean. A later commit in any of the 15 trees stays unpushed.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T12:07:07.083Z",
       "recorded_at": "2026-12-08T09:22:50.267Z",
       "edited_at": "2026-12-08T11:36:33.372Z"
     },
@@ -8656,9 +8658,26 @@
       "kind": "decision",
       "seq": 497,
       "text": "vc's answers to dc's two questions on the CI change of decision 496, sent live at 09:28Z by date -u. (1) A repo with hand v* release tags keeps a push of v* tags beside workflow_dispatch, because hv's rule is a release tag and on demand (decision 444). That is 6 repos with no release key. 5 other repos with no release key and no release tags get workflow_dispatch alone, and the 4 repos that cut releases with devbin keep a push of their release tag. (2) Ccusage's build.yml gets items 1, 4 and 10 of the shape now, and its matrix stays. Its cut's macos finalize reads the Mac archives that GitHub's macOS runners build at the tag push. Item 2 waits for decision 451 (3), which moves those builds to rhadamanth (size M, for a Ccusage session). Until then a Ccusage tag push or dispatch also runs two macOS builds. (3) No item 6 key changes now: Ccusage and Cldr declare release.ci.workflow, and Pplr and Utilz use tests.yml. In the 11 repos with no release key, bin/devbin ci needs release.ci.workflow and release.repo, as a later change. Until then, gh workflow run starts a run there.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-08T12:07:07.257Z",
       "recorded_at": "2026-12-08T09:28:35.734Z",
       "edited_at": "2026-12-08T09:44:36.262Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 498,
+      "text": "hv, by dialog in devbin-vc's window, read by 2026-12-08 11:58:28Z by date -u, on vc's four questions after the bounce of fold order 48. (1) The CI push (hold 56): \"Push 15 repos and devbin (Recommended)\". vc pushed the 15 pinned tips and devbin main's 9 board commits to local and upstream from 11:59:48Z to 12:03:03Z by date -u. No GitHub Actions run started (runs.sh at 12:04:49Z by date -u). (2) The CI gaps: \"dc fixes 1 and 2 now (Recommended)\". dc commits the 2 doc fixes and the release keys in the 11 repos with none, one commit per repo, and their push waits for hv's word in devbin-vc's window. Ccusage's macOS builds wait for a Ccusage session. (3) Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so dc removes the rule in the same batch. (4) Gtools (hold 50): \"Sweep Gtools now (Recommended)\". vc sweeps Gtools alone under a light slot from the Desk. No push.",
+      "state": "live",
+      "recorded_at": "2026-12-08T12:07:06.999Z"
+    },
+    {
+      "node": "vc",
+      "kind": "todo",
+      "seq": 255,
+      "text": "dc's CI gaps batch (decision 498, hv's word read by 11:58Z by date -u): read dc's report against vc's brief of 12:06Z by date -u, then put the push of its commits to hv in devbin-vc's window.",
+      "state": "live",
+      "recorded_at": "2026-12-08T12:07:16.755Z"
     }
   ],
   "sent": [
@@ -11768,6 +11787,13 @@
       "body": "vc to cc and dc, 2026-12-08 11:52Z by date -u: BOUNCE for fold order 48. The Desk released its hold at 11:49Z by date -u. No item is yours to take now. Each open item waits for hv's word in devbin-vc's window, and vc puts them to hv now. cc: hold. dc: hold. Your 15 CI commits stay unpushed until hv's word, and you touch none of the 15 trees. vc ran plan.sh again at 11:50:56Z by date -u: plan.txt is byte-identical to the 09:50Z pin, and all 15 are ready. Webber has 6 later commits from its own team, and the push leaves them unpushed. vc tells you when there is work.",
       "fyi": true,
       "recorded_at": "2026-12-08T11:52:57.739Z"
+    },
+    {
+      "id": "01M9ARS49YG13Q6AMQ0D3SCV0K",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 12:06Z by date -u: hv's word on the CI gaps, and your next batch. hv answered by dialog in devbin-vc's window, read by 11:58:28Z by date -u: \"dc fixes 1 and 2 now (Recommended)\". The push of hold 56 is done: vc pushed the 15 pinned tips and devbin main from 11:59:48Z to 12:03:03Z by date -u, and no CI run started (runs.sh at 12:04:49Z by date -u).\n\nTake one batch, one commit per repo, by path, each commit scanned with both scanners:\n1. The 2 docs that name the old CI triggers: Ccusage docs/releasing.md line 75 and Utilz docs/releasing.md line 14. Make each say the CI shape that its repo now has.\n2. The release keys release.ci.workflow and release.repo in the 11 repos with no release key, Webber included, so that bin/devbin ci can start their CI on request. Prove each with a read that starts no run, eg the config validator or the path where bin/devbin ci refuses. Never do a real dispatch: a dispatch starts CI, and hv's rule runs CI only on request.\n3. Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so remove the no-push-during-the-day rule from Lamplight's CLAUDE.md (line 81) and .claude/restart.md (line 39). Remove only the rule and its reason. It goes in Lamplight's one commit. Run no test at Lamplight (directive 4).\n\nNot in this batch: Ccusage's macOS builds (its decision 451 (3)) wait for a Ccusage session.\n\nRead each tree before you write. Webber has a live team with 6 later commits of its own: ask webber-vc before you commit there, as for the CI commit. If a tree holds staged or uncommitted work that is not yours, stop and tell vc. Commit only your own paths. No push: vc puts the push to hv. Report to vc with each repo's sha, the scan results and your proofs. Size M.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T12:06:45.310Z"
     }
   ],
   "handled": [

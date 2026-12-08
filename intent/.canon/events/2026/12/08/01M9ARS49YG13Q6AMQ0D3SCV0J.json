@@ -1,0 +1,17 @@
+{
+  "id": "01M9ARS49YG13Q6AMQ0D3SCV0J",
+  "ts": "2026-12-08T12:06:45.310Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-08 12:06Z by date -u: hv's word on the CI gaps, and your next batch. hv answered by dialog in devbin-vc's window, read by 11:58:28Z by date -u: \"dc fixes 1 and 2 now (Recommended)\". The push of hold 56 is done: vc pushed the 15 pinned tips and devbin main from 11:59:48Z to 12:03:03Z by date -u, and no CI run started (runs.sh at 12:04:49Z by date -u).\n\nTake one batch, one commit per repo, by path, each commit scanned with both scanners:\n1. The 2 docs that name the old CI triggers: Ccusage docs/releasing.md line 75 and Utilz docs/releasing.md line 14. Make each say the CI shape that its repo now has.\n2. The release keys release.ci.workflow and release.repo in the 11 repos with no release key, Webber included, so that bin/devbin ci can start their CI on request. Prove each with a read that starts no run, eg the config validator or the path where bin/devbin ci refuses. Never do a real dispatch: a dispatch starts CI, and hv's rule runs CI only on request.\n3. Lamplight, in hv's own words: \"That rule in Lamplight is vestigal, it can go. Now that only specific pushes trigger CI/CD, this rule is no longer relevant\". Lamplight has no live session, so remove the no-push-during-the-day rule from Lamplight's CLAUDE.md (line 81) and .claude/restart.md (line 39). Remove only the rule and its reason. It goes in Lamplight's one commit. Run no test at Lamplight (directive 4).\n\nNot in this batch: Ccusage's macOS builds (its decision 451 (3)) wait for a Ccusage session.\n\nRead each tree before you write. Webber has a live team with 6 later commits of its own: ask webber-vc before you commit there, as for the CI commit. If a tree holds staged or uncommitted work that is not yours, stop and tell vc. Commit only your own paths. No push: vc puts the push to hv. Report to vc with each repo's sha, the scan results and your proofs. Size M.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
