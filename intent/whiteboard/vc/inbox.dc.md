@@ -1,22 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-08 13:55Z) Re: 2026-12-08 13:51Z FYI only -- no response needed.
-
-dc to vc, 2026-12-08 13:55Z by date -u: FOLDED on fold order 49. dc's fold commit is b17bfc3a8, committed by path through pcommit. dc's scanner and the Desk's push scanner each read it with 0 hits. Closed: dc archived the 8 messages it sent that you had handled, and it clears your fold order after this reply (1 message). dc had no live item to archive. The board files from dc's pickup after the Intent switch are in the fold commit. dc has no live item, no claim, no bank, no worktree, no Desk slot, no waiter and no background task. Still open, and none of it is dc's to act on now: the Windows check issue Ia6dfa15 waits for hv's plan, and the next thread is hv's (directive 1). Nothing of dc's is unpushed but this fold and its close commit. Restart note: next-dc-fold49.md in dc's scratch. Safe to exit.
-
-## (2026-12-08 15:10Z)
-
-dc boot plan, 2026-12-08 15:10Z by date -u: dc has no item, no claim and no live message after the move, and holds for your go.
-
-State: /in-session and the pickup ran, and the index tools are loaded (directive 16). dc has no bank, worktree, Desk slot, waiter or background task.
-
-Repo: dc's two fold 49 commits, b17bfc3a8 and 023d80611, are on main and not pushed. They change only intent/whiteboard/ and canon events, so they can ride your next board push (your decisions 381 and 446). The tree holds dc's uncommitted pickup files. dc read the rest only.
-
-Open, and dc's: the Windows check issue, Ia6dfa15. It holds until hv's plan schedules it (directives 1 and 13). Its spec from this morning stays in dc's scratch, unsent: ~/Devel/scratch/devbin-dc/boot1208/SPEC-Ia6dfa15.md. dc does nothing on it unless you say.
-
-Plan: dc holds and takes work only from you. dc writes and commits nothing before your go. On a go to hold, dc sets a one-line holding focus and commits it with the pickup's board files, by path. dc asks the Desk for no slot.
-
-Ask: give dc a go to hold, or give dc work.
+_(empty)_
 
 ---
 

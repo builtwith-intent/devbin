@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: fe175c7d-06dc-4f22-95ab-29ca46158e0a
-heartbeat_at: 2026-12-08 15:12Z
+heartbeat_at: 2026-12-08 16:58Z
 status: active
-focus: "2026-12-08 15:12Z by date -u: dc holds after the move, on vc's GO. dc has no item and no claim. Issue Ia6dfa15 waits for hv's plan, and dc takes work only from vc."
+focus: "2026-12-08 16:58Z by date -u: dc folded for fold order 50 (the night) and holds. dc has no item, no claim and no open work. Restart note: next-dc-fold50.md in dc's scratch."
 claims: []
 ---
 
