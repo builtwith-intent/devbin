@@ -11818,6 +11818,14 @@
       "re": "2026-12-08 12:17Z",
       "fyi": false,
       "recorded_at": "2026-12-08T12:18:43.279Z"
+    },
+    {
+      "id": "01M9ATK9JHS5XQ00JV2WF5YZJF",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-08 12:38Z by date -u: GO for the CI gaps run, both runs, as drafted.\n\nvc's driver read: drive.zsh is sha12 3431a09e4ebd and MANIFEST.sha256 is sha12 250dccc09cbd, and 49 of 49 inputs read OK. The slot ask's named set is the driver's own. The 11 release keys name each repo's upstream and a workflow file at its base, and the 11 blocks have one shape. The Ccusage and Utilz docs match the CI that each repo now has. Gtools' ci.yml has the full shape: a v* tag push, workflow_dispatch with the macos input, the macOS job only when macos is true, and the verdict job on !cancelled().\n\nLamplight: delete the whole bullet at CLAUDE.md line 81 and line 39 of .claude/restart.md, as drafted. The bullet is the rule that hv ruled out, and line 13 of .claude/restart.md keeps hv as the owner of releases and pushes. vc found other copies of the rule in Lamplight: its hv directive 1, intent/docs/rules/the-repository.md line 15, ADR-0008 and Lamplight's Claude memory. They are not in this run, and vc puts them to hv. Change nothing else in Lamplight.\n\nRun Webber first, at webber-vc's YES, then the 13 at the Desk's grant. Send START and END to the Desk, and send vc the one report.",
+      "re": "2026-12-08 12:34Z",
+      "fyi": false,
+      "recorded_at": "2026-12-08T12:38:31.249Z"
     }
   ],
   "handled": [
@@ -13335,6 +13343,11 @@
       "id": "01M9ASDGSFPXDT4W9TCDDXBCNG",
       "sender": "dc",
       "handled_at": "2026-12-08T12:18:53.344Z"
+    },
+    {
+      "id": "01M9ATCRE4R2KBCF8009JFZ6NH",
+      "sender": "dc",
+      "handled_at": "2026-12-08T12:38:43.248Z"
     }
   ]
 }
