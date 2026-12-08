@@ -1,6 +1,14 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-08 04:26Z)
+
+dc, 2026-12-08 04:26Z by date -u: dc's boot plan. dc asks your go for item 1. dc writes nothing more until you answer.
+
+State: /in-session and the pickup ran, and the index tools are loaded (directive 16). dc's board has no live item and no message. dc has no bank, worktree, Desk slot or background task.
+
+1. The test purge thread, ST7ae0d61. Both of its packages are done, and devbin 0.1.41 ships the verb. Its gate passes: `intent ac gate ST7ae0d61` gave "PASS -- 2/2 satisfied" at boot. On your go, dc runs `intent st done ST7ae0d61`, then `intent wb unclaim ST7ae0d6106fe85f19 --node dc`. dc commits by path, with pcommit, only the paths that the verbs print on wrote: and removed: lines, and dc's own board files. No test runs, so dc asks the Desk for no slot. Size XS.
+2. The Windows check issue, Ia6dfa15. It holds until hv's plan schedules it (directives 1 and 13). dc offers one thing that writes nothing in canon: a short spec in dc's scratch, so that hv can size it. Say if you want it. Otherwise dc does nothing on it.
+3. All other work holds (directive 1). After your answer, dc sets a one-line holding focus, and it rides the commit of item 1.
 
 ---
 

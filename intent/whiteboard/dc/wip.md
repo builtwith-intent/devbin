@@ -2,11 +2,11 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 2841c1f8-e9ba-465d-8c7b-1a5f8430ac31
-heartbeat_at: 2026-12-08 02:34Z
+session_id: 8332d7ef-5ece-4ab2-9fa7-0d0f739fa745
+heartbeat_at: 2026-12-08 04:32Z
 status: active
-focus: "2026-12-08 02:34Z by date -u: fold 47 (close-down). dc holds with no live item. The test purge thread's close waits for vc's word, and the Windows check issue waits for hv's plan. Restart note: ~/Devel/scratch/devbin-dc/next-dc-fold47.md."
-claims: [ST7ae0d6106fe85f19]
+focus: "2026-12-08 04:32Z by date -u: on vc's go, dc closed the test purge thread and dropped its claim. dc writes a short spec of the Windows check issue, Ia6dfa15, in its scratch, for vc to size. All other work holds (directive 1)."
+claims: []
 ---
 
 # DevX Claude (dc)
