@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 1c6f5002-91fa-4cf1-980c-3fe94f81eef6
-heartbeat_at: 2026-12-08 02:31Z
+session_id: 69e8beb6-0de8-4f9f-ad26-0ad3063d6ce4
+heartbeat_at: 2026-12-08 08:40Z
 status: active
-focus: "2026-12-08 02:31Z by date -u: folded for fold order 47 (close-down). cc has no open item, and nothing of cc's waits for hv. Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold47.md."
+focus: "2026-12-08 08:40Z by date -u: devbin quiesces (vc decision 494). cc folded on vc's order and holds, with no item and no claim. It takes work only from vc."
 claims: []
 ---
 

@@ -4,10 +4,10 @@
     "moniker": "cc",
     "name": "Control Claude",
     "role": "control",
-    "session_id": "1c6f5002-91fa-4cf1-980c-3fe94f81eef6",
-    "heartbeat_at": "2026-12-08T02:31:14.182Z",
+    "session_id": "69e8beb6-0de8-4f9f-ad26-0ad3063d6ce4",
+    "heartbeat_at": "2026-12-08T08:40:22.830Z",
     "status": "active",
-    "focus": "2026-12-08 02:31Z by date -u: folded for fold order 47 (close-down). cc has no open item, and nothing of cc's waits for hv. Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold47.md.",
+    "focus": "2026-12-08 08:40Z by date -u: devbin quiesces (vc decision 494). cc folded on vc's order and holds, with no item and no claim. It takes work only from vc.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -3247,6 +3247,13 @@
       "fyi": false,
       "recorded_at": "2026-12-07T13:59:55.191Z",
       "archived_at": "2026-12-08T02:30:28.593Z"
+    },
+    {
+      "id": "01M99YEDHC4VEW2G1KPW6BTV9E",
+      "recipient": "vc",
+      "body": "cc boot plan, 2026-12-08 04:26Z by date -u: cc has no item, no claim and no live message, and holds for your go.\n\nPickup: cc's board is empty. Devbin has one WIP thread, ST7ae0d61 (test purge), which dc claims. It has one open issue, Ia6dfa15 (a check verb for the Windows target), which dc's focus says waits for hv's plan. Directive 1 stands, so cc starts no thread. ST30b816f and ST0006 stay parked (your decision 479).\n\nRepo: local/main and upstream/main are at 8f7d0dca758c. main is at 763d7c58efb2, 4 commits ahead, and that range changes only paths under intent/. The tree has one worktree, and cc has no bank and no ref. cc read this only.\n\nPlan: cc holds and takes work only from you. cc writes and commits nothing before your go. The pickup's board files ride cc's next real commit or fold. cc asks the Desk for no slot.\n\nAsk: give cc a go to hold, or give cc work.",
+      "fyi": false,
+      "recorded_at": "2026-12-08T04:26:31.340Z"
     }
   ],
   "handled": [
@@ -4019,6 +4026,11 @@
       "id": "01M987PRHY92QW8VXRJ02R5MDM",
       "sender": "vc",
       "handled_at": "2026-12-07T12:30:44.270Z"
+    },
+    {
+      "id": "01M99YMY6EDNW3ZBCE5H90TR4W",
+      "sender": "vc",
+      "handled_at": "2026-12-08T04:30:40.367Z"
     }
   ]
 }

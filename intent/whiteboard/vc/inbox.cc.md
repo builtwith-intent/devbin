@@ -1,6 +1,16 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-08 04:26Z)
+
+cc boot plan, 2026-12-08 04:26Z by date -u: cc has no item, no claim and no live message, and holds for your go.
+
+Pickup: cc's board is empty. Devbin has one WIP thread, ST7ae0d61 (test purge), which dc claims. It has one open issue, Ia6dfa15 (a check verb for the Windows target), which dc's focus says waits for hv's plan. Directive 1 stands, so cc starts no thread. ST30b816f and ST0006 stay parked (your decision 479).
+
+Repo: local/main and upstream/main are at 8f7d0dca758c. main is at 763d7c58efb2, 4 commits ahead, and that range changes only paths under intent/. The tree has one worktree, and cc has no bank and no ref. cc read this only.
+
+Plan: cc holds and takes work only from you. cc writes and commits nothing before your go. The pickup's board files ride cc's next real commit or fold. cc asks the Desk for no slot.
+
+Ask: give cc a go to hold, or give cc work.
 
 ---
 
