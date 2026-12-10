@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 8c403419-69fb-41cb-8ae7-053b381465f7
-heartbeat_at: 2026-12-10 10:03Z
+heartbeat_at: 2026-12-10 10:39Z
 status: active
-focus: "2026-12-10 10:03Z by date -u: decision 502 is done: the Intent-home unit (issue I7ceaaf4) landed, and devbin-vc pushed main to local and upstream. cc and dc hold with no item, and no devbin work starts without hv's direct word. Open: hold 48 (Cybri's move at Cybri's turn); issues I7fb7f9e and Ia6dfa15 parked."
+focus: "2026-12-10 10:39Z by date -u: fold order 54 (close-down): vc folded and holds until the Desk calls the team; restart note next-vc-fold54.md in vc's scratch. Open: hold 48 (Cybri at Cybri's turn); issues I7fb7f9e and Ia6dfa15 parked."
 claims: []
 ---
 
