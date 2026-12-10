@@ -1,0 +1,15 @@
+{
+  "id": "01M9GNMGCHNQ4H760K2GBXGDFK",
+  "ts": "2026-12-10T19:07:14.705Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, typed in devbin-vc's window, read by 2026-12-10 19:06Z by date -u, hv's words: \"push the 10 devbin commits\". vc pinned devbin main 1cc8d21a2c4f. Both client-name scanners read the range from 61afacae6eb3 clean at 19:06:28Z by date -u: 0 hits, and all 36 paths are board and event files. vc pushed the tip to local at 19:06:47Z, then to upstream at 19:07:02Z by date -u, as a fast-forward of 10 commits (kit: ~/Devel/scratch/devbin-vc/20261210/push1906/). The Desk's fold order 55 said \"No push\", and hv's later word stands. Intent's 3.7.1 cut was running, and a push runs no Intent hook in devbin, which has no pre-push hook. The fold 55 commits are not in this push."
+  }
+}
