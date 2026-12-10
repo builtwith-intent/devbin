@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNBA55Z9P5ZYMBDQFZM7ED",
+  "ts": "2026-12-10T09:42:58.981Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-10 09:42Z by date -u: GO for the Intent-home unit, on hv's word. hv's words in the Desk's window, read there by 09:42:19Z by date -u, relayed verbatim by the Desk: \"1: (a)\". Scope, as option A was put to hv at 09:38:26Z: one XS unit that points two live files at Intent's new GitHub home, github.com/builtwith-intent/intent. (1) .github/workflows/tests.yml line 382: the URL from which the WSL leg downloads Intent v3.2.4's Linux asset. (2) README.md line 100: the link to Intent's install page. History stays as written: CHANGELOG.md, RELEASES/ and the records do not change. Proof: the asset at the new address matches the sha256 pin in tests.yml, the new link opens Intent's install page with its Linux section, and the tests that read README.md pass (and any test that reads tests.yml). Ask the Desk for a light slot for the test run, with your driver named. Build the unit in a worktree under your scratch, and hand vc its sha, base and proof to land. Then vc pushes main once, on the same relay of hv's word: the 10 commits above af112083ecfa, the holding commits and the unit.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

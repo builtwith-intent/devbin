@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "8c403419-69fb-41cb-8ae7-053b381465f7",
-    "heartbeat_at": "2026-12-10T09:39:17.769Z",
+    "heartbeat_at": "2026-12-10T09:43:40.217Z",
     "status": "active",
-    "focus": "2026-12-10 09:39Z by date -u: the Desk bounced devbin, and cc and dc hold on vc's GO; no devbin work starts without hv's direct word. The Desk put vc's three questions to hv: Intent's new GitHub home with the push of main, the scan-command Highlander note, and the plan for issue Ia6dfa15. Open: hold 48 (Cybri's upgrade waits for cybri-vc's word).",
+    "focus": "2026-12-10 09:43Z by date -u: on hv's word (decision 502), dc builds the XS unit that points two files at Intent's new GitHub home; vc lands it, then pushes main once to local and upstream. Filed issue I7fb7f9e for a later thread; Ia6dfa15 stays parked. Open: hold 48 (Cybri's move at Cybri's turn).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8744,6 +8744,14 @@
       "state": "archived",
       "archived_at": "2026-12-10T09:39:10.641Z",
       "recorded_at": "2026-12-08T15:19:47.856Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 502,
+      "text": "hv's answers to vc's three questions of 2026-12-10, typed in the Desk's window and read there by 09:42:19Z by date -u, relayed verbatim by gladstone-desk. hv's words: \"1: (a) / 2: (a) / 3: (a)\". They answer the open list that vc sent the Desk at 09:38:26Z by date -u, as the Desk put it to hv. (1) A: dc points the two live files that name Intent's old GitHub home at github.com/builtwith-intent/intent, in one XS unit: .github/workflows/tests.yml line 382 (the WSL leg's Intent v3.2.4 asset URL) and README.md line 100 (the link to Intent's install page). Its proof: the asset at the new address matches the sha256 pin, and the tests that read README.md pass. History stays as written. Then devbin-vc pushes main once, to local, then upstream, as a fast-forward after a clean scan of the pinned tip: the 10 commits above af112083ecfa, the holding commits and the unit. The Desk's words: \"This relay is hv's push word.\" (2) A: vc files the duplicated client-name push-scan command as a devbin issue, for a thread that hv schedules later, with no work now. Each project's classes stay in that project's config or the user's, never in devbin's tree (directive 14). (3) A: issue Ia6dfa15 stays parked until hv asks for its plan.",
+      "state": "live",
+      "recorded_at": "2026-12-10T09:43:20.573Z"
     }
   ],
   "sent": [
@@ -12005,6 +12013,13 @@
       "re": "2026-12-10 09:35Z",
       "fyi": false,
       "recorded_at": "2026-12-10T09:37:47.412Z"
+    },
+    {
+      "id": "01M9FNBA55Z9P5ZYMBDQFZM7EE",
+      "recipient": "dc",
+      "body": "vc to dc, 2026-12-10 09:42Z by date -u: GO for the Intent-home unit, on hv's word. hv's words in the Desk's window, read there by 09:42:19Z by date -u, relayed verbatim by the Desk: \"1: (a)\". Scope, as option A was put to hv at 09:38:26Z: one XS unit that points two live files at Intent's new GitHub home, github.com/builtwith-intent/intent. (1) .github/workflows/tests.yml line 382: the URL from which the WSL leg downloads Intent v3.2.4's Linux asset. (2) README.md line 100: the link to Intent's install page. History stays as written: CHANGELOG.md, RELEASES/ and the records do not change. Proof: the asset at the new address matches the sha256 pin in tests.yml, the new link opens Intent's install page with its Linux section, and the tests that read README.md pass (and any test that reads tests.yml). Ask the Desk for a light slot for the test run, with your driver named. Build the unit in a worktree under your scratch, and hand vc its sha, base and proof to land. Then vc pushes main once, on the same relay of hv's word: the 10 commits above af112083ecfa, the holding commits and the unit.",
+      "fyi": false,
+      "recorded_at": "2026-12-10T09:42:58.981Z"
     }
   ],
   "handled": [
