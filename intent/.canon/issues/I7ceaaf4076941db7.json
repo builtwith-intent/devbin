@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I7ceaaf4076941db7",
+  "origin": "01M9FNH69EX8X6253SG1WJ5RTC",
+  "realised": true,
+  "slug": "the-wsl-leg-and-the-readme-name-intent-s-new-git",
+  "title": "The WSL leg and the README name Intent's new GitHub home, github.com/builtwith-intent/intent",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-10",
+  "reporter": "Matthew Sinclair",
+  "body": "## Want\n\nIntent's GitHub home moved from github.com/matthewsinclair/intent to github.com/builtwith-intent/intent. Two live devbin files still name the old home, and each points at the new home:\n\n- `.github/workflows/tests.yml` line 382: the URL from which the WSL leg downloads Intent v3.2.4's Linux asset.\n- `README.md` line 100: the link to Intent's install page, at its Linux section.\n\n## Why\n\nToday GitHub redirects both old addresses to the new home (http 301, read by dc on 2026-12-10). Until devbin names the new home, the WSL leg's install step and the README's link depend on that redirect.\n\n## Terms\n\n- One XS unit changes the two lines and nothing else.\n- History stays as written: CHANGELOG.md, RELEASES/ and the records keep the old address.\n- The asset's tag and sha256 pin do not change.\n- Proof: the asset at the new address matches the sha256 pin, the new link opens Intent's install page at its Linux section, and the tests that read README.md and tests.yml pass.\n\n## Schedule\n\nhv's word of 2026-12-10 (vc decision 502): dc builds the unit now, and devbin-vc lands it and pushes main once.\n"
+}

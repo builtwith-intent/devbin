@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 6d077a08-c3d6-45a7-bce6-000ad7c877ed
-heartbeat_at: 2026-12-10 09:38Z
+heartbeat_at: 2026-12-10 09:46Z
 status: active
-focus: "2026-12-10 09:38Z by date -u: dc booted on the Desk's bounce and holds on vc's GO. dc has no item and no claim. No devbin work starts without hv's direct word (vc decision 501)."
-claims: []
+focus: "2026-12-10 09:46Z by date -u: dc builds the Intent-home unit, issue I7ceaaf4, on vc's GO (vc decision 502). dc hands it to vc to land, then closes the issue."
+claims: [ISSUE:I7ceaaf4076941db7]
 ---
 
 # DevX Claude (dc)

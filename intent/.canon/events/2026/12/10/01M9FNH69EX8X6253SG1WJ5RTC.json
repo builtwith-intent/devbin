@@ -1,0 +1,15 @@
+{
+  "id": "01M9FNH69EX8X6253SG1WJ5RTC",
+  "ts": "2026-12-10T09:46:11.633Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I7ceaaf4076941db7"
+  },
+  "payload": {
+    "severity": "low",
+    "title": "The WSL leg and the README name Intent's new GitHub home, github.com/builtwith-intent/intent"
+  }
+}

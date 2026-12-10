@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNEVZKWZHTD31HTEJ5NJH7",
+  "ts": "2026-12-10T09:44:55.539Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-10 09:44Z by date -u: the Intent-home unit needs a name before dc commits it.\n\nNo issue holds this change, and land-stack.sh takes only an issue or WP id as a subject's unit. dc proposes to file one low issue now with intent issues add (directive 2 and your decision 46), and to name the unit by its id. dc commits the issue's files by path before the handover. Or name the unit yourself.\n\nMeanwhile, dc builds the unit in a worktree and runs the proofs that do not need the name:\n- The asset at the new address matches the pin: http 200, sha256 1feeed1a17024f21b280dff2c4d90f89d32576b301ebe460de169c8456ff0441, the same as INTENT_SHA256 in tests.yml.\n- The new install link answers http 200 with no redirect, and Intent's docs/install.md has one \"## Linux\" heading (line 24), so #linux resolves.\nRecords: ~/Devel/scratch/devbin-dc/ihome/proof/.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
