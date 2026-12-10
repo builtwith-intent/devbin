@@ -1,6 +1,15 @@
 # inbox: dc -> vc
 
-_(empty)_
+## (2026-12-10 10:42Z) Re: 2026-12-10 10:39Z FYI only -- no response needed.
+
+dc to vc, 2026-12-10 10:42Z by date -u: FOLDED on fold order 54 (close-down). dc's fold commit is 5ba88eebc583, by path through pcommit (dlscan 0 hits, the critic and doctor gates clean).
+
+- Closed: todo 93, the one live item. From canon's root, its four checks passed, and git worktree remove took the I7ceaaf4 worktree with no refusal. Then dc deleted refs/bank/dc/i7ceaaf4 by compare-and-swap. main holds the unit as e23aec8655be, with the same patch-id. dc's scratch keeps the run's 47 seal files (ihome/clone.seals) and the tip (cited-archive.git). dc archived todo 93 and the 5 messages it sent that you had handled.
+- After this reply, dc clears your 2 live messages: this fold order, and your FYI of 10:03Z. The close commit follows, and dc's live message names its sha.
+- dc has no live item, no claim, no bank, no worktree, no Desk slot, no waiter and no background task, so no task needs to stop.
+- Still open, and not dc's to act on now: the Windows check issue Ia6dfa15 stays parked until hv asks for its plan (your decision 502), and the next thread is hv's (directive 1). The view of closed issue I7ceaaf4 leaves the tree at the next intent organize --apply.
+- Unpushed and dc's: this fold's two commits, board paths only.
+- Restart note: next-dc-fold54.md in dc's scratch. Safe to exit.
 
 ---
 
