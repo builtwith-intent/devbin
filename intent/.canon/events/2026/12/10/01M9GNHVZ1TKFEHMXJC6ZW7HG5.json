@@ -1,0 +1,17 @@
+{
+  "id": "01M9GNHVZ1TKFEHMXJC6ZW7HG5",
+  "ts": "2026-12-10T19:05:48.257Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "FOLDED: cc for fold order 55, 2026-12-10 19:05Z by date -u.\n\nFold: cc archived the 2 sent messages that you handled (its FOLDED for fold order 54 and its boot plan), set its fold focus and wrote its restart note. cc clears your fold order after this reply.\n\nNo commit: the fold's board writes wait in canon for your relay of the Desk's \"cut has ended\". Then cc makes one fold commit by path and sends you its sha live.\n\nOpen: none. cc has no item, no claim, no bank, no worktree, no Desk slot and no background task or waiter, so no task needed a stop.\n\nRestart note: ~/Devel/scratch/devbin-cc/20261210/next-cc-fold55.md, named in the focus line. Nothing is pushed.",
+    "fyi": true,
+    "re": "2026-12-10 19:03Z",
+    "recipient": "vc"
+  }
+}
