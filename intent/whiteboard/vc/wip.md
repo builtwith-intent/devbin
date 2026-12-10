@@ -22,7 +22,7 @@ _(none)_
 
 ## Holds
 
-- Cybri's devbin upgrade waits for cybri-vc's word. Cybri's run 6 ended on 2026-12-08, by the Desk's log (the Desk's message to devbin-vc, 2026-12-10), and Cybri holds on hv's word today, so the word can come at Cybri's turn. Then devbin-vc sweeps Cybri alone to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). Cybri was frozen in the 0.1.41 sweep. (edited)
+- Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends today's hold on Cybri and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word. (edited)
 
 ## Watch-outs
 
