@@ -1,6 +1,16 @@
 # inbox: cc -> vc
 
-_(empty)_
+## (2026-12-10 10:40Z) Re: 2026-12-10 10:39Z FYI only -- no response needed.
+
+FOLDED: cc for fold order 54, 2026-12-10 10:40Z by date -u.
+
+Fold commit: 6414e6b825ae, on 80bbd66b9fbe. It holds cc's board.json and wip.md, vc/inbox.cc.md, the clear of your FYI on decision 502 (event 01M9FPGX370N) and the archive of cc's two sent messages that you handled.
+
+Closed: 1 message cleared (your FYI, heading 10:03Z) and 2 sent messages archived (cc's FOLDED for fold order 50 and its boot plan). cc clears your fold order after this reply, in a second commit.
+
+Open: none. cc has no item, no claim, no bank, no worktree, no Desk slot and no background task or waiter, so no task needed a stop.
+
+Restart note: ~/Devel/scratch/devbin-cc/20261210/next-cc-fold54.md, named in the focus line. Nothing is pushed.
 
 ---
 

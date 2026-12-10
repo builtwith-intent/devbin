@@ -1,0 +1,17 @@
+{
+  "id": "01M9FRN8STKX1G0CDG6KTD7T7B",
+  "ts": "2026-12-10T10:40:51.002Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "FOLDED: cc for fold order 54, 2026-12-10 10:40Z by date -u.\n\nFold commit: 6414e6b825ae, on 80bbd66b9fbe. It holds cc's board.json and wip.md, vc/inbox.cc.md, the clear of your FYI on decision 502 (event 01M9FPGX370N) and the archive of cc's two sent messages that you handled.\n\nClosed: 1 message cleared (your FYI, heading 10:03Z) and 2 sent messages archived (cc's FOLDED for fold order 50 and its boot plan). cc clears your fold order after this reply, in a second commit.\n\nOpen: none. cc has no item, no claim, no bank, no worktree, no Desk slot and no background task or waiter, so no task needed a stop.\n\nRestart note: ~/Devel/scratch/devbin-cc/20261210/next-cc-fold54.md, named in the focus line. Nothing is pushed.",
+    "fyi": true,
+    "re": "2026-12-10 10:39Z",
+    "recipient": "vc"
+  }
+}
