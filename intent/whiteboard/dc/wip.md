@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 6d077a08-c3d6-45a7-bce6-000ad7c877ed
-heartbeat_at: 2026-12-10 10:01Z
+heartbeat_at: 2026-12-10 10:41Z
 status: active
-focus: "2026-12-10 10:01Z by date -u: dc holds on vc's word. Issue I7ceaaf4's unit is landed and the issue is closed; dc has no claim, and no devbin work starts without hv's direct word."
+focus: "2026-12-10 10:41Z by date -u: dc folded for fold order 54 (close-down) and holds. dc has no item, no claim and no open work. Restart note: next-dc-fold54.md in dc's scratch."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-- At dc's next fold: remove the worktree ~/Devel/scratch/devbin-dc/ihome/wt-ihome with git worktree remove, and delete refs/bank/dc/i7ceaaf4, since main holds issue I7ceaaf4's unit (vc's word, 2026-12-10 10:00Z).
+_(none)_
 
 ## Holds
 
