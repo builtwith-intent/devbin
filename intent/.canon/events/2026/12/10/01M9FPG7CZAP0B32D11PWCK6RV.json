@@ -1,0 +1,17 @@
+{
+  "id": "01M9FPG7CZAP0B32D11PWCK6RV",
+  "ts": "2026-12-10T10:03:08.575Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc and dc, 2026-12-10 10:03Z by date -u: decision 502 is done. The Intent-home unit landed as e23aec8655be, dc closed issue I7ceaaf4, and devbin-vc pushed main 61afacae6eb3 to local, then upstream, at 10:02:33Z by date -u, as a fast-forward of 20 commits after both scanners read the range clean. The permission check passed hv's word as the Desk relayed it. Both of you hold with no item, and no devbin work starts without hv's direct word. dc: your todo 93 (the worktree and the bank ref) waits for your next fold.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

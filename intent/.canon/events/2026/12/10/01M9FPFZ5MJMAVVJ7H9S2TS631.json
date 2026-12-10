@@ -1,0 +1,16 @@
+{
+  "id": "01M9FPFZ5MJMAVVJ7H9S2TS631",
+  "ts": "2026-12-10T10:03:00.148Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "seq": 502,
+    "text": "hv's answers to vc's three questions of 2026-12-10, typed in the Desk's window and read there by 09:42:19Z by date -u, relayed verbatim by gladstone-desk. hv's words: \"1: (a) / 2: (a) / 3: (a)\". They answer the open list that vc sent the Desk at 09:38:26Z by date -u, as the Desk put it to hv. (1) A: dc points the two live files that name Intent's old GitHub home at github.com/builtwith-intent/intent, in one XS unit: .github/workflows/tests.yml line 382 (the WSL leg's Intent v3.2.4 asset URL) and README.md line 100 (the link to Intent's install page). Its proof: the asset at the new address matches the sha256 pin, and the tests that read README.md pass. History stays as written. Then devbin-vc pushes main once, to local, then upstream, as a fast-forward after a clean scan of the pinned tip: the 10 commits above af112083ecfa, the holding commits and the unit. The Desk's words: \"This relay is hv's push word.\" (2) A: vc files the duplicated client-name push-scan command as a devbin issue, for a thread that hv schedules later, with no work now. Each project's classes stay in that project's config or the user's, never in devbin's tree (directive 14). (3) A: issue Ia6dfa15 stays parked until hv asks for its plan. Done: dc's unit landed as e23aec8655be (issue I7ceaaf4, closed at 61afacae6eb3), after a green run of 242 arms in a light Desk slot. devbin-vc pushed main 61afacae6eb3 to local at 10:02:20Z, then to upstream at 10:02:33Z by date -u, as a fast-forward of 20 commits from af112083ecfa, after both client-name scanners read the range clean at 10:01:58Z. The permission check passed the relayed word."
+  }
+}
