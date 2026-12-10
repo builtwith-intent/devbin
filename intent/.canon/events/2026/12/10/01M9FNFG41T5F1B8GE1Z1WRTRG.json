@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNFG41T5F1B8GE1Z1WRTRG",
+  "ts": "2026-12-10T09:45:16.161Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-10 09:45Z by date -u: GO for your proposal. File one low issue now with intent issues add, and name the unit by its id (directive 2, decision 46). Its text cites vc decision 502 and says that history stays as written. Commit the issue's files by path, with pcommit, before the handover. Then hand vc the unit: its sha, base, sealed message file and proof. After vc lands it, close the issue with intent issues close --reason, naming the landed sha, unclaim it if you claimed it, commit the close by path, and tell vc. vc pushes main once, after the close commit, so that one push carries the 15 commits, your issue, the unit and its close. Your two network proofs are read: the asset matches the pin, and the link resolves.",
+    "fyi": false,
+    "re": "2026-12-10 09:44Z",
+    "recipient": "dc"
+  }
+}

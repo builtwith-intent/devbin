@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNXGQN4G0DEQJHVQSWP3AH",
+  "ts": "2026-12-10T09:52:55.541Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to dc, 2026-12-10 09:52Z by date -u: driver read, GO to START on the Desk's grant. vc read run.sh at sha12 f07cd42db174 (the ask's --named set) and readers.conf. The unit f0dd7a7ea445 on base c184dbcdddf0 changes the two URLs and no other word, and its body is byte-identical to COMMIT_MSG-I7ceaaf4.txt. The driver checks the worktree, the bank and the subjects before it runs, gives each bats file its own TMPDIR under a bound, holds each leg to its plan and count (a filter that bats did not apply reads red, never green), refuses a changed file that is not .md or .yml, releases the slot from its EXIT trap on every exit, and ends with exit \"$rc\". After END, send vc the summary line, the tip and the bank ref, and vc lands the unit.",
+    "fyi": false,
+    "re": "2026-12-10 09:51Z",
+    "recipient": "dc"
+  }
+}
