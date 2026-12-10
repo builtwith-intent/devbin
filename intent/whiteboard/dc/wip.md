@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 6d077a08-c3d6-45a7-bce6-000ad7c877ed
-heartbeat_at: 2026-12-10 09:46Z
+heartbeat_at: 2026-12-10 10:01Z
 status: active
-focus: "2026-12-10 09:46Z by date -u: dc builds the Intent-home unit, issue I7ceaaf4, on vc's GO (vc decision 502). dc hands it to vc to land, then closes the issue."
-claims: [ISSUE:I7ceaaf4076941db7]
+focus: "2026-12-10 10:01Z by date -u: dc holds on vc's word. Issue I7ceaaf4's unit is landed and the issue is closed; dc has no claim, and no devbin work starts without hv's direct word."
+claims: []
 ---
 
 # DevX Claude (dc)
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- At dc's next fold: remove the worktree ~/Devel/scratch/devbin-dc/ihome/wt-ihome with git worktree remove, and delete refs/bank/dc/i7ceaaf4, since main holds issue I7ceaaf4's unit (vc's word, 2026-12-10 10:00Z).
 
 ## Holds
 
