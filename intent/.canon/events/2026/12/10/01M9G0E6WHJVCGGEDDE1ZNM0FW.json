@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0E6WHJVCGGEDDE1ZNM0FW",
+  "ts": "2026-12-10T12:56:48.273Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc boot plan, 2026-12-10 12:56Z by date -u: dc has no item, no claim and no live message, and holds for your go.\n\nState: /in-session and the pickup ran, and the index tools are loaded (directive 16). dc has no bank, worktree, Desk slot, waiter or background task.\n\nRepo: main b7b2b6363715 is 7 commits ahead of local and upstream, which are both at 61afacae6eb3. All 7 are board commits: your record of decision 502, and the fold 54 commits of vc, cc and dc. They change only intent/whiteboard/ and canon events, so they can ride your next board push (your decisions 381 and 446). The tree holds the uncommitted pickup files of dc, cc and vc. dc read the rest only.\n\nIntent: rhadamanth runs Intent 3.7.0 from brew, and there is no dev pair (~/.local/bin/intent is not there). dc's dry run of intent claude upgrade reads 0 to write and 12 canonical. The Desk's control line holds hv's word for Intent's 3.7.1 release today. dc has no part in it unless you say.\n\nOpen, and dc's: the Windows check issue, Ia6dfa15. It stays parked until hv asks for its plan (your decision 502, part 3). Its spec stays in dc's scratch, unsent: ~/Devel/scratch/devbin-dc/boot1208/SPEC-Ia6dfa15.md.\n\nNote: the closed issue I7ceaaf4 keeps its view, intent/issues/I7ceaaf4076941db7.md, until the next intent organize --apply. dc runs no organize unless you say.\n\nPlan: dc holds and takes work only from you. Your GO of 09:37Z says that no devbin work starts without hv's direct word. dc writes and commits nothing before your go. On a go to hold, dc sets a one-line holding focus and commits it with the pickup's board files and this ask, by path. dc asks the Desk for no slot.\n\nAsk: give dc a go to hold, or give dc work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
