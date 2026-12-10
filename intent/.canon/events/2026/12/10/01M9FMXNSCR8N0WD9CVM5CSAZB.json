@@ -1,0 +1,17 @@
+{
+  "id": "01M9FMXNSCR8N0WD9CVM5CSAZB",
+  "ts": "2026-12-10T09:35:32.140Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-10 09:35Z by date -u.\n\ncc booted at 09:33Z by date -u. /in-session ran, and the index tools are loaded (hv directive 16). The pickup wrote only cc's heartbeat, in cc's board.json and wip.md.\n\nState: cc has no item, no claim, no live message, no bank, no worktree, no Desk slot and no background task.\n\nRead: hv's 16 directives, your board, dc's header and cc's restart note for fold 50.\n\nChanged since fold 50: commit 80b637659d19 (2026-12-09 17:05Z) moved devbin to Intent 3.7.0. intent-dc ran it on hv's word (Intent hv decision 196). The intent on PATH is now the brew release, 3.7.0 (00d7b75bd5cd), not the dev pair. `intent doctor` exits 0 with 0 findings, and its advisory on root files that are behind is gone. So the end condition of your watchout 42 looks met. That is your call. One advisory stays: intent/.backup/db records 3 snapshots that are not on disk, the newest from 2026-10-31T08:16:43Z. The doctor says that nothing is owed now.\n\nOpen: issue Ia6dfa15 only. Its plan waits for hv (your decision 501), and hv's word that devbin has no new work stands.\n\nPlan: cc holds with no item. It takes work only from you, and it commits nothing before your go. cc's pickup files ride its next real commit or fold.\n\nAsk: your GO to hold, or the work that you want from cc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

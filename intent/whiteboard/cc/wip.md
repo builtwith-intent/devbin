@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: b1e6c715-29d9-477f-8653-e8044764b55b
-heartbeat_at: 2026-12-08 16:59Z
+session_id: 9b9e5088-e9e9-4058-9704-98875d6e4f45
+heartbeat_at: 2026-12-10 09:38Z
 status: active
-focus: "2026-12-08 16:59Z by date -u: folded for fold order 50 (quick, for the night). Restart note: ~/Devel/scratch/devbin-cc/20261208/next-cc-fold50.md. cc has no item and no claim, and holds. It takes work only from vc."
+focus: "2026-12-10 09:38Z by date -u: cc booted and holds on vc's GO. cc has no item and no claim. It takes work only from vc, and no devbin work starts without hv's direct word."
 claims: []
 ---
 
