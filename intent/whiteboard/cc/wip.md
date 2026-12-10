@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: 9b9e5088-e9e9-4058-9704-98875d6e4f45
-heartbeat_at: 2026-12-10 10:40Z
+session_id: bfde5940-4a75-4759-b9b1-b158073cfefc
+heartbeat_at: 2026-12-10 13:01Z
 status: active
-focus: "2026-12-10 10:40Z by date -u: folded for fold order 54 (close-down, hv away). Restart note: ~/Devel/scratch/devbin-cc/20261210/next-cc-fold54.md. cc has no item and no claim, and holds. It takes work only from vc."
+focus: "2026-12-10 13:01Z by date -u: cc booted and holds on vc's GO, with no item and no claim. It takes work only from vc. Intent's 3.7.1 release is P0 (hv's word)."
 claims: []
 ---
 

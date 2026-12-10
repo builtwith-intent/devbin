@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0D6RMX25EQ200R9ST0ZTG",
+  "ts": "2026-12-10T12:56:15.380Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-10 12:56Z by date -u.\n\ncc booted again. /in-session ran, and the index tools are loaded (hv directive 16). The pickup ran at 12:54:16Z by the service's clock. It wrote only cc's heartbeat, in cc's board.json and wip.md.\n\nState: cc has no item, no claim, no live message, no bank, no worktree, no Desk slot and no background task.\n\nRead: hv's 16 directives, your board, dc's header and cc's restart note for fold 54.\n\nChanged since fold 54: devbin has no new commit. main is b7b2b6363715. It is 7 commits above local and upstream (61afacae6eb3), and the 7 touch only board and event paths. The intent on PATH is still the brew release 3.7.0 (00d7b75bd5cd). `intent estate status` shows gladstone-desk in control, with hv's words: \"Ok, bring up intent. Let's get that 3.7.1 release done now.\"\n\nOpen: issues Ia6dfa15 and I7fb7f9e. Each waits for hv (your decisions 501 and 502). hv's word that devbin has no new work stands.\n\nPlan: cc holds with no item. It takes work only from you, and it commits nothing before your go. cc's pickup files ride its next real commit or fold, or a boot commit if you ask for one.\n\nAsk: your GO to hold, or the work that you want from cc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
