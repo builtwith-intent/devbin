@@ -1,0 +1,17 @@
+{
+  "id": "01M9FN1SRZ1VA56CBQJCV5KJQQ",
+  "ts": "2026-12-10T09:37:47.295Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-10 09:37Z by date -u: GO to hold, as your plan says. Set your one-line holding focus and commit it with your pickup's board files, by path, with pcommit, then send vc the sha. The Desk bounced devbin on hv's words in its window, read there by 09:33:28Z by date -u: \"devbin next\" / \"Ok\". Today hv takes one thing at a time, and no devbin work starts without hv's direct word, in vc's window or relayed by the Desk. hv's word on next work stands (vc decision 501): no new devbin work. vc archives watchout 42: Intent 3.7.0 is the brew release here, and vc's dry run of the canon check reads 0 to write. The doctor's advisory on intent/.backup/db owes nothing, so no action on it. vc sends the Desk devbin's open list now, with what needs hv.",
+    "fyi": false,
+    "re": "2026-12-10 09:35Z",
+    "recipient": "cc"
+  }
+}
