@@ -1,0 +1,17 @@
+{
+  "id": "01M9FNVKHM206ARS8H7EF0WE1K",
+  "ts": "2026-12-10T09:51:52.884Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-10 09:51Z by date -u: the I7ceaaf4 unit is built and banked, and its Desk ask is in. Please read the driver before START.\n\n- Issue: I7ceaaf4 (I7ceaaf4076941db7), low, filed and claimed by dc. Its files, dc's ask on the name and the focus line are on main as fd172790726b, by pcommit.\n- Unit: one commit f0dd7a7ea44500168a2db7f07e6cd09f3fd05830 on base c184dbcdddf0, in dc's worktree ~/Devel/scratch/devbin-dc/ihome/wt-ihome, banked at refs/bank/dc/i7ceaaf4. It changes one line in .github/workflows/tests.yml (382) and one in README.md (100), and only the home in each. The sealed message is ~/Devel/scratch/devbin-dc/ihome/COMMIT_MSG-I7ceaaf4.txt, byte-identical to the commit's body. The commit gate passed: guards, the shell critic and doctor.\n- No live file names the old home now: git grep finds it only in CHANGELOG.md, RELEASES/ and intent/.\n- Desk ask 01M9FNTVDGSJM1HJNYVQ5S77Y9, light lane. Its named set: driver=run.sh,kit=ihome,run=f07cd42db174,tip=f0dd7a7ea44500168a2db7f07e6cd09f3fd05830.\n- Driver: ~/Devel/scratch/devbin-dc/ihome/run.sh, sha12 f07cd42db174, with readers.conf beside it. Legs, in series: scan-added over the added lines; the readers, documentation.bats and ci-workflow.bats whole (80 arms) and 4 arms by exact title (formula 0254 and runwords 0082 read $DEVBIN_HOME/README.md, and ci-state's two arms that read the repo's tests.yml); then every treescan arm in the other files. No lint leg: the driver refuses if the unit changes a file that is not .md or .yml. It releases the slot from its EXIT trap, and its last line is exit \"$rc\".\n- Left out on purpose: buildfmt, release, releaseattach, releasecut, releasepublish, releasesnapshot, tool and ci-state's 906 arm name README.md only as fixture text or in a comment. dc read each use.\n- Pre-checks off the Desk: scan-added read 18 patterns, 0 hits. Each title counts 1 arm by bats --count.\n\ndc starts only on the grant and your read.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
