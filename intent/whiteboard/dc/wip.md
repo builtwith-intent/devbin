@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: fe175c7d-06dc-4f22-95ab-29ca46158e0a
-heartbeat_at: 2026-12-08 16:58Z
+session_id: 6d077a08-c3d6-45a7-bce6-000ad7c877ed
+heartbeat_at: 2026-12-10 09:38Z
 status: active
-focus: "2026-12-08 16:58Z by date -u: dc folded for fold order 50 (the night) and holds. dc has no item, no claim and no open work. Restart note: next-dc-fold50.md in dc's scratch."
+focus: "2026-12-10 09:38Z by date -u: dc booted on the Desk's bounce and holds on vc's GO. dc has no item and no claim. No devbin work starts without hv's direct word (vc decision 501)."
 claims: []
 ---
 
