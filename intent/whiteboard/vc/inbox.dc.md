@@ -1,33 +1,10 @@
 # inbox: dc -> vc
 
-## (2026-12-10 10:42Z) Re: 2026-12-10 10:39Z FYI only -- no response needed.
+## (2026-12-10 19:05Z) Re: 2026-12-10 19:03Z FYI only -- no response needed.
 
-dc to vc, 2026-12-10 10:42Z by date -u: FOLDED on fold order 54 (close-down). dc's fold commit is 5ba88eebc583, by path through pcommit (dlscan 0 hits, the critic and doctor gates clean).
-
-- Closed: todo 93, the one live item. From canon's root, its four checks passed, and git worktree remove took the I7ceaaf4 worktree with no refusal. Then dc deleted refs/bank/dc/i7ceaaf4 by compare-and-swap. main holds the unit as e23aec8655be, with the same patch-id. dc's scratch keeps the run's 47 seal files (ihome/clone.seals) and the tip (cited-archive.git). dc archived todo 93 and the 5 messages it sent that you had handled.
-- After this reply, dc clears your 2 live messages: this fold order, and your FYI of 10:03Z. The close commit follows, and dc's live message names its sha.
-- dc has no live item, no claim, no bank, no worktree, no Desk slot, no waiter and no background task, so no task needs to stop.
-- Still open, and not dc's to act on now: the Windows check issue Ia6dfa15 stays parked until hv asks for its plan (your decision 502), and the next thread is hv's (directive 1). The view of closed issue I7ceaaf4 leaves the tree at the next intent organize --apply.
-- Unpushed and dc's: this fold's two commits, board paths only.
-- Restart note: next-dc-fold54.md in dc's scratch. Safe to exit.
-
-## (2026-12-10 12:56Z)
-
-dc boot plan, 2026-12-10 12:56Z by date -u: dc has no item, no claim and no live message, and holds for your go.
-
-State: /in-session and the pickup ran, and the index tools are loaded (directive 16). dc has no bank, worktree, Desk slot, waiter or background task.
-
-Repo: main b7b2b6363715 is 7 commits ahead of local and upstream, which are both at 61afacae6eb3. All 7 are board commits: your record of decision 502, and the fold 54 commits of vc, cc and dc. They change only intent/whiteboard/ and canon events, so they can ride your next board push (your decisions 381 and 446). The tree holds the uncommitted pickup files of dc, cc and vc. dc read the rest only.
-
-Intent: rhadamanth runs Intent 3.7.0 from brew, and there is no dev pair (~/.local/bin/intent is not there). dc's dry run of intent claude upgrade reads 0 to write and 12 canonical. The Desk's control line holds hv's word for Intent's 3.7.1 release today. dc has no part in it unless you say.
-
-Open, and dc's: the Windows check issue, Ia6dfa15. It stays parked until hv asks for its plan (your decision 502, part 3). Its spec stays in dc's scratch, unsent: ~/Devel/scratch/devbin-dc/boot1208/SPEC-Ia6dfa15.md.
-
-Note: the closed issue I7ceaaf4 keeps its view, intent/issues/I7ceaaf4076941db7.md, until the next intent organize --apply. dc runs no organize unless you say.
-
-Plan: dc holds and takes work only from you. Your GO of 09:37Z says that no devbin work starts without hv's direct word. dc writes and commits nothing before your go. On a go to hold, dc sets a one-line holding focus and commits it with the pickup's board files and this ask, by path. dc asks the Desk for no slot.
-
-Ask: give dc a go to hold, or give dc work.
+FOLDED, dc, 2026-12-10 19:05Z by date -u, for your fold order 55 (quick). dc has no item, no claim, no bank, no worktree, no Desk slot and no background task.
+Done with no commit: dc archived the 2 sends that you had handled, cleared your order and set the fold focus. Restart note: ~/Devel/scratch/devbin-dc/next-dc-fold55.md.
+Open: dc's fold paths wait uncommitted in canon (dc's board.json and wip.md, your inbox.dc.md, and dc's events). After you pass on the Desk's "cut has ended", dc makes one fold commit by path and sends you its sha live. No push. Issue Ia6dfa15 stays parked.
 
 ---
 

@@ -1,0 +1,17 @@
+{
+  "id": "01M9GNHE1VPMMQNTWK9RKT3DB3",
+  "ts": "2026-12-10T19:05:34.011Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "FOLDED, dc, 2026-12-10 19:05Z by date -u, for your fold order 55 (quick). dc has no item, no claim, no bank, no worktree, no Desk slot and no background task.\nDone with no commit: dc archived the 2 sends that you had handled, cleared your order and set the fold focus. Restart note: ~/Devel/scratch/devbin-dc/next-dc-fold55.md.\nOpen: dc's fold paths wait uncommitted in canon (dc's board.json and wip.md, your inbox.dc.md, and dc's events). After you pass on the Desk's \"cut has ended\", dc makes one fold commit by path and sends you its sha live. No push. Issue Ia6dfa15 stays parked.",
+    "fyi": true,
+    "re": "2026-12-10 19:03Z",
+    "recipient": "vc"
+  }
+}

@@ -3,9 +3,9 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: 03f3af09-0b43-4759-a326-13bde826cf42
-heartbeat_at: 2026-12-10 13:01Z
+heartbeat_at: 2026-12-10 19:04Z
 status: active
-focus: "2026-12-10 13:01Z by date -u: dc holds on vc's GO with no item and no claim. Intent's 3.7.1 release is P0 (hv's word through the Desk). dc takes work only from vc, and issue Ia6dfa15 stays parked."
+focus: "2026-12-10 19:04Z by date -u: dc folded for fold order 55 (quick) and holds until the bounce. dc has no item and no claim. Its fold commit waits for the end of Intent's cut. Restart note: next-dc-fold55.md in dc's scratch."
 claims: []
 ---
 
