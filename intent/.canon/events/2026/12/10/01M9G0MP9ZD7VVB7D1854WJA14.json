@@ -1,0 +1,15 @@
+{
+  "id": "01M9G0MP9ZD7VVB7D1854WJA14",
+  "ts": "2026-12-10T13:00:20.671Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's scratch rule of 2026-12-09, in the words of gladstone-desk's bounce brief to devbin-vc of 2026-12-10: \"put no temporary dirs or worktrees in ~/Devel/prj, including git-ignored ones. Use ~/Devel/scratch/devbin-<claude>/.\" vc's reading: no seat makes a temporary directory, a clone or a worktree under ~/Devel/prj, git-ignored ones included, and each seat works in ~/Devel/scratch/devbin-<seat>/. At 2026-12-10 13:00Z by date -u, devbin's canon has no worktree and no temporary directory of a session. tmp/ is devbin's own run directory (decision 64), and intent/.backup/ is Intent's. One old git-ignored tool backup stays, .backup/backup-20260826-124753 (Intent's upgrade of 2026-08-26), until hv says otherwise."
+  }
+}

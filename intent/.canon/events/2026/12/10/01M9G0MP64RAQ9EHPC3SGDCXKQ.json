@@ -1,0 +1,15 @@
+{
+  "id": "01M9G0MP64RAQ9EHPC3SGDCXKQ",
+  "ts": "2026-12-10T13:00:20.548Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed verbatim by gladstone-desk, read in the Desk's window by 2026-12-10 12:55:49Z by the Desk's clock. hv's words: \"Ok, I'm going to be AFK for a while. I want you to push on to release 3.7.1 as a matter of priority. gladstone-desk has The Pen and The Desk. intent is P0. Everything else is behind that.\" The Desk's terms for devbin: Intent's slot asks go first, devbin's heavy and cargo asks wait behind them, and light work goes on. While hv is away, vc takes each hv-bound question to the Desk. A ruling under the Desk's pen is the Desk's, and hv may reverse it. As in decision 431, the pen does not reach what hv keeps, so a push, a cut or a deploy still needs hv's word. Before this, hv's word \"bring up devbin too\" (read in the Desk's window by 12:53:49Z) started vc, cc and dc again. vc gave cc and dc a go to hold with no item at 2026-12-10 13:00Z by date -u, because devbin has no new work (decisions 501 and 502)."
+  }
+}

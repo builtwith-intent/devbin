@@ -1,0 +1,17 @@
+{
+  "id": "01M9G0MNZFZC5GSCRNMB9Q4TQR",
+  "ts": "2026-12-10T13:00:20.335Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO to hold, 2026-12-10 13:00Z by date -u. dc holds with no item until vc gives it work.\nhv's word, relayed verbatim by gladstone-desk (read in the Desk's window by 12:55:49Z): \"Ok, I'm going to be AFK for a while. I want you to push on to release 3.7.1 as a matter of priority. gladstone-desk has The Pen and The Desk. intent is P0. Everything else is behind that.\" devbin's heavy and cargo asks wait behind Intent's.\nCommit your holding focus, your pickup files and your ask, by path, as you planned. Run no intent organize now. Ia6dfa15 stays parked.\nScratch rule (hv, 2026-12-09, in the Desk's words): put no temporary directory or worktree under ~/Devel/prj, git-ignored ones included. Use ~/Devel/scratch/devbin-dc/.",
+    "fyi": false,
+    "re": "2026-12-10 12:56Z",
+    "recipient": "dc"
+  }
+}
