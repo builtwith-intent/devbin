@@ -379,7 +379,7 @@ jobs:
           tmp="$(mktemp -d)"
           cd "$tmp"
           curl -fsSL --retry 3 -o "$INTENT_ASSET" \
-            "https://github.com/matthewsinclair/intent/releases/download/$INTENT_TAG/$INTENT_ASSET"
+            "https://github.com/builtwith-intent/intent/releases/download/$INTENT_TAG/$INTENT_ASSET"
           got="$(sha256sum "$INTENT_ASSET")"
           got="${got%% *}"
           printf 'sha256: %s\npinned: %s\n' "$got" "$INTENT_SHA256"
