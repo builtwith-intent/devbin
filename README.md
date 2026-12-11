@@ -48,10 +48,16 @@ git -C "$(brew --repository matthewsinclair/devbin)" remote get-url origin
 # Only when the line above prints an ssh:// or git@ address:
 git -C "$(brew --repository matthewsinclair/devbin)" remote set-url origin https://github.com/matthewsinclair/homebrew-devbin.git
 brew update
+brew tap
+# Go on only when the line above lists builtwith-intent/devbin and no longer lists matthewsinclair/devbin:
 brew trust builtwith-intent/devbin
 ```
 
-Homebrew sees the move only over https, so a tap that fetches over ssh gets the https address first. `brew update` then renames the tap to `builtwith-intent/devbin` and keeps devbin installed. Trust the new tap only after the update: Homebrew does not move a tap to a name that it trusts already. `brew info devbin` then names the tap `builtwith-intent/devbin`.
+Homebrew sees the move only over https, so a tap that fetches over ssh gets the https address first. When `brew update` reads the move from GitHub's API, it renames the tap to `builtwith-intent/devbin` and keeps devbin installed. The update asks the API with no credential, and GitHub limits such requests each hour. When the update cannot read the API, it keeps the old name and says nothing. When `brew tap` still lists `matthewsinclair/devbin`, run `brew update` again later, or with `HOMEBREW_GITHUB_API_TOKEN` set to a GitHub token.
+
+Trust the new tap only after `brew tap` lists it. Homebrew does not move a tap to a name that it trusts already. To undo an early trust, run `brew untrust builtwith-intent/devbin`, then `brew update`, the `brew tap` check, and `brew trust builtwith-intent/devbin`.
+
+After the move, name the formula `devbin` or `builtwith-intent/devbin/devbin`. `brew info devbin` names the tap `builtwith-intent/devbin`. Do not use the old full name, `matthewsinclair/devbin/devbin`. With it, `brew upgrade` and `brew outdated` stop with `This command requires the tap matthewsinclair/devbin`. With it, `brew install` taps the old name again, beside the new tap.
 
 ### `devbin install`
 
