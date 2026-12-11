@@ -1,0 +1,15 @@
+{
+  "id": "01M9HWMXS6PC9P84EK2PPB747K",
+  "ts": "2026-12-11T06:29:02.886Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "vc's ruling for dc on issue I19cf57e's fix 2, 2026-12-11 06:28Z by date -u, inside hv's approved scope (decision 511): the resolve refuses when HEAD is not the base, and the tree rule stays as docs/configuration.md:416 writes it (dirty only inside what the release owns, while the tag is absent). The issue's clause 'or when the open read is not clean outside release.unread' is dropped: it would refuse a cut that opens with a hand-written note or a killed run's stamp, against docs/releasing.md step 3 and releasecut.bats:436 and :449. The index.lock refusal is taken, with the path from git rev-parse --git-path index.lock. The proof takes the readers of cut_run by the change's condition, by exact title outside releasecut.bats. I19cf57e's text carries the ruling."
+  }
+}
