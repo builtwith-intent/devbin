@@ -1,0 +1,14 @@
+{
+  "id": "01M9HRMC5YDGA86WH8N60W844B",
+  "ts": "2026-12-11T05:18:50.560Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.withdraw",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-44a6f047.2"
+  },
+  "payload": {
+    "reason": "vc minted it test-backed by mistake: its AT rows need each cited test file to carry the AT's literal id, and no unit planned that. devbin proves a unit by its driver's run, so AC-44a6f047.4 (non-test, the same text) replaces it, satisfied by dc's run bw44a6."
+  }
+}

@@ -3,6 +3,7 @@
   "text": "Each moved repository reads Actions on, all actions allowed, default workflow permission read and no ruleset, as before the move.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "checks-b at 2026-12-11 05:10:56Z by date -u: each moved repository reads Actions on, all actions allowed, default workflow permission read and 0 rulesets, as gh read them before the move (design section 2)."
   }
 }

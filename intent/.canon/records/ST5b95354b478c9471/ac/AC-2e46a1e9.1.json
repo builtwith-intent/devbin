@@ -3,6 +3,7 @@
   "text": "gh reads builtwith-intent/devbin and builtwith-intent/homebrew-devbin as public with default branch main, and devbin's releases v0.1.39 to v0.1.41 list on the new repository.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "checks-b at 2026-12-11 05:10:56Z by date -u, after the transfers at 05:10:49Z and 05:10:51Z: gh reads builtwith-intent/devbin and builtwith-intent/homebrew-devbin as public on main, and releases v0.1.39, v0.1.40 and v0.1.41 are on builtwith-intent/devbin."
   }
 }

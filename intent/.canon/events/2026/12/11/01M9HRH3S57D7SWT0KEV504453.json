@@ -1,0 +1,14 @@
+{
+  "id": "01M9HRH3S57D7SWT0KEV504453",
+  "ts": "2026-12-11T05:17:03.653Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-44a6f047.1"
+  },
+  "payload": {
+    "evidence": "git grep at d8abef448272 for the three patterns: outside intent/.canon, intent/st and intent/whiteboard the hits are CHANGELOG.md:938 and RELEASES/0.1.13.md:23 (history), README.md:47 and 49 (the move section) and the view of the closed issue I7ceaaf4. Each is in design section 4's What stays."
+  }
+}

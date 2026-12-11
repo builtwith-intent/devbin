@@ -3,6 +3,7 @@
   "text": "README.md tells an existing user to run brew update, then brew trust builtwith-intent/devbin, in that order.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "README.md:50 and 51 at d8abef448272: brew update, then brew trust builtwith-intent/devbin, in that order. Line 49 sets the https remote first, and line 48 limits it to an ssh remote."
   }
 }

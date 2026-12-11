@@ -3,7 +3,7 @@
   "origin": "01M9HNZ6WW9AA7WHF98YRCGWJ8",
   "title": "B: GitHub: the repo and the tap transfer to builtwith-intent",
   "scope": "XS",
-  "status": "not-started",
+  "status": "done",
   "objective": "Both repositories move to the builtwith-intent org by GitHub's transfer, and GitHub's settings and the old links read as before the move.",
   "body": "Who: vc, on hv's word in devbin-vc's window or the Desk's verbatim relay of it. Size: XS. Design section 2 holds the state read before the move.\n\nIn the cut-over window that molt-vc's joint plan names:\n\n1. `gh api -X POST repos/matthewsinclair/devbin/transfer -f new_owner=builtwith-intent`\n2. `gh api -X POST repos/matthewsinclair/homebrew-devbin/transfer -f new_owner=builtwith-intent`\n\nThen the checks, at once:\n\n- `gh api repos/builtwith-intent/devbin` and `repos/builtwith-intent/homebrew-devbin`: public, default branch `main`.\n- devbin's releases v0.1.39 to v0.1.41 list on the new repository.\n- Each old https URL gives the same heads by `git ls-remote` as the new URL.\n- Each repository's Actions settings and rulesets read as design section 2 says.\n\nNobody makes a repository at an old location: that ends the redirect.\n",
   "preamble": ""

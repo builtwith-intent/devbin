@@ -1,0 +1,14 @@
+{
+  "id": "01M9HRMANWA8NK9RCHCZPRFJ0X",
+  "ts": "2026-12-11T05:18:49.022Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-44a6f047.4"
+  },
+  "payload": {
+    "evidence": "dc's run bw44a6, slot 01M9HQEWB4 (light), 04:58:59Z to 05:09:21Z by its clock, exit 0, read by vc. Leg red-old (BASE a07a840f903a plus the tip's test files): 4 of 4 changed arms not ok (documentation 0203 and 0210, formula 0240 and Ida1ed53). Leg red-tpl: 21 of 21 not ok. Leg tip at 672dfe524a17 (landed as d8abef448272): 147 ok, 0 not ok, 0 skipped (documentation.bats 48 and formula.bats 64 whole, and 35 readers and with_formula arms by exact title). Scans: 158 ok over 17 files. Lint: exit 0."
+  }
+}

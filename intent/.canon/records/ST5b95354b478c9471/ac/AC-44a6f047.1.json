@@ -3,6 +3,7 @@
   "text": "A git grep of devbin's tree for matthewsinclair/devbin, matthewsinclair/homebrew-devbin and github.com/matthewsinclair finds only what design section 4's 'What stays' keeps.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "git grep at d8abef448272 for the three patterns: outside intent/.canon, intent/st and intent/whiteboard the hits are CHANGELOG.md:938 and RELEASES/0.1.13.md:23 (history), README.md:47 and 49 (the move section) and the view of the closed issue I7ceaaf4. Each is in design section 4's What stays."
   }
 }

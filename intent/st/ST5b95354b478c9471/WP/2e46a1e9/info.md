@@ -2,7 +2,7 @@
 wp_id: WP-2e46
 title: B: GitHub: the repo and the tap transfer to builtwith-intent
 scope: XS
-status: Not Started
+status: Done
 ---
 
 # WP-2e46: B: GitHub: the repo and the tap transfer to builtwith-intent

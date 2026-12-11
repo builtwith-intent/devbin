@@ -1,0 +1,11 @@
+{
+  "id": "AT-44a6f047.1",
+  "kind": "non-test",
+  "file": "tests/unit/documentation.bats",
+  "prose": "dc's run bw44a6, read by vc: documentation.bats's changed arms 0203 and 0210 red on the old input first (2 of 2), then the whole file green at the tip (48 of 48).",
+  "covers": [
+    "AC-44a6f047.4"
+  ],
+  "status": "n-a",
+  "note": "dc's run bw44a6, leg red-old (BASE a07a840f903a plus the tip's test files), 2026-12-11 04:59:03Z by its clock: the changed arms 0203 and 0210 not ok, 2 of 2. Green: leg tip at 672dfe524a17 (landed as d8abef448272), 05:02:57Z: documentation.bats whole, 48 ok, 0 not ok, 0 skipped. Slot 01M9HQEWB4, run exit 0."
+}

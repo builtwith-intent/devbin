@@ -3,6 +3,7 @@
   "text": "git ls-remote over each old https URL gives the same heads as over the new URL.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "checks-b at 2026-12-11 05:10:56Z by date -u: git ls-remote over each old https URL gives the same refs as over the new URL (devbin 50, homebrew-devbin 2), and each old web URL redirects to the new home."
   }
 }

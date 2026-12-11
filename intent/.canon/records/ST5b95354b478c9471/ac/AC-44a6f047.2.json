@@ -3,6 +3,8 @@
   "text": "The changed arms of formula.bats and documentation.bats, and each test that reads a changed doc, pass at the unit's tip, and each changed arm was seen red on the old input first.",
   "kind": "test",
   "state": {
-    "is": "computed"
+    "is": "withdrawn",
+    "reason": "vc minted it test-backed by mistake: its AT rows need each cited test file to carry the AT's literal id, and no unit planned that. devbin proves a unit by its driver's run, so AC-44a6f047.4 (non-test, the same text) replaces it, satisfied by dc's run bw44a6.",
+    "by": "vc"
   }
 }

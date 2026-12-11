@@ -1,0 +1,11 @@
+{
+  "id": "AT-44a6f047.2",
+  "kind": "non-test",
+  "file": "tests/unit/formula.bats",
+  "prose": "dc's run bw44a6, read by vc: formula.bats's changed arms 0240 and Ida1ed53 red on the old input first (2 of 2, and 3 of 3 against the tip's template alone), then the whole file green at the tip (64 of 64).",
+  "covers": [
+    "AC-44a6f047.4"
+  ],
+  "status": "n-a",
+  "note": "dc's run bw44a6, leg red-old, 2026-12-11 04:59:06Z by its clock: the changed arms 0240 and Ida1ed53 not ok, 2 of 2. Leg red-tpl (BASE plus the tip's template alone), 04:59:11Z: 3 of 3 not ok. Green: leg tip at 672dfe524a17 (landed as d8abef448272), 05:03:37Z: formula.bats whole, 64 ok, 0 not ok, 0 skipped; the 35 titled readers and with_formula arms and the treescan arms of 74 files also passed. Run exit 0."
+}

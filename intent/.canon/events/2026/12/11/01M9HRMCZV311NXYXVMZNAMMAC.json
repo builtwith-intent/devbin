@@ -1,0 +1,14 @@
+{
+  "id": "01M9HRMCZV311NXYXVMZNAMMAC",
+  "ts": "2026-12-11T05:18:51.388Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-2e46a1e9.3"
+  },
+  "payload": {
+    "evidence": "checks-b at 2026-12-11 05:10:56Z by date -u: each moved repository reads Actions on, all actions allowed, default workflow permission read and 0 rulesets, as gh read them before the move (design section 2)."
+  }
+}
