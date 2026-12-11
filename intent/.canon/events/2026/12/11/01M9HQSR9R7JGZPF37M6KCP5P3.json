@@ -1,0 +1,15 @@
+{
+  "id": "01M9HQSR9R7JGZPF37M6KCP5P3",
+  "ts": "2026-12-11T05:04:18.232Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's words in molt-vc's question dialog, read by 2026-12-11 05:03:46Z by molt-vc's date -u (Molt hv decision 106), relayed verbatim by gladstone-desk. A, devbin's formula, question: 'devbin's tap formula, again (devbin-vc's words): bin/devbin formula publish takes its yes only from a person at a terminal (it reads /dev/tty and has no --yes), so devbin-vc cannot run it. Which way does devbin's formula reach the new tap?' hv chose '(a) hv runs it (Recommended)': 'hv runs bin/devbin formula publish in a terminal tab in devbin's canon, during the window, after devbin-vc lands the tree change and pushes main, and types y. It pushes the re-rendered v0.1.41 formula to builtwith-intent/homebrew-devbin: same tag and revision, no release. It costs hv one command and one y.' B, the hosts: hv chose 'Sysadms, via the Desk (Recommended)': 'Once rhadamanth is green, the Desk sends the exact lines to gyges-sysadm and kovacs-sysadm (one round each, for both taps) and to rhadamanth-sysadm for the Pis. No sudo is needed. Each sends its output back.' vc's reading: this replaces part 2 of vc decision 508, whose premise (devbin-vc runs the publish) proved false at 04:56Z by dc's read of lib/cmd/formula. When main is pushed in the window, vc tells the Desk, and the Desk tells hv that the publish is ready to run (ST5b95354, WP D 4023eadc)."
+  }
+}

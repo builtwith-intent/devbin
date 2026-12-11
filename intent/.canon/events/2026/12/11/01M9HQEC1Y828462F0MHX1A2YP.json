@@ -1,0 +1,15 @@
+{
+  "id": "01M9HQEC1Y828462F0MHX1A2YP",
+  "ts": "2026-12-11T04:58:05.246Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "For the next devbin release's note unit (dc, by the project's rule that a note lands released and dated): an entry that says devbin's repository and tap moved to the builtwith-intent org (ST5b95354b478c9471), that the install command is brew install builtwith-intent/devbin/devbin, and how an existing machine moves, as README.md's section 'Moving to the builtwith-intent tap' says. Before ST5b95354 closes, this todo becomes an issue (hv directive 2) if no release has carried it."
+  }
+}

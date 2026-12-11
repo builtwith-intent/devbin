@@ -95,6 +95,7 @@ The tap's README names no owner ("Homebrew tap for devbin"), so it does not chan
 - hv's address `hello@matthewsinclair.com`: the release trailer in `bin/.devbin/config.yaml` and `usage-rules.md`. It names hv, not the repository.
 - History: earlier `CHANGELOG.md` entries, `RELEASES/<version>.md`, thread records, issues, boards and canon events. They record what was true, and the redirect keeps their links working.
 - The view of the closed issue I7ceaaf4, which the next `intent organize --apply` removes.
+- The README's section "Moving to the builtwith-intent tap" names the old tap and its https address on purpose: an existing machine needs them to move (dc's finding, 2026-12-11 04:56Z).
 - The org's profile README (builtwith-intent/.github) is Intent's page. GitHub lists the moved repositories on the org's page by itself.
 
 ### The check
@@ -114,6 +115,8 @@ dc banks WP A in its scratch after hv's review. vc lands it after WP B's transfe
 The tap's devbin.rb today is the 0.1.41 render: `homepage` and `url` name `matthewsinclair/devbin`, with tag v0.1.41 and revision 95e7e92e763f2c8978a3391ff2e3b22e8f3dcc3d. Brew clones that url through the redirect, so the formula works after the transfer with no change.
 
 The template and `bin/.devbin/config.yaml` have not changed since v0.1.41. So after WP A lands, `bin/devbin formula publish` renders v0.1.41 again with the new `homepage` and `url`, clones the new tap (derived from `release.repo`), commits and pushes it. The tag and the revision stay, so no machine upgrades. The check: the tap's new commit changes those two lines and no other. This push is the first proof of the derived tap at the new home, before any cut needs it. No release is cut (hv directive 13).
+
+`formula publish` takes its yes only from a person at a terminal: it reads `/dev/tty` and has no `--yes` (dc's read, 2026-12-11 04:56Z). So hv runs it, in a terminal tab in devbin's canon, after vc lands WP A and pushes main, and types y (vc decision 509, hv's choice in molt-vc's dialog at 05:03:46Z by molt-vc's date -u). dc's bank renders v0.1.41 with only the `homepage` and `url` lines changed against the tap's 0.1.41 formula.
 
 ## 6. Other projects (WP E)
 
@@ -139,7 +142,7 @@ molt-vc owns the one joint plan and the cut-over window for both moves, by the D
    1. Nothing runs against the four repositories: no cut, no CI run and no push.
    2. vc transfers `matthewsinclair/devbin` and `matthewsinclair/homebrew-devbin` (WP B), and runs B's checks.
    3. vc points canon's `upstream` at the new home.
-   4. vc lands WP A, scans the range for client names, and pushes main to local, then upstream. Then vc runs `bin/devbin formula publish` (WP D). vc runs both, because each push needs hv's word in the window of the seat that pushes.
+   4. vc lands WP A, scans the range for client names, and pushes main to local, then upstream. vc tells the Desk, and the Desk tells hv. hv runs `bin/devbin formula publish` in a terminal tab in devbin's canon and types y (WP D).
    5. molt-vc cuts Molt 1.5.8.
    6. molt-vc runs section 3's host pass on rhadamanth, for both taps at once (WP C).
    7. The joint check, on rhadamanth. vc reads devbin's part: the checks of B, C and D.
@@ -153,7 +156,7 @@ devbin's steps need no build or test run, except WP A's bank. WP D is a render a
 vc's recommendation is first in each.
 
 1. **The method.** (a) Transfer both repositories (recommended): the history, releases, issues and stars move, and old links redirect. vc runs it with `gh`, on hv's word. (b) Make new repositories and push to them: the releases and issues stay behind, and old links do not redirect.
-2. **The tap's live formula.** (a) vc republishes v0.1.41 with the new names, with `bin/devbin formula publish`, after WP A lands, in the window (recommended): a fresh install then fetches from the new home with no redirect, and the push proves the new tap path now. dc proves the render in its bank first. It costs one render and one push, on hv's word. (b) The tap keeps naming the old url until the next devbin release: the redirect serves it, and the first cut proves the new tap path.
+2. **The tap's live formula.** (a) hv runs `bin/devbin formula publish` in the window, after vc lands WP A and pushes main, and types y (recommended): a fresh install then fetches from the new home with no redirect, and the push proves the new tap path now. dc proves the render in its bank first. It costs hv one command and one y. (b) The tap keeps naming the old url until the next devbin release: the redirect serves it, and the first cut proves the new tap path. hv chose (a) (vc decision 509), after the first form of (a), in which vc ran the publish, proved impossible.
 3. **Links in other projects.** (a) Each owner changes its own file on the Desk's notice, and history stays (recommended). (b) None change, and the redirect serves them.
 
 ## 9. Sizes
@@ -163,7 +166,7 @@ vc's recommendation is first in each.
 | WP A: devbin's tree                       | dc                                                                                                         | S    |
 | WP B: the transfers and GitHub's settings | vc, on hv's word                                                                                           | XS   |
 | WP C: each machine                        | molt-vc's host pass on rhadamanth; vc repoints `upstream`; gyges-sysadm and kovacs-sysadm through the Desk | S    |
-| WP D: the tap's formula                   | vc in the window, on hv's word; dc proves the render first                                                 | XS   |
+| WP D: the tap's formula                   | hv in the window, at a terminal; dc proves the render first                                                | XS   |
 | WP E: notices to other teams              | molt-vc's one notice through the Desk, with section 6's list                                               | XS   |
 | The whole move                            |                                                                                                            | M    |
 
