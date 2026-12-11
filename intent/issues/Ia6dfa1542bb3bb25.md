@@ -1,9 +1,10 @@
 ---
 issue: Ia6dfa15
 title: A check verb, behind a config key, runs cargo check for the Windows target as CI does
-status: OPEN
+status: CLOSED
 severity: low
 created: 2026-12-07
+closed: 2026-12-11
 reporter: Matthew Sinclair
 ---
 
@@ -28,6 +29,8 @@ Today a fault that only the Windows target shows appears first in that estate's 
 ## Release
 
 Not in 0.1.41. The next release carries it, as directive 13 says.
+
+Resolution: Landed on main as 5bef49369aef, from dc's tip e3825b3e0273, by devbin-dc on 2026-12-11. This is the spec's Option A, on hv's word (vc decision 515). lib/pages/check.md now shows the config block that runs `cargo check --locked --workspace --all-targets --target x86_64-pc-windows-gnu` as a project's own option, `check windows`, sealed as WINDOWS and read by the cargo grammar. No devbin code changes. The option is off until a project declares it in `bin/.devbin/config.yaml`. A declared option joins `check all`, unless it also declares `in_all: false`. Where the target is not installed, cargo fails, and its output names `rustup target add x86_64-pc-windows-gnu`. The Desk's light slot 01M9JKYYPHBSAV7TGDD6AJEND8 ran the page's readers, the other files' treescan arms and check lint: 56 reader arms and 158 treescan arms ok, 0 not ok, 0 skipped; scan-added 0 hits; check lint 65 files, 0 breaches. devbin 0.1.42 carries it.
 
 ---
 
