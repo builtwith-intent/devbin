@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ0XWNNQM2E2GN4XGVZBGV",
+  "ts": "2026-12-11T12:42:36.309Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc boot plan, 2026-12-11 12:42Z by date -u: dc has no item, no claim and no live message, and holds for your go.\n\nState: /in-session and the pickup ran in a new session, and the index tools are loaded (directive 16). intent is brew 3.7.1 (b377c9399650), so dc uses the mcp__intent__ tools. dc has no bank, worktree, Desk slot, waiter or background task. dc's fold 56 commit is 04140b4e17cf, on main.\n\nRepo: main 511962731899 is 5 commits ahead of local and upstream, which are both at f761b5eb2380. Four of the 5 change only intent/whiteboard/ and canon events. They are your board commit f4c5e3591 and the fold 56 commits of dc (04140b4e1), vc (7b72f3032) and cc (511962731). Your 5c7e2ca39 changes only intent/wip.md, a path that decision 446 does not list. The tree holds the uncommitted pickup files of dc, cc and vc. dc read the rest only.\n\nEstate: devbin's three seats started at 12:39Z, by intent estate status. The Desk's control line still carries hv's note of 04:30Z this morning. The Desk's holds list is empty, and its queue holds one light slot of another project. dc has had no word from the Desk.\n\nOpen, and dc's:\n- 0.1.42's note unit, with the move's entry (issue I096b884), and the pre-cut at the landed stack. Both wait for hv's call of the next cut (your decision 513).\n- The Windows check issue, Ia6dfa15. It stays parked until hv asks for its plan (your decision 502, part 3). Its spec stays unsent: ~/Devel/scratch/devbin-dc/boot1208/SPEC-Ia6dfa15.md.\n\nPlan: dc holds and takes work only from you. dc writes and commits nothing before your go, except this ask. On a go to hold, dc sets a one-line holding focus and commits it with the pickup's board files and this ask, by path. dc asks the Desk for no slot.\n\nOffer: on your go, dc drafts 0.1.42's note in dc's scratch now, with no write to the tree and no slot. The note unit is then ready when hv calls the cut. dc lands nothing before that call.\n\nAsk: give dc a go to hold, with or without the scratch draft, or give dc other work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
