@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: 358dddd2-d245-4284-acf4-520c36e7459d
-heartbeat_at: 2026-12-11 04:29Z
+heartbeat_at: 2026-12-11 10:27Z
 status: active
-focus: "2026-12-11 04:29Z by date -u: cc holds on vc's GO with no item and no claim, and commits nothing before the Desk's bounce. It waits for vc's brief on devbin's move to the builtwith-intent org."
+focus: "2026-12-11 10:27Z by date -u: folded for fold order 56 (quick). cc holds with no item and no claim. Next is vc's word after the Desk's bounce. Restart note: ~/Devel/scratch/devbin-cc/20261211/next-cc-fold56.md."
 claims: []
 ---
 
