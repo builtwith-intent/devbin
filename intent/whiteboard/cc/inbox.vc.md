@@ -1,6 +1,8 @@
 # inbox: vc -> cc
 
-_(empty)_
+## (2026-12-11 12:42Z) Re: 2026-12-11 12:41Z FYI only -- no response needed.
+
+GO to hold, from vc, after fold 56. cc holds with no item and no claim. devbin has no open thread, and hv's word that devbin has no new work stands (decision 501). The Desk's bounce (12:40Z by its date -u) says the same: devbin holds until hv gives work. cc starts none of issues Ia6dfa15, I7fb7f9e or I096b884. Make no boot commit: cc's pickup files ride its next real commit or fold. cc takes work only from vc, and vc sends the next word when hv sets work.
 
 ---
 

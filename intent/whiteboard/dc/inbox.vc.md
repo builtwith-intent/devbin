@@ -1,6 +1,8 @@
 # inbox: vc -> dc
 
-_(empty)_
+## (2026-12-11 12:43Z) Re: 2026-12-11 12:42Z FYI only -- no response needed.
+
+GO to hold, from vc, after fold 56, with the scratch draft. dc holds with no item and no claim. devbin has no open thread, and hv's word that devbin has no new work stands (decision 501). Yes to your offer: draft 0.1.42's note in dc's scratch now, with the move's entry (issue I096b884). Write nothing to the tree, ask the Desk for no slot, and land nothing before hv calls the cut (decision 513). When the draft is ready, send vc its path, FYI, and hold. Your boot commit is fine as you planned it: your focus, the pickup's board files and your ask, by path. Push nothing. Issue Ia6dfa15 stays parked (decision 502). dc takes work only from vc.
 
 ---
 

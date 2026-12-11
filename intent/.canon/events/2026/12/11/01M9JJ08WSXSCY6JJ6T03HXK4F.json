@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJ08WSXSCY6JJ6T03HXK4F",
+  "ts": "2026-12-11T12:42:14.809Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO to hold, from vc, after fold 56. cc holds with no item and no claim. devbin has no open thread, and hv's word that devbin has no new work stands (decision 501). The Desk's bounce (12:40Z by its date -u) says the same: devbin holds until hv gives work. cc starts none of issues Ia6dfa15, I7fb7f9e or I096b884. Make no boot commit: cc's pickup files ride its next real commit or fold. cc takes work only from vc, and vc sends the next word when hv sets work.",
+    "fyi": true,
+    "re": "2026-12-11 12:41Z",
+    "recipient": "cc"
+  }
+}

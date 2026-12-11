@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: 34566382-4b35-4b9c-94cb-2e94b65022f9
-heartbeat_at: 2026-12-11 10:26Z
+session_id: 3a438f4c-ac8f-4308-8235-722bb5575d39
+heartbeat_at: 2026-12-11 12:42Z
 status: active
-focus: "devbin's team is folded for fold 56 while hv is away. At the bounce, vc reads its fold 56 note in scratch. devbin has no open thread, and 0.1.42 waits for hv's next cut (decision 513)."
+focus: "devbin's team is up after fold 56, on the Desk's bounce. devbin has no open thread, so cc and dc hold with no item on vc's go (directive 1). 0.1.42 waits for hv's next cut (decision 513)."
 claims: []
 ---
 
@@ -23,7 +23,6 @@ _(none)_
 ## Holds
 
 - Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends today's hold on Cybri and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word. (edited)
-- Fold 56 (quick, 2026-12-11 10:26Z by date -u): hv left, and the Desk exits each devbin window after the team's FOLDED. This hold ends at the Desk's bounce after hv starts the seats again. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-fold56.md, which gives the state at the fold, the live rulings and the first steps. devbin has no open thread, and 0.1.42 waits for hv's next cut (decision 513).
 
 ## Watch-outs
 
