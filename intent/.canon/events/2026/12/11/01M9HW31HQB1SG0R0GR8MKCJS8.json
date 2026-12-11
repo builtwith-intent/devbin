@@ -1,0 +1,15 @@
+{
+  "id": "01M9HW31HQB1SG0R0GR8MKCJS8",
+  "ts": "2026-12-11T06:19:16.919Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in devbin-vc's window, read by 2026-12-11 06:19:10Z by date -u, hv's choice of vc's recommended option in each of three questions. (1) Next work: 'dc fixes it now (Recommended)': 'dc builds the fix in its own worktree. The cut reads one base as it opens, and refuses if HEAD moves at the resolve, at the end of pre-flight, after the confirm and before git commit. Each refusal gets a test that fails on today's code first. The proof runs in a Desk slot, then I land it. It ships in the next devbin release, with the move's release note, on your word for that cut. Size M.' This is issue I19cf57e; it replaces the premise of decision 501 (3), that devbin had no open defect. (2) Push: 'Push now, close later (Recommended)': 'I scan the 8 commits for client names, then push main to local and upstream as a fast-forward. When the notice is confirmed, I close the thread with its release-note issue and push that one commit too, under this same word.' (3) Old backup: 'Remove it (Recommended)': 'I remove it with a script file that names its one path, in devbin's checkout. git cannot bring it back, because git never tracked it.' The folder is .backup/backup-20260826-124753. The release cut itself still needs hv's word."
+  }
+}

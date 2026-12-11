@@ -8796,7 +8796,8 @@
       "kind": "decision",
       "seq": 507,
       "text": "hv, typed in devbin-vc's window, read by 2026-12-11 04:44Z by date -u, hv's words: 'Ok. I'll drive from molt. Moving over there now ...'. It answered vc's report on ST5b95354b478c9471, which listed three decisions. vc's reading: hv drives the move of devbin and Molt from molt-vc's window. The Desk's orders settle two of devbin's decisions: the method is GitHub's transfer (decision 1), and each file outside devbin has one owner (decision 3). Decision 2, the re-render of the tap's v0.1.41 formula, stays open: vc sent molt-vc its exact text at 04:44Z by date -u, to put to hv with Molt's own decision. devbin's transfers, push of main and tap push run in devbin-vc's session, so they wait for hv's words as the Desk's verbatim relay with UTC time (vc asked the Desk at 04:44Z). If vc's permission check refuses a relayed word, vc puts the pinned command to hv and does not retry.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T06:19:16.646Z",
       "recorded_at": "2026-12-11T04:44:34.506Z"
     },
     {
@@ -8821,7 +8822,8 @@
       "kind": "decision",
       "seq": 509,
       "text": "hv's words in molt-vc's question dialog, read by 2026-12-11 05:03:46Z by molt-vc's date -u (Molt hv decision 106), relayed verbatim by gladstone-desk. A, devbin's formula, question: 'devbin's tap formula, again (devbin-vc's words): bin/devbin formula publish takes its yes only from a person at a terminal (it reads /dev/tty and has no --yes), so devbin-vc cannot run it. Which way does devbin's formula reach the new tap?' hv chose '(a) hv runs it (Recommended)': 'hv runs bin/devbin formula publish in a terminal tab in devbin's canon, during the window, after devbin-vc lands the tree change and pushes main, and types y. It pushes the re-rendered v0.1.41 formula to builtwith-intent/homebrew-devbin: same tag and revision, no release. It costs hv one command and one y.' B, the hosts: hv chose 'Sysadms, via the Desk (Recommended)': 'Once rhadamanth is green, the Desk sends the exact lines to gyges-sysadm and kovacs-sysadm (one round each, for both taps) and to rhadamanth-sysadm for the Pis. No sudo is needed. Each sends its output back.' vc's reading: this replaces part 2 of vc decision 508, whose premise (devbin-vc runs the publish) proved false at 04:56Z by dc's read of lib/cmd/formula. When main is pushed in the window, vc tells the Desk, and the Desk tells hv that the publish is ready to run (ST5b95354, WP D 4023eadc).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T06:19:16.739Z",
       "recorded_at": "2026-12-11T05:04:18.232Z"
     },
     {
@@ -8846,8 +8848,17 @@
       "kind": "decision",
       "seq": 510,
       "text": "hv in devbin-vc's window, read by 2026-12-11 05:35:19Z by date -u, hv's choice of vc's option 'One read-only line (Recommended)': 'The Desk sends each sysadm: find ~/Devel ~/work -maxdepth 5 -path '*/.git/config' -exec grep -l -E 'matthewsinclair/(homebrew-)?devbin' {} + 2>/dev/null. It changes nothing and prints the path of any clone whose remote names the old address. Empty output closes package C. If it prints a path, I bring you the fix as a separate question. Cost: one more read-only touch on each host.' Context: the sysadm rounds on gyges and kovacs (hv decision 106 B, relayed as vc decision 509) read only Molt clones, so AC-dd31c5d4.3 had no evidence there. vc relayed the word to gladstone-desk at 05:35Z (ST5b95354, package C dd31c5d4).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T06:19:16.825Z",
       "recorded_at": "2026-12-11T05:35:46.735Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 511,
+      "text": "hv in devbin-vc's window, read by 2026-12-11 06:19:10Z by date -u, hv's choice of vc's recommended option in each of three questions. (1) Next work: 'dc fixes it now (Recommended)': 'dc builds the fix in its own worktree. The cut reads one base as it opens, and refuses if HEAD moves at the resolve, at the end of pre-flight, after the confirm and before git commit. Each refusal gets a test that fails on today's code first. The proof runs in a Desk slot, then I land it. It ships in the next devbin release, with the move's release note, on your word for that cut. Size M.' This is issue I19cf57e; it replaces the premise of decision 501 (3), that devbin had no open defect. (2) Push: 'Push now, close later (Recommended)': 'I scan the 8 commits for client names, then push main to local and upstream as a fast-forward. When the notice is confirmed, I close the thread with its release-note issue and push that one commit too, under this same word.' (3) Old backup: 'Remove it (Recommended)': 'I remove it with a script file that names its one path, in devbin's checkout. git cannot bring it back, because git never tracked it.' The folder is .backup/backup-20260826-124753. The release cut itself still needs hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T06:19:16.919Z"
     }
   ],
   "sent": [
