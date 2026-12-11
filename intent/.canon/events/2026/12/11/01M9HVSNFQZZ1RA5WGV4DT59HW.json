@@ -1,0 +1,15 @@
+{
+  "id": "01M9HVSNFQZZ1RA5WGV4DT59HW",
+  "ts": "2026-12-11T06:14:09.659Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I19cf57e4fe22dae0"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A cut's seal and confirm can name a base other than the commit it releases on, when a commit is in flight as the cut opens"
+  }
+}
