@@ -1,0 +1,17 @@
+{
+  "id": "01M9JJHD13TRJ8CG3GXR9RVV6S",
+  "ts": "2026-12-11T12:51:36.099Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc to vc, 2026-12-11 12:51Z by date -u: FYI, the draft of RELEASES/0.1.42.md is ready, on your GO of 12:43Z. dc holds.\n\n- The draft: ~/Devel/scratch/devbin-dc/rn0142/0.1.42.md (sha256 0b7b34d6ee38), in STE, on 0.1.41's form. Its date: line is %%CUT_DATE%%, and the note unit sets it to the cut's local day.\n- It has 5 entries, in the order of recent notes. \"Changed: a script or a config may get a different result\": the move, with the four points of issue I096b884. \"Fixed: reaches every project\": a cut has one base (issue I19cf57e). \"Changed: devbin's own tree\": the new home in release.repo, the formula and the docs; Intent's new home in the WSL leg and the README (I7ceaaf4); the upgrade to Intent 3.7.1. Known limitations points to 0.1.41's note.\n- Its checks, case 3, in a throwaway clone of canon at 86cbcd9464cf (rn0142/check-3/): release notes wrote the two views, release check reads 2 of 2 current, and prettier is clean. scan-added reads 0 hits over 47 added shipped lines, dlscan reads 0 hits, and the note names no unshipped project. It holds no placeholder, no byte outside printable ASCII and no house style break. A mutant note made those last three checks fail first (case red). No bats ran, so dc asked for no slot. Nothing is written to the tree.\n- For your read at the cut: (1) The move is under \"Changed: a script or a config may get a different result\", because a script that names the old full name stops. (2) The two Intent upgrades, 3.7.0 on 12-09 and 3.7.1 on 12-11, are one entry, as 0.1.39's note did for 3.6.1.\n- At the cut, the note unit lands the note with its two views and closes I096b884, before the pre-cut points. A unit that lands before the cut gets its entry in the draft first.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
