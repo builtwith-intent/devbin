@@ -3,6 +3,7 @@
   "text": "On rhadamanth, gyges and kovacs, brew info devbin names the tap builtwith-intent/devbin, the tap fetches over https from the new home, and devbin --version runs.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "rhadamanth: checks-c at 2026-12-11 05:26:35Z by date -u read the tap builtwith-intent/devbin with origin https://github.com/builtwith-intent/homebrew-devbin.git, brew info's tap and devbin --version 0.1.41. gyges (05:26:56Z to 05:27:39Z) and kovacs (05:28:10Z to 05:28:48Z), from the sysadms' summaries relayed by gladstone-desk: brew update printed 'Redirected tap matthewsinclair/devbin to tap builtwith-intent/devbin', which sets origin to the API's https clone_url (Homebrew tap.rb, apply_redirected_remote!). brew tap lists builtwith-intent/devbin and not the old name. brew info devbin names Tap builtwith-intent/devbin, From https://github.com/builtwith-intent/homebrew-devbin, 0.1.41 linked. devbin --version reads devbin 0.1.41 (brew, 95e7e92e763f)."
   }
 }

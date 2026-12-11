@@ -2,7 +2,7 @@
 wp_id: WP-dd31
 title: C: Each machine moves to the new tap and the new remote
 scope: S
-status: WIP
+status: Done
 ---
 
 # WP-dd31: C: Each machine moves to the new tap and the new remote

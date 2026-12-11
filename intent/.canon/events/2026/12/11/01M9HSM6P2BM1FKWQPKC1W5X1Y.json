@@ -1,0 +1,14 @@
+{
+  "id": "01M9HSM6P2BM1FKWQPKC1W5X1Y",
+  "ts": "2026-12-11T05:36:13.507Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-dd31c5d4.3"
+  },
+  "payload": {
+    "evidence": "hv's word, vc decision 510 (2026-12-11 05:35:19Z by date -u): one read-only line on each host, find ~/Devel ~/work -maxdepth 5 -path '*/.git/config' -exec grep -l -E 'matthewsinclair/(homebrew-)?devbin' {} + 2>/dev/null. rhadamanth: checks-c at 05:26:35Z read no clone under ~/Devel/prj, ~/Devel/scratch or ~/Devel/cfg that names the old home. gyges, relayed verbatim by gladstone-desk: run at 05:35:37Z, output empty, exit 1 (grep ran and matched nothing), both folders exist. kovacs: relayed verbatim by gladstone-desk: run at 05:35:39Z, output empty, exit 1 (grep ran and matched nothing), both folders exist; the find reaches one .git/config under ~/Devel, and it does not name the old address."
+  }
+}
