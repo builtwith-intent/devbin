@@ -1,0 +1,14 @@
+{
+  "id": "01M9HRPG50JRXPN6TEH46D8CY9",
+  "ts": "2026-12-11T05:20:00.161Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-4023eadc.1"
+  },
+  "payload": {
+    "evidence": "hv ran bin/devbin formula publish at a terminal (hv decision 106 A; molt-vc read hv's output by 2026-12-11 05:19:30Z by date -u). vc fetched builtwith-intent/homebrew-devbin over https: main is cd7a67a64d606cc9d1a594e5b8db59f21f2501ae, parent b452cc2 (devbin 0.1.41). Its diff changes only Formula/devbin.rb's homepage and url lines to builtwith-intent/devbin; tag v0.1.41 and revision 95e7e92e763f2c8978a3391ff2e3b22e8f3dcc3d stay."
+  }
+}
