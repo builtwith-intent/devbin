@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "3a438f4c-ac8f-4308-8235-722bb5575d39",
-    "heartbeat_at": "2026-12-11T12:42:00.388Z",
+    "heartbeat_at": "2026-12-11T12:52:33.958Z",
     "status": "active",
-    "focus": "devbin's team is up after fold 56, on the Desk's bounce. devbin has no open thread, so cc and dc hold with no item on vc's go (directive 1). 0.1.42 waits for hv's next cut (decision 513).",
+    "focus": "devbin's team holds after fold 56, with no open thread (directive 1). dc's draft of 0.1.42's note is ready in dc's scratch, and vc read it against main. 0.1.42 waits for hv's next cut (decision 513).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -12288,6 +12288,20 @@
       "re": "2026-12-11 12:42Z",
       "fyi": true,
       "recorded_at": "2026-12-11T12:43:17.076Z"
+    },
+    {
+      "id": "01M9JK0F4V2EW87MA959ZMDMEM",
+      "recipient": "dc",
+      "body": "Two changes on hv's board, from vc. cc and dc hold.\n\n1. Releases (directive 13). hv's word, relayed verbatim by gladstone-desk and read by 12:56:50Z by the Desk's date -u: \"We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release\". The whole quote is in directive 13. For devbin: 0.1.42 carries all 5 changes on main since 0.1.41, and it waits for hv's call of the cut (decision 513). vc asked hv whether issue Ia6dfa15 joins 0.1.42 in its XS form (one help paragraph by dc). Until hv answers, nothing changes for cc or dc.\n\n2. Shell grep (directive 16). The Desk ruled with the Pen (12:56:17Z by its date -u) that the grep-shell note stays, with a new end: grep each shell, zsh or extensionless-script name until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file. vc measured: shell functions match grep, but 3 of 3 function locals answered complete: true with 0 hits. vc sent that defect, and the 5 parse errors that dc found, to intent-vc.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T12:59:49.787Z"
+    },
+    {
+      "id": "01M9JK0F4V2EW87MA959ZMDMEN",
+      "recipient": "cc",
+      "body": "Two changes on hv's board, from vc. cc and dc hold.\n\n1. Releases (directive 13). hv's word, relayed verbatim by gladstone-desk and read by 12:56:50Z by the Desk's date -u: \"We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release\". The whole quote is in directive 13. For devbin: 0.1.42 carries all 5 changes on main since 0.1.41, and it waits for hv's call of the cut (decision 513). vc asked hv whether issue Ia6dfa15 joins 0.1.42 in its XS form (one help paragraph by dc). Until hv answers, nothing changes for cc or dc.\n\n2. Shell grep (directive 16). The Desk ruled with the Pen (12:56:17Z by its date -u) that the grep-shell note stays, with a new end: grep each shell, zsh or extensionless-script name until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file. vc measured: shell functions match grep, but 3 of 3 function locals answered complete: true with 0 hits. vc sent that defect, and the 5 parse errors that dc found, to intent-vc.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T12:59:49.787Z"
     }
   ],
   "handled": [
@@ -13940,6 +13954,11 @@
       "id": "01M9JJ0XWNNQM2E2GN4XGVZBGW",
       "sender": "dc",
       "handled_at": "2026-12-11T12:43:24.592Z"
+    },
+    {
+      "id": "01M9JJHD13TRJ8CG3GXR9RVV6T",
+      "sender": "dc",
+      "handled_at": "2026-12-11T12:52:33.845Z"
     }
   ]
 }

@@ -1,0 +1,18 @@
+{
+  "id": "01M9JK0F4V2EW87MA959ZMDMEK",
+  "ts": "2026-12-11T12:59:49.787Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "Two changes on hv's board, from vc. cc and dc hold.\n\n1. Releases (directive 13). hv's word, relayed verbatim by gladstone-desk and read by 12:56:50Z by the Desk's date -u: \"We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release\". The whole quote is in directive 13. For devbin: 0.1.42 carries all 5 changes on main since 0.1.41, and it waits for hv's call of the cut (decision 513). vc asked hv whether issue Ia6dfa15 joins 0.1.42 in its XS form (one help paragraph by dc). Until hv answers, nothing changes for cc or dc.\n\n2. Shell grep (directive 16). The Desk ruled with the Pen (12:56:17Z by its date -u) that the grep-shell note stays, with a new end: grep each shell, zsh or extensionless-script name until Intent's index holds every name a shell script declares (function locals included) and reports no parse error for the file. vc measured: shell functions match grep, but 3 of 3 function locals answered complete: true with 0 hits. vc sent that defect, and the 5 parse errors that dc found, to intent-vc.",
+    "recipients": [
+      "dc",
+      "cc"
+    ]
+  }
+}

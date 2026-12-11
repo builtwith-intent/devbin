@@ -1,0 +1,16 @@
+{
+  "id": "01M9JJZ8B37Y7SHZ1CVTHY35AD",
+  "ts": "2026-12-11T12:59:10.051Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "hv"
+  },
+  "payload": {
+    "kind": "directive",
+    "seq": 13,
+    "text": "Batch releases. A release is not cut for a minor thing on its own, and the next release carries everything open, so there is no per-issue scheduling question to put to hv. hv, 2026-09-23 09:20Z, on 0.1.8: \"EVERYTHING is going into the next release. I don't want to be constantly making new releases for minor things. Just ship the lot in the next release. The end.\" hv restated it for every project on 2026-12-11, relayed verbatim by gladstone-desk and read by 12:56:50Z by the Desk's date -u: \"Can you reiterate to all Claudes that we are not doing multiple stupid bitty releases. We do a single release per project for any material piece(s) of work and we get as much of the outstanding work as we can into that release so that we don't spend all of the time doing releases and none of the time doing actual work. I expect that all of the projects doing releases here now should get everything that they can that is outstanding into the _next_ release, not into 16 tiny releases that take 45 weeks to get done.\" The Desk's terms for each vc: list what is outstanding and ready, or close to ready, for the next release, and bundle it. Do not cut a release for one small item when more is near. A change to a release that hv has ruled on goes back to hv as a question, with options."
+  }
+}

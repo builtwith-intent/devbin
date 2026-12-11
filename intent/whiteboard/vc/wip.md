@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 3a438f4c-ac8f-4308-8235-722bb5575d39
-heartbeat_at: 2026-12-11 12:42Z
+heartbeat_at: 2026-12-11 12:52Z
 status: active
-focus: "devbin's team is up after fold 56, on the Desk's bounce. devbin has no open thread, so cc and dc hold with no item on vc's go (directive 1). 0.1.42 waits for hv's next cut (decision 513)."
+focus: "devbin's team holds after fold 56, with no open thread (directive 1). dc's draft of 0.1.42's note is ready in dc's scratch, and vc read it against main. 0.1.42 waits for hv's next cut (decision 513)."
 claims: []
 ---
 
