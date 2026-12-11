@@ -1,0 +1,15 @@
+{
+  "id": "01M9HPNMAA1Z2TZ6006QZTXEZF",
+  "ts": "2026-12-11T04:44:34.506Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, typed in devbin-vc's window, read by 2026-12-11 04:44Z by date -u, hv's words: 'Ok. I'll drive from molt. Moving over there now ...'. It answered vc's report on ST5b95354b478c9471, which listed three decisions. vc's reading: hv drives the move of devbin and Molt from molt-vc's window. The Desk's orders settle two of devbin's decisions: the method is GitHub's transfer (decision 1), and each file outside devbin has one owner (decision 3). Decision 2, the re-render of the tap's v0.1.41 formula, stays open: vc sent molt-vc its exact text at 04:44Z by date -u, to put to hv with Molt's own decision. devbin's transfers, push of main and tap push run in devbin-vc's session, so they wait for hv's words as the Desk's verbatim relay with UTC time (vc asked the Desk at 04:44Z). If vc's permission check refuses a relayed word, vc puts the pinned command to hv and does not retry."
+  }
+}

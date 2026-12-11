@@ -1,0 +1,15 @@
+{
+  "id": "01M9HPXC0HYT9JG01QE4TF33CX",
+  "ts": "2026-12-11T04:48:48.145Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's words in molt-vc's question dialog, read by 2026-12-11 04:48:09Z by molt-vc's date -u (Molt hv decision 105), relayed verbatim by gladstone-desk. Item 1, the window, question: 'The cut-over window for both moves runs these steps: the four GitHub transfers, the upstream repoints, the landing and push of both tree changes, devbin's formula push, Molt's 1.5.8 cut, and then rhadamanth's brew move. When does it run?' hv chose 'Go when banks pass (Recommended)', whose text is: 'vc runs the window when both teams' tree changes pass their tests, and stops at the first failure. The Desk relays this word to devbin-vc. gyges, kovacs and the Pis still wait for your word.' Item 2, devbin's formula, question: 'devbin's tap formula, in devbin-vc's words: which way does devbin's formula reach the new tap?' hv chose '(a) Re-render v0.1.41 (Recommended)': devbin-vc re-renders the tap's v0.1.41 formula with the new URL during the cut-over, with bin/devbin formula publish, same tag and revision, no release. vc's reading: this is hv's word for devbin's steps in the window of ST5b95354b478c9471 (Molt ST4a973ea, design section 7, steps 3.2 to 3.4): the two transfers, the upstream repoint, the landing of WP A, the push of main to local and upstream, and the formula publish. It holds once devbin's and Molt's tree changes pass their tests and molt-vc reports step 3.1's quiet check, and it stops at the first failure. gyges and kovacs still wait for hv's word."
+  }
+}

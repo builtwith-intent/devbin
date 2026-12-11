@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "34566382-4b35-4b9c-94cb-2e94b65022f9",
-    "heartbeat_at": "2026-12-11T04:25:37.602Z",
+    "heartbeat_at": "2026-12-11T04:44:34.612Z",
     "status": "active",
-    "focus": "2026-12-10 19:21Z by date -u: fold order 55 is done. vc, cc and dc committed their folds after Intent's cut ended, and vc holds until the Desk's bounce first thing tomorrow. For hv: the push of the 3 fold commits, the old git-ignored .backup, and devbin's next work. Open: hold 48 (Cybri at Cybri's turn); issues I7fb7f9e and Ia6dfa15 parked. Restart note: next-vc-fold55.md in vc's scratch.",
+    "focus": "2026-12-11 04:45Z by date -u: ST5b95354, devbin's move to the builtwith-intent org, in one block with Molt's. hv drives from molt-vc's window; molt-vc owns the joint plan (Molt ST4a973ea). dc banks WP A, unlanded. vc waits for the window's GO, relayed verbatim by the Desk; devbin's decision 2 (the tap formula's re-render) is with molt-vc for hv. cc holds with no item.",
     "claims": [
       "ST5b95354b478c9471"
     ],
@@ -8522,7 +8522,8 @@
       "kind": "decision",
       "seq": 489,
       "text": "hv's try of test purge on the local build (decision 443), typed by hv in devbin-vc's window, read by 2026-12-07 16:26Z by date -u. hv ran the three commands of todo 253. The dry run in dc's tpurge clone listed 12 files of 6 runs, kept 1 run and removed nothing. The help section in dc's doc-unit tree showed the sentence that hv chose in decision 486. `bin/devbin test purge --prior-to 1w` was refused with the usage. hv named no change, so vc takes the try as ended: dc's hold 68 ends, vc lands the doc unit, dc lands the 0.1.41 note, and pc0141 runs at the note. A change that hv names before the cut gives a new unit, and pc0141 runs again. The cut and its push still need hv's word in devbin-vc's window.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T04:48:42.241Z",
       "recorded_at": "2026-12-07T16:26:36.056Z"
     },
     {
@@ -8777,7 +8778,8 @@
       "kind": "decision",
       "seq": 505,
       "text": "hv, typed in devbin-vc's window, read by 2026-12-10 19:06Z by date -u, hv's words: \"push the 10 devbin commits\". vc pinned devbin main 1cc8d21a2c4f. Both client-name scanners read the range from 61afacae6eb3 clean at 19:06:28Z by date -u: 0 hits, and all 36 paths are board and event files. vc pushed the tip to local at 19:06:47Z, then to upstream at 19:07:02Z by date -u, as a fast-forward of 10 commits (kit: ~/Devel/scratch/devbin-vc/20261210/push1906/). The Desk's fold order 55 said \"No push\", and hv's later word stands. Intent's 3.7.1 cut was running, and a push runs no Intent hook in devbin, which has no pre-push hook. The fold 55 commits are not in this push.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T04:48:42.148Z",
       "recorded_at": "2026-12-10T19:07:14.705Z"
     },
     {
@@ -8788,6 +8790,22 @@
       "state": "live",
       "recorded_at": "2026-12-11T04:36:34.843Z",
       "edited_at": "2026-12-11T04:41:50.471Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 507,
+      "text": "hv, typed in devbin-vc's window, read by 2026-12-11 04:44Z by date -u, hv's words: 'Ok. I'll drive from molt. Moving over there now ...'. It answered vc's report on ST5b95354b478c9471, which listed three decisions. vc's reading: hv drives the move of devbin and Molt from molt-vc's window. The Desk's orders settle two of devbin's decisions: the method is GitHub's transfer (decision 1), and each file outside devbin has one owner (decision 3). Decision 2, the re-render of the tap's v0.1.41 formula, stays open: vc sent molt-vc its exact text at 04:44Z by date -u, to put to hv with Molt's own decision. devbin's transfers, push of main and tap push run in devbin-vc's session, so they wait for hv's words as the Desk's verbatim relay with UTC time (vc asked the Desk at 04:44Z). If vc's permission check refuses a relayed word, vc puts the pinned command to hv and does not retry.",
+      "state": "live",
+      "recorded_at": "2026-12-11T04:44:34.506Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 508,
+      "text": "hv's words in molt-vc's question dialog, read by 2026-12-11 04:48:09Z by molt-vc's date -u (Molt hv decision 105), relayed verbatim by gladstone-desk. Item 1, the window, question: 'The cut-over window for both moves runs these steps: the four GitHub transfers, the upstream repoints, the landing and push of both tree changes, devbin's formula push, Molt's 1.5.8 cut, and then rhadamanth's brew move. When does it run?' hv chose 'Go when banks pass (Recommended)', whose text is: 'vc runs the window when both teams' tree changes pass their tests, and stops at the first failure. The Desk relays this word to devbin-vc. gyges, kovacs and the Pis still wait for your word.' Item 2, devbin's formula, question: 'devbin's tap formula, in devbin-vc's words: which way does devbin's formula reach the new tap?' hv chose '(a) Re-render v0.1.41 (Recommended)': devbin-vc re-renders the tap's v0.1.41 formula with the new URL during the cut-over, with bin/devbin formula publish, same tag and revision, no release. vc's reading: this is hv's word for devbin's steps in the window of ST5b95354b478c9471 (Molt ST4a973ea, design section 7, steps 3.2 to 3.4): the two transfers, the upstream repoint, the landing of WP A, the push of main to local and upstream, and the formula publish. It holds once devbin's and Molt's tree changes pass their tests and molt-vc reports step 3.1's quiet check, and it stops at the first failure. gyges and kovacs still wait for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T04:48:48.145Z"
     }
   ],
   "sent": [
