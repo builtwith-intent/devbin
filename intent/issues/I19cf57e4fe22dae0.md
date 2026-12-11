@@ -1,9 +1,10 @@
 ---
 issue: I19cf57e
 title: A cut's seal and confirm can name a base other than the commit it releases on, when a commit is in flight as the cut opens
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-11
+closed: 2026-12-11
 reporter: Matthew Sinclair
 ---
 
@@ -50,6 +51,8 @@ Each project that vendors devbin's kit gets the fix through the fleet sweep afte
 The resolve refuses when HEAD is not the base. It does not also refuse when the open read is dirty outside `release.unread`. The tree rule stays as `docs/configuration.md` writes it: while the tag is absent, the working tree may be dirty only inside what the release owns. That rule lets a person commit `devbin_version` first and write the note by hand (`docs/releasing.md`, step 3), and it lets the next run commit a stamp that a killed run left. Two releasecut arms prove those cases. A commit in flight at the open is still caught: either it lands, and a HEAD check refuses, or its paths stay dirty outside what the release owns, and the tree rule refuses. hv's approved scope (vc decision 511) named the HEAD checks only.
 
 The index.lock refusal is taken. It reads the lock's path with `git rev-parse --git-path index.lock`, so that it works in a linked worktree. Its message also names a `git status` that refreshes the index as a cause, and its first remedy is to run the cut again in a moment.
+
+Resolution: Fixed by 56dc9e04bdf6. A cut has one base, the commit that the RELEASE gate's open read names, and the seal names it clean when the tree is dirty only under release.unread. While the tag is absent, the cut reads HEAD again at the resolve, at the end of pre-flight, after the confirm step and before git commit. It stops, naming both commits, when HEAD is not the base. The resolve also stops while git's index is locked. The tree rule does not change (vc decision 512). Proof: dc's Desk run, rc=0 at 2026-12-11 07:35:28Z by date -u. The 6 new releasecut arms failed at the base and passed at the tip. releasecut and releasepublish ran whole, with 52 more readers by exact title, 169 treescan arms, scan-added and lint.
 
 ---
 
