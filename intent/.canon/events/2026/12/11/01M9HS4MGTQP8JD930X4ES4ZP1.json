@@ -1,0 +1,15 @@
+{
+  "id": "01M9HS4MGTQP8JD930X4ES4ZP1",
+  "ts": "2026-12-11T05:27:43.386Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST5b95354 package E (e0564157) stays open until the Desk confirms that molt-vc's one notice for both moves reached each team in design section 6. Then vc satisfies AC-e0564157.1, closes E, and asks whether the thread closes."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9HS4MDKNHZ7SR2P5C0ZAZ7P",
+  "ts": "2026-12-11T05:27:43.283Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "ST5b95354 package C (dd31c5d4) stays open until the Desk's sysadm rounds report from gyges and kovacs: brew info devbin names the tap builtwith-intent/devbin, the tap fetches over https from the new home, devbin --version runs, and no devbin clone there has a remote that names the old home. Then vc satisfies AC-dd31c5d4.1 and .3 and closes C. rhadamanth's part passed (checks-c, 2026-12-11 05:26:35Z)."
+  }
+}

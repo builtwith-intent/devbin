@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "34566382-4b35-4b9c-94cb-2e94b65022f9",
-    "heartbeat_at": "2026-12-11T05:15:13.854Z",
+    "heartbeat_at": "2026-12-11T05:27:43.593Z",
     "status": "active",
-    "focus": "2026-12-11 04:45Z by date -u: ST5b95354, devbin's move to the builtwith-intent org, in one block with Molt's. hv drives from molt-vc's window; molt-vc owns the joint plan (Molt ST4a973ea). dc banks WP A, unlanded. vc waits for the window's GO, relayed verbatim by the Desk; devbin's decision 2 (the tap formula's re-render) is with molt-vc for hv. cc holds with no item.",
+    "focus": "devbin's move to the builtwith-intent org (ST5b95354): packages A, B and D are done; C waits on the gyges and kovacs sysadm rounds, E on the Desk's notice.",
     "claims": [
       "ST5b95354b478c9471"
     ],
@@ -8822,6 +8822,22 @@
       "text": "hv's words in molt-vc's question dialog, read by 2026-12-11 05:03:46Z by molt-vc's date -u (Molt hv decision 106), relayed verbatim by gladstone-desk. A, devbin's formula, question: 'devbin's tap formula, again (devbin-vc's words): bin/devbin formula publish takes its yes only from a person at a terminal (it reads /dev/tty and has no --yes), so devbin-vc cannot run it. Which way does devbin's formula reach the new tap?' hv chose '(a) hv runs it (Recommended)': 'hv runs bin/devbin formula publish in a terminal tab in devbin's canon, during the window, after devbin-vc lands the tree change and pushes main, and types y. It pushes the re-rendered v0.1.41 formula to builtwith-intent/homebrew-devbin: same tag and revision, no release. It costs hv one command and one y.' B, the hosts: hv chose 'Sysadms, via the Desk (Recommended)': 'Once rhadamanth is green, the Desk sends the exact lines to gyges-sysadm and kovacs-sysadm (one round each, for both taps) and to rhadamanth-sysadm for the Pis. No sudo is needed. Each sends its output back.' vc's reading: this replaces part 2 of vc decision 508, whose premise (devbin-vc runs the publish) proved false at 04:56Z by dc's read of lib/cmd/formula. When main is pushed in the window, vc tells the Desk, and the Desk tells hv that the publish is ready to run (ST5b95354, WP D 4023eadc).",
       "state": "live",
       "recorded_at": "2026-12-11T05:04:18.232Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 58,
+      "text": "ST5b95354 package C (dd31c5d4) stays open until the Desk's sysadm rounds report from gyges and kovacs: brew info devbin names the tap builtwith-intent/devbin, the tap fetches over https from the new home, devbin --version runs, and no devbin clone there has a remote that names the old home. Then vc satisfies AC-dd31c5d4.1 and .3 and closes C. rhadamanth's part passed (checks-c, 2026-12-11 05:26:35Z).",
+      "state": "live",
+      "recorded_at": "2026-12-11T05:27:43.283Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 59,
+      "text": "ST5b95354 package E (e0564157) stays open until the Desk confirms that molt-vc's one notice for both moves reached each team in design section 6. Then vc satisfies AC-e0564157.1, closes E, and asks whether the thread closes.",
+      "state": "live",
+      "recorded_at": "2026-12-11T05:27:43.386Z"
     }
   ],
   "sent": [

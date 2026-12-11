@@ -3,6 +3,7 @@
   "text": "devbin canon's upstream names git@github.com-matthewsinclair:builtwith-intent/devbin.git, and git ls-remote upstream main equals the pushed tip.",
   "kind": "non-test",
   "state": {
-    "is": "unsatisfied"
+    "is": "satisfied",
+    "evidence": "checks-c at 2026-12-11 05:26:35Z by date -u: devbin canon's upstream is git@github.com-matthewsinclair:builtwith-intent/devbin.git (repointed 05:12:46Z), and git ls-remote upstream main and refs/remotes/upstream/main both read the pushed tip d8abef4482726faffdbf7b5bc53587f6b075d3fa."
   }
 }

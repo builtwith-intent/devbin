@@ -1,0 +1,14 @@
+{
+  "id": "01M9HS4B0EWHQ1GMTZRK3JRE05",
+  "ts": "2026-12-11T05:27:33.647Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-dd31c5d4.2"
+  },
+  "payload": {
+    "evidence": "checks-c at 2026-12-11 05:26:35Z by date -u: devbin canon's upstream is git@github.com-matthewsinclair:builtwith-intent/devbin.git (repointed 05:12:46Z), and git ls-remote upstream main and refs/remotes/upstream/main both read the pushed tip d8abef4482726faffdbf7b5bc53587f6b075d3fa."
+  }
+}

@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 34566382-4b35-4b9c-94cb-2e94b65022f9
-heartbeat_at: 2026-12-11 05:15Z
+heartbeat_at: 2026-12-11 05:27Z
 status: active
-focus: "2026-12-11 04:45Z by date -u: ST5b95354, devbin's move to the builtwith-intent org, in one block with Molt's. hv drives from molt-vc's window; molt-vc owns the joint plan (Molt ST4a973ea). dc banks WP A, unlanded. vc waits for the window's GO, relayed verbatim by the Desk; devbin's decision 2 (the tap formula's re-render) is with molt-vc for hv. cc holds with no item."
+focus: "devbin's move to the builtwith-intent org (ST5b95354): packages A, B and D are done; C waits on the gyges and kovacs sysadm rounds, E on the Desk's notice."
 claims: [ST5b95354b478c9471]
 ---
 
@@ -24,6 +24,8 @@ _(none)_
 ## Holds
 
 - Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends today's hold on Cybri and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word. (edited)
+- ST5b95354 package C (dd31c5d4) stays open until the Desk's sysadm rounds report from gyges and kovacs: brew info devbin names the tap builtwith-intent/devbin, the tap fetches over https from the new home, devbin --version runs, and no devbin clone there has a remote that names the old home. Then vc satisfies AC-dd31c5d4.1 and .3 and closes C. rhadamanth's part passed (checks-c, 2026-12-11 05:26:35Z).
+- ST5b95354 package E (e0564157) stays open until the Desk confirms that molt-vc's one notice for both moves reached each team in design section 6. Then vc satisfies AC-e0564157.1, closes E, and asks whether the thread closes.
 
 ## Watch-outs
 
