@@ -8866,7 +8866,8 @@
       "kind": "decision",
       "seq": 512,
       "text": "vc's ruling for dc on issue I19cf57e's fix 2, 2026-12-11 06:28Z by date -u, inside hv's approved scope (decision 511): the resolve refuses when HEAD is not the base, and the tree rule stays as docs/configuration.md:416 writes it (dirty only inside what the release owns, while the tag is absent). The issue's clause 'or when the open read is not clean outside release.unread' is dropped: it would refuse a cut that opens with a hand-written note or a killed run's stamp, against docs/releasing.md step 3 and releasecut.bats:436 and :449. The index.lock refusal is taken, with the path from git rev-parse --git-path index.lock. The proof takes the readers of cut_run by the change's condition, by exact title outside releasecut.bats. I19cf57e's text carries the ruling.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T07:53:53.900Z",
       "recorded_at": "2026-12-11T06:29:02.886Z"
     },
     {
@@ -8874,8 +8875,17 @@
       "kind": "todo",
       "seq": 259,
       "text": "dc's XS unit (vc's brief, 2026-12-11 07:15Z by date -u): README.md's section 'Moving to the builtwith-intent tap' trusts the new tap before any check that it moved. Homebrew moves a tap only when its update reaches GitHub's API, and it refuses the move when the new name is trusted first (Homebrew 7.0.20 tap.rb:598-620). dc adds a brew tap check before the trust, the API condition and its remedy, the brew untrust remedy, and the rule to name the formula devbin or builtwith-intent/devbin/devbin. Proof by the ihome model, in a light slot. vc lands it. Its push waits for hv's word, with I19cf57e's fix.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T07:50:27.822Z",
       "recorded_at": "2026-12-11T07:15:40.474Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 513,
+      "text": "hv by dialog in devbin-vc's window, read by 2026-12-11 07:53:45Z by date -u, hv's choice of vc's recommended option in each of two questions. (1) Push: 'Push now (Recommended)': 'I push devbin's main to local, then upstream, as a fast-forward of the 7 scanned commits. GitHub's README then shows the brew tap check that the move notice now tells each team to run.' The 7 commits are f365f49df to aed6f8189 above 03c1c3287dd4: the cut's base fix (56dc9e04bdf6, issue I19cf57e, closed in ff646899f), the README's move steps (aed6f818988e), and their records. Both client-name scans read the range clean at 07:49:53Z. (2) Release: 'With the next batch (Recommended)': 'No cut today. This follows your batching rule: a release carries everything open and is not cut for a small thing alone. The fixes wait on main, and the next release carries them with its note.' So 0.1.42 is not cut today. It carries the two fixes and the move's release-note entry (issue I096b884) when hv calls the next cut. vc archived the executed decision 512.",
+      "state": "live",
+      "recorded_at": "2026-12-11T07:53:53.993Z"
     }
   ],
   "sent": [
