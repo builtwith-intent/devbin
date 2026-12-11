@@ -1,0 +1,14 @@
+{
+  "id": "01M9J4SDDFCGQ67MBRJM1Q3VCR",
+  "ts": "2026-12-11T08:51:18.576Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.satisfy",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-e0564157.1"
+  },
+  "payload": {
+    "evidence": "One notice for both moves, molt-vc's, went through gladstone-desk, as the joint plan says (Molt's ST4a973ea design section 6; devbin sends no notice of its own). It carries molt-vc's file list, which holds every devbin file that devbin-vc's scan of 2026-12-11 05:29Z to 05:32Z by date -u found outside devbin's tree, grouped by the team that owns it. The Desk delivered it to 5 teams by 06:07:16Z by date -u (molt-vc's account, after 07:44:13Z by date -u). From then on its common part tells a user to check brew tap before brew trust. The Desk keeps the other 4 teams, which have no live seat, in its owed list. hv's ruling, in the Desk's question dialog, read there by 08:49:13Z by date -u, relayed by gladstone-desk: 'Treat the notice as done for the threads. molt-vc and devbin-vc close package E and their move threads today. The Desk keeps the 4 rows in its owed list and sends each team the notice when it next starts.'"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "01M9J4SD9PD560FZV3ZC4EGEEX",
+  "ts": "2026-12-11T08:51:18.455Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "ac.edit",
+  "subject": {
+    "type": "ac",
+    "id": "ST5b95354b478c9471/AC-e0564157.1"
+  },
+  "payload": {
+    "text": "One notice for both moves, which names each file of design section 6 by its project, went out through the Desk. Each team with a live seat has it, and the Desk keeps each other team in its owed list and sends the notice at that team's next start (hv's ruling of 2026-12-11)."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9J4SDQ0GPX4ZVB8R8CNHNGE",
+  "ts": "2026-12-11T08:51:18.880Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv in the Desk's question dialog, read there by 2026-12-11 08:49:13Z by date -u, relayed by gladstone-desk. The Desk's question: the move notice for Molt and devbin still had to reach 4 teams with no live seat, and both move threads stayed open until it did, so how do we close this? hv chose 'Close now, Desk delivers (Recommended)': 'Treat the notice as done for the threads. molt-vc and devbin-vc close package E and their move threads today. The Desk keeps the 4 rows in its owed list and sends each team the notice when it next starts. Costs nothing now. The redirect keeps old links working.' vc reworded AC-e0564157.1 to the ruled criterion, satisfied it, closed package E (released hold 59) and closed ST5b95354 in one commit. vc pushes the close under hv's word of decision 511."
+  }
+}

@@ -8,9 +8,7 @@
     "heartbeat_at": "2026-12-11T07:55:37.574Z",
     "status": "active",
     "focus": "devbin's move to the builtwith-intent org (ST5b95354): packages A to D are done; E waits for the Desk's word that the move notice reached its last four teams, then vc closes the thread. The cut's base fix and the README's move steps are landed and pushed; 0.1.42 waits for hv's next cut.",
-    "claims": [
-      "ST5b95354b478c9471"
-    ],
+    "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
     "migrated_at": "2026-09-16T07:01:28.682Z"
@@ -8787,7 +8785,8 @@
       "kind": "decision",
       "seq": 506,
       "text": "hv, typed in devbin-vc's window, read by 2026-12-11 04:29Z by date -u, hv's words: 'I want to move the repos for devbin from matthewsinclair/devbin etc to builtwith-intent/devbin etc. I am going to do the same thing for molt, too. [...] I want to repeat that for devbin before we move forward today. [...] Please raise a ST and WP for this now here and then elaboerate the ST and WPs. Note that I am doing the same thing with molt, so please coordinate with molt-vc so that we're all in sync and this is done in one block.' hv's word to the Desk, relayed by gladstone-desk and read there by 04:30:05Z by date -u: 'You have The Desk. Please coordinate this change first thing, then we can get back to the rest of the plan.' hv's second word to the Desk, relayed verbatim by gladstone-desk and read there by 04:39:00Z by date -u: 'Can you also ensure that: - molt and devbin are doing the same thing, ie not repeating previous mistakes or duplicating work'. vc's reading: devbin's GitHub home moves to the builtwith-intent org first, in one block with Molt's move, by GitHub's transfer, before other work. molt-vc owns the one joint plan, the window, rhadamanth's host pass and the one notice (Molt's ST4a973ea, design sections 3, 7 and 8); devbin-vc agreed it at 04:40Z by date -u. Each team changes only its own repositories. vc raised ST5b95354b478c9471 with its design and packages A to E (tree 44a6f047, transfers 2e46a1e9, machines dd31c5d4, the tap's formula 4023eadc, notices e0564157), started and claimed it by 04:36Z, and added a check for each of the Desk's six mistakes of Intent's move (design section 11) at 04:41Z by date -u. Each transfer, push, and tap or remote change waits for hv's word in devbin-vc's window or the Desk's verbatim relay; gyges and kovacs change in one sysadm round for both moves, routed by the Desk. The thread's three decisions for hv are in its design, section 8.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T08:52:07.023Z",
       "recorded_at": "2026-12-11T04:36:34.843Z",
       "edited_at": "2026-12-11T04:41:50.471Z"
     },
@@ -8841,7 +8840,8 @@
       "kind": "hold",
       "seq": 59,
       "text": "ST5b95354 package E (e0564157) stays open until the Desk confirms that molt-vc's one notice for both moves reached each team in design section 6. Then vc satisfies AC-e0564157.1, closes E, and asks whether the thread closes.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T08:51:18.762Z",
       "recorded_at": "2026-12-11T05:27:43.386Z"
     },
     {
@@ -8886,6 +8886,14 @@
       "text": "hv by dialog in devbin-vc's window, read by 2026-12-11 07:53:45Z by date -u, hv's choice of vc's recommended option in each of two questions. (1) Push: 'Push now (Recommended)': 'I push devbin's main to local, then upstream, as a fast-forward of the 7 scanned commits. GitHub's README then shows the brew tap check that the move notice now tells each team to run.' The 7 commits are f365f49df to aed6f8189 above 03c1c3287dd4: the cut's base fix (56dc9e04bdf6, issue I19cf57e, closed in ff646899f), the README's move steps (aed6f818988e), and their records. Both client-name scans read the range clean at 07:49:53Z. (2) Release: 'With the next batch (Recommended)': 'No cut today. This follows your batching rule: a release carries everything open and is not cut for a small thing alone. The fixes wait on main, and the next release carries them with its note.' So 0.1.42 is not cut today. It carries the two fixes and the move's release-note entry (issue I096b884) when hv calls the next cut. vc archived the executed decision 512.",
       "state": "live",
       "recorded_at": "2026-12-11T07:53:53.993Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 514,
+      "text": "hv in the Desk's question dialog, read there by 2026-12-11 08:49:13Z by date -u, relayed by gladstone-desk. The Desk's question: the move notice for Molt and devbin still had to reach 4 teams with no live seat, and both move threads stayed open until it did, so how do we close this? hv chose 'Close now, Desk delivers (Recommended)': 'Treat the notice as done for the threads. molt-vc and devbin-vc close package E and their move threads today. The Desk keeps the 4 rows in its owed list and sends each team the notice when it next starts. Costs nothing now. The redirect keeps old links working.' vc reworded AC-e0564157.1 to the ruled criterion, satisfied it, closed package E (released hold 59) and closed ST5b95354 in one commit. vc pushes the close under hv's word of decision 511.",
+      "state": "live",
+      "recorded_at": "2026-12-11T08:51:18.880Z"
     }
   ],
   "sent": [
