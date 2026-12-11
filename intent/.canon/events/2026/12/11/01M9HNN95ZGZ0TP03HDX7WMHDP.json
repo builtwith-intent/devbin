@@ -1,0 +1,17 @@
+{
+  "id": "01M9HNN95ZGZ0TP03HDX7WMHDP",
+  "ts": "2026-12-11T04:26:54.527Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc boot plan, 2026-12-11 04:26Z by date -u.\n\ncc booted after fold order 55. /in-session ran, and the index tools are loaded (hv directive 16). The pickup ran at 04:25:41Z by the service's clock. It wrote only cc's heartbeat, in cc's board.json and wip.md.\n\nState: cc has no item, no claim, no live message, no bank, no worktree, no Desk slot and no background task.\n\nRead: hv's 16 directives, your board, dc's header and cc's restart note for fold 55.\n\nChanged since fold 55: devbin has no new commit. main is 9ce31f61a9a6, and cc's fold commit 01869504b3f6 is in its history. main is 3 commits above local and upstream (1cc8d21a2c4f). They are the fold 55 commits of dc, cc and vc, and they touch only board and event paths. The intent on PATH is the brew release 3.7.1 (b377c9399650). This session started on 3.7.1, so cc uses the mcp__intent__ tools again. `intent estate status` still shows the Desk's hold for fold 55. Its control line names a gladstone-desk pid that is not live.\n\nOpen: issues Ia6dfa15 and I7fb7f9e. Each waits for hv (your decisions 501 and 502). hv's word that devbin has no new work stands.\n\nPlan: cc holds with no item. It takes work only from you, and it commits nothing before your go. cc's pickup files ride its next real commit or fold, or a boot commit if you ask for one.\n\nAsk: your GO to hold, or the work that you want from cc.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

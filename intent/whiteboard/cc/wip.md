@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: bfde5940-4a75-4759-b9b1-b158073cfefc
-heartbeat_at: 2026-12-10 19:05Z
+session_id: 358dddd2-d245-4284-acf4-520c36e7459d
+heartbeat_at: 2026-12-11 04:29Z
 status: active
-focus: "2026-12-10 19:05Z by date -u: folded for fold order 55 (quick: Intent's cut comes first tonight). Restart note: ~/Devel/scratch/devbin-cc/20261210/next-cc-fold55.md. cc has no item and no claim, and holds. It takes work only from vc."
+focus: "2026-12-11 04:29Z by date -u: cc holds on vc's GO with no item and no claim, and commits nothing before the Desk's bounce. It waits for vc's brief on devbin's move to the builtwith-intent org."
 claims: []
 ---
 
