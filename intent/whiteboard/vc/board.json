@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "34566382-4b35-4b9c-94cb-2e94b65022f9",
-    "heartbeat_at": "2026-12-11T07:55:37.574Z",
+    "heartbeat_at": "2026-12-11T08:53:09.830Z",
     "status": "active",
-    "focus": "devbin's move to the builtwith-intent org (ST5b95354): packages A to D are done; E waits for the Desk's word that the move notice reached its last four teams, then vc closes the thread. The cut's base fix and the README's move steps are landed and pushed; 0.1.42 waits for hv's next cut.",
+    "focus": "devbin has no open thread. Its move to the builtwith-intent org (ST5b95354) is closed and pushed, and the Desk sends the notice to the last 4 teams at their next start. The cut's base fix and the README's move steps are pushed. 0.1.42 waits for hv's next cut, with the move's release-note entry (I096b884).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8858,7 +8858,8 @@
       "kind": "decision",
       "seq": 511,
       "text": "hv in devbin-vc's window, read by 2026-12-11 06:19:10Z by date -u, hv's choice of vc's recommended option in each of three questions. (1) Next work: 'dc fixes it now (Recommended)': 'dc builds the fix in its own worktree. The cut reads one base as it opens, and refuses if HEAD moves at the resolve, at the end of pre-flight, after the confirm and before git commit. Each refusal gets a test that fails on today's code first. The proof runs in a Desk slot, then I land it. It ships in the next devbin release, with the move's release note, on your word for that cut. Size M.' This is issue I19cf57e; it replaces the premise of decision 501 (3), that devbin had no open defect. (2) Push: 'Push now, close later (Recommended)': 'I scan the 8 commits for client names, then push main to local and upstream as a fast-forward. When the notice is confirmed, I close the thread with its release-note issue and push that one commit too, under this same word.' (3) Old backup: 'Remove it (Recommended)': 'I remove it with a script file that names its one path, in devbin's checkout. git cannot bring it back, because git never tracked it.' The folder is .backup/backup-20260826-124753. The release cut itself still needs hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T08:53:09.662Z",
       "recorded_at": "2026-12-11T06:19:16.919Z"
     },
     {
@@ -8892,7 +8893,8 @@
       "kind": "decision",
       "seq": 514,
       "text": "hv in the Desk's question dialog, read there by 2026-12-11 08:49:13Z by date -u, relayed by gladstone-desk. The Desk's question: the move notice for Molt and devbin still had to reach 4 teams with no live seat, and both move threads stayed open until it did, so how do we close this? hv chose 'Close now, Desk delivers (Recommended)': 'Treat the notice as done for the threads. molt-vc and devbin-vc close package E and their move threads today. The Desk keeps the 4 rows in its owed list and sends each team the notice when it next starts. Costs nothing now. The redirect keeps old links working.' vc reworded AC-e0564157.1 to the ruled criterion, satisfied it, closed package E (released hold 59) and closed ST5b95354 in one commit. vc pushes the close under hv's word of decision 511.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T08:53:09.745Z",
       "recorded_at": "2026-12-11T08:51:18.880Z"
     }
   ],
