@@ -5209,3 +5209,149 @@ three_gates() {
   [[ "$(row_of pre-flight)" == *"release.legs: near: its last run since v1.0.0 with the leg config HEAD declares, at ${head:0:12}, is failed"* ]] ||
     fail "pre-flight did not read the whole red run, or read the green part: $(row_of pre-flight)"
 }
+
+# ============================================================================
+# I19cf57e: A COMMIT THAT LANDS IN THE CHECKOUT WHILE A CUT RUNS. The cut has
+# one base, the commit its RELEASE gate opened on, read with release.unread
+# loaded. While the tag is absent, the cut reads HEAD again at the resolve, at
+# the end of pre-flight, after the confirm step and before git commit. A cut
+# whose HEAD moved stops and names both commits. A cut that finds git's index
+# locked stops at the resolve. Each seam below lands one peer commit, once.
+# ============================================================================
+
+# peer_lands <proj>: write $DEVBIN_TEST_TMPDIR/land.sh, which lands one empty
+# commit on <proj>'s HEAD the first time it runs and does nothing after, as a
+# peer's commit lands in the checkout while a cut runs. It uses git's plumbing
+# alone, so the index and the tree do not change.
+peer_lands() {
+  cat >"$DEVBIN_TEST_TMPDIR/land.sh" <<SH || return 1
+#!/bin/sh
+[ ! -e "$DEVBIN_TEST_TMPDIR/landed" ] || exit 0
+: >"$DEVBIN_TEST_TMPDIR/landed" || exit 1
+cd "$1" || exit 1
+c="\$(env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git -c user.name=peer -c user.email=peer@example.com commit-tree 'HEAD^{tree}' -p HEAD -m "a peer's commit lands")" || exit 1
+env -u GIT_DIR -u GIT_INDEX_FILE -u GIT_WORK_TREE git update-ref HEAD "\$c"
+SH
+  chmod +x "$DEVBIN_TEST_TMPDIR/land.sh"
+}
+
+# gh_lands_at <proj> <cmd> <verb>: the gh stub lands a peer's commit on <proj>
+# (peer_lands) at its first `gh <cmd> <verb>`, then answers as it did.
+gh_lands_at() {
+  local stub="$DEVBIN_TEST_TMPDIR/stubs/gh" body
+  peer_lands "$1" || return 1
+  body="$(cat "$stub")" || return 1
+  # shellcheck disable=SC2016 # the stub's own $1 and $2, expanded when it runs
+  printf '#!/bin/sh\nif [ "$1 $2" = "%s %s" ]; then "%s" || exit 1; fi\n%s\n' \
+    "$2" "$3" "$DEVBIN_TEST_TMPDIR/land.sh" "${body#\#!/bin/sh$'\n'}" >"$stub"
+}
+
+# date_lands_path <proj>: PATH with a date in front whose `+%F`, the cut's one
+# read of the clock, at its resolve, first lands a peer's commit on <proj>
+# (peer_lands). It runs the real date for everything, as date_day_path's
+# shim does.
+date_lands_path() {
+  local shim="$DEVBIN_TEST_TMPDIR/datelands" real
+  real="$(command -v date)"
+  mkdir -p "$shim"
+  peer_lands "$1" || return 1
+  # shellcheck disable=SC2016 # the shim's own $1 and $@, expanded when it runs
+  printf '#!/bin/sh\nif [ "$1" = +%%F ]; then "%s" || exit 1; fi\nexec "%s" "$@"\n' "$DEVBIN_TEST_TMPDIR/land.sh" "$real" >"$shim/date"
+  chmod +x "$shim/date"
+  printf '%s:%s\n' "$shim" "$PATH"
+}
+
+# assert_peer_stop <proj> <base>: the last `run` names both commits, the
+# landed one as HEAD and <base> as the commit the cut opened on, and made no
+# release commit.
+assert_peer_stop() {
+  local head
+  [ -e "$DEVBIN_TEST_TMPDIR/landed" ] || fail "the fixture's commit never landed: $output"
+  head="$(git -C "$1" rev-parse HEAD)"
+  [ "$(git -C "$1" log -1 --format=%s "$head")" = "a peer's commit lands" ] ||
+    fail "HEAD is not the landed commit: $(git -C "$1" log -2 --format=%s)"
+  assert_output_contains "HEAD is ${head:0:12}, not ${2:0:12}, the commit this cut opened on: a commit landed in this checkout while the cut ran."
+  [ "$(release_commits "$1")" -eq 0 ] || fail "a release commit was made: $(git -C "$1" log --oneline -3)"
+}
+
+@test "I19cf57e: a cut whose tree is dirty only under release.unread seals the commit it opened on and the release commit it closed on, each clean" {
+  local base rel out
+  proj="$(board_project)"
+  base="$(git -C "$proj" rev-parse HEAD)"
+  printf 'more\n' >>"$proj/board/b.json"
+  run release_in "$proj" v1.0.1 --yes
+  assert_success
+  assert_released "$proj"
+  rel="$(git -C "$proj" rev-parse 'v1.0.1^{commit}')"
+  # The seal line is in the run's kept log, the .out the seal pairs with.
+  out="$(seal_of "$proj/tmp/release" release out)" || fail "the cut left no RELEASE record: $output"
+  grep -qF "\"commit\":\"$base\",\"commit_at_close\":\"$rel\"," "$out" ||
+    fail "the seal line does not name $base at the open and $rel at the close, each clean: $(grep -F '"commit":' "$out" || echo '(no seal line)')"
+}
+
+@test "I19cf57e: a commit that lands after the cut opens, before its resolve reads HEAD, stops the cut at the resolve, naming both commits: nothing stamped" {
+  local base
+  proj="$(cut_project)"
+  base="$(git -C "$proj" rev-parse HEAD)"
+  PATH="$(date_lands_path "$proj")" run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at resolve
+  assert_peer_stop "$proj" "$base"
+  assert_output_contains "Let it land, then run the cut again"
+  [ "$(cat "$proj/VERSION")" = 1.0.0 ] || fail "the version was stamped: $(cat "$proj/VERSION")"
+  if gate_ran; then fail "a gate ran after the resolve refused"; fi
+}
+
+@test "I19cf57e: a commit that lands while pre-flight reads stops the cut at pre-flight, naming both commits, before the confirm step" {
+  local base
+  proj="$(cut_project)"
+  base="$(git -C "$proj" rev-parse HEAD)"
+  gh_lands_at "$proj" auth status
+  run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at pre-flight
+  assert_peer_stop "$proj" "$base"
+  assert_state confirm "(no row confirm)"
+  [ "$(cat "$proj/VERSION")" = 1.0.0 ] || fail "the version was stamped: $(cat "$proj/VERSION")"
+}
+
+@test "I19cf57e: a commit that lands while the confirm step reads the release object stops the cut after the confirm, at the stamp step, naming both commits: nothing stamped" {
+  local base
+  proj="$(cut_project)"
+  base="$(git -C "$proj" rev-parse HEAD)"
+  gh_lands_at "$proj" release view
+  run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at stamp
+  assert_peer_stop "$proj" "$base"
+  assert_state confirm "done"
+  [ "$(cat "$proj/VERSION")" = 1.0.0 ] || fail "the version was stamped: $(cat "$proj/VERSION")"
+}
+
+@test "I19cf57e: a commit that lands while the stamp step runs stops the cut before git commit, naming both commits, and the next run commits the stamp on the new HEAD" {
+  local base landed
+  proj="$(derived_project "$DEVBIN_TEST_TMPDIR/land.sh")"
+  peer_lands "$proj"
+  base="$(git -C "$proj" rev-parse HEAD)"
+  run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at commit
+  assert_peer_stop "$proj" "$base"
+  assert_output_contains "Let it land, then run the cut again: the stamp stays in the tree, and the next run commits it on the new HEAD"
+  assert_state stamp "done"
+  [ "$(cat "$proj/VERSION")" = 1.0.1 ] || fail "the stamp is not in the tree: $(cat "$proj/VERSION")"
+  landed="$(git -C "$proj" rev-parse HEAD)"
+  run release_in "$proj" v1.0.1 --yes
+  assert_success
+  assert_released "$proj"
+  [ "$(git -C "$proj" rev-parse 'v1.0.1^{commit}~1')" = "$landed" ] ||
+    fail "the release commit is not on the landed commit: $(git -C "$proj" log -3 --format=%s)"
+}
+
+@test "I19cf57e: a cut that finds git's index locked stops at the resolve, naming the lock and run the cut again in a moment first: nothing stamped" {
+  local lock
+  proj="$(cut_project)"
+  lock="$(cd "$proj" && git rev-parse --path-format=absolute --git-path index.lock)"
+  : >"$lock"
+  run release_in "$proj" v1.0.1 --yes
+  assert_stopped_at resolve
+  assert_output_contains "git's index is locked: $lock. A git command holds the lock, eg a commit in flight, or a git status that refreshes the index. Run the cut again in a moment."
+  [ "$(cat "$proj/VERSION")" = 1.0.0 ] || fail "the version was stamped: $(cat "$proj/VERSION")"
+  [ "$(release_commits "$proj")" -eq 0 ] || fail "a release commit was made: $(git -C "$proj" log --oneline -2)"
+}
