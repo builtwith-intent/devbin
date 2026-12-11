@@ -1,0 +1,13 @@
+{
+  "schema": "intent/issue@4.0",
+  "id": "I096b884bfcb90c0f",
+  "origin": "01M9J11J32QAYKJW95JG8NQBJM",
+  "realised": true,
+  "slug": "devbin-s-next-release-note-says-that-its-reposit",
+  "title": "devbin's next release note says that its repository and tap moved to the builtwith-intent org",
+  "status": "open",
+  "severity": "low",
+  "created": "2026-12-11",
+  "reporter": "Matthew Sinclair",
+  "body": "devbin's repository and its Homebrew tap moved from `matthewsinclair` to the `builtwith-intent` organisation on GitHub on 2026-12-11 (ST5b95354b478c9471). The tree change landed as `d8abef448272`, and the tap's formula was published again at v0.1.41 with the new homepage and url. No release has carried the move yet, so no release note says it.\n\nThe next release's note unit adds one entry. It says:\n\n- the repository is now `github.com/builtwith-intent/devbin`, and GitHub sends each old address on to it;\n- a fresh install is `brew install builtwith-intent/devbin/devbin`;\n- an existing machine moves to the new tap as README.md's section \"Moving to the builtwith-intent tap\" says: `brew update`, a check that `brew tap` lists `builtwith-intent/devbin`, then `brew trust builtwith-intent/devbin`. Homebrew moves the tap only when the update reaches GitHub's API, and it refuses the move when the new name is trusted first;\n- after the move, name the formula `devbin` or `builtwith-intent/devbin/devbin`: with the old full name, `brew upgrade` and `brew outdated` stop, and `brew install` taps the old name again.\n\nBy the project's rule, the note lands with that release, released and dated. This issue closes when that note lands.\n"
+}

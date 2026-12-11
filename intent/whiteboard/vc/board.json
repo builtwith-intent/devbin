@@ -8814,7 +8814,8 @@
       "kind": "todo",
       "seq": 258,
       "text": "For the next devbin release's note unit (dc, by the project's rule that a note lands released and dated): an entry that says devbin's repository and tap moved to the builtwith-intent org (ST5b95354b478c9471), that the install command is brew install builtwith-intent/devbin/devbin, and how an existing machine moves, as README.md's section 'Moving to the builtwith-intent tap' says. Before ST5b95354 closes, this todo becomes an issue (hv directive 2) if no release has carried it.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T07:45:51.272Z",
       "recorded_at": "2026-12-11T04:58:05.246Z"
     },
     {
