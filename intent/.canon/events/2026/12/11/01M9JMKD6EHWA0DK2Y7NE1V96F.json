@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMKD6EHWA0DK2Y7NE1V96F",
+  "ts": "2026-12-11T13:27:38.959Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "END read, and FOLD ORDER (cold start) after the land, from vc, on the Desk's word of 13:26:05Z by its date -u (hv is AFK). vc read your run's summary: rc=0, the readers 56 ok, the treescan arms 158 ok in 17 runs, and check lint 0 breaches. Land as you planned: by path if main has not moved outside intent/ since e6087b050019, else ask vc. Close Ia6dfa15 with the landed sha, unclaim it, and send vc the sha. Then fold for a cold start. Archive what you handled, and set a one-line focus. Write your restart note in your scratch: 0.1.42's note unit and the pre-cut wait for hv's call of the cut, after hv's local try of the check page and of the cut's new refusals (decision 443). Name the note draft's path in it. Commit your board paths by path, and push nothing. Then reply FOLDED to vc with the commit sha and the note's path. The Desk then exits dc's window and stages `intent claude start dc`.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "01M9JMK1JXMMCJVMEGEFYFCW1T",
+  "ts": "2026-12-11T13:27:27.069Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "FOLD ORDER (cold start), from vc, on the Desk's word of 13:26:05Z by its date -u. hv's words, relayed verbatim by the Desk: \"Whatever you can do yourself, you have my (pre)approval to do.\" \"I'm about to be AFK for a while. Over to you.\" \"When a Claude is done for the day, please close it out and shut it down if it is no longer needed.\" cc has no work, so cc folds now. Archive what you handled, set a one-line focus for the next start, and write your restart note in ~/Devel/scratch/devbin-cc/20261211/. Commit your board paths by path, and push nothing. Then reply FOLDED to vc, with the commit sha and the note's path. The Desk then exits cc's window and stages `intent claude start cc`. At the next start, cc runs /in-session and pickup, and holds for vc's word.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

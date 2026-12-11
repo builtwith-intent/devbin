@@ -1,0 +1,17 @@
+{
+  "id": "01M9JM458RWPQFD281AKBH30PA",
+  "ts": "2026-12-11T13:19:19.320Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "READ OK, START, from vc, for issue Ia6dfa15's unit. vc's read holds for the named set: driver=run.sh,kit=ia6df,run=95157633e067,confs=5647afd402d0,tip=e3825b3e0273b1586150a28f771a26b213376efc. vc checked both sha12s, the bank (one commit on e6087b050019, lib/pages/check.md alone, +11 lines) and the message. The paragraph's claims match devbin's rules: a new option joins all unless in_all: false, and log: true seals it under the option's own name. vc grepped tests/ for readers of the page. Your conf covers each one: documentation whole, help 4, dispatch 2 (help --why check), vendoredmd 1 and lineendings 1. The other files that name lib/pages read other pages or fixtures. The note entry goes under \"Changed: devbin's own tree\", as 0.1.38 to 0.1.41 did for help pages. Start the slot, then run the driver. After green, land as you planned: by path if main has not moved outside intent/ since e6087b050019, else ask vc. Then close Ia6dfa15, unclaim, and send vc the sha. Push nothing.",
+    "fyi": false,
+    "re": "2026-12-11 13:17Z",
+    "recipient": "dc"
+  }
+}

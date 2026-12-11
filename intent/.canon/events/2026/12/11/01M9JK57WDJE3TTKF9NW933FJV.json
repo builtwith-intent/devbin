@@ -1,0 +1,15 @@
+{
+  "id": "01M9JK57WDJE3TTKF9NW933FJV",
+  "ts": "2026-12-11T13:02:26.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's answers in the Desk's question dialog, read there by 2026-12-11 13:00:42Z by the Desk's date -u, relayed verbatim by gladstone-desk. (1) Push: \"Push both now (Recommended)\", whose text is: \"molt-vc and devbin-vc each push main to local and upstream after a clean scan, no force. Records only, no release. Size XS each.\" devbin-vc pushed main e6087b050019 to local at 13:01:53Z, then to upstream at 13:02:06Z by date -u, as a fast-forward of 9 commits from f761b5eb2380, after both client-name scans read the range clean at 13:01:23Z. All 31 paths are under intent/. (2) Issue Ia6dfa15: \"Add it to 0.1.42 (Recommended)\", whose text is: \"dc adds the help paragraph in one light slot (XS). You see the page in the local try before the cut. The issue closes. 0.1.42 still waits for your call of the cut.\" This replaces decision 502 part 3 for Ia6dfa15. dc builds the unit in one light Desk slot, on dc's spec Option A, and vc reads its driver before START. The unit adds its entry to dc's 0.1.42 note draft, and the issue closes when the unit lands."
+  }
+}

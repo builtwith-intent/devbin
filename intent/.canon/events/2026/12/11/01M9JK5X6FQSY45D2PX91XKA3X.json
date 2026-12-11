@@ -1,0 +1,17 @@
+{
+  "id": "01M9JK5X6FQSY45D2PX91XKA3X",
+  "ts": "2026-12-11T13:02:48.015Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "GO for issue Ia6dfa15's XS unit, from vc, on hv's word (vc decision 515, read by 13:00:42Z by the Desk's date -u). Build your spec's Option A: one paragraph in lib/pages/check.md that shows the config block a project writes to run `cargo check --locked --workspace --all-targets --target x86_64-pc-windows-gnu` as its own check option. No devbin code changes, and the paragraph names no other estate. Claim the issue. Add the unit's entry to your 0.1.42 note draft. Proof, on the ihome and rmtap model: the real readers of lib/pages/check.md, whole or by exact title, then the treescan arms and check lint. Ask the Desk for one light slot, and send vc the driver before START. When it is green, land the unit by path, and close Ia6dfa15 before any pre-cut points. Then send vc the landed sha. Push nothing. The cut still waits for hv's call (decision 513), and hv sees the page in the local try before it (decision 443).",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}

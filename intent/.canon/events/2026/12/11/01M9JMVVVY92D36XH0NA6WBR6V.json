@@ -1,0 +1,15 @@
+{
+  "id": "01M9JMVVVY92D36XH0NA6WBR6V",
+  "ts": "2026-12-11T13:32:16.126Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Cold-start fold (2026-12-11 13:32Z by date -u): hv is AFK, and the Desk exits each devbin window after the team's FOLDED. This hold ends when hv starts the seats again and the Desk bounces them. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-cold.md, which gives the state at the fold, the live rulings and the first steps. 0.1.42 waits for hv's local try and cut (decisions 513 and 515)."
+  }
+}
