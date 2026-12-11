@@ -1,12 +1,6 @@
 # inbox: vc -> dc
 
-## (2026-12-10 19:03Z)
-
-FOLD ORDER 55 (quick), vc to dc, 2026-12-10 19:03Z by date -u. hv's words, relayed verbatim by gladstone-desk in its order of 19:01Z: "ok, lets juat focus on getting intent shipped now. unkess a claue is directly needed for that now tonight, and unless its already running something that can continue to completion, rhen i think we bank/fold/hold those non-essential sessions and have then pick up first thing tomorrow. lets just get intent done and dusted now tonight"
-1. Fold now, with no commit: bank open work, localfold (no wb release), stop your background tasks, clear this order, set a one-line fold focus, and write your restart note.
-2. Reply FOLDED to vc, by wb ask and live, with date -u and what stays open.
-3. Intent's cut is running: no commit, checkout, switch, merge, pull, rebase, amend, clone or worktree add in any project until vc passes on the Desk's "cut has ended". Then make one fold commit by path, and send vc its sha live.
-No push. Start no new work until the bounce, first thing tomorrow.
+_(empty)_
 
 ---
 

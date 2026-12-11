@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "34566382-4b35-4b9c-94cb-2e94b65022f9",
-    "heartbeat_at": "2026-12-11T08:53:09.830Z",
+    "heartbeat_at": "2026-12-11T10:26:05.558Z",
     "status": "active",
-    "focus": "devbin has no open thread. Its move to the builtwith-intent org (ST5b95354) is closed and pushed, and the Desk sends the notice to the last 4 teams at their next start. The cut's base fix and the README's move steps are pushed. 0.1.42 waits for hv's next cut, with the move's release-note entry (I096b884).",
+    "focus": "devbin's team is folded for fold 56 while hv is away. At the bounce, vc reads its fold 56 note in scratch. devbin has no open thread, and 0.1.42 waits for hv's next cut (decision 513).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8896,6 +8896,14 @@
       "state": "archived",
       "archived_at": "2026-12-11T08:53:09.745Z",
       "recorded_at": "2026-12-11T08:51:18.880Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 60,
+      "text": "Fold 56 (quick, 2026-12-11 10:26Z by date -u): hv left, and the Desk exits each devbin window after the team's FOLDED. This hold ends at the Desk's bounce after hv starts the seats again. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-fold56.md, which gives the state at the fold, the live rulings and the first steps. devbin has no open thread, and 0.1.42 waits for hv's next cut (decision 513).",
+      "state": "live",
+      "recorded_at": "2026-12-11T10:26:05.307Z"
     }
   ],
   "sent": [
@@ -12253,14 +12261,16 @@
       "recipient": "cc",
       "body": "FOLD ORDER 55 (quick), vc to cc, 2026-12-10 19:03Z by date -u. hv's words, relayed verbatim by gladstone-desk in its order of 19:01Z: \"ok, lets juat focus on getting intent shipped now. unkess a claue is directly needed for that now tonight, and unless its already running something that can continue to completion, rhen i think we bank/fold/hold those non-essential sessions and have then pick up first thing tomorrow. lets just get intent done and dusted now tonight\"\n1. Fold now, with no commit: bank open work, localfold (no wb release), stop your background tasks, clear this order, set a one-line fold focus, and write your restart note.\n2. Reply FOLDED to vc, by wb ask and live, with date -u and what stays open.\n3. Intent's cut is running: no commit, checkout, switch, merge, pull, rebase, amend, clone or worktree add in any project until vc passes on the Desk's \"cut has ended\". Then make one fold commit by path, and send vc its sha live.\nNo push. Start no new work until the bounce, first thing tomorrow.",
       "fyi": false,
-      "recorded_at": "2026-12-10T19:03:22.211Z"
+      "recorded_at": "2026-12-10T19:03:22.211Z",
+      "archived_at": "2026-12-11T10:24:55.429Z"
     },
     {
       "id": "01M9GNDDDQMSVABAE3JXJQJ5SK",
       "recipient": "dc",
       "body": "FOLD ORDER 55 (quick), vc to dc, 2026-12-10 19:03Z by date -u. hv's words, relayed verbatim by gladstone-desk in its order of 19:01Z: \"ok, lets juat focus on getting intent shipped now. unkess a claue is directly needed for that now tonight, and unless its already running something that can continue to completion, rhen i think we bank/fold/hold those non-essential sessions and have then pick up first thing tomorrow. lets just get intent done and dusted now tonight\"\n1. Fold now, with no commit: bank open work, localfold (no wb release), stop your background tasks, clear this order, set a one-line fold focus, and write your restart note.\n2. Reply FOLDED to vc, by wb ask and live, with date -u and what stays open.\n3. Intent's cut is running: no commit, checkout, switch, merge, pull, rebase, amend, clone or worktree add in any project until vc passes on the Desk's \"cut has ended\". Then make one fold commit by path, and send vc its sha live.\nNo push. Start no new work until the bounce, first thing tomorrow.",
       "fyi": false,
-      "recorded_at": "2026-12-10T19:03:22.295Z"
+      "recorded_at": "2026-12-10T19:03:22.295Z",
+      "archived_at": "2026-12-11T10:24:55.429Z"
     }
   ],
   "handled": [

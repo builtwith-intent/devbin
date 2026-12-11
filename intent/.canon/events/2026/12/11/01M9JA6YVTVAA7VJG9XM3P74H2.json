@@ -1,0 +1,15 @@
+{
+  "id": "01M9JA6YVTVAA7VJG9XM3P74H2",
+  "ts": "2026-12-11T10:26:05.307Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Fold 56 (quick, 2026-12-11 10:26Z by date -u): hv left, and the Desk exits each devbin window after the team's FOLDED. This hold ends at the Desk's bounce after hv starts the seats again. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-fold56.md, which gives the state at the fold, the live rulings and the first steps. devbin has no open thread, and 0.1.42 waits for hv's next cut (decision 513)."
+  }
+}
