@@ -1,0 +1,15 @@
+{
+  "id": "01M9HZA9STZ1H04RVT3B0ZQEVG",
+  "ts": "2026-12-11T07:15:40.474Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "todo",
+    "text": "dc's XS unit (vc's brief, 2026-12-11 07:15Z by date -u): README.md's section 'Moving to the builtwith-intent tap' trusts the new tap before any check that it moved. Homebrew moves a tap only when its update reaches GitHub's API, and it refuses the move when the new name is trusted first (Homebrew 7.0.20 tap.rb:598-620). dc adds a brew tap check before the trust, the API condition and its remedy, the brew untrust remedy, and the rule to name the formula devbin or builtwith-intent/devbin/devbin. Proof by the ihome model, in a light slot. vc lands it. Its push waits for hv's word, with I19cf57e's fix."
+  }
+}

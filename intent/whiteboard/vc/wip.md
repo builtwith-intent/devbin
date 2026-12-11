@@ -3,7 +3,7 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: 34566382-4b35-4b9c-94cb-2e94b65022f9
-heartbeat_at: 2026-12-11 05:27Z
+heartbeat_at: 2026-12-11 07:04Z
 status: active
 focus: "devbin's move to the builtwith-intent org (ST5b95354): packages A, B and D are done; C waits on the gyges and kovacs sysadm rounds, E on the Desk's notice."
 claims: [ST5b95354b478c9471]
@@ -20,6 +20,7 @@ _(none)_
 - Cybri keeps two local refs in devbin's canon, refs/keep/cybri/howto-run1 (b75db8b480db) and howto-run2 (2e26e1949b97), and the same two commits are tags on devbin's upstream, cybri/howto-run1 and cybri/howto-run2. devbin-vc pushed the tags on hv's Cybri decision 173 of 2026-12-05. Cybri's tests/step1.bats replays from a devbin repository that holds both, and Cybri's flake fetches howto-run2's tarball from upstream for its run 6 (cybri-vc, 2026-12-07 05:22Z by its clock). Delete none of the four without cybri-vc's word and hv's. (edited)
 - For gtools-vc at its next session (from molt-vc, Molt ST0cce65f/34e5, molt-dc's read of Claude Code's docs, 30 Nov): Gtools' estate text says to start a session in the content root or below it. A session started below the content root keeps the root's CLAUDE.md and its skills and agents up to the repository root, but loses the root's .claude/settings.json. Nothing asked of Gtools now.
 - For the next devbin release's note unit (dc, by the project's rule that a note lands released and dated): an entry that says devbin's repository and tap moved to the builtwith-intent org (ST5b95354b478c9471), that the install command is brew install builtwith-intent/devbin/devbin, and how an existing machine moves, as README.md's section 'Moving to the builtwith-intent tap' says. Before ST5b95354 closes, this todo becomes an issue (hv directive 2) if no release has carried it.
+- dc's XS unit (vc's brief, 2026-12-11 07:15Z by date -u): README.md's section 'Moving to the builtwith-intent tap' trusts the new tap before any check that it moved. Homebrew moves a tap only when its update reaches GitHub's API, and it refuses the move when the new name is trusted first (Homebrew 7.0.20 tap.rb:598-620). dc adds a brew tap check before the trust, the API condition and its remedy, the brew untrust remedy, and the rule to name the formula devbin or builtwith-intent/devbin/devbin. Proof by the ihome model, in a light slot. vc lands it. Its push waits for hv's word, with I19cf57e's fix.
 
 ## Holds
 
