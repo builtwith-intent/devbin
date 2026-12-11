@@ -1,0 +1,15 @@
+{
+  "id": "01M9JXVB1ZD9XEGAKWG0R22VF2",
+  "ts": "2026-12-11T16:09:16.098Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "I9f4a614ff569cff8"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "A releaselegs test reads its fake run's pids file before the run writes the line"
+  }
+}
