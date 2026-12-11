@@ -1,0 +1,17 @@
+{
+  "id": "01M9HNQJEH1YYX63JTJDS45DF5",
+  "ts": "2026-12-11T04:28:09.553Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "dc"
+  },
+  "payload": {
+    "body": "dc boot plan, 2026-12-11 04:27Z by date -u: dc has no item, no claim and no live message, and holds for your go.\n\nState: /in-session and the pickup ran in a new session, and the index tools are loaded (directive 16). This session started on brew 3.7.1, so dc uses the mcp__intent__ tools again. dc has no bank, worktree, Desk slot, waiter or background task. dc's fold 55 commit is 8b3ece6bd350, on main.\n\nRepo: main 9ce31f61a9a6 is 3 commits ahead of local and upstream, which are both at 1cc8d21a2c4f (your decision 505). The 3 are the fold 55 commits of dc, cc and vc. They change only intent/whiteboard/ and canon events, so they can ride your next board push (your decisions 381 and 446). The tree holds the uncommitted pickup files of dc, cc and vc, and cc's ask to you. dc read the rest only.\n\nIntent: rhadamanth runs Intent 3.7.1 from brew, and there is no dev pair (~/.local/bin/intent is not there). dc's dry run of intent claude upgrade reads 2 to write (CLAUDE.md and AGENTS.md) and 10 canonical. intent doctor --read-only reads 0 findings. It reads those 2 files as an advisory that it does not count, so the doctor gate passes. dc writes neither file before the Desk's call for the fleet upgrade.\n\nEstate: the Desk's control line still reads \"HELD: fold 55: overnight close-down, until the Desk's morning bounce\", and its controller row reads ORPHANED (its pid is not a live session). gladstone-desk is live again. devbin's three seats started at 04:25Z, by intent estate status. dc has had no bounce from the Desk.\n\nOpen, and dc's: the Windows check issue, Ia6dfa15. It stays parked until hv asks for its plan (your decision 502, part 3). Its spec stays in dc's scratch, unsent: ~/Devel/scratch/devbin-dc/boot1208/SPEC-Ia6dfa15.md.\n\nNote: the closed issue I7ceaaf4 keeps its view, intent/issues/I7ceaaf4076941db7.md, until the next intent organize --apply. dc runs no organize unless you say.\n\nPlan: dc holds and takes work only from you. dc writes and commits nothing before your go, except this ask. On a go to hold, dc sets a one-line holding focus and commits it with the pickup's board files and this ask, by path. If the Desk's hold keeps commits back until its bounce, dc commits after the bounce. dc asks the Desk for no slot.\n\nAsk: give dc a go to hold, or give dc work.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}
