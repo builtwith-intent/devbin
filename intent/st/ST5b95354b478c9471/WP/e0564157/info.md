@@ -11,11 +11,17 @@ status: Not Started
 
 Each team whose project names devbin's old home hears of the move, in one notice through the Desk for both moves.
 
-Who: vc, through the Desk, jointly with molt-vc. Size: XS. Design section 6 holds the list.
+Who: molt-vc sends one notice through the Desk, for both moves (the Desk's order, read by 04:39:00Z on 2026-12-11). devbin sends no notice of its own. devbin's list is design section 6, and vc gave it to molt-vc at 04:40Z by date -u. Size: XS.
 
-The files that name devbin's old home, by project: the project index (`index.yaml`, `index.data.js`), the Geodica site's tech page, and Arca's `arca_config` README. The client-facing sc seat checks whether the source of the client sandbox's mirror names the old home. Herdrtool and Intent name it only in history, which stays.
+The files that name devbin's old home, each with its one owner:
 
-Each team's vc decides its own change. The redirect keeps every file working until then. devbin's seats write none of them.
+- The project index (`index.yaml`, `index.data.js`): Molt changes it once, for both moves.
+- The Geodica site's tech page: intent-vc changes the sites' content, on hv's word. The notice gives intent-vc the new URLs.
+- Arca's `arca_config` README: Arca's team decides.
+- The source of the client sandbox's mirror: the client-facing sc seat changes it.
+- Herdrtool and Intent name the old home only in history, which stays.
+
+The redirect keeps every file working until its owner changes it. devbin's seats write none of them.
 
 ## Acceptance
 

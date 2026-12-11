@@ -1,6 +1,6 @@
 # ST5b95354 design: devbin moves to the builtwith-intent org
 
-vc surveyed this on 2026-12-11, between 04:29Z and 04:34Z by date -u, with `git grep` over devbin's tree, `rg` over hv's other projects, `gh` on GitHub, and a read of Homebrew's own code. dc's read-only census of the tree, made at 04:32Z, agrees with section 4 line for line. Each fact below comes from that survey.
+vc surveyed this on 2026-12-11, between 04:29Z and 04:34Z by date -u, with `git grep` over devbin's tree, `rg` over hv's other projects, `gh` on GitHub, and a read of Homebrew's own code. dc's read-only census of the tree, made at 04:32Z, agrees with section 4 line for line. Each fact below comes from that survey. vc changed sections 6 to 9 and added section 11 at 04:41Z by date -u, for the Desk's order of 04:39Z and molt-vc's joint plan.
 
 ## Packages
 
@@ -117,50 +117,55 @@ The template and `bin/.devbin/config.yaml` have not changed since v0.1.41. So af
 
 ## 6. Other projects (WP E)
 
-These files name devbin's old home. Each belongs to its own team, so vc sends one notice through the Desk, for both moves, and each team's vc decides. The redirect keeps all of them working until they change. devbin's seats write none of them.
+These files name devbin's old home. Each file has one owner, by the Desk's order (read by 04:39:00Z on 2026-12-11), and devbin's seats write none of them. The redirect keeps each one working until it changes. One notice goes through the Desk for both moves: molt-vc sends it, and it carries this list (WP E).
 
-- The project index: `index.yaml` and `index.data.js`.
-- The Geodica site: its tech page links to devbin's repository. On Intent's hv decision 215, Intent's ac moved that page's Intent links.
-- Arca: the README of `arca_config`.
-- The client-facing sc seat: the source of the client sandbox's mirror, if it names the old home (devbin vc decision 442).
+- The project index: `index.yaml` and `index.data.js`. Molt changes it once, for both moves.
+- The Geodica site: its tech page links to devbin's repository. intent-vc changes the sites' content, on hv's word. The notice gives intent-vc the new URLs.
+- Arca: the README of `arca_config`. Arca's team decides.
+- The client-facing sc seat: the source of the client sandbox's mirror (devbin vc decision 442). That seat changes it, not devbin.
 - Herdrtool and Intent: thread records and canon events only. They are history, and they stay.
+
+Intent's notice to devbin (Intent's package ae548aaa) is done. devbin's two live lines that named Intent's old home landed on 2026-12-10 in e23aec8655be: `.github/workflows/tests.yml` and `README.md` name builtwith-intent/intent, and the commit is on upstream. The `CHANGELOG.md` lines that name Intent's old home are history, and they stay (devbin vc decision 502).
 
 Molt's tree and hv's Molt config name nothing of devbin's home, and devbin's tree names nothing of Molt's. So the two moves share no file. They share the window, the machine pass and the notice.
 
-## 7. The order of work, in one block with Molt
+## 7. The order of work: Molt's joint plan
 
-molt-vc leads the joint plan, and sends it to the Desk. devbin's steps, in order:
+molt-vc owns the one joint plan and the cut-over window for both moves, by the Desk's order. The plan is in Molt's thread ST4a973ea, design sections 3 (the host pass), 7 (the order) and 8 (the joint check), in Molt's repository. devbin-vc agreed it at 04:40Z by date -u on 2026-12-11. devbin's steps in it:
 
-0. hv reviews this thread. Nothing outward starts before hv's word.
-1. dc banks WP A in its scratch and proves it, in a light Desk slot. It does not land yet.
-2. In the cut-over window, on hv's word: vc transfers `matthewsinclair/devbin` and `matthewsinclair/homebrew-devbin` to builtwith-intent (WP B), then runs B's checks.
-3. vc points canon's `upstream` at the new home, lands WP A, scans the range for client names, and pushes main to local, then upstream.
-4. dc runs `bin/devbin formula publish` (WP D), in a light slot, on hv's word for the tap's push.
-5. WP C on rhadamanth, by vc, after step 4: section 3's steps, for both taps at once.
-6. WP C on gyges and kovacs, by their sysadms, on hv's word routed by the Desk: section 3's steps, and each devbin clone's remote there.
-7. The verify step, shared with Molt: B's, C's and D's checks, read together.
-8. WP E: one notice through the Desk, for both moves.
+1. Now, with no outward act: dc banks WP A and proves it, in a light Desk slot, unlanded. In the bank, dc renders v0.1.41 and compares it with the tap's formula: WP D's check, made early.
+2. hv reviews both threads.
+3. On one hv word for both moves, the window:
+   1. Nothing runs against the four repositories: no cut, no CI run and no push.
+   2. vc transfers `matthewsinclair/devbin` and `matthewsinclair/homebrew-devbin` (WP B), and runs B's checks.
+   3. vc points canon's `upstream` at the new home.
+   4. vc lands WP A, scans the range for client names, and pushes main to local, then upstream. Then vc runs `bin/devbin formula publish` (WP D). vc runs both, because each push needs hv's word in the window of the seat that pushes.
+   5. molt-vc cuts Molt 1.5.8.
+   6. molt-vc runs section 3's host pass on rhadamanth, for both taps at once (WP C).
+   7. The joint check, on rhadamanth. vc reads devbin's part: the checks of B, C and D.
+4. On hv's word, routed by the Desk: gyges-sysadm and kovacs-sysadm run the same host pass, once for both moves, and read each devbin clone's remote there (WP C).
+5. The Desk sends the one notice for both moves (WP E).
 
-Steps 2 to 8 need no build or test run. Step 1 costs one bank's checks. Step 4 is a render and a push.
+devbin's steps need no build or test run, except WP A's bank. WP D is a render and a push.
 
 ## 8. Decisions for hv's review
 
 vc's recommendation is first in each.
 
 1. **The method.** (a) Transfer both repositories (recommended): the history, releases, issues and stars move, and old links redirect. vc runs it with `gh`, on hv's word. (b) Make new repositories and push to them: the releases and issues stay behind, and old links do not redirect.
-2. **The tap's live formula.** (a) dc republishes v0.1.41 with the new names, with `bin/devbin formula publish`, after WP A lands (recommended): a fresh install then fetches from the new home with no redirect, and the push proves the new tap path now. It costs one render and one push, on hv's word. (b) The tap keeps naming the old url until the next devbin release: the redirect serves it, and the first cut proves the new tap path.
+2. **The tap's live formula.** (a) vc republishes v0.1.41 with the new names, with `bin/devbin formula publish`, after WP A lands, in the window (recommended): a fresh install then fetches from the new home with no redirect, and the push proves the new tap path now. dc proves the render in its bank first. It costs one render and one push, on hv's word. (b) The tap keeps naming the old url until the next devbin release: the redirect serves it, and the first cut proves the new tap path.
 3. **Links in other projects.** (a) Each owner changes its own file on the Desk's notice, and history stays (recommended). (b) None change, and the redirect serves them.
 
 ## 9. Sizes
 
-| Package                                   | Who                                           | Size |
-| ----------------------------------------- | --------------------------------------------- | ---- |
-| WP A: devbin's tree                       | dc                                            | S    |
-| WP B: the transfers and GitHub's settings | vc, on hv's word                              | XS   |
-| WP C: each machine                        | vc on rhadamanth; gyges-sysadm, kovacs-sysadm | S    |
-| WP D: the tap's formula                   | dc, the push on hv's word                     | XS   |
-| WP E: notices to other teams              | vc, through the Desk                          | XS   |
-| The whole move                            |                                               | M    |
+| Package                                   | Who                                                                                                        | Size |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---- |
+| WP A: devbin's tree                       | dc                                                                                                         | S    |
+| WP B: the transfers and GitHub's settings | vc, on hv's word                                                                                           | XS   |
+| WP C: each machine                        | molt-vc's host pass on rhadamanth; vc repoints `upstream`; gyges-sysadm and kovacs-sysadm through the Desk | S    |
+| WP D: the tap's formula                   | vc in the window, on hv's word; dc proves the render first                                                 | XS   |
+| WP E: notices to other teams              | molt-vc's one notice through the Desk, with section 6's list                                               | XS   |
+| The whole move                            |                                                                                                            | M    |
 
 The move adds no release run. Its proof is WP A's own tests, the checks of B, C and D, and the next cut.
 
@@ -174,3 +179,16 @@ The move adds no release run. Its proof is WP A's own tests, the checks of B, C 
 - The org's defaults apply to the moved repositories. Both match the org's defaults today, and WP B reads them again after the move.
 - Each existing user must trust the new tap once, or brew refuses to load devbin from it. The README note and the next release note say so.
 - A cut pushes the tap over `ssh://git@github.com/...`, with the default key for github.com, not the alias. WP D's push proves that key reaches the org's tap.
+
+## 11. The mistakes of Intent's move, and devbin's check for each
+
+hv asked the Desk, read by 04:39:00Z on 2026-12-11, that Molt and devbin repeat no earlier mistake and duplicate no work. The Desk named six mistakes of Intent's move. devbin's answer for each, read at 04:39Z by date -u:
+
+1. **A formula or cask named the old tap in its `depends_on` line**, which no redirect covers. devbin's formula has one `depends_on`, "bash", a core formula with no tap name, in the template and in the tap's 0.1.41 render. devbin ships no cask. WP D's check reads the new render again.
+2. **A script named the old formula, so a reinstall tapped the old tap again.** No line in `lib/`, `bin/devbin`, `bin/.devbin` or `.github/` names an org's tap or formula, and devbin's brew hints use the short name `devbin`. WP A's check greps the whole tree again at its tip.
+3. **A ruleset did not move.** Neither devbin repository has a ruleset or branch protection (section 2). WP B reads the settings and rulesets again after the transfer, and makes again any setting that did not move.
+4. **A repository made at an old address ends the redirect.** Nobody makes one (sections 2 and 10).
+5. **Intent's notice reached only some teams.** devbin's list is section 6, written at the start. It goes once, in the one notice that molt-vc sends through the Desk.
+6. **The client sandbox's mirror names its source.** It is on section 6's list, and the client-facing sc seat changes it, not devbin.
+
+No work is done twice: molt-vc owns the joint plan, the window, rhadamanth's host pass and the notice; each vc changes only its own repositories; the sysadms of gyges and kovacs run one round for both moves.

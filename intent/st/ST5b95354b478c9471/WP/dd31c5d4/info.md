@@ -11,7 +11,7 @@ status: Not Started
 
 Each machine installs devbin from the tap `builtwith-intent/devbin`, and devbin's canon pushes to the new home.
 
-Who: vc on rhadamanth; gyges-sysadm and kovacs-sysadm on their machines, on hv's word, which the Desk routes. Size: S. Design section 3 holds the steps and the reasons for their order.
+Who: molt-vc runs the host pass on rhadamanth for both taps (Molt's joint plan, ST4a973ea design section 7, step 3.6). vc repoints devbin canon's `upstream`. gyges-sysadm and kovacs-sysadm run the same pass once for both moves, on hv's word, which the Desk routes. Size: S. Design section 3 holds the steps and the reasons for their order.
 
 On each machine, in one pass with Molt's tap:
 
