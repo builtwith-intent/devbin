@@ -210,8 +210,10 @@ source_cask_checkout() {
   formula_checkout
   printf 'project:\n  name: devbin\nrelease:\n  repo: t/devbin\nformula:\n  bash: true\n  cask: packaging/homebrew/devbin-app.rb\n' >"$FX/bin/.devbin/config.yaml"
   # The formula fetches the release repository, as a project's does: render
-  # refuses a url that names another (issue Ida1ed53).
-  perl -pi -e 's{https://github\.com/matthewsinclair/devbin\.git}{https://github.com/t/devbin.git}' "$FX/packaging/homebrew/devbin.rb"
+  # refuses a url that names another (issue Ida1ed53). It rewrites the url
+  # whatever owner the template names, so a move of devbin's home changes no
+  # fixture.
+  perl -pi -e 's{https://github\.com/[^/]+/devbin\.git}{https://github.com/t/devbin.git}' "$FX/packaging/homebrew/devbin.rb"
   cat >"$FX/packaging/homebrew/devbin-app.rb" <<'RUBY'
 cask "devbin-app" do
   version "@@VERSION@@"
@@ -754,7 +756,7 @@ fx_publishes() {
 
 @test "devbin's template fetches the public repository over https, as anyone's brew can (0240)" {
   local t="$DEVBIN_HOME/packaging/homebrew/devbin.rb"
-  assert_file_contains "$t" 'url "https://github.com/matthewsinclair/devbin.git",'
+  assert_file_contains "$t" 'url "https://github.com/builtwith-intent/devbin.git",'
   refute_file_contains "$t" 'ssh://'
 }
 
@@ -1666,7 +1668,7 @@ want_bash_build() {
   # control: the same template under its own repository renders.
   local out="$DEVBIN_TEST_TMPDIR/devbin.rb"
   formula_checkout
-  printf 'project:\n  name: devbin\nrelease:\n  repo: matthewsinclair/devbin\nformula:\n  bash: true\n' >"$FX/bin/.devbin/config.yaml"
+  printf 'project:\n  name: devbin\nrelease:\n  repo: builtwith-intent/devbin\nformula:\n  bash: true\n' >"$FX/bin/.devbin/config.yaml"
   git -C "$FX" add -A
   git -C "$FX" -c user.name=t -c user.email=t@t commit -q -m "the release repository"
   run formula render v0.0.10 "$out"
@@ -1677,11 +1679,11 @@ want_bash_build() {
   git -C "$FX" -c user.name=t -c user.email=t@t commit -q -m "another repository"
   run formula render v0.0.10 "$out"
   assert_failure
-  assert_output_contains "packaging/homebrew/devbin.rb has brew fetch matthewsinclair/devbin, and render reads the tag's commit from the release repository, someone/devbin"
+  assert_output_contains "packaging/homebrew/devbin.rb has brew fetch builtwith-intent/devbin, and render reads the tag's commit from the release repository, someone/devbin"
   assert_file_not_exists "$out"
   run formula check
   assert_failure
-  assert_output_contains "has brew fetch matthewsinclair/devbin"
+  assert_output_contains "has brew fetch builtwith-intent/devbin"
 }
 
 # --- Iab013e2: a cask beside a source formula ---------------------------------

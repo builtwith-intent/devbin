@@ -757,10 +757,12 @@ with_formula() {
   cp "$DEVBIN_HOME/packaging/homebrew/devbin.rb" "$1/packaging/homebrew/${2:-demo}.rb" ||
     fail "the fixture's formula template could not be written"
   # It fetches the project's own repository, origin's url, as a project's
-  # template does: render refuses one that names another (issue Ida1ed53).
+  # template does: render refuses one that names another (issue Ida1ed53). The
+  # url is rewritten whatever owner the template names, so a move of devbin's
+  # home changes no fixture.
   local origin
   origin="$(git -C "$1" remote get-url origin)" || fail "the fixture has no origin to fetch from"
-  ORIGIN="$origin" perl -pi -e 's{"https://github\.com/matthewsinclair/devbin\.git"}{"$ENV{ORIGIN}"}' "$1/packaging/homebrew/${2:-demo}.rb" ||
+  ORIGIN="$origin" perl -pi -e 's{"https://github\.com/[^/"]+/devbin\.git"}{"$ENV{ORIGIN}"}' "$1/packaging/homebrew/${2:-demo}.rb" ||
     fail "the fixture's formula template could not be pointed at origin"
   { git -C "$1" add -A && git -C "$1" commit -qm "formula" && git -C "$1" push -q origin main; } ||
     fail "the fixture's formula commit failed"

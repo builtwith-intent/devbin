@@ -353,7 +353,7 @@ release:
     - test all
     - doctor
   object: ci
-  repo: matthewsinclair/devbin
+  repo: builtwith-intent/devbin
 ```
 
 That is the block for a project whose notes are `RELEASES/<version>.md`, whose gates add `doctor`, whose GitHub workflow makes the release object, and whose remotes (`local` and `upstream`, no `origin`) cannot name its repository, so it declares `repo:`. devbin's own block, in `bin/.devbin/config.yaml`, has this shape and declares more keys (ST0007).

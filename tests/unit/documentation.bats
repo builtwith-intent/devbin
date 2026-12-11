@@ -973,9 +973,9 @@ $want"
 ${short//"$DEVBIN_HOME/"/}"
   # The floor: the README's own install line, in the form the scan protects,
   # so a scan that read nothing cannot pass.
-  vendored_scan "$floor" s 'brew install matthewsinclair/devbin/devbin' "$DEVBIN_HOME/README.md" ||
+  vendored_scan "$floor" s 'brew install builtwith-intent/devbin/devbin' "$DEVBIN_HOME/README.md" ||
     fail "grep could not read the README"
-  [ -s "$floor" ] || fail "the README does not install devbin as brew install matthewsinclair/devbin/devbin"
+  [ -s "$floor" ] || fail "the README does not install devbin as brew install builtwith-intent/devbin/devbin"
 }
 
 @test "the README's install example, run as written after its brew lines, seeds the project it names in a fresh home (0258)" {
@@ -1132,7 +1132,7 @@ ${found//"$DEVBIN_HOME/"/}"
   [ -n "$install" ] || fail "the README has no ## Install section"
   # The first fenced block under Install is the route a reader follows.
   first="$(awk '/^```/ { if (inb) exit; inb = 1; next } inb { print }' <<<"$install")"
-  grep -qx 'brew install matthewsinclair/devbin/devbin' <<<"$first" ||
+  grep -qx 'brew install builtwith-intent/devbin/devbin' <<<"$first" ||
     fail "the first block under ## Install does not install devbin from brew:
 $first"
   maint="$(readme_section 'For the maintainer of a dev checkout')"

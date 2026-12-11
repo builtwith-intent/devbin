@@ -27,17 +27,31 @@ $ bin/devbin test all
 Install devbin with Homebrew, on macOS or Linux, and seed each project from that install:
 
 ```zsh
-brew tap matthewsinclair/devbin
-brew install matthewsinclair/devbin/devbin
+brew tap builtwith-intent/devbin
+brew install builtwith-intent/devbin/devbin
 mkdir -p ~/some/new/project
 devbin install --into ~/some/new/project
 ```
 
 `install --into` makes no directory: a path that is not there is refused rather than made into a project, so make the directory first, as above.
 
-The tap is `matthewsinclair/homebrew-devbin`, and Homebrew fetches it and the formula's url over https, with no credential. Install the formula by its **full name**, as above: Homebrew refuses a short name from a tap it does not trust yet, and installing by the full name trusts the formula, so the short name works after it.
+The tap is `builtwith-intent/homebrew-devbin`, and Homebrew fetches it and the formula's url over https, with no credential. Install the formula by its **full name**, as above: Homebrew refuses a short name from a tap it does not trust yet, and installing by the full name trusts the formula, so the short name works after it.
 
 The formula fetches the release tag by git and runs devbin's own publish into the keg, so **the brew install is a machine install**, and the `devbin` on your PATH is it. A project finds it at `$HOMEBREW_PREFIX/opt/devbin/libexec`, the path Homebrew keeps across upgrades, and `bin/devbin doctor` in a project names the install it resolves to and what chose it. `brew upgrade devbin` moves the install to the next release, and `bin/devbin upgrade` in a project then takes it (see [Keeping it current](#keeping-it-current)). devbin's own `install` and `upgrade` refuse to write into the keg. `bin/devbin help install`, in a project, has the whole of it.
+
+### Moving to the builtwith-intent tap
+
+devbin's repository and its tap moved from `matthewsinclair` to the `builtwith-intent` organisation on GitHub. GitHub sends each old address on to the new one, so an install from the old tap keeps working. To move a machine to the new tap, run these lines in this order:
+
+```zsh
+git -C "$(brew --repository matthewsinclair/devbin)" remote get-url origin
+# Only when the line above prints an ssh:// or git@ address:
+git -C "$(brew --repository matthewsinclair/devbin)" remote set-url origin https://github.com/matthewsinclair/homebrew-devbin.git
+brew update
+brew trust builtwith-intent/devbin
+```
+
+Homebrew sees the move only over https, so a tap that fetches over ssh gets the https address first. `brew update` then renames the tap to `builtwith-intent/devbin` and keeps devbin installed. Trust the new tap only after the update: Homebrew does not move a tap to a name that it trusts already. `brew info devbin` then names the tap `builtwith-intent/devbin`.
 
 ### `devbin install`
 
