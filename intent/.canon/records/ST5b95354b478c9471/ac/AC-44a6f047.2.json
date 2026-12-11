@@ -1,0 +1,8 @@
+{
+  "id": "AC-44a6f047.2",
+  "text": "The changed arms of formula.bats and documentation.bats, and each test that reads a changed doc, pass at the unit's tip, and each changed arm was seen red on the old input first.",
+  "kind": "test",
+  "state": {
+    "is": "computed"
+  }
+}

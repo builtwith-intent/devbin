@@ -1,0 +1,8 @@
+{
+  "id": "AC-2e46a1e9.2",
+  "text": "git ls-remote over each old https URL gives the same heads as over the new URL.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "4023eadc",
+  "origin": "01M9HNZ6ZZVGRWBZ4SSCRPAQ24",
+  "title": "D: The tap's formula names the new home",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "The tap's devbin.rb names the new home, with the same tag and revision, so a fresh install fetches from builtwith-intent/devbin with no redirect.",
+  "body": "Who: dc; the tap's push on hv's word. Size: XS. Design section 5 holds the detail, and design section 8 asks hv to choose it (decision 2).\n\nAfter WP B's transfer and WP A's landing, dc runs `bin/devbin formula publish` in devbin's canon, in a light Desk slot. It renders v0.1.41 again from the template, now with the new `homepage` and `url`, clones the tap that `release.repo` derives (`ssh://git@github.com/builtwith-intent/homebrew-devbin.git`), commits and pushes it.\n\nCheck: the tap's new commit changes the `homepage` and `url` lines and no other line. The tag stays v0.1.41 and the revision stays 95e7e92e763f2c8978a3391ff2e3b22e8f3dcc3d, so no machine upgrades. The push is the first proof that a cut can push to the tap at the new home. No release is cut.\n",
+  "preamble": ""
+}

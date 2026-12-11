@@ -1,0 +1,8 @@
+{
+  "id": "AC-2e46a1e9.1",
+  "text": "gh reads builtwith-intent/devbin and builtwith-intent/homebrew-devbin as public with default branch main, and devbin's releases v0.1.39 to v0.1.41 list on the new repository.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

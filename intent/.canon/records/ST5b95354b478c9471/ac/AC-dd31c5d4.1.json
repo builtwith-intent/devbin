@@ -1,0 +1,8 @@
+{
+  "id": "AC-dd31c5d4.1",
+  "text": "On rhadamanth, gyges and kovacs, brew info devbin names the tap builtwith-intent/devbin, the tap fetches over https from the new home, and devbin --version runs.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

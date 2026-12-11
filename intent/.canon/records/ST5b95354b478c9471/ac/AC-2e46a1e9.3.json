@@ -1,0 +1,8 @@
+{
+  "id": "AC-2e46a1e9.3",
+  "text": "Each moved repository reads Actions on, all actions allowed, default workflow permission read and no ruleset, as before the move.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

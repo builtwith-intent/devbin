@@ -1,0 +1,8 @@
+{
+  "id": "AC-4023eadc.1",
+  "text": "The tap's devbin.rb at builtwith-intent/homebrew-devbin names the new homepage and url, keeps tag v0.1.41 and revision 95e7e92e763f2c8978a3391ff2e3b22e8f3dcc3d, and its commit changes no other line.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "id": "44a6f047",
+  "origin": "01M9HNZ6VC0CVX4RMRPJZDEBAJ",
+  "title": "A: devbin's tree names the builtwith-intent home",
+  "scope": "S",
+  "status": "not-started",
+  "objective": "devbin's tree names github.com/builtwith-intent/devbin and the tap `builtwith-intent/devbin` wherever it named the old home, and an existing user can read how to move to the new tap.",
+  "body": "Who: dc. Size: S. Design section 4 holds the detail, and dc's census of 2026-12-11 04:32Z matches it.\n\nWhat changes, in eight files, with no change in `lib/` or `bin/devbin`:\n\n- `bin/.devbin/config.yaml`: `release.repo` becomes `builtwith-intent/devbin`. The tap that a cut pushes follows it.\n- `packaging/homebrew/devbin.rb`: `homepage` and `url`.\n- `docs/releasing.md` and `docs/configuration.md`: the tap's name and the example's `repo:`.\n- `README.md`: the `brew tap` and `brew install` lines, the tap's name, and a short note for an existing user: `brew update`, then `brew trust builtwith-intent/devbin`, in that order, with the https step of design section 3 for a tap that fetches over ssh.\n- The next release note: devbin moved, and how a user moves to the new tap.\n- `tests/unit/documentation.bats`, `tests/unit/formula.bats` and `tests/lib/release_fixtures.bash`: each line that pins the old name. dc may match the owner by a pattern in the fixtures that rewrite the template's url.\n\nWhat stays: hv's address in the release trailer and `usage-rules.md`, and all history (earlier release notes, records, boards, events).\n\nProof: one bank, in a light Desk slot. The changed arms of `formula.bats` and `documentation.bats` whole, each test that reads a changed doc, then the treescan arms. Each changed arm is seen red on the old input first, the template change alone included.\n\nTiming: dc banks the unit in its scratch after hv's review. vc lands it after WP B's transfer, so that no committed line names a repository that does not exist yet, and pushes main in the same window, on hv's word.\n",
+  "preamble": ""
+}

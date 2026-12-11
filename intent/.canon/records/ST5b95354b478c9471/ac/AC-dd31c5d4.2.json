@@ -1,0 +1,8 @@
+{
+  "id": "AC-dd31c5d4.2",
+  "text": "devbin canon's upstream names git@github.com-matthewsinclair:builtwith-intent/devbin.git, and git ls-remote upstream main equals the pushed tip.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "id": "AC-44a6f047.3",
+  "text": "README.md tells an existing user to run brew update, then brew trust builtwith-intent/devbin, in that order.",
+  "kind": "non-test",
+  "state": {
+    "is": "unsatisfied"
+  }
+}

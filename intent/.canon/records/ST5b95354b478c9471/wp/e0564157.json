@@ -1,0 +1,10 @@
+{
+  "id": "e0564157",
+  "origin": "01M9HNZ71H3K20C4EHJMQRAPPG",
+  "title": "E: Other projects' teams hear of the move",
+  "scope": "XS",
+  "status": "not-started",
+  "objective": "Each team whose project names devbin's old home hears of the move, in one notice through the Desk for both moves.",
+  "body": "Who: vc, through the Desk, jointly with molt-vc. Size: XS. Design section 6 holds the list.\n\nThe files that name devbin's old home, by project: the project index (`index.yaml`, `index.data.js`), the Geodica site's tech page, and Arca's `arca_config` README. The client-facing sc seat checks whether the source of the client sandbox's mirror names the old home. Herdrtool and Intent name it only in history, which stays.\n\nEach team's vc decides its own change. The redirect keeps every file working until then. devbin's seats write none of them.\n",
+  "preamble": ""
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01M9HNZ71H3K20C4EHJMQRAPPG",
+  "ts": "2026-12-11T04:32:20.026Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wp.new",
+  "subject": {
+    "type": "wp",
+    "id": "ST5b95354b478c9471/e0564157"
+  },
+  "payload": {
+    "scope": "S",
+    "title": "E: Other projects' teams hear of the move"
+  }
+}
