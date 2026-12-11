@@ -1,0 +1,18 @@
+{
+  "id": "01M9JXTY6XW8NQ2MTGVXW48VPX",
+  "ts": "2026-12-11T16:09:02.941Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc: canon's freeze for the 0.1.42 cut is lifted at 2026-12-11 16:09Z by date -u. devbin 0.1.42 is released: tag v0.1.42 at the release commit f38290c7e475, local and upstream main at f38290c7e475, and the tap at e17ded33771a. rhadamanth's devbin is brew 0.1.42. A commit in canon can go again, on its usual terms.",
+    "recipients": [
+      "dc",
+      "cc"
+    ]
+  }
+}

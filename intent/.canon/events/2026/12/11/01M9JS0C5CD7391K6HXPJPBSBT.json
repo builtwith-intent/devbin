@@ -1,0 +1,18 @@
+{
+  "id": "01M9JS0C5CD7391K6HXPJPBSBT",
+  "ts": "2026-12-11T14:44:38.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to all, 2026-12-11 14:44Z by date -u: FYI, devbin canon is frozen for the cut of 0.1.42, from now until the END that vc sends. hv called the cut (\"cut now\", relayed by the Desk at 14:32:17Z). Make no commit in devbin canon until vc lifts the freeze. A board write there is safe, but do not commit it. The cut base is 1001c3c91409.",
+    "recipients": [
+      "dc",
+      "cc"
+    ]
+  }
+}

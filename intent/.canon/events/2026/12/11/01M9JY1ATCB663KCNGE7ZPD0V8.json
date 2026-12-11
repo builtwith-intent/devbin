@@ -1,0 +1,15 @@
+{
+  "id": "01M9JY1ATCB663KCNGE7ZPD0V8",
+  "ts": "2026-12-11T16:12:32.460Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.add",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "text": "Cold-start fold (2026-12-11 16:12Z by date -u): devbin 0.1.42 is released (decision 516), and the Desk exits devbin-vc's window after vc's FOLDED. This hold ends when hv starts the seats again and the Desk bounces them. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-cold2.md, which gives the state at the fold and the first steps. The push of the issue commit and the fold commit above the release waits for hv's word."
+  }
+}

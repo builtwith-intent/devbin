@@ -1,0 +1,15 @@
+{
+  "id": "01M9JXX1FPDYN4JD4VCQMT6H97",
+  "ts": "2026-12-11T16:10:11.830Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word on devbin 0.1.42's cut, 2026-12-11, in three parts. (1) Relayed verbatim by gladstone-desk, read in the Desk's window at 14:32:17Z by the Desk's date -u. The Desk asked hv: \"devbin 0.1.42: Cut 0.1.42 now: devbin-vc pushes the 6 commits, cuts, tags and releases 0.1.42, updates the tap. It skips your local try of the check page and the new refusals.\" hv's answer: \"cut now\". So for 0.1.42, hv waived the local try of a UI change before a release. devbin-vc pushed main 4f7d938d5a8f to local at 14:36:52Z and to upstream at 14:37:07Z by date -u, as a fast-forward of 6 commits from e6087b050019, after both client-name scans read the range clean at 14:36:27Z. The permission check refused the cut itself on the relayed word. (2) hv typed \"go cut\" in devbin-vc's window, read by 14:50:29Z by date -u. The cut started at 14:50:40Z. Its kovacs leg went red at 15:35:51Z on one test arm, a race in the test harness, and the cut stopped before its tag at 15:36:09Z. Nothing was tagged or published. (3) The Desk chose vc's option A at 15:38Z under its pen: resume the cut at the same release commit, with no reset. Then hv's word on option A, relayed verbatim by gladstone-desk with no time, in devbin-vc's window by 15:40:15Z by date -u: \"ok push on\". The kovacs rehearsal at f38290c7e475 was green at 16:04:16Z, and the resume started at 16:05:34Z. The resumed cut released devbin 0.1.42 at 16:07:15Z by date -u: https://github.com/builtwith-intent/devbin/releases/tag/v0.1.42, with the tag v0.1.42 at f38290c7e475, and local and upstream main at f38290c7e475. The tap builtwith-intent/homebrew-devbin is at e17ded33771a, and rhadamanth's devbin is brew 0.1.42. The race is issue I9f4a614, for the next release."
+  }
+}

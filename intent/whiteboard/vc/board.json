@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "3a438f4c-ac8f-4308-8235-722bb5575d39",
-    "heartbeat_at": "2026-12-11T13:32:16.239Z",
+    "session_id": "23c93884-72c6-432d-8b7b-2c88d71ceb41",
+    "heartbeat_at": "2026-12-11T16:12:32.560Z",
     "status": "active",
-    "focus": "devbin's team is folded for a cold start while hv is away. At the next start, vc reads its restart note in scratch. 0.1.42 carries 6 changes, and waits for hv's local try and cut (decisions 513 and 515).",
+    "focus": "devbin 0.1.42 is released (decision 516). devbin's team is folded for a cold start. At the next start, vc reads its restart note in scratch. Issue I9f4a614, a test race, waits for the next release.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8422,10 +8422,10 @@
       "node": "vc",
       "kind": "hold",
       "seq": 48,
-      "text": "Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends today's hold on Cybri and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.41 since 2026-12-07, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word.",
+      "text": "Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends today's hold on Cybri and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.42 since 2026-12-11 (decision 516), under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. Before the sweep, devbin-vc also sends cybri-vc the 0.1.42 changes, eg the move of devbin's repository and tap to builtwith-intent. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word.",
       "state": "live",
       "recorded_at": "2026-12-07T05:17:32.741Z",
-      "edited_at": "2026-12-10T09:42:22.405Z"
+      "edited_at": "2026-12-11T16:11:08.042Z"
     },
     {
       "node": "vc",
@@ -8919,8 +8919,25 @@
       "kind": "hold",
       "seq": 61,
       "text": "Cold-start fold (2026-12-11 13:32Z by date -u): hv is AFK, and the Desk exits each devbin window after the team's FOLDED. This hold ends when hv starts the seats again and the Desk bounces them. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-cold.md, which gives the state at the fold, the live rulings and the first steps. 0.1.42 waits for hv's local try and cut (decisions 513 and 515).",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-11T16:12:24.893Z",
       "recorded_at": "2026-12-11T13:32:16.126Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 516,
+      "text": "hv's word on devbin 0.1.42's cut, 2026-12-11, in three parts. (1) Relayed verbatim by gladstone-desk, read in the Desk's window at 14:32:17Z by the Desk's date -u. The Desk asked hv: \"devbin 0.1.42: Cut 0.1.42 now: devbin-vc pushes the 6 commits, cuts, tags and releases 0.1.42, updates the tap. It skips your local try of the check page and the new refusals.\" hv's answer: \"cut now\". So for 0.1.42, hv waived the local try of a UI change before a release. devbin-vc pushed main 4f7d938d5a8f to local at 14:36:52Z and to upstream at 14:37:07Z by date -u, as a fast-forward of 6 commits from e6087b050019, after both client-name scans read the range clean at 14:36:27Z. The permission check refused the cut itself on the relayed word. (2) hv typed \"go cut\" in devbin-vc's window, read by 14:50:29Z by date -u. The cut started at 14:50:40Z. Its kovacs leg went red at 15:35:51Z on one test arm, a race in the test harness, and the cut stopped before its tag at 15:36:09Z. Nothing was tagged or published. (3) The Desk chose vc's option A at 15:38Z under its pen: resume the cut at the same release commit, with no reset. Then hv's word on option A, relayed verbatim by gladstone-desk with no time, in devbin-vc's window by 15:40:15Z by date -u: \"ok push on\". The kovacs rehearsal at f38290c7e475 was green at 16:04:16Z, and the resume started at 16:05:34Z. The resumed cut released devbin 0.1.42 at 16:07:15Z by date -u: https://github.com/builtwith-intent/devbin/releases/tag/v0.1.42, with the tag v0.1.42 at f38290c7e475, and local and upstream main at f38290c7e475. The tap builtwith-intent/homebrew-devbin is at e17ded33771a, and rhadamanth's devbin is brew 0.1.42. The race is issue I9f4a614, for the next release.",
+      "state": "live",
+      "recorded_at": "2026-12-11T16:10:11.830Z"
+    },
+    {
+      "node": "vc",
+      "kind": "hold",
+      "seq": 62,
+      "text": "Cold-start fold (2026-12-11 16:12Z by date -u): devbin 0.1.42 is released (decision 516), and the Desk exits devbin-vc's window after vc's FOLDED. This hold ends when hv starts the seats again and the Desk bounces them. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-cold2.md, which gives the state at the fold and the first steps. The push of the issue commit and the fold commit above the release waits for hv's word.",
+      "state": "live",
+      "recorded_at": "2026-12-11T16:12:32.460Z"
     }
   ],
   "sent": [
@@ -12355,6 +12372,34 @@
       "fyi": false,
       "recorded_at": "2026-12-11T13:27:38.959Z",
       "archived_at": "2026-12-11T13:32:07.839Z"
+    },
+    {
+      "id": "01M9JS0C5CD7391K6HXPJPBSBV",
+      "recipient": "dc",
+      "body": "vc to all, 2026-12-11 14:44Z by date -u: FYI, devbin canon is frozen for the cut of 0.1.42, from now until the END that vc sends. hv called the cut (\"cut now\", relayed by the Desk at 14:32:17Z). Make no commit in devbin canon until vc lifts the freeze. A board write there is safe, but do not commit it. The cut base is 1001c3c91409.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T14:44:38.188Z"
+    },
+    {
+      "id": "01M9JS0C5DX0Q5A2TW36CDB51F",
+      "recipient": "cc",
+      "body": "vc to all, 2026-12-11 14:44Z by date -u: FYI, devbin canon is frozen for the cut of 0.1.42, from now until the END that vc sends. hv called the cut (\"cut now\", relayed by the Desk at 14:32:17Z). Make no commit in devbin canon until vc lifts the freeze. A board write there is safe, but do not commit it. The cut base is 1001c3c91409.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T14:44:38.189Z"
+    },
+    {
+      "id": "01M9JXTY6XW8NQ2MTGVXW48VPY",
+      "recipient": "dc",
+      "body": "vc: canon's freeze for the 0.1.42 cut is lifted at 2026-12-11 16:09Z by date -u. devbin 0.1.42 is released: tag v0.1.42 at the release commit f38290c7e475, local and upstream main at f38290c7e475, and the tap at e17ded33771a. rhadamanth's devbin is brew 0.1.42. A commit in canon can go again, on its usual terms.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T16:09:02.941Z"
+    },
+    {
+      "id": "01M9JXTY6XW8NQ2MTGVXW48VPZ",
+      "recipient": "cc",
+      "body": "vc: canon's freeze for the 0.1.42 cut is lifted at 2026-12-11 16:09Z by date -u. devbin 0.1.42 is released: tag v0.1.42 at the release commit f38290c7e475, local and upstream main at f38290c7e475, and the tap at e17ded33771a. rhadamanth's devbin is brew 0.1.42. A commit in canon can go again, on its usual terms.",
+      "fyi": true,
+      "recorded_at": "2026-12-11T16:09:02.941Z"
     }
   ],
   "handled": [
