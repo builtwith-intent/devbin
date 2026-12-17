@@ -1,0 +1,15 @@
+{
+  "id": "01MA2M5XF0G2TA7CWMRTBHDZY8",
+  "ts": "2026-12-17T18:28:07.779Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Icf3da76e01c50b28"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "In the v0.1.42 tag's CI run, tests/unit/runlog.bats hung on WSL until GitHub cancelled the job at its 6-hour limit"
+  }
+}
