@@ -1,0 +1,18 @@
+{
+  "id": "01MA2WNKATSNE19NE262JHFAXH",
+  "ts": "2026-12-17T20:56:30.298Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.announce",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "hv's directive 17 (2026-12-17, relayed by the Desk): anything hv must run goes into a script file, and its run line is typed, with no Enter, into a plain shell for hv to start with Return. In devbin, a seat that needs hv to run something sends the script's path to vc, and vc puts it to hv that way. Read it on hv's board.",
+    "recipients": [
+      "dc",
+      "cc"
+    ]
+  }
+}

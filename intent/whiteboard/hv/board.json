@@ -861,6 +861,14 @@
       "state": "live",
       "recorded_at": "2026-12-07T19:15:13.612Z",
       "edited_at": "2026-12-11T12:57:23.768Z"
+    },
+    {
+      "node": "hv",
+      "kind": "directive",
+      "seq": 17,
+      "text": "**Anything hv runs goes into a script file, and its run line is typed into a plain shell for hv to start with Return** (hv, in the Desk's window, read there by 2026-12-17 20:55:37Z by the Desk's date -u, relayed verbatim by gladstone-desk). hv's words: \"pleasse let all VCs know that if i need to run anytning then it needs to go into a script file and then have the running of that acript typed into a terminal so i can run it by pressing return\". The Desk's terms: type the line that runs the script (eg `zsh /path/to/script.zsh`), with no Enter, into a plain shell, never a Claude pane, and tell hv which terminal. hv presses Return. A seat that cannot type into a Herdr terminal sends the Desk the script's path and the terminal it wants, and the Desk stages the line. In devbin, a seat sends such a command to vc, and vc puts it to hv this way.",
+      "state": "live",
+      "recorded_at": "2026-12-17T20:56:26.656Z"
     }
   ],
   "sent": [],

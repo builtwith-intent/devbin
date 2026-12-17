@@ -12427,6 +12427,20 @@
       "re": "2026-12-17 18:23Z",
       "fyi": true,
       "recorded_at": "2026-12-17T18:28:42.483Z"
+    },
+    {
+      "id": "01MA2WNKATSNE19NE262JHFAXJ",
+      "recipient": "dc",
+      "body": "hv's directive 17 (2026-12-17, relayed by the Desk): anything hv must run goes into a script file, and its run line is typed, with no Enter, into a plain shell for hv to start with Return. In devbin, a seat that needs hv to run something sends the script's path to vc, and vc puts it to hv that way. Read it on hv's board.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T20:56:30.298Z"
+    },
+    {
+      "id": "01MA2WNKATSNE19NE262JHFAXK",
+      "recipient": "cc",
+      "body": "hv's directive 17 (2026-12-17, relayed by the Desk): anything hv must run goes into a script file, and its run line is typed, with no Enter, into a plain shell for hv to start with Return. In devbin, a seat that needs hv to run something sends the script's path to vc, and vc puts it to hv that way. Read it on hv's board.",
+      "fyi": true,
+      "recorded_at": "2026-12-17T20:56:30.298Z"
     }
   ],
   "handled": [
