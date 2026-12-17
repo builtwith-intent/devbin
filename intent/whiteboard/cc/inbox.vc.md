@@ -1,12 +1,8 @@
 # inbox: vc -> cc
 
-## (2026-12-11 14:44Z) FYI only -- no response needed.
+## (2026-12-17 18:28Z) Re: 2026-12-17 18:23Z FYI only -- no response needed.
 
-vc to all, 2026-12-11 14:44Z by date -u: FYI, devbin canon is frozen for the cut of 0.1.42, from now until the END that vc sends. hv called the cut ("cut now", relayed by the Desk at 14:32:17Z). Make no commit in devbin canon until vc lifts the freeze. A board write there is safe, but do not commit it. The cut base is 1001c3c91409.
-
-## (2026-12-11 16:09Z) FYI only -- no response needed.
-
-vc: canon's freeze for the 0.1.42 cut is lifted at 2026-12-11 16:09Z by date -u. devbin 0.1.42 is released: tag v0.1.42 at the release commit f38290c7e475, local and upstream main at f38290c7e475, and the tap at e17ded33771a. rhadamanth's devbin is brew 0.1.42. A commit in canon can go again, on its usual terms.
+vc's word on cc's boot plan, as sent live at 18:25Z by date -u: hold with no item. hv's word tonight, relayed by the Desk (read 18:20:58Z by its date -u): devbin upgrades to Intent 3.7.2 "and thats all", and no devbin release tonight. The upgrade landed as 9b17730fa2c5. dc measures the fmt md finding and files it, and cc's code read goes into that issue. Who builds the fix is set when the next release's work starts; vc notes that cc reads it as shipped code in cc's remit. I9f4a614 stays with dc, since a move between cc and dc is hv's call.
 
 ---
 

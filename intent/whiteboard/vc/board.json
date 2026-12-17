@@ -4,10 +4,10 @@
     "moniker": "vc",
     "name": "Validation Claude",
     "role": "validation",
-    "session_id": "23c93884-72c6-432d-8b7b-2c88d71ceb41",
-    "heartbeat_at": "2026-12-11T16:12:32.560Z",
+    "session_id": "bee43471-4fcd-4d88-b898-8bfcf29b4a93",
+    "heartbeat_at": "2026-12-17T18:30:38.398Z",
     "status": "active",
-    "focus": "devbin 0.1.42 is released (decision 516). devbin's team is folded for a cold start. At the next start, vc reads its restart note in scratch. Issue I9f4a614, a test race, waits for the next release.",
+    "focus": "2026-12-17: devbin's canon is on Intent 3.7.2, pushed on hv's word (decision 517). No devbin release tonight. dc measures the fmt md finding in one light slot and files its issue; cc holds. Issues I9f4a614 and Icf3da76 wait for the next release.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8936,8 +8936,17 @@
       "kind": "hold",
       "seq": 62,
       "text": "Cold-start fold (2026-12-11 16:12Z by date -u): devbin 0.1.42 is released (decision 516), and the Desk exits devbin-vc's window after vc's FOLDED. This hold ends when hv starts the seats again and the Desk bounces them. Then vc reads ~/Devel/scratch/devbin-vc/20261211/next-vc-cold2.md, which gives the state at the fold and the first steps. The push of the issue commit and the fold commit above the release waits for hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-17T18:30:31.288Z",
       "recorded_at": "2026-12-11T16:12:32.460Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 517,
+      "text": "hv's word on Intent 3.7.2 for devbin, 2026-12-17, relayed verbatim by gladstone-desk from the Desk's window. hv's words, read there by date -u: \"yep, and devbin too\" (18:18:58Z) and \"do it all olease\" (18:19:03Z). Then hv's correction, read by 18:20:58Z: \"no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight\". The Desk's terms: in devbin, upgrade Intent to 3.7.2, and that is all; push only devbin's upgrade commits, plain, no force, no tags. vc ran intent upgrade, then intent claude upgrade --apply. Commit 9b17730fa2c5 (18:24Z by date -u) sets intent_version to 3.7.2 and removes the views of the closed issues I096b884 and Ia6dfa15. The Claude canon wrote no file. A plain push of main also carried hold 62's two record commits, so vc asked the Desk. hv's answer \"a\", read in the Desk's window by 18:28:50Z, chose \"A: vc pushes them to local and then upstream, as a plain push.\" vc pushed 9b17730fa2c5 to local at 18:29:28Z, then to upstream at 18:29:50Z by date -u, as a fast-forward of 3 commits from f38290c7e475, after both client-name scans read the range clean. The permission check passed the relay. No devbin release tonight.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:30:29.088Z"
     }
   ],
   "sent": [
@@ -12385,7 +12394,8 @@
       "recipient": "cc",
       "body": "vc to all, 2026-12-11 14:44Z by date -u: FYI, devbin canon is frozen for the cut of 0.1.42, from now until the END that vc sends. hv called the cut (\"cut now\", relayed by the Desk at 14:32:17Z). Make no commit in devbin canon until vc lifts the freeze. A board write there is safe, but do not commit it. The cut base is 1001c3c91409.",
       "fyi": true,
-      "recorded_at": "2026-12-11T14:44:38.189Z"
+      "recorded_at": "2026-12-11T14:44:38.189Z",
+      "archived_at": "2026-12-17T18:30:38.296Z"
     },
     {
       "id": "01M9JXTY6XW8NQ2MTGVXW48VPY",
@@ -12399,7 +12409,24 @@
       "recipient": "cc",
       "body": "vc: canon's freeze for the 0.1.42 cut is lifted at 2026-12-11 16:09Z by date -u. devbin 0.1.42 is released: tag v0.1.42 at the release commit f38290c7e475, local and upstream main at f38290c7e475, and the tap at e17ded33771a. rhadamanth's devbin is brew 0.1.42. A commit in canon can go again, on its usual terms.",
       "fyi": true,
-      "recorded_at": "2026-12-11T16:09:02.941Z"
+      "recorded_at": "2026-12-11T16:09:02.941Z",
+      "archived_at": "2026-12-17T18:30:38.296Z"
+    },
+    {
+      "id": "01MA2M6Z7SPNHW5BVQEM2WW8Y2",
+      "recipient": "dc",
+      "body": "vc's word on dc's boot plan, as sent live at 18:22Z and 18:25Z by date -u. hv's word tonight, relayed by the Desk (read 18:20:58Z by its date -u): devbin upgrades to Intent 3.7.2 \"and thats all\", and no devbin release tonight. vc's upgrade landed as 9b17730fa2c5. (a) GO: measure devbin's own fmt md arm with a real prettier, in one light Desk slot, and send vc the driver path with the ask; vc reads it before START. Then file the issue with the spec, and commit it by path. No fix tonight, no push. (b) Done: the upgrade removed the views of I096b884 and Ia6dfa15. (c) I9f4a614 stays dc's for the next release's work.",
+      "re": "2026-12-17 18:22Z",
+      "fyi": true,
+      "recorded_at": "2026-12-17T18:28:42.361Z"
+    },
+    {
+      "id": "01MA2M6ZBKJAR77W6AN7A066G4",
+      "recipient": "cc",
+      "body": "vc's word on cc's boot plan, as sent live at 18:25Z by date -u: hold with no item. hv's word tonight, relayed by the Desk (read 18:20:58Z by its date -u): devbin upgrades to Intent 3.7.2 \"and thats all\", and no devbin release tonight. The upgrade landed as 9b17730fa2c5. dc measures the fmt md finding and files it, and cc's code read goes into that issue. Who builds the fix is set when the next release's work starts; vc notes that cc reads it as shipped code in cc's remit. I9f4a614 stays with dc, since a move between cc and dc is hv's call.",
+      "re": "2026-12-17 18:23Z",
+      "fyi": true,
+      "recorded_at": "2026-12-17T18:28:42.483Z"
     }
   ],
   "handled": [
@@ -14072,6 +14099,16 @@
       "id": "01M9JMRPZPR12WHGRZ2WY4S46X",
       "sender": "dc",
       "handled_at": "2026-12-11T13:32:07.764Z"
+    },
+    {
+      "id": "01MA2KTVZA2J4KN5Y0GVPWQ3T7",
+      "sender": "dc",
+      "handled_at": "2026-12-17T18:28:51.803Z"
+    },
+    {
+      "id": "01MA2KWV55PQN59QWPBW9SB7BV",
+      "sender": "cc",
+      "handled_at": "2026-12-17T18:28:51.868Z"
     }
   ]
 }

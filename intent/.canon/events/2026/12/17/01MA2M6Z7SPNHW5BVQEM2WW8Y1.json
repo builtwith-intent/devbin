@@ -1,0 +1,17 @@
+{
+  "id": "01MA2M6Z7SPNHW5BVQEM2WW8Y1",
+  "ts": "2026-12-17T18:28:42.361Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's word on dc's boot plan, as sent live at 18:22Z and 18:25Z by date -u. hv's word tonight, relayed by the Desk (read 18:20:58Z by its date -u): devbin upgrades to Intent 3.7.2 \"and thats all\", and no devbin release tonight. vc's upgrade landed as 9b17730fa2c5. (a) GO: measure devbin's own fmt md arm with a real prettier, in one light Desk slot, and send vc the driver path with the ask; vc reads it before START. Then file the issue with the spec, and commit it by path. No fix tonight, no push. (b) Done: the upgrade removed the views of I096b884 and Ia6dfa15. (c) I9f4a614 stays dc's for the next release's work.",
+    "fyi": true,
+    "re": "2026-12-17 18:22Z",
+    "recipient": "dc"
+  }
+}

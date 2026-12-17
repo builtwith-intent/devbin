@@ -1,0 +1,17 @@
+{
+  "id": "01MA2M6ZBKJAR77W6AN7A066G3",
+  "ts": "2026-12-17T18:28:42.483Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's word on cc's boot plan, as sent live at 18:25Z by date -u: hold with no item. hv's word tonight, relayed by the Desk (read 18:20:58Z by its date -u): devbin upgrades to Intent 3.7.2 \"and thats all\", and no devbin release tonight. The upgrade landed as 9b17730fa2c5. dc measures the fmt md finding and files it, and cc's code read goes into that issue. Who builds the fix is set when the next release's work starts; vc notes that cc reads it as shipped code in cc's remit. I9f4a614 stays with dc, since a move between cc and dc is hv's call.",
+    "fyi": true,
+    "re": "2026-12-17 18:23Z",
+    "recipient": "cc"
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "id": "01MA2MA7F003VQXN1RH9E7DKM3",
+  "ts": "2026-12-17T18:30:29.088Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word on Intent 3.7.2 for devbin, 2026-12-17, relayed verbatim by gladstone-desk from the Desk's window. hv's words, read there by date -u: \"yep, and devbin too\" (18:18:58Z) and \"do it all olease\" (18:19:03Z). Then hv's correction, read by 18:20:58Z: \"no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight\". The Desk's terms: in devbin, upgrade Intent to 3.7.2, and that is all; push only devbin's upgrade commits, plain, no force, no tags. vc ran intent upgrade, then intent claude upgrade --apply. Commit 9b17730fa2c5 (18:24Z by date -u) sets intent_version to 3.7.2 and removes the views of the closed issues I096b884 and Ia6dfa15. The Claude canon wrote no file. A plain push of main also carried hold 62's two record commits, so vc asked the Desk. hv's answer \"a\", read in the Desk's window by 18:28:50Z, chose \"A: vc pushes them to local and then upstream, as a plain push.\" vc pushed 9b17730fa2c5 to local at 18:29:28Z, then to upstream at 18:29:50Z by date -u, as a fast-forward of 3 commits from f38290c7e475, after both client-name scans read the range clean. The permission check passed the relay. No devbin release tonight."
+  }
+}
