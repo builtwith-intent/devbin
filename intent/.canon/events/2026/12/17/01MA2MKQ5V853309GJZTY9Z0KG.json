@@ -1,0 +1,15 @@
+{
+  "id": "01MA2MKQ5V853309GJZTY9Z0KG",
+  "ts": "2026-12-17T18:35:40.095Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "issues.add",
+  "subject": {
+    "type": "issue",
+    "id": "Ifd82a4d6f1db35fa"
+  },
+  "payload": {
+    "severity": "medium",
+    "title": "fmt md leaves a given file that prettier ignores as it was, and its seal reads green"
+  }
+}
