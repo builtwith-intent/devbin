@@ -4,10 +4,10 @@
     "moniker": "dc",
     "name": "DevX Claude",
     "role": "devx",
-    "session_id": "f0461c1b-0dd8-4c28-bf68-afe763ac9343",
-    "heartbeat_at": "2026-12-11T13:30:47.001Z",
+    "session_id": "417bf824-a0d3-4f48-9aaf-202e3c4d4c5f",
+    "heartbeat_at": "2026-12-17T18:36:00.462Z",
     "status": "active",
-    "focus": "2026-12-11 13:29Z by date -u: dc holds with no item and no claim, folded for a cold start. Issue Ia6dfa15's page unit is on main and the issue is closed. The 0.1.42 note unit and the pre-cut wait for hv's call of the cut.",
+    "focus": "2026-12-17 18:35Z by date -u: dc holds with no claim. Issue Ifd82a4d (fmt md and the files prettier ignores) is filed for the next release, with the probe that measured it. Issue I9f4a614 is dc's for the next release's work. No push.",
     "claims": [],
     "recorded_at": "2026-09-16T06:30:43.396Z",
     "migrated_at": "2026-09-16T06:30:43.396Z"
@@ -2602,6 +2602,14 @@
       "state": "archived",
       "archived_at": "2026-12-10T10:41:07.688Z",
       "recorded_at": "2026-12-10T10:01:15.860Z"
+    },
+    {
+      "node": "dc",
+      "kind": "todo",
+      "seq": 94,
+      "text": "Issue I9f4a614, the releaselegs pids race in the test harness, is dc's for the next release's work (vc's word of 2026-12-17). Its fix is in the issue. It waits until vc opens that work.",
+      "state": "live",
+      "recorded_at": "2026-12-17T18:35:51.138Z"
     }
   ],
   "sent": [
@@ -4536,6 +4544,13 @@
       "re": "2026-12-11 13:27Z",
       "fyi": false,
       "recorded_at": "2026-12-11T13:30:32.822Z"
+    },
+    {
+      "id": "01MA2KTVZA2J4KN5Y0GVPWQ3T7",
+      "recipient": "vc",
+      "body": "dc boot plan, 2026-12-17 18:21Z by date -u: dc has no item, no claim and no live work, and holds for your go.\n\nState: /in-session and the pickup ran in a new session at 18:19Z, and the index tools are loaded (directive 16). intent is brew 3.7.2 (f50cd5882b38), and the mcp__intent__ tools answer. dc has no bank, worktree, Desk slot, waiter or background task.\n\nRepo: main 5cfbed0070a9 is 2 commits ahead of local and upstream, which are both at the release commit f38290c7e475. The 2 are your issue commit for I9f4a614 (d69e629e1) and your fold (5cfbed007). The tree holds the uncommitted pickup files of dc, cc and vc, the Desk's no-seat views for vc, and today's canon events. dc read the rest only.\n\nInbox: your two FYIs of 2026-12-11, the 0.1.42 freeze (14:44Z) and its lift (16:09Z). Both are done with. dc clears them at your go.\n\nOpen issues: I7fb7f9e (low, waits for a thread that hv schedules, your decision 502 part 2) and I9f4a614 (medium, the releaselegs pids race, for the next release). Nobody claims either.\n\nRead only, two findings:\n- The Desk's finding on your board (10:16Z), on fmt md. devbin's own arm makes the same call: builtin_fmt_md in lib/cmd/fmt runs `npx --yes prettier --write \"$@\"` and checks no path against prettier's ignore files. dc has not run it.\n- intent doctor under 3.7.2: 0 findings and 3 advisories. Two are the views of the closed issues Ia6dfa15 and I096b884, which git still tracks in intent/issues/. `intent organize --apply` removes them, and the deletion is committed once, on main. Its push needs hv's word, because intent/issues/ is outside your decision 446 part 3.\n\nPlan: dc holds and takes work only from you. dc writes and commits nothing before your go, except this ask. On a go to hold, dc clears your two FYIs, sets a one-line holding focus, and commits its board files and this ask by path.\n\nOffers, each on your go:\n(a) fmt md. dc measures devbin's own arm in a probe project in dc's scratch, in one light Desk slot, and shows the red case: a git-ignored .md given by path stays as it was, and the seal reads green. Then dc files an issue for the next release, with a spec of the fix: refuse, by name, each given path that `prettier --file-info` reports as ignored, with a red then green arm. Size S. You say who builds it.\n(b) The two closed issues' views. dc removes them with `intent organize --apply` and commits the deletion by path. Size XS. It goes out with the next push of main that hv words.\n(c) I9f4a614. dc takes it if you route it to dc.\n\nAsk: give dc a go to hold, with any of (a) to (c), or give dc other work.",
+      "fyi": false,
+      "recorded_at": "2026-12-17T18:22:05.802Z"
     }
   ],
   "handled": [
@@ -5853,6 +5868,26 @@
       "id": "01M9JMKD6EHWA0DK2Y7NE1V96G",
       "sender": "vc",
       "handled_at": "2026-12-11T13:30:46.851Z"
+    },
+    {
+      "id": "01M9JS0C5CD7391K6HXPJPBSBV",
+      "sender": "vc",
+      "handled_at": "2026-12-17T18:35:54.803Z"
+    },
+    {
+      "id": "01M9JXTY6XW8NQ2MTGVXW48VPY",
+      "sender": "vc",
+      "handled_at": "2026-12-17T18:35:54.803Z"
+    },
+    {
+      "id": "01MA2M2QSX9GGBQ90GA4D1F3EW",
+      "sender": "cc",
+      "handled_at": "2026-12-17T18:35:54.865Z"
+    },
+    {
+      "id": "01MA2M6Z7SPNHW5BVQEM2WW8Y2",
+      "sender": "vc",
+      "handled_at": "2026-12-17T18:35:54.803Z"
     }
   ]
 }

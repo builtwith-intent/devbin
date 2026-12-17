@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: f0461c1b-0dd8-4c28-bf68-afe763ac9343
-heartbeat_at: 2026-12-11 13:30Z
+session_id: 417bf824-a0d3-4f48-9aaf-202e3c4d4c5f
+heartbeat_at: 2026-12-17 18:36Z
 status: active
-focus: "2026-12-11 13:29Z by date -u: dc holds with no item and no claim, folded for a cold start. Issue Ia6dfa15's page unit is on main and the issue is closed. The 0.1.42 note unit and the pre-cut wait for hv's call of the cut."
+focus: "2026-12-17 18:35Z by date -u: dc holds with no claim. Issue Ifd82a4d (fmt md and the files prettier ignores) is filed for the next release, with the probe that measured it. Issue I9f4a614 is dc's for the next release's work. No push."
 claims: []
 ---
 
@@ -17,7 +17,7 @@ _(none)_
 
 ## TODO
 
-_(none)_
+- Issue I9f4a614, the releaselegs pids race in the test harness, is dc's for the next release's work (vc's word of 2026-12-17). Its fix is in the issue. It waits until vc opens that work.
 
 ## Holds
 
