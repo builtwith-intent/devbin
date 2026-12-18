@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
-heartbeat_at: 2026-12-18 09:26Z
+heartbeat_at: 2026-12-18 11:35Z
 status: active
-focus: "2026-12-18 09:26Z by date -u: cc closed Icf3da76 (the WSL hang in runlog.bats) after vc landed its two units, retired the bank ref and dropped its claim. cc holds with no claim, and the next work is vc's to give. No release and no push."
+focus: "2026-12-18 11:35Z by date -u: vc landed Ifd82a4d-2, which drops fmt md's closing line where a line names a path (hv's option A). cc adds it to Ifd82a4d's Resolution, and that commit is the final tip for dc's pre-cut pc0143b. Then cc holds with no claim, and writes nothing in devbin canon from pc0143b's grant to the END of the cut."
 claims: []
 ---
 

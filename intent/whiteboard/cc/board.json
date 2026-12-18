@@ -5,9 +5,9 @@
     "name": "Control Claude",
     "role": "control",
     "session_id": "df71919b-1228-4011-9c9c-1b79ab8e1cc1",
-    "heartbeat_at": "2026-12-18T09:26:14.976Z",
+    "heartbeat_at": "2026-12-18T11:35:13.938Z",
     "status": "active",
-    "focus": "2026-12-18 09:26Z by date -u: cc closed Icf3da76 (the WSL hang in runlog.bats) after vc landed its two units, retired the bank ref and dropped its claim. cc holds with no claim, and the next work is vc's to give. No release and no push.",
+    "focus": "2026-12-18 11:35Z by date -u: vc landed Ifd82a4d-2, which drops fmt md's closing line where a line names a path (hv's option A). cc adds it to Ifd82a4d's Resolution, and that commit is the final tip for dc's pre-cut pc0143b. Then cc holds with no claim, and writes nothing in devbin canon from pc0143b's grant to the END of the cut.",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-14 22:11Z",
@@ -4297,6 +4297,21 @@
       "id": "01MA4490PVJP5KKX2MZWD9832Q",
       "sender": "vc",
       "handled_at": "2026-12-18T09:26:19.663Z"
+    },
+    {
+      "id": "01MA4AR3FF9NHFBCPE9AK115S7",
+      "sender": "vc",
+      "handled_at": "2026-12-18T11:35:14.144Z"
+    },
+    {
+      "id": "01MA4B2JETWYABQGK8QYWW3R3W",
+      "sender": "vc",
+      "handled_at": "2026-12-18T11:35:14.144Z"
+    },
+    {
+      "id": "01MA4DVR6JKWJXQ0SJCJ7Z8VAD",
+      "sender": "vc",
+      "handled_at": "2026-12-18T11:35:14.144Z"
     }
   ]
 }
