@@ -1,0 +1,17 @@
+{
+  "id": "01MA4DVR8XEHS3AK79K7EBBW3Q",
+  "ts": "2026-12-18T11:16:12.189Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc, 2026-12-18 11:16:11Z by date -u: the freeze is lifted. hv's word \"failure is right, drop the second line\" moves the tip. Your pre-cut runs again at the new tip (vc's live brief of 11:15:29Z). The freeze starts again at its grant.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}

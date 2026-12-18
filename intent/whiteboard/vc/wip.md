@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a901b2cd-ec57-484f-8041-a6291566d31b
-heartbeat_at: 2026-12-18 10:27Z
+heartbeat_at: 2026-12-18 11:16Z
 status: active
-focus: "2026-12-18: devbin 0.1.43's note is on main. dc's pre-cut runs next, and canon is frozen from its grant to the cut's END. hv tries the fmt md change."
+focus: "devbin 0.1.43: pre-cut pc0143 green at 9d95ed8bae4a (11:09:49Z). hv: drop fmt md's second line; A or B with hv since 11:14:56Z. Then cc's Ifd82a4d-2, dc's pre-cut again, and the cut on hv's go cut."
 claims: []
 ---
 
@@ -73,6 +73,8 @@ _(none)_
 - hv's word, relayed verbatim by gladstone-desk and read in the Desk's window at 2026-12-18 07:26:24Z: "build the devbin fixes now, no release". It chose vc's option A of 07:23:03Z by date -u: "Build now, no release, no push. cc builds the fmt md fix (shipped code, size S). dc builds the race fix (test only, size S). cc reads runlog.bats for the hang's cause with no run. Each fix is proven in light Desk slots and lands on main. A WSL or kovacs run to reproduce the hang comes back to hv as its own question." So cc builds issue Ifd82a4d and reads for Icf3da76, and dc builds issue I9f4a614. Each builder hands over its unit with COMMIT_MSG-<unit>.txt and its bank, and vc lands it by land-stack.sh after it reads the proof. No release and no push until hv's word.
 - hv's word on devbin's next release, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:01:55Z by its date -u: "I think we should cut a new release of devbin if we have time to do that today." The Desk's reading: cut devbin's next release today with all ready work, the three fixes on local main included, and the push of main goes with the cut. This answers vc's push question of 09:27:11Z. The cut itself still waits for hv's word typed in devbin-vc's window (decision 516). In the same relay, hv asked about Intent: "Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit. And we should do the devbin upgrade at the same time."
 - hv's word on the try of devbin 0.1.43's visible change, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:21:12Z by its date -u: "try devbin first". It chose vc's option A: vc writes a try script that shows the fmt md change in a scratch project, the Desk stages its run line in a plain shell, and hv runs it while the note and the pre-cut go on. The script is ~/Devel/scratch/devbin-vc/20261218/try0143/try-fmt-md.zsh (sha256 0e8cdaf6a035). In the same relay, hv chose that intent-vc runs Intent 3.7.2 in the idle estates now, in one light slot that ends before devbin's sweep. The sweep runs after the 0.1.43 cut and its brew upgrade, with --apply --commit.
+- hv, 2026-12-18, words in the Desk window, relayed verbatim by gladstone-desk (read at about 11:14Z): "failure is right, drop the second line". It answers vc's two questions on hv's try of fmt md (try-fmt-md.zsh, run 11:11:12Z): the failure on a given path that prettier did not process is right, and the second line goes. vc found that the second line is the only message for a pattern with no processed file, so vc put A (drop it where a first line already names a path) and B (drop it everywhere, with its failure) to hv at 11:14:56Z by date -u. The tip moves: cut ask 01MA4DNX8R is released unstarted, the freeze is lifted, cc builds Ifd82a4d-2 on hv's answer, then dc's pre-cut runs again and vc asks for the cut again.
+- hv, 2026-12-18, words in the Desk window, relayed verbatim by gladstone-desk (read at about 11:18Z), on vc's A/B question of 11:14:56Z: "keep the path in the message when a first line names it". The Desk and vc read this as option A: where a first line names the path, that line is the message and the second line goes; a pattern with no processed file still fails, and the second line is its only message. cc builds Ifd82a4d-2 under A. The release note stays as it is (dc, 11:16Z).
 
 ---
 

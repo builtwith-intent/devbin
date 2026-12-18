@@ -1,0 +1,15 @@
+{
+  "id": "01MA4E0YMC5SYXCGR79FVSFSG9",
+  "ts": "2026-12-18T11:19:02.540Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2026-12-18, words in the Desk window, relayed verbatim by gladstone-desk (read at about 11:18Z), on vc's A/B question of 11:14:56Z: \"keep the path in the message when a first line names it\". The Desk and vc read this as option A: where a first line names the path, that line is the message and the second line goes; a pattern with no processed file still fails, and the second line is its only message. cc builds Ifd82a4d-2 under A. The release note stays as it is (dc, 11:16Z)."
+  }
+}

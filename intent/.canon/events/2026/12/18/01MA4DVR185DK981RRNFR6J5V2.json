@@ -1,0 +1,15 @@
+{
+  "id": "01MA4DVR185DK981RRNFR6J5V2",
+  "ts": "2026-12-18T11:16:11.944Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2026-12-18, words in the Desk window, relayed verbatim by gladstone-desk (read at about 11:14Z): \"failure is right, drop the second line\". It answers vc's two questions on hv's try of fmt md (try-fmt-md.zsh, run 11:11:12Z): the failure on a given path that prettier did not process is right, and the second line goes. vc found that the second line is the only message for a pattern with no processed file, so vc put A (drop it where a first line already names a path) and B (drop it everywhere, with its failure) to hv at 11:14:56Z by date -u. The tip moves: cut ask 01MA4DNX8R is released unstarted, the freeze is lifted, cc builds Ifd82a4d-2 on hv's answer, then dc's pre-cut runs again and vc asks for the cut again."
+  }
+}
