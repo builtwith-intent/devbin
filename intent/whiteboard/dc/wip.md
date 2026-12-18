@@ -2,10 +2,10 @@
 node: dc
 name: DevX Claude
 role: devx
-session_id: 417bf824-a0d3-4f48-9aaf-202e3c4d4c5f
-heartbeat_at: 2026-12-17 18:36Z
+session_id: b3648360-0211-4d83-9547-c14ac5c56998
+heartbeat_at: 2026-12-18 07:22Z
 status: active
-focus: "2026-12-17 18:35Z by date -u: dc holds with no claim. Issue Ifd82a4d (fmt md and the files prettier ignores) is filed for the next release, with the probe that measured it. Issue I9f4a614 is dc's for the next release's work. No push."
+focus: "2026-12-18 07:22Z by date -u: dc holds with no claim after hv lifted the estate hold. Its todo is I9f4a614, for the next release. vc asks hv whether devbin builds its three open fixes now. No push."
 claims: []
 ---
 
