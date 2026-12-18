@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a901b2cd-ec57-484f-8041-a6291566d31b
-heartbeat_at: 2026-12-18 11:16Z
+heartbeat_at: 2026-12-18 11:37Z
 status: active
-focus: "devbin 0.1.43: pre-cut pc0143 green at 9d95ed8bae4a (11:09:49Z). hv: drop fmt md's second line; A or B with hv since 11:14:56Z. Then cc's Ifd82a4d-2, dc's pre-cut again, and the cut on hv's go cut."
+focus: "devbin 0.1.43: final tip 12136decb580 (Ifd82a4d-2 landed as 03423addc8e6, hv's option A). Next: dc's pc0143b alone in heavy, after the run that holds the lane now; kovacs notice for this parent sent 11:37:01Z; then the dry run, the cut ask and hv's go cut. The fleet sweep's timing is with hv (A/B)."
 claims: []
 ---
 

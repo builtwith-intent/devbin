@@ -1,0 +1,17 @@
+{
+  "id": "01MA4F2YBTD3KNMM6Q4MH83T4J",
+  "ts": "2026-12-18T11:37:36.378Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc, 2026-12-18 11:37:36Z by date -u: FREEZE for devbin 0.1.43 at the final tip 12136decb580. From the grant of dc's pre-cut pc0143b to the cut's END, nobody writes in devbin canon: no commit, wb write, pickup, touch or issues edit. Leave this message uncleared until vc sends the END.",
+    "fyi": true,
+    "re": null,
+    "recipient": "dc"
+  }
+}
