@@ -1,0 +1,15 @@
+{
+  "id": "01MA4SGP6BKGN1BQZV1HJZT4MC",
+  "ts": "2026-12-18T14:39:52.523Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2026-12-18, in the Desk window, relayed by gladstone-desk (read about 14:19Z): \"Ok, do the fleet upgrades for intent and devbin now, please.\" It ends decision 525's wait: Intent's fleet run to 3.8.0 ended green at 14:21:27Z (29 of 29). On the same word, the Desk asked vc to move Devbin's own project to Intent 3.8.0 in one commit (33406eb2c8e2, no push). Under the Desk's rule B, in its own wording, an estate is frozen and named only when its index has staged paths or its devbin paths changed. Molt and Laksa gave YES after their own Intent 3.8.0 commits. devbin's sweep ran in light slot 01MA4RQPD2 from 14:26:34Z to 14:39:00Z: 26 of 26 estates committed at devbin 0.1.43 (fbc54d738962), 0 not committed, with Cybri and Intent frozen. No push. The client's trees are outside the fleet roots, and their own seats move them after the client-safety read."
+  }
+}
