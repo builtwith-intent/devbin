@@ -6,6 +6,34 @@ All notable changes to devbin are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and devbin aims at [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.1.43] - 2026-12-18
+
+### Added
+
+#### reaches every project
+
+- **`DEVBIN_TEST_FILE_SECS` sets a time limit, in seconds, on each file of the parallel lane (issue `Icf3da76`).** It applies where `test shell`, handed nothing, runs the project's test directory in two lanes, as `test all` does. A file that is still running at the limit is ended there. The run prints the file and every process that the file started, names the file among the times with the limit, and fails. A value that is not a whole number of seconds, 1 or more, is refused, and no test runs. Where it is unset, nothing changes. The serial lane, and a run in one lane, set no limit on a file, and a run in one lane says so. The run unsets the setting, so no test sees it.
+
+### Changed
+
+#### devbin's own tree
+
+- **devbin's tree is upgraded to Intent 3.7.2.**
+
+### Fixed
+
+#### reaches every project
+
+- **`fmt md <path>` fails, and names the path, when prettier processed no file at or below a path that it was given (issue `Ifd82a4d`).** prettier skips a file that a `.gitignore` or a `.prettierignore` names, says nothing of it, and exits 0. So before, when `fmt md` was given such a file, or a folder that holds only such files, it formatted nothing and read green. A file that prettier skips in a given folder where it processed other files does not fail the run: it is the project's own ignore. A pattern that prettier expands fails the run only when prettier processed no file. When the run fails, what prettier formatted stays formatted. `fmt md` with no path sweeps the root's `*.md` files as before, and does not check them.
+
+#### devbin's own tree
+
+- **CI's WSL job sets `DEVBIN_TEST_FILE_SECS` to 2400 seconds, and its test step has a limit of 120 minutes (issue `Icf3da76`).** The step's limit ends a hang that no file's limit can end, eg in the serial lane.
+- **Each wait of a `runlog.bats` arm for its own processes ends at a deadline of 300 seconds (issue `Icf3da76`).** At the deadline, the arm prints the processes that it waited for, ends them, and fails.
+- **A race in `releaselegs.bats` is fixed (issue `I9f4a614`).** The fake gates of its arms write their process ids to a temporary file, then move it into place. So a stop never reads the file while it is empty.
+
+Full note: [RELEASES/0.1.43.md](RELEASES/0.1.43.md)
+
 ## [0.1.42] - 2026-12-11
 
 ### Changed
