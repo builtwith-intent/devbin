@@ -37,7 +37,7 @@ each exactly once; its last line says how many ran in each.
 
 Before that line the run names each file of the parallel lane with its wall time, the slowest first, a wait for a free job slot included, then the serial lane's time and the load average at the run's start and end. A file that failed is named with its exit.
 
-`DEVBIN_TEST_FILE_SECS` sets a time limit, in seconds, on each file of the parallel lane. A file that runs that long is ended there: the run prints the file and every process it started, names the file among the times, and fails. Where it is unset, no file has a limit. One lane has no limit, and its first line says so. devbin's own workflow sets it on its WSL job alone.
+`DEVBIN_TEST_FILE_SECS` sets a time limit, in seconds, on each file of the parallel lane. A file that runs that long is ended there: the run prints the file and every process it started, names the file among the times, and fails. Where it is unset, no file has a limit. A run in one lane sets no limit, and says so. devbin's own workflow sets it on its WSL job alone.
 
 bats holds each file's results until every earlier file has printed, so the output can sit still while most of the suite has finished. Whenever it has been quiet for a while, the run says on stderr how many of the parallel lane's files and tests are done, with a terminal or without one. The run's log never holds that line.
 
