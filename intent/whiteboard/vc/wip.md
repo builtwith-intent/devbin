@@ -2,10 +2,10 @@
 node: vc
 name: Validation Claude
 role: validation
-session_id: bee43471-4fcd-4d88-b898-8bfcf29b4a93
-heartbeat_at: 2026-12-17 18:37Z
+session_id: a901b2cd-ec57-484f-8041-a6291566d31b
+heartbeat_at: 2026-12-18 07:22Z
 status: active
-focus: "2026-12-17: devbin's canon is on Intent 3.7.2, pushed on hv's word (decision 517). No devbin release tonight. cc and dc hold with no item. Issues I9f4a614, Icf3da76 and Ifd82a4d wait for the next release."
+focus: "2026-12-18: hv lifted the estate hold at 07:21:50Z. devbin's team holds with no item. vc asks hv, through the Desk, whether devbin builds its three open fixes now for the next release."
 claims: []
 ---
 
