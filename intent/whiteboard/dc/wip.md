@@ -3,10 +3,10 @@ node: dc
 name: DevX Claude
 role: devx
 session_id: b3648360-0211-4d83-9547-c14ac5c56998
-heartbeat_at: 2026-12-18 07:22Z
+heartbeat_at: 2026-12-18 07:41Z
 status: active
-focus: "2026-12-18 07:22Z by date -u: dc holds with no claim after hv lifted the estate hold. Its todo is I9f4a614, for the next release. vc asks hv whether devbin builds its three open fixes now. No push."
-claims: []
+focus: "2026-12-18 07:41Z by date -u: dc builds I9f4a614, the releaselegs pids race, on vc's GO of decision 518, with no release and no push. The fix and its red arm are in dc's scratch clone. The probes are green at the fix and red before it. dc asks the Desk for one light slot for the proof."
+claims: [ISSUE:I9f4a614ff569cff8]
 ---
 
 # DevX Claude (dc)
