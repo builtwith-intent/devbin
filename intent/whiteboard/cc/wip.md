@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
-heartbeat_at: 2026-12-18 11:35Z
+heartbeat_at: 2026-12-18 13:16Z
 status: active
-focus: "2026-12-18 11:35Z by date -u: vc landed Ifd82a4d-2, which drops fmt md's closing line where a line names a path (hv's option A). cc adds it to Ifd82a4d's Resolution, and that commit is the final tip for dc's pre-cut pc0143b. Then cc holds with no claim, and writes nothing in devbin canon from pc0143b's grant to the END of the cut."
+focus: "2026-12-18 13:16Z by date -u: devbin 0.1.43 is cut, with Ifd82a4d-2 in it, and the freeze is lifted. cc holds with no claim, and waits for vc's next sequence and its load issue."
 claims: []
 ---
 
