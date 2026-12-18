@@ -62,7 +62,9 @@ LEG_WAIT_SECONDS=20
 # gate that keeps a step's output there does, and a file below a directory
 # there, as a private build's target holds. gates-pids makes them write their
 # runner's pid and their own, `<runner> <gates>`, to <worktree>.pids as they
-# start, so an arm can kill the run as a host's reboot does (kill_run).
+# start, so an arm can kill the run as a host's reboot does (kill_run). They
+# write the line to <worktree>.pids.part and move that into place, so the file
+# is there only with its whole line (issue I9f4a614).
 # Handed the lines of a part of release.gates in DEVBIN_RELEASE_GATES_ONLY, as
 # the start hands them, the pair is GATESPART, as R's gates seal a part;
 # gates-old makes it GATES whatever they are handed, as the gates of a devbin
@@ -78,7 +80,9 @@ leg_project() {
     cat <<'SH'
 [ "$1 $2" = "release gates" ] || { echo "this fake devbin answers release gates alone" >&2; exit 1; }
 if [ -e gates-die ]; then echo "bash 3.2.57 is below devbin's floor of 5"; exit 1; fi
-if [ -e gates-pids ]; then printf '%s %s\n' "$PPID" "$$" >"$PWD.pids" || exit 1; fi
+if [ -e gates-pids ]; then
+  printf '%s %s\n' "$PPID" "$$" >"$PWD.pids.part" && mv -f "$PWD.pids.part" "$PWD.pids" || exit 1
+fi
 if [ -e gates-tmpdir ]; then
   printf '%s\n' "${TMPDIR-unset}" >"$PWD.seen-tmpdir" || exit 1
   if [ "${TMPDIR-}" = "$PWD.tmp" ]; then
@@ -808,6 +812,67 @@ leg_kept_log() { printf '%s/%s.log\n' "$(release_leg_dir "$proj" kov)" "${1:0:12
   run release_leg_read "$proj" kov demo "$sha"
   [ "$(leg_word)" = green ] || fail "the run beside a run whose runner is gone: $output"
   every_call_batch
+}
+
+# THE PIDS OF A RUN (issue I9f4a614). kill_run reads <worktree>.pids as soon as
+# the file is there, so the fake gates must not make it before its line is in
+# it. A read between the two needs a scheduler gap to happen, so a BASH_ENV
+# holds the gates in that gap, and the arm reads what kill_run would read.
+
+# pids_hold_env <dir> -- the path of a BASH_ENV under which the fake gates hold
+# the printf that writes their pids, `<runner> <gates>`, after their shell has
+# opened the file that the line goes to and before the line is in it. The hold
+# makes <dir>/held, and lets the line be written once <dir>/resume is there, or
+# at LEG_WAIT_SECONDS.
+pids_hold_env() {
+  local f="$1/hold.bash"
+  {
+    printf 'pids_hold_dir=%q\n' "$1"
+    printf 'pids_hold_seconds=%s\n' "$LEG_WAIT_SECONDS"
+    # shellcheck disable=SC2016 # bash written into the file, expanded where it runs
+    printf '%s\n' \
+      'printf() {' \
+      '  if [ "$#" -eq 3 ] && [ "$2" = "$PPID" ] && [ "$3" = "$$" ]; then' \
+      '    : >"$pids_hold_dir/held"' \
+      '    local waited=0' \
+      '    until [ -e "$pids_hold_dir/resume" ] || [ "$waited" -ge "$((pids_hold_seconds * 10))" ]; do' \
+      '      sleep 0.1' \
+      '      waited=$((waited + 1))' \
+      '    done' \
+      '  fi' \
+      '  builtin printf "$@"' \
+      '}'
+  } >"$f" || return 1
+  printf '%s\n' "$f"
+}
+
+@test "I9f4a614: the fake gates' <worktree>.pids is there only with its whole line, so kill_run, which reads it as soon as it is there, never reads it empty: held after their shell has opened the file that the line goes to, before the line is in it, no <worktree>.pids is there yet" {
+  local proj hold hook gates seen runner pids
+  proj="$(leg_project)"
+  : >"$proj/gates-pids"
+  leg_commit "$proj" "gates that say their pids"
+  hold="$DEVBIN_TEST_TMPDIR/hold"
+  mkdir -p "$hold"
+  hook="$(pids_hold_env "$hold")"
+  # The project stands for a run's worktree. Its gates are released before they
+  # start, so they end as soon as the hold lets them go on.
+  : >"$proj.go"
+  (cd "$proj" && exec env BASH_ENV="$hook" bin/devbin release gates) >"$hold/gates.out" 2>&1 3>&- &
+  gates=$!
+  await_file "$hold/held"
+  # Read as kill_run reads: its wait ends once the file is there.
+  seen=""
+  if [ -e "$proj.pids" ]; then
+    seen="there and empty"
+    if read -r runner pids <"$proj.pids"; then seen="there, reading '$runner $pids'"; fi
+  fi
+  : >"$hold/resume"
+  wait "$gates" || fail "the fake gates ended $?: $(cat "$hold/gates.out")"
+  [ -z "$seen" ] ||
+    fail "$proj.pids was $seen while the gates were held before their line was in it, so kill_run could read it before its line"
+  read -r runner pids <"$proj.pids" || fail "no pids beside $proj once the gates ended"
+  [ "$runner $pids" = "$BASHPID $gates" ] ||
+    fail "the pids beside $proj read '$runner $pids', not the gates' runner and the gates, '$BASHPID $gates'"
 }
 
 @test "I0a62f4a: a leg's start clears a run of the project at another commit whose runner is gone with no exit status as an ended run, warned of, its log copied back with a last line that says so, and its ref deleted" {
