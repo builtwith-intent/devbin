@@ -1,0 +1,15 @@
+{
+  "id": "01MA4A7YS63F316NPFJCMEXR6F",
+  "ts": "2026-12-18T10:12:57.766Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word on devbin's next release, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:01:55Z by its date -u: \"I think we should cut a new release of devbin if we have time to do that today.\" The Desk's reading: cut devbin's next release today with all ready work, the three fixes on local main included, and the push of main goes with the cut. This answers vc's push question of 09:27:11Z. The cut itself still waits for hv's word typed in devbin-vc's window (decision 516). In the same relay, hv asked about Intent: \"Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit. And we should do the devbin upgrade at the same time.\""
+  }
+}

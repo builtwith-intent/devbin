@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a901b2cd-ec57-484f-8041-a6291566d31b
-heartbeat_at: 2026-12-18 09:25Z
+heartbeat_at: 2026-12-18 10:14Z
 status: active
-focus: "2026-12-18: all three fixes are on main after green proofs (I9f4a614, Ifd82a4d, Icf3da76), and cc closes Icf3da76. vc puts the push to hv. No release."
+focus: "2026-12-18: devbin 0.1.43's cut today (decision 519). dc writes the note, then its pre-cut. vc readies the cut kit. The fleet sweep follows the cut."
 claims: []
 ---
 
@@ -71,6 +71,7 @@ _(none)_
 - hv's scratch rule of 2026-12-09, in the words of gladstone-desk's bounce brief to devbin-vc of 2026-12-10: "put no temporary dirs or worktrees in ~/Devel/prj, including git-ignored ones. Use ~/Devel/scratch/devbin-<claude>/." vc's reading: no seat makes a temporary directory, a clone or a worktree under ~/Devel/prj, git-ignored ones included, and each seat works in ~/Devel/scratch/devbin-<seat>/. At 2026-12-10 13:00Z by date -u, devbin's canon has no worktree and no temporary directory of a session. tmp/ is devbin's own run directory (decision 64), and intent/.backup/ is Intent's. One old git-ignored tool backup stays, .backup/backup-20260826-124753 (Intent's upgrade of 2026-08-26), until hv says otherwise.
 - hv's word on Intent 3.7.2 for devbin, 2026-12-17, relayed verbatim by gladstone-desk from the Desk's window. hv's words, read there by date -u: "yep, and devbin too" (18:18:58Z) and "do it all olease" (18:19:03Z). Then hv's correction, read by 18:20:58Z: "no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight". The Desk's terms: in devbin, upgrade Intent to 3.7.2, and that is all; push only devbin's upgrade commits, plain, no force, no tags. vc ran intent upgrade, then intent claude upgrade --apply. Commit 9b17730fa2c5 (18:24Z by date -u) sets intent_version to 3.7.2 and removes the views of the closed issues I096b884 and Ia6dfa15. The Claude canon wrote no file. A plain push of main also carried hold 62's two record commits, so vc asked the Desk. hv's answer "a", read in the Desk's window by 18:28:50Z, chose "A: vc pushes them to local and then upstream, as a plain push." vc pushed 9b17730fa2c5 to local at 18:29:28Z, then to upstream at 18:29:50Z by date -u, as a fast-forward of 3 commits from f38290c7e475, after both client-name scans read the range clean. The permission check passed the relay. No devbin release tonight.
 - hv's word, relayed verbatim by gladstone-desk and read in the Desk's window at 2026-12-18 07:26:24Z: "build the devbin fixes now, no release". It chose vc's option A of 07:23:03Z by date -u: "Build now, no release, no push. cc builds the fmt md fix (shipped code, size S). dc builds the race fix (test only, size S). cc reads runlog.bats for the hang's cause with no run. Each fix is proven in light Desk slots and lands on main. A WSL or kovacs run to reproduce the hang comes back to hv as its own question." So cc builds issue Ifd82a4d and reads for Icf3da76, and dc builds issue I9f4a614. Each builder hands over its unit with COMMIT_MSG-<unit>.txt and its bank, and vc lands it by land-stack.sh after it reads the proof. No release and no push until hv's word.
+- hv's word on devbin's next release, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:01:55Z by its date -u: "I think we should cut a new release of devbin if we have time to do that today." The Desk's reading: cut devbin's next release today with all ready work, the three fixes on local main included, and the push of main goes with the cut. This answers vc's push question of 09:27:11Z. The cut itself still waits for hv's word typed in devbin-vc's window (decision 516). In the same relay, hv asked about Intent: "Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit. And we should do the devbin upgrade at the same time."
 
 ---
 
