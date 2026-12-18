@@ -1,0 +1,15 @@
+{
+  "id": "01MA40RZR7X48ZZPRNQR9WJNJ4",
+  "ts": "2026-12-18T07:27:30.055Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv's word, relayed verbatim by gladstone-desk and read in the Desk's window at 2026-12-18 07:26:24Z: \"build the devbin fixes now, no release\". It chose vc's option A of 07:23:03Z by date -u: \"Build now, no release, no push. cc builds the fmt md fix (shipped code, size S). dc builds the race fix (test only, size S). cc reads runlog.bats for the hang's cause with no run. Each fix is proven in light Desk slots and lands on main. A WSL or kovacs run to reproduce the hang comes back to hv as its own question.\" So cc builds issue Ifd82a4d and reads for Icf3da76, and dc builds issue I9f4a614. Each builder hands over its unit with COMMIT_MSG-<unit>.txt and its bank, and vc lands it by land-stack.sh after it reads the proof. No release and no push until hv's word."
+  }
+}

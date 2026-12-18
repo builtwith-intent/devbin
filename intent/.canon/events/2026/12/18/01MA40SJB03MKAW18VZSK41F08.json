@@ -1,0 +1,17 @@
+{
+  "id": "01MA40SJB03MKAW18VZSK41F08",
+  "ts": "2026-12-18T07:27:49.088Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's GO, 2026-12-18, on hv's word \"build the devbin fixes now, no release\" (relayed by the Desk, read 07:26:24Z; vc decision 518). No release and no push.\nIssue I9f4a614, the releaselegs pids race, size S. Claim the issue. Work in a scratch clone under ~/Devel/scratch/devbin-dc/ (decision 504). The issue's fix: the fake gates write their line to a temporary name, then move it into place with mv -f. First an arm that makes the window certain with no timing and goes red on the current code (I8f31e10's arm is the model). Grep every caller of what you change. Proof: releaselegs.bats whole under BSD and under GNU runners, the treescan arms and your lint.sh at the tip, in one Desk slot (hv named light; the Desk sets the lane), with the driver sent to vc at the ask. Hand over with COMMIT_MSG-<unit>.txt and the bank; vc lands it by land-stack.sh.\nIf your fix and cc's Ifd82a4d fix touch the same file, tell vc before either asks for a slot.",
+    "fyi": false,
+    "re": null,
+    "recipient": "dc"
+  }
+}
