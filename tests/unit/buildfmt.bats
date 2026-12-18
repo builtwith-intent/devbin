@@ -334,6 +334,30 @@ YAML
   assert_output_contains "prettier listed no file that it processed"
 }
 
+@test "Ifd82a4d-2: a fmt md run that names each given path that prettier did not process prints no closing line" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local bin seal
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
+  mkdir -p "$proj/notes"
+  printf '* one\n' >"$proj/skipped.md"
+  printf '* one\n' >"$proj/notes/one.md"
+  printf 'skipped.md\nnotes/\n' >>"$proj/.gitignore"
+  # prettier processes neither path, so it lists no file. The line for each
+  # path says why the run fails, so the run prints no closing line.
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md skipped.md notes
+  assert_failure
+  assert_output_contains "prettier did not process skipped.md"
+  assert_output_contains "prettier processed no file in notes"
+  refute_output_contains "prettier listed no file"
+  seal="$(seal_of "$proj/tmp/fmt" fmtmd)" || fail "$output"
+  assert_file_contains "$seal" "prettier processed no file in notes"
+  refute_file_contains "$seal" "prettier listed no file"
+}
+
 # ============================================================================
 # THE FMT / CHECK FORMAT PAIRING -- AC-15.4, AC-15.6
 # ============================================================================

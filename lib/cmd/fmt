@@ -144,7 +144,8 @@ _fmt_md_listed() {
 # real_path). A word that starts with -, and the word after an option that
 # takes a path, are prettier's own, up to a --. A word that names no file or
 # folder, as a pattern that prettier expands does, fails the run only when
-# prettier listed no file at all.
+# prettier listed no file at all, and only then does the run print a closing
+# line that says so. A run that named a path has said why it fails.
 _fmt_md_unlisted() {
   local -a _fmu_listed
   local _fmu_w _fmu_f _fmu_at _fmu_skip=0 _fmu_opts=1 _fmu_words=0 _fmu_rc=0
@@ -184,7 +185,7 @@ _fmt_md_unlisted() {
       _fmu_rc=1
     fi
   done
-  if [ "$_fmu_words" -gt 0 ] && [ "${#_fmu_listed[@]}" -eq 0 ]; then
+  if [ "$_fmu_rc" -eq 0 ] && [ "$_fmu_words" -gt 0 ] && [ "${#_fmu_listed[@]}" -eq 0 ]; then
     warn "prettier listed no file that it processed, so fmt md cannot say that it formatted a path that it was given"
     _fmu_rc=1
   fi
