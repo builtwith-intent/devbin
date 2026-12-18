@@ -1,0 +1,15 @@
+{
+  "id": "01MA4MR6FAB0XXFBVJ7E3NGTST",
+  "ts": "2026-12-18T13:16:35.690Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2026-12-18, typed in devbin-vc's window, read by 11:50:53Z by date -u: \"go cit\", then \"go cut\". This is hv's word for devbin 0.1.43's cut, under decision 516 (a cut needs hv's typed word in vc's window), on hv's call of 10:01:55Z (decision 519). vc read it as a start after three steps, and said so to hv at once: dc's pre-cut pc0143b at the final tip ends green, Intent's gate all runs, and the Desk grants the slot. pc0143b ended green at 12:10:44Z, Intent's gate all ran from 12:11:03Z to 12:18:37Z, and the Desk granted the cut alone. The cut started at 12:19:13Z and exited 0 at 13:12:38Z: devbin v0.1.43 is released, tagged and pushed to local and upstream, with its formula in the tap."
+  }
+}

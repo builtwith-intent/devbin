@@ -5,9 +5,9 @@
     "name": "Validation Claude",
     "role": "validation",
     "session_id": "a901b2cd-ec57-484f-8041-a6291566d31b",
-    "heartbeat_at": "2026-12-18T11:37:36.486Z",
+    "heartbeat_at": "2026-12-18T13:16:43.496Z",
     "status": "active",
-    "focus": "devbin 0.1.43: final tip 12136decb580 (Ifd82a4d-2 landed as 03423addc8e6, hv's option A). Next: dc's pc0143b alone in heavy, after the run that holds the lane now; kovacs notice for this parent sent 11:37:01Z; then the dry run, the cut ask and hv's go cut. The fleet sweep's timing is with hv (A/B).",
+    "focus": "devbin 0.1.43 is released, and rhadamanth runs it from brew. Next: the tag's CI to its Test Summary; the load issue for cc's design; the team's next sequence. The fleet sweep holds for brew Intent 3.8.0 (decision 524).",
     "claims": [],
     "recorded_at": "2026-09-16T06:59:44.787Z",
     "authored_at": "2026-09-09 20:10Z",
@@ -8950,7 +8950,8 @@
       "kind": "decision",
       "seq": 517,
       "text": "hv's word on Intent 3.7.2 for devbin, 2026-12-17, relayed verbatim by gladstone-desk from the Desk's window. hv's words, read there by date -u: \"yep, and devbin too\" (18:18:58Z) and \"do it all olease\" (18:19:03Z). Then hv's correction, read by 18:20:58Z: \"no, i meant uograde devbin for molt. but if youve started it now, then we can ug intent and thats all. no need for a new devbin release tonight\". The Desk's terms: in devbin, upgrade Intent to 3.7.2, and that is all; push only devbin's upgrade commits, plain, no force, no tags. vc ran intent upgrade, then intent claude upgrade --apply. Commit 9b17730fa2c5 (18:24Z by date -u) sets intent_version to 3.7.2 and removes the views of the closed issues I096b884 and Ia6dfa15. The Claude canon wrote no file. A plain push of main also carried hold 62's two record commits, so vc asked the Desk. hv's answer \"a\", read in the Desk's window by 18:28:50Z, chose \"A: vc pushes them to local and then upstream, as a plain push.\" vc pushed 9b17730fa2c5 to local at 18:29:28Z, then to upstream at 18:29:50Z by date -u, as a fast-forward of 3 commits from f38290c7e475, after both client-name scans read the range clean. The permission check passed the relay. No devbin release tonight.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T13:16:32.256Z",
       "recorded_at": "2026-12-17T18:30:29.088Z"
     },
     {
@@ -8958,7 +8959,8 @@
       "kind": "decision",
       "seq": 518,
       "text": "hv's word, relayed verbatim by gladstone-desk and read in the Desk's window at 2026-12-18 07:26:24Z: \"build the devbin fixes now, no release\". It chose vc's option A of 07:23:03Z by date -u: \"Build now, no release, no push. cc builds the fmt md fix (shipped code, size S). dc builds the race fix (test only, size S). cc reads runlog.bats for the hang's cause with no run. Each fix is proven in light Desk slots and lands on main. A WSL or kovacs run to reproduce the hang comes back to hv as its own question.\" So cc builds issue Ifd82a4d and reads for Icf3da76, and dc builds issue I9f4a614. Each builder hands over its unit with COMMIT_MSG-<unit>.txt and its bank, and vc lands it by land-stack.sh after it reads the proof. No release and no push until hv's word.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T13:16:32.541Z",
       "recorded_at": "2026-12-18T07:27:30.055Z"
     },
     {
@@ -8974,7 +8976,8 @@
       "kind": "decision",
       "seq": 520,
       "text": "hv's word on the try of devbin 0.1.43's visible change, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:21:12Z by its date -u: \"try devbin first\". It chose vc's option A: vc writes a try script that shows the fmt md change in a scratch project, the Desk stages its run line in a plain shell, and hv runs it while the note and the pre-cut go on. The script is ~/Devel/scratch/devbin-vc/20261218/try0143/try-fmt-md.zsh (sha256 0e8cdaf6a035). In the same relay, hv chose that intent-vc runs Intent 3.7.2 in the idle estates now, in one light slot that ends before devbin's sweep. The sweep runs after the 0.1.43 cut and its brew upgrade, with --apply --commit.",
-      "state": "live",
+      "state": "archived",
+      "archived_at": "2026-12-18T13:16:32.828Z",
       "recorded_at": "2026-12-18T10:22:12.085Z"
     },
     {
@@ -8992,6 +8995,22 @@
       "text": "hv, 2026-12-18, words in the Desk window, relayed verbatim by gladstone-desk (read at about 11:18Z), on vc's A/B question of 11:14:56Z: \"keep the path in the message when a first line names it\". The Desk and vc read this as option A: where a first line names the path, that line is the message and the second line goes; a pattern with no processed file still fails, and the second line is its only message. cc builds Ifd82a4d-2 under A. The release note stays as it is (dc, 11:16Z).",
       "state": "live",
       "recorded_at": "2026-12-18T11:19:02.540Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 523,
+      "text": "hv, 2026-12-18, typed in devbin-vc's window, read by 11:50:53Z by date -u: \"go cit\", then \"go cut\". This is hv's word for devbin 0.1.43's cut, under decision 516 (a cut needs hv's typed word in vc's window), on hv's call of 10:01:55Z (decision 519). vc read it as a start after three steps, and said so to hv at once: dc's pre-cut pc0143b at the final tip ends green, Intent's gate all runs, and the Desk grants the slot. pc0143b ended green at 12:10:44Z, Intent's gate all ran from 12:11:03Z to 12:18:37Z, and the Desk granted the cut alone. The cut started at 12:19:13Z and exited 0 at 13:12:38Z: devbin v0.1.43 is released, tagged and pushed to local and upstream, with its formula in the tap.",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:16:35.690Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 524,
+      "text": "hv, 2026-12-18, words in the Desk window, relayed by gladstone-desk (about 11:50Z), to vc's question of 11:23:41Z on the fleet sweep's timing: \"4: Yes\". That is vc's option A: the fleet sweep holds until brew Intent 3.8.0 is installed, and then runs with Intent's fleet upgrade. In the same relay, in the Desk's words, hv said yes to letting stores move to rung 42 as teams write, with no --relay until 3.8.0 is everywhere. Cybri stays frozen in the sweep. It replaces the sweep timing in decision 520 (\"The sweep runs after the 0.1.43 cut and its brew upgrade\").",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:16:35.913Z"
     }
   ],
   "sent": [

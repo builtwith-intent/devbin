@@ -1,0 +1,15 @@
+{
+  "id": "01MA4MR6P98NG708AMJFPHRZ48",
+  "ts": "2026-12-18T13:16:35.913Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.decide",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "decision",
+    "text": "hv, 2026-12-18, words in the Desk window, relayed by gladstone-desk (about 11:50Z), to vc's question of 11:23:41Z on the fleet sweep's timing: \"4: Yes\". That is vc's option A: the fleet sweep holds until brew Intent 3.8.0 is installed, and then runs with Intent's fleet upgrade. In the same relay, in the Desk's words, hv said yes to letting stores move to rung 42 as teams write, with no --relay until 3.8.0 is everywhere. Cybri stays frozen in the sweep. It replaces the sweep timing in decision 520 (\"The sweep runs after the 0.1.43 cut and its brew upgrade\")."
+  }
+}
