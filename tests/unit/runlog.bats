@@ -1741,14 +1741,22 @@ YAML
   # The corpus checked `[ -e ]` then truncated, which two runs starting in the
   # same minute both pass. Creation is O_EXCL now, so exactly one racer wins a
   # name and the losers walk to the next.
+  # The runs are waited for until ARM_DEADLINE (issue Icf3da76), so one that
+  # hangs fails the arm with the processes, and the file still ends.
   run bash -c "
     set -uo pipefail
     export DEVBIN_LIB='$DEVBIN_LIB_DIR' PROJECT_ROOT='$DEVBIN_TEST_TMPDIR'
     cd '$DEVBIN_TEST_TMPDIR'
+    $(declare -f process_tree arm_overrun arm_await)
+    ARM_DEADLINE=$ARM_DEADLINE
+    end=\$((SECONDS + ARM_DEADLINE))
+    pids=()
     for i in 1 2 3 4 5 6 7 8; do
       ( . '$DEVBIN_LIB_DIR/helpers'; . '$DEVBIN_LIB_DIR/runlog'
         run_gate --suffix demo --out-dir logs -- printf \"run-\$i\\n\" ) >/dev/null 2>&1 &
+      pids+=(\$!)
     done
+    arm_await \"\$end\" 'the runs of one gate did not all end' \"\${pids[@]}\" || exit 1
     wait
     printf 'logs=%s\n' \"\$(ls logs/*.demo.out | wc -l | tr -d ' ')\"
     printf 'distinct=%s\n' \"\$(cat logs/*.demo.out | grep -v '^devbin| ' | sort -u | wc -l | tr -d ' ')\"
@@ -3206,12 +3214,15 @@ YAML
 # run's log, as probe_started reads it, the group and the reader are each
 # sent TERM. Prints the run's exit status.
 #
-# THE TERM WAITS FOR THAT LINE, however long the run takes to start
-# (I1e7c6a9). A wait with a fixed number of rounds fell through to the kills
-# when the run's start-up outran it under load, so the TERM reached the
-# caller's shell before run_gate had armed, and the arm read a red that 0360's
-# code never made. The wait ends only on the line or on the run's own end; a
-# run that ends without the line fails here, saying so, with no TERM sent.
+# THE TERM WAITS FOR THAT LINE, until ARM_DEADLINE (I1e7c6a9, Icf3da76). A
+# wait with a fixed number of rounds fell through to the kills when the run's
+# start-up outran it under load, so the TERM reached the caller's shell before
+# run_gate had armed, and the arm read a red that 0360's code never made. The
+# wait ends on the line, on the run's own end, or at the deadline, and never
+# falls through to the TERMs: a run that ends without the line fails here,
+# saying so, with no TERM sent, and one with no line at the deadline fails
+# with its processes (arm_overrun). The waits for the run and the reader to
+# end after their TERMs meet the same deadline.
 #
 # THE LINE IS A WHOLE LINE (I8f31e10). run_gate writes the invocation record
 # into the log before it arms, and the record carries the command's own
@@ -3231,6 +3242,47 @@ probe_started() {
 # the words the runs' records hold.
 GROUP_TERM_PROBE='printf "started\n"; sleep 10'
 
+# ARM_DEADLINE -- the seconds that an arm of this file waits for the processes
+# it started (issue Icf3da76). Each such wait ends at it, so a run that hangs
+# fails its arm, which names what it waited for and prints the processes, and
+# the file still ends. 300 s is far above what load has reached here: the 200
+# rounds that I1e7c6a9 replaced, some 10 s of polls, were outrun at a load of
+# about 130. It is also below the time limit that CI's WSL job sets for each
+# file (tests.yml), so an arm that hangs fails and names itself first.
+ARM_DEADLINE=300
+
+# arm_overrun <what> <pid>... -- an arm's wait met ARM_DEADLINE: print <what>,
+# the deadline and the processes at and below each <pid>, end them with KILL,
+# reap each <pid> that is the caller's child, and return 1, so the arm fails
+# with the print.
+arm_overrun() {
+  local what="$1" pids=()
+  shift
+  printf '%s, at the deadline of %s s; the processes:\n' "$what" "$ARM_DEADLINE"
+  process_tree "$@" || printf 'ps could not list them\n'
+  mapfile -t pids < <(process_tree --pids "$@")
+  kill -KILL "$@" ${pids[@]+"${pids[@]}"} 2>/dev/null
+  wait "$@" 2>/dev/null
+  return 1
+}
+
+# arm_await <end> <what> <pid>... -- wait until no <pid> is alive, or until
+# bash's SECONDS reaches <end>, where arm_overrun ends them and returns 1. A
+# <pid> that ended is left for the caller's own wait, which reads its status.
+arm_await() {
+  local end="$1" what="$2" p
+  shift 2
+  for p in "$@"; do
+    while kill -0 "$p" 2>/dev/null; do
+      if [ "$SECONDS" -ge "$end" ]; then
+        arm_overrun "$what" "$@"
+        return 1
+      fi
+      sleep 0.05
+    done
+  done
+}
+
 group_term_run() {
   local d="$1" how="$2" runner="${3:-run_gate}"
   mkdir -p "$d"
@@ -3249,8 +3301,9 @@ group_term_run() {
   # shellcheck disable=SC2016 # the driver's own expansions, made when it runs
   bash -c '
     set -m
-    d="$1" lib="$2" how="$3"
+    d="$1" lib="$2" how="$3" ARM_DEADLINE="$5"
     eval "$4"
+    end=$((SECONDS + ARM_DEADLINE))
     cat "$d/fifo" >/dev/null &
     reader=$!
     if [ "$how" = both ]; then
@@ -3267,18 +3320,29 @@ group_term_run() {
         wait "$run" || st=$?
         probe_started "$d"/logs/*.PROBE.out && break
         kill -TERM "$reader" 2>/dev/null
+        arm_await "$end" "the reader, pid $reader, did not end after its TERM" "$reader" || exit 1
         wait "$reader" 2>/dev/null
         printf "the gated command never started: the run ended %s with no \"started\" in its log, so no TERM was sent\n" "$st"
+        exit 1
+      fi
+      if [ "$SECONDS" -ge "$end" ]; then
+        arm_overrun "no \"started\" line came into the log of the run, pid $run, whose reader is pid $reader" "$run" "$reader"
+        kill -KILL -- "-$run" 2>/dev/null
         exit 1
       fi
       sleep 0.05
     done
     kill -TERM -- "-$run" 2>/dev/null
     kill -TERM "$reader" 2>/dev/null
+    if ! arm_await "$end" "the run, pid $run, did not end after its TERM" "$run"; then
+      kill -KILL -- "-$run" 2>/dev/null
+      exit 1
+    fi
     st=0
     wait "$run" || st=$?
+    arm_await "$end" "the reader, pid $reader, did not end after its TERM" "$reader" || exit 1
     wait "$reader" 2>/dev/null
-    printf "%s\n" "$st"' _ "$d" "$DEVBIN_LIB_DIR" "$how" "$(declare -f probe_started)"
+    printf "%s\n" "$st"' _ "$d" "$DEVBIN_LIB_DIR" "$how" "$(declare -f probe_started process_tree arm_overrun arm_await)" "$ARM_DEADLINE"
 }
 
 @test "0360: a TERM to the whole group of a run whose stdout and stderr share one pipe, the pipe's reader among them, still seals it red at 143, writes its ledger row and leaves no progress file" {
@@ -3296,6 +3360,24 @@ group_term_run() {
   [ "$st" = 143 ] || fail "the run ended $st, not 143: $(cat "$d/rec" 2>&1) / $(cat "$d/stderr" 2>&1)"
   grep -q $'^143\tprobe\t' "$d/ledger" || fail "no ledger row for the run: [$(cat "$d/ledger" 2>&1)]"
   grep -qx "the caller's TERM handler ran" "$d/rec" || fail "the caller's handler was not put back and sent the signal: $(cat "$d/rec" 2>&1)"
+}
+
+@test "Icf3da76: group_term_run's wait meets its deadline: a gated command that never starts fails the arm there, with the run's processes, and none of them is left running" {
+  local d="$DEVBIN_TEST_TMPDIR/stuck" st pid
+  # The gated command blocks in the open of a fifo that nothing writes, so it
+  # never prints, whatever the load, and the deadline always comes first.
+  if st="$(ARM_DEADLINE=1 GROUP_TERM_PROBE='mkfifo never && read -r _ <never' group_term_run "$d" file)"; then
+    fail "group_term_run did not fail at its deadline, and printed: $st"
+  fi
+  [[ $st == 'no "started" line came into the log of the run, pid '* ]] || fail "the failure does not name the wait: $st"
+  [[ $st == *', at the deadline of 1 s; the processes:'* ]] || fail "the failure does not name its deadline: $st"
+  pid="$(sed -n 's/^no "started" line came into the log of the run, pid \([0-9][0-9]*\),.*/\1/p' <<<"$st")"
+  [ -n "$pid" ] || fail "the failure names no pid for the run: $st"
+  grep -qE "^ *$pid " <<<"$st" || fail "the processes printed do not hold the run, pid $pid: $st"
+  if kill -0 "$pid" 2>/dev/null; then
+    kill -KILL -- "-$pid" 2>/dev/null
+    fail "the run, pid $pid, was left running at the deadline: $st"
+  fi
 }
 
 @test "I8f31e10: the 0360 arms' wait does not end on the invocation record, which run_gate writes before it arms and which carries the gated command's own words" {
