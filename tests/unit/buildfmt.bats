@@ -188,6 +188,53 @@ YAML
   assert_output_contains "README.md"
 }
 
+# prettier_npx -- the body of a fake npx, for fakebin, that runs prettier
+# --write as fmt md calls it. As prettier 3 does, it skips a file that the
+# project's .gitignore names, or a folder above it, with no word and exit 0,
+# and it lists each file that it processes: `<path> 3ms` when it rewrites the
+# file (a `* ` list marker to `- `), and the path in grey with ` (unchanged)`
+# when it does not, as prettier prints it into a pipe under FORCE_COLOR. A
+# folder gives its *.md files, and any other word is read as a pattern.
+prettier_npx() {
+  cat <<'SH'
+#!/usr/bin/env bash
+if [ "$1 $2 $3" != "--yes prettier --write" ]; then
+  printf 'fake npx: not prettier --write: %s\n' "$*" >&2
+  exit 3
+fi
+shift 3
+ignored() {
+  local p="$1"
+  while [ -f .gitignore ]; do
+    grep -qxF -e "$p" -e "$p/" .gitignore && return 0
+    case "$p" in */*) p="${p%/*}" ;; *) return 1 ;; esac
+  done
+  return 1
+}
+one() {
+  local text
+  ignored "$1" && return 0
+  if grep -q '^\* ' "$1"; then
+    text="$(sed 's/^\* /- /' "$1")"
+    printf '%s\n' "$text" >"$1"
+    printf '%s 3ms\n' "$1"
+  else
+    printf '\033[90m%s\033[39m 1ms (unchanged)\n' "$1"
+  fi
+}
+shopt -s nullglob
+for a in "$@"; do
+  if [ -d "$a" ]; then
+    while IFS= read -r f; do one "$f"; done < <(find "${a%/}" -name '*.md' | sort)
+  elif [ -f "$a" ]; then
+    one "$a"
+  else
+    for f in $a; do one "$f"; done
+  fi
+done
+SH
+}
+
 @test "fmt md formats explicit paths when given them" {
   proj="$(mkproj demo <<'YAML'
 project:
@@ -195,14 +242,96 @@ project:
 YAML
   )"
   local bin
-  bin="$(fakebin "$proj" npx)"
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
   mkdir -p "$proj/docs"
   printf '# doc\n' >"$proj/docs/guide.md"
-  PATH="$bin:$PATH" run devbin_run "$proj" fmt md docs/guide.md
+  # prettier lists an unchanged file in grey under FORCE_COLOR, and a name can
+  # hold a space: fmt md reads each such line as the path it was given.
+  printf '# notes\n' >"$proj/docs/my notes.md"
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md docs/guide.md "docs/my notes.md"
   assert_success
   assert_output_contains "docs/guide.md"
+  assert_output_contains "docs/my notes.md"
   # Named paths are deliberate, so the root-only warning does not apply.
   refute_output_contains "root Markdown only"
+}
+
+@test "Ifd82a4d: fmt md fails, and names it, when prettier skips a given file that .gitignore names" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local bin seal
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
+  printf '* one\n' >"$proj/kept.md"
+  printf '* one\n' >"$proj/skipped.md"
+  printf 'skipped.md\n' >>"$proj/.gitignore"
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md kept.md skipped.md
+  assert_failure
+  assert_output_contains "prettier did not process skipped.md"
+  refute_output_contains "prettier did not process kept.md"
+  seal="$(seal_of "$proj/tmp/fmt" fmtmd)" || fail "$output"
+  assert_file_contains "$seal" "prettier did not process skipped.md"
+  # The list is read once prettier has run, so a run that fails keeps what
+  # prettier formatted.
+  assert_file_contains "$proj/kept.md" "- one"
+}
+
+@test "Ifd82a4d: fmt md fails, and names it, when prettier processes no file in a given folder" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local bin seal
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
+  mkdir -p "$proj/notes"
+  printf '* one\n' >"$proj/notes/one.md"
+  printf 'notes/\n' >>"$proj/.gitignore"
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md notes
+  assert_failure
+  assert_output_contains "prettier processed no file in notes"
+  seal="$(seal_of "$proj/tmp/fmt" fmtmd)" || fail "$output"
+  assert_file_contains "$seal" "prettier processed no file in notes"
+}
+
+@test "Ifd82a4d: fmt md passes a given folder in which prettier skips one file and processes another" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local bin
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
+  mkdir -p "$proj/docs"
+  printf '* one\n' >"$proj/docs/guide.md"
+  printf '* one\n' >"$proj/docs/draft.md"
+  printf 'docs/draft.md\n' >>"$proj/.gitignore"
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md docs
+  assert_success
+  # A file that the project ignores in a folder given whole stays ignored, as
+  # in the bare sweep: prettier processed a file in the folder.
+  refute_output_contains "prettier did not process"
+  refute_output_contains "prettier processed no file"
+  assert_file_empty "$(seal_of "$proj/tmp/fmt" fmtmd)"
+}
+
+@test "Ifd82a4d: fmt md fails when prettier lists no file for a pattern that it was given" {
+  proj="$(mkproj demo <<'YAML'
+project:
+  name: demo
+YAML
+  )"
+  local bin
+  bin="$(fakebin "$proj" npx "$(prettier_npx)")"
+  mkdir -p "$proj/notes"
+  printf '* one\n' >"$proj/notes/one.md"
+  printf 'notes/one.md\n' >>"$proj/.gitignore"
+  # A pattern names no file or folder, so only an empty list can fail it.
+  PATH="$bin:$PATH" run devbin_run "$proj" fmt md 'notes/*.md'
+  assert_failure
+  assert_output_contains "prettier listed no file that it processed"
 }
 
 # ============================================================================
