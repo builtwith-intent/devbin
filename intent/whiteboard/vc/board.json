@@ -9011,6 +9011,14 @@
       "text": "hv, 2026-12-18, words in the Desk window, relayed by gladstone-desk (about 11:50Z), to vc's question of 11:23:41Z on the fleet sweep's timing: \"4: Yes\". That is vc's option A: the fleet sweep holds until brew Intent 3.8.0 is installed, and then runs with Intent's fleet upgrade. In the same relay, in the Desk's words, hv said yes to letting stores move to rung 42 as teams write, with no --relay until 3.8.0 is everywhere. Cybri stays frozen in the sweep. It replaces the sweep timing in decision 520 (\"The sweep runs after the 0.1.43 cut and its brew upgrade\").",
       "state": "live",
       "recorded_at": "2026-12-18T13:16:35.913Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 525,
+      "text": "hv, 2026-12-18, two words in the Desk window, each relayed by gladstone-desk and read there by its date -u. At 13:19:27Z: \"Please do the fleet upgrade for devbin now\". It replaced the hold in decision 524. At 13:23:34Z: \"Ok, do the devbin ug once intent is released and rolled out.\" It replaced the first word. So devbin's fleet sweep to 0.1.43 runs after Intent 3.8.0 is released and rolled out: brew 3.8.0 is installed, intent use brew has run, and Intent's own fleet upgrade has ended. intent-vc tells vc when that upgrade has ended. Between the two words, vc ran only a read-only dry plan (13:21:08Z), and no estate has a commit. laksa-vc's YES for this sweep is released. Cybri stays frozen, and every estate with a dirty tree is frozen and named. hv's yes to stores that move to rung 42 as teams write (decision 524) stands.",
+      "state": "live",
+      "recorded_at": "2026-12-18T13:24:20.917Z"
     }
   ],
   "sent": [
