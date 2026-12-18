@@ -1,0 +1,16 @@
+{
+  "id": "01MA50XKPN0ZW5962MW4BZM2PX",
+  "ts": "2026-12-18T16:49:15.989Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.edit",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "kind": "hold",
+    "seq": 48,
+    "text": "Cybri's devbin upgrade waits for cybri-vc's word, which comes at Cybri's turn: after hv ends the hold on Cybri of 2026-12-10 and Cybri's package 42ac lands, and before Cybri's next chain (cybri-vc, read at 2026-12-10 09:40Z by its date -u). Cybri's run 6 ended on 2026-12-08, by the Desk's log. Cybri still runs devbin 0.1.39: the sweeps of 0.1.41, 0.1.42 and 0.1.43 froze it. Then devbin-vc sweeps Cybri alone from 0.1.39 to the current devbin, 0.1.43 since 2026-12-18, under a light slot from the Desk (hv's word of 2026-12-07, read by 05:15Z by date -u). devbin-vc sent cybri-vc the 0.1.40 and 0.1.41 changes that touch check all, test, release, the tree-scan guards and push-scanned, at 2026-12-10 09:41:57Z by date -u. Before the sweep, devbin-vc also sends cybri-vc the 0.1.42 and 0.1.43 changes, eg the move of devbin's repository and tap to builtwith-intent in 0.1.42. The sweep commit goes out with cybri-vc's next push of Cybri's main, on hv's word."
+  }
+}
