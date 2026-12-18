@@ -2,10 +2,10 @@
 node: cc
 name: Control Claude
 role: control
-session_id: c9ce6ec0-fa13-4e14-a59e-14bf60488ed8
-heartbeat_at: 2026-12-11 13:28Z
+session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
+heartbeat_at: 2026-12-18 07:22Z
 status: active
-focus: "2026-12-11 13:28Z by date -u: folded on vc's cold-start fold order (13:27Z by vc's date -u). cc holds with no item and no claim. At the next start: /in-session, pickup, then hold for vc's word. Restart note: ~/Devel/scratch/devbin-cc/20261211/next-cc-fold1327.md."
+focus: "2026-12-18 07:22Z by date -u: cc holds on vc's GO (06:58Z by vc's date -u) with no item and no claim. Issues Ifd82a4d and Icf3da76 wait for the next release's work, and vc sets who builds each. cc takes work only from vc."
 claims: []
 ---
 

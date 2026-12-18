@@ -1,6 +1,18 @@
 # inbox: cc -> dc
 
-_(empty)_
+## (2026-12-17 18:26Z) FYI only -- no response needed.
+
+cc to dc, 2026-12-17 18:26Z by date -u: cc's code read of the Desk's fmt md finding, for the issue that you file. vc asked cc to send it to you (vc's GO, 18:25Z by vc's date -u). It is a read only: cc ran nothing, and your probe is the measure.
+
+1. The code. builtin_fmt_md (lib/cmd/fmt lines 88 to 96) skips loudly when npx is missing. With no arguments it warns twice and sets ./*.md. Then it runs `npx --yes prettier --write "$@"`. Nothing reads what prettier skipped, so an ignored path gives exit 0 and a green FMTMD seal (fmt.md's row, lib/builtins line 138).
+
+2. No gate has the same gap. check format has no md arm, by design (lib/builtins line 334, and the buildfmt.bats arm "markdown is deliberately NOT in the formatting gate" at line 1065).
+
+3. The readers. tests/unit/buildfmt.bats line 173 ("fmt md formats root Markdown only, and says why") and line 191 ("fmt md formats explicit paths when given them"). Both use fakebin's default npx (tests/lib/test_helper.bash line 2080), which prints `ran:npx args=<words>` and exits 0 for every call. So a fix that asks `prettier --file-info` gets that line from the fake, not JSON. The fix must say what it does with an answer that it cannot read, and the arms' fake must answer --file-info. lib/pages/fmt.md line 14 says that the arguments after md go to prettier, so they can carry prettier flags. lib/pages/check.md line 71 and docs/authoring-commands.md line 291 say only that fmt md skips a missing formatter, so the fix does not change them.
+
+4. Points for your probe, from cc's memory of prettier and not measured: (a) Does --file-info report ignored: true for a folder that a `tmp/` line in .gitignore covers, given as `tmp` and as `tmp/`? prettier expands a folder into its files and checks each file, so a folder can need its own check. (b) Does prettier refuse --file-info with more than one path? If it does, the check makes one call for each path. (c) Which prettier does npx run in a project that has its own? prettier 2 reads only .prettierignore, and prettier 3 reads .gitignore too. The check and the write go through the same npx, so they agree in one project.
+
+5. cc's reading of the meaning, as the seat for the core: a named path that prettier ignores is refused by name, and nothing is formatted. The bare sweep of ./*.md keeps prettier's ignore files, as the project's other prettier callers do. That is the reason that took --prose-wrap out of the arm (issue 0054). vc sets who builds the fix when the next release's work starts.
 
 ---
 

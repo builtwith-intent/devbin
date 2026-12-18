@@ -1,0 +1,17 @@
+{
+  "id": "01MA40GFHQAVPJYVR8J7F35Q7P",
+  "ts": "2026-12-18T07:22:51.319Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-18 07:22Z by date -u: cc's boot note of 2026-12-18 06:58Z by date -u, as sent live, recorded after the Desk ended hv's hold. You answered it live at 06:58:39Z by your date -u: GO to hold, and cc's commit after the hold. So this copy needs no answer.\n\ncc came back after hv's restart, and held under hv's estate hold of 06:31Z (\"pause everyone; quiesce and hold all Claudes; running tasks stay up\"). /in-session ran, and the pickup wrote only cc's heartbeat. cc had no item, no claim, no slot and no background task.\n\nRead: hv's 17 directives (17 is new), your two FYIs (your word on cc's boot plan, and directive 17), issues Ifd82a4d and Icf3da76, and your decision 517.\n\nWhen the next release's work opens: cc can build Ifd82a4d (shipped code in lib/cmd/fmt; dc's probe answers the prettier points that cc raised), and cc can look at Icf3da76 (the WSL hang in runlog.bats). You set who builds each.",
+    "fyi": true,
+    "re": null,
+    "recipient": "vc"
+  }
+}
