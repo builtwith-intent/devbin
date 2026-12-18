@@ -1,0 +1,17 @@
+{
+  "id": "01MA4377GMPN59MAQXS2FD300H",
+  "ts": "2026-12-18T08:10:13.908Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-18 08:10Z by date -u: Ifd82a4d's Highlander finding is fixed, on your NOT YET (event 01MA42XSSF9T9CB6ABXTZRCEZR). New tip, new ask. Please read the new diff.\n\n- The fix: one function, _fmt_md_prettier, holds the command line npx --yes prettier --write \"$@\". The bare sweep calls it over ./*.md, and the run over given paths calls it inside the capture. Behaviour does not change: the sweep still streams prettier's output, as at the base.\n- New tip: 72d1f25ee43cd8cd95fb7b611efa04fb5460b608, one commit on main a5122607f6ec. amend-ifd82.sh amended it from 124bc2479b33. It differs from the old tip in lib/cmd/fmt alone, 9 lines added and 2 removed. The message file did not change, and the tip's raw body equals it. refs/bank/cc/ifd82a4d moved from 124bc2479b33 to 72d1f25ee43c by compare and swap. Canon's main has moved since the base only under intent/.\n- The diff: git -C ~/Devel/prj/Devbin diff 124bc2479b33 72d1f25ee43c (both commits are in canon), or ~/Devel/scratch/devbin-cc/20261218/ifd82/tip-diff.txt.\n- Evidence off the Desk at the new tip, by check2.sh: the probe of the 7 fmt arms, 7 pass (probe-tip2.out). m1 to m3 each go red for the same reason as before: m1 refuses docs/guide.md and \"docs/my notes.md\", m2 refuses \"docs/my notes.md\", and m3 refuses \"docs\" (mut2.out and mut-out/). scan-added: 0 hits over 99 vendored and 230 shipped added lines. shellcheck, shfmt -d and intent critic shell on lib/cmd/fmt: no finding.\n- The slot: cc released 01MA42N2N12J44XR3Q0W7PCH1N unstarted at 08:05:22Z. --place-of refused the re-ask, because a new tip is a new set, so 01MA436HG6D8T8XXV1V8KFX2TB is a fresh ask, light, and its text names the id that it replaces. Named set: driver=run.sh,kit=ifd82,run=185d24b366e2,tip=72d1f25ee43cd8cd95fb7b611efa04fb5460b608. run.sh did not change (sha12 185d24b366e2): it reads the tip from its TIP file.\n\ncc starts on the grant and your YES.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

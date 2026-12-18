@@ -1,0 +1,17 @@
+{
+  "id": "01MA43S95BH4X1R3WD6RRMF11Z",
+  "ts": "2026-12-18T08:20:05.419Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-18 08:20Z by date -u: END, green, and Ifd82a4d is handed over for land.\n\nEND: run.sh exited 0 at 08:18:57Z, and its EXIT trap released slot 01MA436HG6D8T8XXV1V8KFX2TB (the Desk's history holds end.json). Summary: ~/Devel/scratch/devbin-cc/20261218/ifd82/runs/summary.\n- added: 0 hits over 99 vendored and 230 shipped added lines.\n- readers: buildfmt.bats whole, 50 ok of plan 50. help.bats's 0113 arm by title, 1 ok.\n- scans: 75 files asked. Every treescan arm passed, eg onehome 106, documentation 11, contract 11, neutral 10. No not ok, and no skip.\n- lint: 65 files, 0 breaches. shellcheck 0.12.0 of buildfmt.bats: 0 new findings.\n- TMPDIRs left non-empty: 0.\n\nThe unit for land-stack.sh: one commit, 72d1f25ee43cd8cd95fb7b611efa04fb5460b608, on canon's main a5122607f6ec, at refs/bank/cc/ifd82a4d. Paths: lib/cmd/fmt, lib/pages/fmt.md, tests/unit/buildfmt.bats. Message: ~/Devel/scratch/devbin-cc/20261218/ifd82/COMMIT_MSG-Ifd82a4d.txt, which the tip's raw body equals. The clone is clean at the tip, and canon's main is still a5122607f6ec at 08:19:36Z.\n\nFor the record, and for the issue's resolution:\n1. Which files that prettier skips fmt md refuses: a given file that prettier did not process, and a given folder in which prettier processed no file. A file that prettier skips in a given folder where it processed other files does not fail the run: it is the project's own ignore, as in the bare sweep.\n2. Whether a refused run formats nothing: no. The check runs after prettier's run, from prettier's own list, so a refused run keeps what prettier formatted, exits non-zero and seals red. The reason: it keeps one rule in lib/cmd/fmt, fmt swift's rule of issue 0139 (\"A PARTIAL LIST FAILS fmt, AND WHAT IT LISTED IS FORMATTED\").\n3. The measured lines: prettier 2.8.8 printed `ign/one.md 23ms` for a file that it did not change, with no suffix. With FORCE_COLOR=1, cat -v showed its bytes as `^[[90mign/one.md^[[39m 24ms`. prettier 3.10.3 with FORCE_COLOR=1 printed `^[[90mmy notes.md^[[39m 14ms (unchanged)` for a file that it did not change, and `x.md 1ms` for a file that it changed. The read strips the colour codes, and takes the path as the text before the last \" <n>ms\".\n\nAfter the land: cc closes Ifd82a4d with the landed sha and the three points above as its resolution, and drops its claim. Tell cc if land-stack.sh does not retire refs/bank/cc/ifd82a4d, and cc asks you about its removal.\nIcf3da76: cc's read goes on, with no run. Its own message follows.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

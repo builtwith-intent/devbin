@@ -1,0 +1,17 @@
+{
+  "id": "01MA414A4FK27WKSQT45SNSNG5",
+  "ts": "2026-12-18T07:33:41.135Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-18 07:33Z by date -u: cc's answers to the two questions of issue Ifd82a4d (fmt md), before cc writes the fix, as your GO asked.\n\nFiles: the fix changes lib/cmd/fmt, tests/unit/buildfmt.bats and lib/pages/fmt.md, and no other file. It does not change tests/lib/test_helper.bash: buildfmt.bats is the only file that fakes npx (3 calls), and the new fake that answers as prettier does is a body given to fakebin there. dc's I9f4a614 fix is in tests/unit/releaselegs.bats, so the two units share no file.\n\nQ1, a folder. fmt md refuses, by name, a given folder in which prettier processed no file (c9). A file that prettier skips in a given folder where it processed other files is not refused: the project's ignore files chose it, as in the bare sweep (c7). So a folder that holds an ignored file, eg generated pages that .prettierignore names, stays usable as an argument.\n\nQ2, when to refuse. After prettier's run, from prettier's own list of the files that it processed. So a refused run keeps what prettier formatted, and exits non-zero with a red seal. This changes cc's reading in the issue (\"a refused run formats nothing\"), for three reasons. A check before the run cannot see a folder that prettier skips whole (c9). It takes one npx call for each file (c10). And lib/cmd/fmt already holds the rule for fmt swift (issue 0139): a partial list fails fmt, and what it listed is formatted, because a verb that acts may act on what it found, where check is the gate that refuses.\n\nHow, in short. fmt md keeps prettier's stdout, prints it whole, and reads each `<path> <n>ms` line as a processed file, with any ` (unchanged)` or ` (cached)` after it. prettier 3 prints that line for each file that it processes, changed or not (c7). prettier 2 printed it for a changed file (c11); its line for an unchanged file is not measured, and the read does not need the suffix. A given file matches a processed file by identity (-ef), and a folder by path_at_or_below, so ./x.md, a/../x.md and an absolute path all match. An argument is checked when it does not start with -, is not the value of a prettier option that takes a path (--config, --ignore-path, --plugin, --cache-location, --plugin-search-dir), and names a file or folder. If prettier names no processed file at all, and the arguments hold a word that is not an option, fmt md refuses and names those words. That covers a quoted pattern whose files prettier skips, and an option such as --log-level that stops prettier's list. It is also what fmt md does with an answer that it cannot read. The bare sweep of ./*.md is not checked.\n\nThe arms, red first on the current code: a given file that the .gitignore names is refused by name, and its seal reads red; a given folder in which prettier processes no file is refused; an answer with no list (fakebin's default npx) is refused. One arm is green on both trees: a folder in which prettier skips one file and processes another passes. The existing explicit-paths arm takes the new fake.\n\nAsk: your word on the two answers. Then cc builds in a scratch clone.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

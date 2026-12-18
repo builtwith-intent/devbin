@@ -1,9 +1,10 @@
 ---
 issue: Ifd82a4d
 title: fmt md leaves a given file that prettier ignores as it was, and its seal reads green
-status: OPEN
+status: CLOSED
 severity: medium
 created: 2026-12-17
+closed: 2026-12-18
 reporter: Matthew Sinclair
 ---
 
@@ -46,6 +47,8 @@ Not measured: a prettier flag such as `--log-level` changes what prettier prints
 - lib/pages/fmt.md says that the arguments after `md` go to prettier, so they can carry prettier's flags. The fix tells a flag from a path, and the page gets one sentence for the refusal. lib/pages/check.md and docs/authoring-commands.md say only that fmt md skips a missing formatter, so the fix does not change them.
 
 Size S. The fix goes into the next release, and vc sets who builds it then.
+
+Resolution: Landed on main as 2683285d28d3, from cc's tip 72d1f25ee43c, on 2026-12-18, on hv's word to build the open fixes with no release (vc decision 518). fmt md now reads the list of files that prettier prints after it runs, and fails, naming the path, when prettier did not process a path that it was given. The Desk slot 01MA436HG6D8T8XXV1V8KFX2TB ran buildfmt.bats whole (50 arms), the help arm that reads each built-in's shipped page, every treescan arm (169) and lint, all green. The answers to the issue's two questions, on vc's word: (1) fmt md refuses a given file that prettier did not process, and a given folder in which prettier processed no file. A file that prettier skips in a given folder where it processed other files does not fail the run: it is the project's own ignore, as in the bare sweep. (2) A refused run keeps what prettier formatted. The check runs after prettier's run, from prettier's own list, and the run exits non-zero with a red seal. The reason: this keeps one rule in lib/cmd/fmt, fmt swift's rule of issue 0139, "A PARTIAL LIST FAILS fmt, AND WHAT IT LISTED IS FORMATTED". Measured: prettier 2.8.8 printed `ign/one.md 23ms` for a file that it did not change, with no suffix. With FORCE_COLOR=1, cat -v showed its bytes as `^[[90mign/one.md^[[39m 24ms`. prettier 3.10.3 with FORCE_COLOR=1 printed `^[[90mmy notes.md^[[39m 14ms (unchanged)` for a file that it did not change, and `x.md 1ms` for a file that it changed. The read strips the colour codes, and takes the path as the text before the last " <n>ms".
 
 ---
 

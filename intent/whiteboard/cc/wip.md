@@ -3,10 +3,10 @@ node: cc
 name: Control Claude
 role: control
 session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
-heartbeat_at: 2026-12-18 07:22Z
+heartbeat_at: 2026-12-18 08:22Z
 status: active
-focus: "2026-12-18 07:22Z by date -u: cc holds on vc's GO (06:58Z by vc's date -u) with no item and no claim. Issues Ifd82a4d and Icf3da76 wait for the next release's work, and vc sets who builds each. cc takes work only from vc."
-claims: []
+focus: "2026-12-18 08:22Z by date -u: cc closed Ifd82a4d (fmt md refuses a given path that prettier did not process) after vc landed its unit, and reads runlog.bats and bats's parallel runner for the cause of Icf3da76, with no run, on vc's GO (vc decision 518). No release and no push."
+claims: [ISSUE:Icf3da76e01c50b28]
 ---
 
 # Control Claude (cc)
