@@ -257,10 +257,11 @@ jobs:
     # workspace's Windows path into WSL's. CI is passed so `require_command`
     # fails rather than skips, as it does on the other legs. The Intent
     # install's pins are named here for the one step that reads them, and
-    # DEVBIN_TEST_JOBS for the suite's step, which sets it (ST0011 WP-04).
+    # DEVBIN_TEST_JOBS and DEVBIN_TEST_FILE_SECS for the suite's step, which
+    # sets them (ST0011 WP-04, issue Icf3da76).
     env:
       WSL_WANT: ${{ matrix.wsl }}
-      WSLENV: GITHUB_WORKSPACE/p:GITHUB_SHA:WSL_WANT:CI:INTENT_TAG:INTENT_ASSET:INTENT_SHA256:DEVBIN_TEST_JOBS
+      WSLENV: GITHUB_WORKSPACE/p:GITHUB_SHA:WSL_WANT:CI:INTENT_TAG:INTENT_ASSET:INTENT_SHA256:DEVBIN_TEST_JOBS:DEVBIN_TEST_FILE_SECS
     steps:
       - uses: actions/checkout@v7
 
@@ -344,10 +345,26 @@ jobs:
           bash "$HOME/devbin/.github/install-shellcheck.sh"
 
       # Every CPU the runner has, as on Ubuntu and macOS (ST0011 WP-04).
+      #
+      # TWO TIME LIMITS, AND THE FILE'S FIRES FIRST (issue Icf3da76). The
+      # v0.1.42 tag's run hung in one bats file here until GitHub ended the
+      # job at its 6 hours, and its log named no test. DEVBIN_TEST_FILE_SECS
+      # ends a file of the parallel lane that runs 2400 s: the lanes runner
+      # prints the file and every process it started, and the run fails. In
+      # five green runs here, from 2026-12-04 to 2026-12-11, the slowest file
+      # took 692 s to 983 s (releasecut.bats each time), and runlog.bats at
+      # most 690 s. The step's timeout-minutes ends a hang that no file's
+      # limit can end, eg in the serial lane or in the lanes runner's own
+      # wait. In eight green runs from 2026-12-02 to 2026-12-11 this step took
+      # 46 to 58 minutes. A file that hangs holds one of the parallel lane's
+      # slots for its 40 minutes, so 120 minutes is above the step's time with
+      # a hung file in it. The other legs set neither limit.
       - name: Run tests
         shell: wsl-bash {0}
+        timeout-minutes: 120
         env:
           DEVBIN_TEST_JOBS: all
+          DEVBIN_TEST_FILE_SECS: 2400
         run: |
           set -euo pipefail
           cd "$HOME/devbin"

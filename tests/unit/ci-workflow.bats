@@ -298,6 +298,30 @@ $lines"
   [ "$rc" -eq 1 ] || fail "grep found a number written for DEVBIN_TEST_JOBS, or could not read $WORKFLOW (status $rc): $out"
 }
 
+@test "Icf3da76: WSL's Run tests step sets a time limit for each file, DEVBIN_TEST_FILE_SECS, that WSLENV carries into WSL, and a timeout-minutes above it, and no other job sets either" {
+  local lines secs mins wslenv job jobs
+  lines="$(step_lines test-wsl "Run tests")"
+  [ -n "$lines" ] || fail "the test-wsl job has no Run tests step"
+  secs="$(sed -n 's/^          DEVBIN_TEST_FILE_SECS: \([1-9][0-9]*\)$/\1/p' <<<"$lines")"
+  [ -n "$secs" ] || fail "WSL's Run tests step sets DEVBIN_TEST_FILE_SECS to no whole number of seconds:
+$lines"
+  mins="$(sed -n 's/^        timeout-minutes: \([1-9][0-9]*\)$/\1/p' <<<"$lines")"
+  [ -n "$mins" ] || fail "WSL's Run tests step has no timeout-minutes:
+$lines"
+  # The file's limit fires first, so a hang in a file is named.
+  [ "$((mins * 60))" -gt "$secs" ] || fail "the step's timeout-minutes, $mins, is not above the file's limit, $secs s"
+  # WSL sees only what WSLENV names: without it, the limit is off in WSL.
+  wslenv="$(job_block test-wsl | sed -n 's/^      WSLENV: //p')"
+  [[ ":$wslenv:" == *:DEVBIN_TEST_FILE_SECS:* ]] || fail "WSLENV does not carry DEVBIN_TEST_FILE_SECS into WSL: $wslenv"
+  jobs="$(suite_jobs)" || fail "the jobs of $WORKFLOW could not be read"
+  for job in $jobs; do
+    [ "$job" != test-wsl ] || continue
+    lines="$(step_lines "$job" "Run tests")"
+    ! grep -qE 'DEVBIN_TEST_FILE_SECS|timeout-minutes' <<<"$lines" || fail "the $job job's Run tests step sets a time limit, which only WSL's sets:
+$lines"
+  done
+}
+
 @test "the Ubuntu job does not run check all, which would refuse on a runner with no intent" {
   local linux
   linux="$(job_block test-linux)"

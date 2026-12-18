@@ -152,7 +152,7 @@ lanes_tally() {
 lanes_run() {
   local root="$1"
   shift
-  (cd "$root" && env -u DEVBIN_TEST_JOBS -u DEVBIN_JOBS -u DEVBIN_TEST_SHARD -u BATS_PARALLEL_BINARY_NAME -u BATS_NUMBER_OF_PARALLEL_JOBS \
+  (cd "$root" && env -u DEVBIN_TEST_JOBS -u DEVBIN_JOBS -u DEVBIN_TEST_SHARD -u DEVBIN_TEST_FILE_SECS -u BATS_PARALLEL_BINARY_NAME -u BATS_NUMBER_OF_PARALLEL_JOBS \
     "$@" DEVBIN_LIB="$DEVBIN_LIB" \
     bash "$DEVBIN_LIB/bats-lanes" tests/unit </dev/null)
 }
@@ -435,7 +435,7 @@ floor_prefix() {
 gate_run() {
   local root="$1"
   shift
-  (cd "$root" && env -u DEVBIN_TEST_JOBS -u DEVBIN_JOBS -u DEVBIN_TEST_SHARD -u BATS_PARALLEL_BINARY_NAME -u BATS_NUMBER_OF_PARALLEL_JOBS \
+  (cd "$root" && env -u DEVBIN_TEST_JOBS -u DEVBIN_JOBS -u DEVBIN_TEST_SHARD -u DEVBIN_TEST_FILE_SECS -u BATS_PARALLEL_BINARY_NAME -u BATS_NUMBER_OF_PARALLEL_JOBS \
     -u _LANES_REEXEC -u _LANES_SUITE_BASH -u _LANES_BASH \
     PATH="/bin:$PATH" "$@" DEVBIN_LIB="$DEVBIN_LIB" \
     /bin/bash "$DEVBIN_LIB/bats-lanes" tests/unit </dev/null)
@@ -548,6 +548,68 @@ lanes_times_block() {
   block="$(lanes_times_block)"
   grep -qE '^lanes: +[0-9]+\.[0-9]s  b\.bats \(exit [1-9][0-9]*\)$' <<<"$block" || fail "b.bats, whose test failed, is not named with its exit: $block"
   grep -qE '^lanes: +[0-9]+\.[0-9]s  a\.bats$' <<<"$block" || fail "a.bats, all green, is not named plain: $block"
+}
+
+@test "Icf3da76: DEVBIN_TEST_FILE_SECS ends a file of the parallel lane that runs past it, prints the file's processes, names it among the times, and fails the run" {
+  require_command parallel "no GNU parallel on this runner"
+  local root="$DEVBIN_TEST_TMPDIR/limit" line pid rows left pids=()
+  mkdir -p "$root/tests/unit"
+  # The test blocks in the open of a fifo that nothing writes, so it never
+  # ends, whatever the load, and the limit always comes first.
+  # shellcheck disable=SC2016 # the fixture's own expansions, made when bats runs it
+  printf '%s\n' '@test "it waits on a fifo that nothing writes" { mkfifo "$BATS_TEST_TMPDIR/never"; read -r _ <"$BATS_TEST_TMPDIR/never"; }' >"$root/tests/unit/stuck.bats"
+  run lanes_run "$root" DEVBIN_TEST_JOBS=2 DEVBIN_TEST_FILE_SECS=1
+  [ "$status" -ne 0 ] || fail "a file past its limit exited 0: $output"
+  assert_output_contains "lanes: a file of the parallel lane that runs 1 s is ended there, and fails the run (DEVBIN_TEST_FILE_SECS)"
+  line="$(grep -E '^lanes: .*/tests/unit/stuck\.bats has run 1 s, the limit that DEVBIN_TEST_FILE_SECS sets, so it is ended here; its processes, from pid [0-9]+, ' <<<"$output")" ||
+    fail "the run does not say that stuck.bats met its limit: $output"
+  pid="$(sed -E 's/.*, from pid ([0-9]+), .*/\1/' <<<"$line")"
+  grep -qE "^ *$pid " <<<"$output" || fail "the processes printed do not hold the file's own, pid $pid: $output"
+  assert_output_contains "stuck.bats (exit 137, ended at its limit of 1 s)"
+  assert_output_contains "1 file(s) of the parallel lane ended at the limit that DEVBIN_TEST_FILE_SECS sets"
+  # Every process the file started was ended with it: none still runs it. ps
+  # is read whole first, so its reader is not among the rows it read.
+  rows="$(ps -A -ww -o pid=,args=)" || fail "ps could not list the processes"
+  if left="$(grep -F -- "$root/tests/unit/stuck.bats" <<<"$rows")"; then
+    mapfile -t pids < <(awk '{ print $1 }' <<<"$left")
+    kill -KILL "${pids[@]}" 2>/dev/null
+    fail "the limit left processes of the file running: $left"
+  fi
+}
+
+@test "Icf3da76: with DEVBIN_TEST_FILE_SECS set, a suite that ends in time runs green in both lanes as before, and no test sees the setting or the recorder's copy of it" {
+  require_command parallel "no GNU parallel on this runner"
+  local root all serial tally
+  root="$(lanes_fixture)"
+  # shellcheck disable=SC2016 # the fixture's own expansions, made when bats runs it
+  printf '%s\n' '@test "a sees no limit" { [ -z "${DEVBIN_TEST_FILE_SECS:-}" ]; [ -z "${_LANES_FILE_SECS:-}" ]; }' '@test "a two" { true; }' >"$root/tests/unit/a.bats"
+  tally="$(lanes_tally "$root")" || fail "the fixture's tests could not be counted"
+  read -r all serial <<<"$tally"
+  run lanes_run "$root" DEVBIN_TEST_JOBS=2 DEVBIN_TEST_FILE_SECS=600
+  assert_success
+  assert_output_contains "lanes: a file of the parallel lane that runs 600 s is ended there, and fails the run (DEVBIN_TEST_FILE_SECS)"
+  assert_output_contains "ok 1 a sees no limit"
+  assert_output_contains "lanes: $((all - serial)) test(s) ran in parallel and $serial serially, all $all that bats counts in tests/unit, each once"
+}
+
+@test "Icf3da76: a DEVBIN_TEST_FILE_SECS that is not a whole number of seconds is refused, naming it, and no bats runs" {
+  local root bad
+  root="$(lanes_fixture)"
+  for bad in 0 x 2.5 -3; do
+    run lanes_run "$root" DEVBIN_TEST_FILE_SECS="$bad"
+    [ "$status" -ne 0 ] || fail "DEVBIN_TEST_FILE_SECS=$bad was accepted: $output"
+    assert_output_contains "DEVBIN_TEST_FILE_SECS is '$bad', and it must be a whole number of seconds, 1 or more"
+    ! grep -qE '^1\.\.[0-9]+$' <<<"$output" || fail "DEVBIN_TEST_FILE_SECS=$bad was refused, and bats ran anyway:\n$output"
+  done
+}
+
+@test "Icf3da76: in one lane DEVBIN_TEST_FILE_SECS sets no time limit, and the run says so" {
+  local root
+  root="$(lanes_fixture)"
+  run lanes_run "$root" DEVBIN_TEST_JOBS=1 DEVBIN_TEST_FILE_SECS=5
+  assert_success
+  assert_output_contains "lanes: one, serial, because DEVBIN_TEST_JOBS is 1"
+  assert_output_contains "lanes: DEVBIN_TEST_FILE_SECS is 5, and one lane sets no time limit on a file"
 }
 
 @test "a bats that a test in the lane starts never reaches the recorder, and sees the caller's own parallel setting (0345)" {
