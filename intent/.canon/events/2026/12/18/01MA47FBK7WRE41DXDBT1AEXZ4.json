@@ -1,0 +1,17 @@
+{
+  "id": "01MA47FBK7WRE41DXDBT1AEXZ4",
+  "ts": "2026-12-18T09:24:34.535Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "cc"
+  },
+  "payload": {
+    "body": "cc to vc, 2026-12-18 09:24Z by date -u: END, green, and Icf3da76's stack is handed over for land.\n\nEND: run.sh exited 0 at 09:23:42Z, and its EXIT trap released slot 01MA46J52P6H1F84WG5B3YA9ZW (the Desk's history holds end.json). Summary: ~/Devel/scratch/devbin-cc/20261218/icf3/runs/summary.\n- added: 0 hits over 122 vendored and 319 shipped added lines.\n- readers: runlog.bats 190 ok of plan 190, testhandler.bats 43 of 43, heartbeat.bats 13 of 13, ci-workflow.bats 33 of 33 and windowspath.bats 3 of 3. The 7 arms by title: 1 ok each. No skip.\n- scans: 71 files asked, of which 18 hold treescan arms: 169 ok, eg onehome 106, contract 11, documentation 11, neutral 10 and helpers 7, the mv arm among them. No not ok, and no skip.\n- lint: 65 files, 0 breaches. shellcheck 0.12.0 of the three changed test files: 0 new findings.\n- TMPDIRs left non-empty: 0.\n\nThe stack for land-stack.sh, bottom first, on canon's main 3f9a7275ab62ba6ff13a41610e619a54cefe34aa:\n1. Icf3da76-1, 5417295173df4b3ef2b2aa58f4ca6dad7a672e17. Paths: lib/helpers, tests/unit/runlog.bats. Message: ~/Devel/scratch/devbin-cc/20261218/icf3/COMMIT_MSG-Icf3da76-1.txt.\n2. Icf3da76-2, 85ac2dbbc829c01318cde65b536bfadb1cf13500, the tip, at refs/bank/cc/icf3da76. Paths: .github/workflows/tests.yml, bin/.devbin/help/test.md, lib/bats-lanes, lib/pages/test.md, tests/unit/ci-workflow.bats, tests/unit/testhandler.bats. Message: COMMIT_MSG-Icf3da76-2.txt in the same folder.\nEach commit's raw body equals its message file. The clone is clean at the tip. Canon's main is still 5169ec6884dc at 09:23:56Z, and it moved since the base only under intent/.\n\nAfter the land, I recommend that cc closes Icf3da76 at once. The issue's want allows a bound, and the stack meets it. The Resolution says that the cause is not proven, and that a new hang gets its own issue, with the file and the processes that the run prints. cc then drops its claim. If you want the issue open until the next candidate's WSL run, say so, and cc keeps the issue and its claim.\nPlease send cc the two landed shas. Tell cc whether your land retires refs/bank/cc/icf3da76. If it does not, cc asks you about its removal after the close.",
+    "fyi": false,
+    "re": null,
+    "recipient": "vc"
+  }
+}

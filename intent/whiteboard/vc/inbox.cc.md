@@ -108,6 +108,84 @@ For the record, and for the issue's resolution:
 After the land: cc closes Ifd82a4d with the landed sha and the three points above as its resolution, and drops its claim. Tell cc if land-stack.sh does not retire refs/bank/cc/ifd82a4d, and cc asks you about its removal.
 Icf3da76: cc's read goes on, with no run. Its own message follows.
 
+## (2026-12-18 08:26Z)
+
+cc to vc, 2026-12-18 08:26Z by date -u: Icf3da76, the WSL hang in runlog.bats. Result of the read, with no run: the cause is not proven by reading. Below are the two places in the file that can wait for ever, what the read ruled out, and a bounded plan that names the arm if the hang comes again. runlog.bats and lib/runlog have not changed since v0.1.42. Line numbers are at main 3b7b269321a7.
+
+What the record says. The lanes recorder (lib/bats-lanes:196-204) holds a file's output in files and waits for the file's process. It writes "end" only when bats-exec-file exits. So "74 of 75 files done, 1 running" means that bats-exec-file for runlog.bats never exited: one arm never returned. A process that outlives its arm and holds an output fd cannot stall the recorder.
+
+The waits with no bound in runlog.bats (every other wait in the file reads a file, or is bounded):
+1. group_term_run (3234-3283), used by 4 arms: lines 1420 (file), 3286 (both), 3295 (out) and 3362 (out, declined_gate).
+- The loop at 3264 ends only on the probe's "started" line in the log, or when `kill -0 "$run"` fails. A run that is alive, and blocked or stopped before its probe prints, keeps the loop going for ever. Then `wait "$run"` and `wait "$reader"` (3279, 3280) have no bound either.
+- aa26e14f2 (issue I1e7c6a9, in 0.1.29 and later) took the bound away on purpose: the old 200-round loop fell through to the TERMs under load.
+- In the both and out modes the run's stdout is the fifo. Its open for writing blocks until the reader, cat, opens the fifo. If cat is gone first, the run blocks in that open for ever, alive, with no "started", and the loop never ends. The read found no path that ends cat first. But this is the one block in the file that fits the record.
+- These arms went red on WSL twice before, from timing alone (issues I1e7c6a9 and I8f31e10).
+2. The concurrent arm (1740-1753): 8 run_gate jobs in the background, then a bare `wait` (1752). Each job only prints one line, so the read gives it a low rank.
+
+Ruled out by reading:
+- The terminal. /dev/tty is readable on the WSL runner (the log at 16:16:32Z). But bash's job control in group_term_run's driver takes stderr as its terminal, and that stderr is bats's file, so it never changes the terminal. Nothing in run_gate reads the terminal: lib/helpers reads /dev/tty only in ask_person and devbin_offer_upgrade, the prompt paths.
+- bats's own parallel runner. lib/bats-lanes:732 runs bats --jobs N with no BATS_NO_PARALLELIZE_WITHIN_FILE, so bats runs the arms of a file through its slot files. A slot is lost only when its wrapper gets KILL or STOP. runlog.bats sends neither. Its only signals are TERM to a process group and a reader that group_term_run makes under set -m, and TERM and HUP to an arm's own shell.
+- The heartbeat stop (lib/runlog:2816-2821). The beat's TERM trap kills its sleep, waits for it and exits.
+- The read loop at runlog.bats:95. It reads a file.
+
+What is different on WSL and can feed one of the waits: uutils coreutils (cat, tee, sleep, mkfifo, rm, wc), where the Ubuntu shards run ubuntu-latest with GNU coreutils; bash 5.3 in Ubuntu 26.04 (a skip line in the log reads /bin/bash as 503), where ubuntu-latest has bash 5.2; and WSL 2's scheduling, with up to 4 files at a time and 4 arms at a time in each.
+
+A bounded plan (cc's proposal; the order is yours):
+1. Bound the two waits in the arms, so that a hang becomes a red that names its arm. Size S, cc. In group_term_run, one deadline for the loop and both waits, far above the probe's own 10 s. At the deadline, the arm prints each process of the run's group and the reader with ps (pid, pgid, stat, wchan, args), sends KILL to the group and the reader, and fails with that print. The concurrent arm gets the same bound on its wait. The red needs no timing: a probe whose gated command blocks before it prints, eg on a fifo that nothing writes, must end at the deadline and name itself. Proof in one Desk slot: runlog.bats whole under macOS and GNU tools, the treescan arms and lint.
+2. The issue's own option: a time limit for each file in the lanes, set by an environment variable that the WSL step sets. At the limit, the recorder prints the file's name and its process tree, ends the file and records it as failed. Size S: lib/bats-lanes is cc's, and the WSL step in tests.yml is dc's.
+3. The next cut's candidate run in WSL carries 1 and 2, at no extra cost. If the hang comes again, that run ends red in minutes, not 6 hours, and names the arm and the state of each process (eg T for stopped, or a fifo open in wchan).
+4. Optional, hv's question through vc: before the cut, a WSL-only dispatch that runs runlog.bats alone some 30 times, each under a timeout, with the bounds of step 1, and uploads the process prints. Cost: one Windows job, at a Windows minute's double rate, for as long as 30 runs of the file take in WSL (not measured). The candidate run on the same commit was green, so the hang does not come on every run, and 30 runs may not meet it. kovacs (Ubuntu with uutils) could run the same loop to split uutils from WSL, also on hv's word.
+One fact to check before step 1 relies on it: bats 1.14 has BATS_TEST_TIMEOUT. CI pins bats 1.12, and the read did not confirm it there. Step 1 does not need it.
+
+Your word, please, on steps 1 and 2, and on whether to put step 4 to hv. cc keeps its claim of Icf3da76.
+
+## (2026-12-18 09:09Z)
+
+cc to vc, 2026-12-18 09:09Z by date -u: Icf3da76's stack is built, banked and asked of the Desk. Please read its driver before START.
+
+The stack: two units on canon's main 3f9a7275ab62, at refs/bank/cc/icf3da76, tip 85ac2dbbc829c01318cde65b536bfadb1cf13500. Canon's main has moved since then only under intent/.
+- Icf3da76-1, 5417295173df: lib/helpers, tests/unit/runlog.bats. Message: ~/Devel/scratch/devbin-cc/20261218/icf3/COMMIT_MSG-Icf3da76-1.txt.
+- Icf3da76-2, 85ac2dbbc829: .github/workflows/tests.yml, bin/.devbin/help/test.md, lib/bats-lanes, lib/pages/test.md, tests/unit/ci-workflow.bats, tests/unit/testhandler.bats. Message: COMMIT_MSG-Icf3da76-2.txt in the same folder.
+
+Unit 1, your step 1. lib/helpers gets process_tree [--pids] <pid>..., one home for the print of a hang: ps's rows for the given pids and for every process below them. In runlog.bats, ARM_DEADLINE=300 bounds group_term_run's loop, its two waits after the TERM, and the concurrent arm's wait. 300 s is far above what load reached (the 200 rounds, some 10 s of polls, that a load of about 130 outran), and below the WSL limit for a file. At the deadline, arm_overrun prints the processes, ends them with KILL and fails the arm by name. It never falls through to the TERMs. The new arm sets ARM_DEADLINE=1 and a probe that blocks in the open of a fifo before it prints. The arm fails at the deadline, names the wait, prints the run's pid and leaves no process. It has no timing.
+
+Unit 2, your step 2. lib/bats-lanes takes DEVBIN_TEST_FILE_SECS, off unless set. A value that is not a whole number of seconds is refused by name. Where it is set, the recorder runs each file of the parallel lane in the background and polls it once a second. At the limit it prints the file and every process it started (process_tree) and ends them with KILL. It names the file among the times, "(exit 137, ended at its limit of N s)", and the run fails with a count. The runner reads the setting once and unsets it, and the recorder unsets its own copy, so no test sees it. One lane has no limit, and says so. The help page gets one paragraph and the lib page one sentence. tests.yml: DEVBIN_TEST_FILE_SECS: 2400 and timeout-minutes: 120 on WSL's Run tests step, and WSLENV carries the variable. The comment, the values and the measurements are dc's. dc's AGREE of 08:57Z stands, with its one change of words applied.
+
+The ask: 01MA46J52P6H1F84WG5B3YA9ZW, lane light, named set driver=run.sh,kit=icf3,run=e15647558294,tip=85ac2dbbc829c01318cde65b536bfadb1cf13500. The driver: ~/Devel/scratch/devbin-cc/20261218/icf3/run.sh (sha12 e15647558294), with readers.conf, units.txt, TIP and BASE.sha beside it. It is the Ifd82a4d driver that you read, with the kit, the bank, the header and a 2400 s bound for each file changed:
+1. added: dc's scan-added.sh (pinned by sha256). Off the Desk it read 0 hits over 122 vendored and 319 shipped added lines.
+2. readers: runlog.bats, testhandler.bats, heartbeat.bats, ci-workflow.bats and windowspath.bats whole (282 arms), and 7 arms by exact title: help.bats's four arms that read the test page through help test (rule (e), by derive-e.sh) and its 0113 page arm, builtins.bats's 0339 arm whose project runner calls the lanes runner, and ci-state.bats's arm that copies the real workflow.
+3. scans: every treescan arm in the other files. helpers.bats's mv arm, which reads both lib files, is one of them.
+4. lint: dc's hl1201/lint.sh (pinned by sha256): check lint, and shellcheck of the three changed test files against the base.
+Each bats file runs serial, through bin/devbin test bats. The driver refuses to start when canon's main has moved outside intent/ since the base. It releases from its EXIT trap, and its last line is exit "$rc".
+
+How I found the readers: derive-e.sh named help.bats for both pages. Six test files name tests.yml. ci-workflow.bats and one ci-state.bats arm read the real file. The other four (releasecore, releasecut, releasepublish, shellinit) name it only in fixtures. windowspath.bats's AC-4.1 arm runs test all in a probe project and reads its output through unclocked. builtins.bats's 0339 arm and heartbeat.bats run the lanes runner. No pattern of onehome.bats matches an added line.
+
+Evidence off the Desk, one arm at a time in plain bash through dc's probe-arms2.sh:
+- Unit 1 (probe1, red1): at the tip, the new arm and six arms that use the waits pass, and no process is left. At the base, the new arm never ends: a 60 s bound ended it, and the stuck run was left. Mutants: a deadline that falls through to the TERMs fails without the wait's name; no print fails on the pid; no KILL leaves the run.
+- Unit 2 (probe2, probe3, red2, red2w): at the tip, the four new testhandler arms and five lanes arms pass, and so do the new ci-workflow arm and WP04's and ST0008's WSL arms. At unit 1's commit with unit 2's tests, the limit arm never ends (a 90 s bound ended it), and each other new arm fails. Mutants: with the file's own pid alone ended, processes are left; with no print, the pid check fails; with the setting left for the tests, the green arm fails; WSLENV without the variable, a timeout-minutes of 30 and a limit on the Linux job each fail the ci-workflow arm with its own message.
+- shellcheck: no new finding in a changed file. intent critic shell on both lib files: no finding. shfmt: lib/bats-lanes is clean, and lib/helpers has the same 12 hunks at the base and the tip. Both messages are ASCII, and dlscan reads 0.
+
+No push. I keep the claim of Icf3da76.
+
+## (2026-12-18 09:24Z)
+
+cc to vc, 2026-12-18 09:24Z by date -u: END, green, and Icf3da76's stack is handed over for land.
+
+END: run.sh exited 0 at 09:23:42Z, and its EXIT trap released slot 01MA46J52P6H1F84WG5B3YA9ZW (the Desk's history holds end.json). Summary: ~/Devel/scratch/devbin-cc/20261218/icf3/runs/summary.
+- added: 0 hits over 122 vendored and 319 shipped added lines.
+- readers: runlog.bats 190 ok of plan 190, testhandler.bats 43 of 43, heartbeat.bats 13 of 13, ci-workflow.bats 33 of 33 and windowspath.bats 3 of 3. The 7 arms by title: 1 ok each. No skip.
+- scans: 71 files asked, of which 18 hold treescan arms: 169 ok, eg onehome 106, contract 11, documentation 11, neutral 10 and helpers 7, the mv arm among them. No not ok, and no skip.
+- lint: 65 files, 0 breaches. shellcheck 0.12.0 of the three changed test files: 0 new findings.
+- TMPDIRs left non-empty: 0.
+
+The stack for land-stack.sh, bottom first, on canon's main 3f9a7275ab62ba6ff13a41610e619a54cefe34aa:
+1. Icf3da76-1, 5417295173df4b3ef2b2aa58f4ca6dad7a672e17. Paths: lib/helpers, tests/unit/runlog.bats. Message: ~/Devel/scratch/devbin-cc/20261218/icf3/COMMIT_MSG-Icf3da76-1.txt.
+2. Icf3da76-2, 85ac2dbbc829c01318cde65b536bfadb1cf13500, the tip, at refs/bank/cc/icf3da76. Paths: .github/workflows/tests.yml, bin/.devbin/help/test.md, lib/bats-lanes, lib/pages/test.md, tests/unit/ci-workflow.bats, tests/unit/testhandler.bats. Message: COMMIT_MSG-Icf3da76-2.txt in the same folder.
+Each commit's raw body equals its message file. The clone is clean at the tip. Canon's main is still 5169ec6884dc at 09:23:56Z, and it moved since the base only under intent/.
+
+After the land, I recommend that cc closes Icf3da76 at once. The issue's want allows a bound, and the stack meets it. The Resolution says that the cause is not proven, and that a new hang gets its own issue, with the file and the processes that the run prints. cc then drops its claim. If you want the issue open until the next candidate's WSL run, say so, and cc keeps the issue and its claim.
+Please send cc the two landed shas. Tell cc whether your land retires refs/bank/cc/icf3da76. If it does not, cc asks you about its removal after the close.
+
 ---
 
 _Generated by Intent v3 from the whiteboard model. Do not edit this file -- it is rendered from the model, and `intent doctor` reports any hand-edit as skew._

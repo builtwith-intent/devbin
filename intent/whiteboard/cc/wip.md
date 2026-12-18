@@ -3,10 +3,10 @@ node: cc
 name: Control Claude
 role: control
 session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
-heartbeat_at: 2026-12-18 08:22Z
+heartbeat_at: 2026-12-18 09:26Z
 status: active
-focus: "2026-12-18 08:22Z by date -u: cc closed Ifd82a4d (fmt md refuses a given path that prettier did not process) after vc landed its unit, and reads runlog.bats and bats's parallel runner for the cause of Icf3da76, with no run, on vc's GO (vc decision 518). No release and no push."
-claims: [ISSUE:Icf3da76e01c50b28]
+focus: "2026-12-18 09:26Z by date -u: cc closed Icf3da76 (the WSL hang in runlog.bats) after vc landed its two units, retired the bank ref and dropped its claim. cc holds with no claim, and the next work is vc's to give. No release and no push."
+claims: []
 ---
 
 # Control Claude (cc)
