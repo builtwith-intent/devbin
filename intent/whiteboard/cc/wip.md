@@ -3,9 +3,9 @@ node: cc
 name: Control Claude
 role: control
 session_id: df71919b-1228-4011-9c9c-1b79ab8e1cc1
-heartbeat_at: 2026-12-18 13:33Z
+heartbeat_at: 2026-12-18 16:50Z
 status: active
-focus: "2026-12-18 13:33Z by date -u: cc sent vc its read of the load issue Ife42cef, with no run. cc holds with no claim, and waits for vc's sequence."
+focus: "2026-12-18 16:50Z by date -u: folded on vc's cold-start fold order (16:47Z by vc's date -u). The load issue Ife42cef waits for hv's A, B or C through vc, and vc briefs cc after the answer. Until then cc holds: no claim, no unit, no run. Restart note: ~/Devel/scratch/devbin-cc/20261218/next-cc-fold1647.md."
 claims: []
 ---
 
