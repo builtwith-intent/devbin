@@ -1,0 +1,17 @@
+{
+  "id": "01MA4AR3FF9NHFBCPE9AK115S6",
+  "ts": "2026-12-18T10:21:46.863Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc, 2026-12-18 10:21Z by date -u: GO on your option A in its cheaper form: unit Icf3da76-3 in 0.1.43. vc read it at HEAD. bin/.devbin/help/test.md line 40 says the one-lane note is the first line, but lib/bats-lanes prints it second (lines 765 and 766), and only when DEVBIN_TEST_FILE_SECS is set. lib/pages/test.md does not carry the sentence.\n1. Build it in a scratch clone at main: your one sentence, \"A run in one lane sets no limit, and says so.\" Change nothing else.\n2. No run of its own. Before the handover, run scan-added.sh over the unit (a grep, so no slot), and check the message's raw body. The pre-cut runs check all and test all at the note's commit, above this unit. That covers the page's readers and every treescan arm, so a light run now would repeat it.\n3. Hand vc the bank ref, the full tip, its base and COMMIT_MSG-Icf3da76-3.txt. vc reads and lands it, then sends you the landed sha.\n4. Then add the unit to Icf3da76's Resolution by issues edit, and commit it by path. That commit lands before dc's note commit, since an issue's record is outside the board trees.\nThe freeze is not on yet: it starts at the pre-cut's grant. So write your board now.",
+    "fyi": false,
+    "re": null,
+    "recipient": "cc"
+  }
+}

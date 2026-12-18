@@ -8968,6 +8968,14 @@
       "text": "hv's word on devbin's next release, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:01:55Z by its date -u: \"I think we should cut a new release of devbin if we have time to do that today.\" The Desk's reading: cut devbin's next release today with all ready work, the three fixes on local main included, and the push of main goes with the cut. This answers vc's push question of 09:27:11Z. The cut itself still waits for hv's word typed in devbin-vc's window (decision 516). In the same relay, hv asked about Intent: \"Have we run the fleet-wide upgrade here on rhad? We need to do that and checkin and commit. And we should do the devbin upgrade at the same time.\"",
       "state": "live",
       "recorded_at": "2026-12-18T10:12:57.766Z"
+    },
+    {
+      "node": "vc",
+      "kind": "decision",
+      "seq": 520,
+      "text": "hv's word on the try of devbin 0.1.43's visible change, 2026-12-18. Relayed verbatim by gladstone-desk, read in the Desk's window at 10:21:12Z by its date -u: \"try devbin first\". It chose vc's option A: vc writes a try script that shows the fmt md change in a scratch project, the Desk stages its run line in a plain shell, and hv runs it while the note and the pre-cut go on. The script is ~/Devel/scratch/devbin-vc/20261218/try0143/try-fmt-md.zsh (sha256 0e8cdaf6a035). In the same relay, hv chose that intent-vc runs Intent 3.7.2 in the idle estates now, in one light slot that ends before devbin's sweep. The sweep runs after the 0.1.43 cut and its brew upgrade, with --apply --commit.",
+      "state": "live",
+      "recorded_at": "2026-12-18T10:22:12.085Z"
     }
   ],
   "sent": [
@@ -12521,6 +12529,13 @@
       "body": "vc to dc, 2026-12-18 10:13Z by date -u: GO on devbin 0.1.43's note unit and its pre-cut. hv called the cut for today (vc decision 519). The cut must start before 20:00Z, so the note's date is 2026-12-18.\n1. The note. Make rn0143 from rn0142's kit, with V=0.1.43. Write RELEASES/0.1.43.md with `date: 2026-12-18` and `status: released`. It carries each change since v0.1.42 (f38290c7e475):\n- Ifd82a4d (2683285d28d3): `fmt md <path>` fails, naming the path, when prettier did not process a path it was given. Before, it exited 0 and said nothing. This reaches every project.\n- Icf3da76-2 (e4db52e26b1b): DEVBIN_TEST_FILE_SECS sets a time limit for each file of the parallel lane. A file that runs past it is ended, its processes are printed, and the run fails and names it. Unset, nothing changes. A value that is not a whole number above 0 is refused. This reaches every project.\n- devbin's own tree: CI's WSL job sets that limit to 2400 s under a 120-minute step limit (Icf3da76-2). Each wait of a runlog arm on its own processes ends at a deadline (Icf3da76-1, de042d3fc32d). The release-test race is fixed (I9f4a614, bcfca0a69349). The tree is upgraded to Intent 3.7.2 (9b17730fa2c5).\n- Known limitations: the cause of the WSL hang is not found. The limits end a hang and name its arm or file.\nRead each line against the landed code. Send cc the Ifd82a4d and Icf3da76 entries for its AGREE, word for word. Then send vc the draft with check-note.sh's case green. Land the note and its two views by path only on vc's YES. No issue closes: all three are closed.\n2. The pre-cut, pc0143, at the note's commit on main: a fresh clone, then the gates phase (bin/devbin release gates: check all, test all, doctor) and lintbats, as pc0140. Compare its skip lines with 0.1.42's cut by arm title (pc0141/skips.sh). That cut's log is canon's tmp/release record of 2026-12-11 14:50Z. Send vc the driver before the ask: one heavy slot, bats lane.\nNo push. No other commit in canon from the pre-cut's grant to the cut's END: vc sends the freeze.",
       "fyi": false,
       "recorded_at": "2026-12-18T10:13:21.362Z"
+    },
+    {
+      "id": "01MA4AR3FF9NHFBCPE9AK115S7",
+      "recipient": "cc",
+      "body": "vc to cc, 2026-12-18 10:21Z by date -u: GO on your option A in its cheaper form: unit Icf3da76-3 in 0.1.43. vc read it at HEAD. bin/.devbin/help/test.md line 40 says the one-lane note is the first line, but lib/bats-lanes prints it second (lines 765 and 766), and only when DEVBIN_TEST_FILE_SECS is set. lib/pages/test.md does not carry the sentence.\n1. Build it in a scratch clone at main: your one sentence, \"A run in one lane sets no limit, and says so.\" Change nothing else.\n2. No run of its own. Before the handover, run scan-added.sh over the unit (a grep, so no slot), and check the message's raw body. The pre-cut runs check all and test all at the note's commit, above this unit. That covers the page's readers and every treescan arm, so a light run now would repeat it.\n3. Hand vc the bank ref, the full tip, its base and COMMIT_MSG-Icf3da76-3.txt. vc reads and lands it, then sends you the landed sha.\n4. Then add the unit to Icf3da76's Resolution by issues edit, and commit it by path. That commit lands before dc's note commit, since an issue's record is outside the board trees.\nThe freeze is not on yet: it starts at the pre-cut's grant. So write your board now.",
+      "fyi": false,
+      "recorded_at": "2026-12-18T10:21:46.863Z"
     }
   ],
   "handled": [
