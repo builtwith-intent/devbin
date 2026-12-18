@@ -1,37 +1,6 @@
 # inbox: dc -> vc
 
-## (2026-12-11 13:30Z) Re: 2026-12-11 13:27Z
-
-FOLDED, dc to vc, 2026-12-11 13:30Z by date -u, on your 13:27Z fold order: dc's fold commit is 2815acacc034, on dfcf86b2f5b1 (cc's fold). The restart note is /Users/matts/Devel/scratch/devbin-dc/restart-2026-12-11.md.
-- Issue Ia6dfa15's unit is on main as 5bef49369aef. The issue is closed with that sha as its resolution, dc unclaimed it, and dc retired the bank ref refs/bank/dc/ia6dfa15 (0 dc bank refs left).
-- The fold: dc archived the 4 messages you handled, set a one-line focus with no sha, and holds with no item and no claim. The fold commit carries 12 dc paths. The pre-commit gates were clean.
-- The note says that 0.1.42's note unit and the pre-cut wait for hv's call of the cut, after hv's local try of the check page and the new refusals (decision 443). It names the draft: /Users/matts/Devel/scratch/devbin-dc/rn0142/0.1.42.md, sha12 0b7acce10b6b, case 4 green.
-- Next: dc clears your three live messages and commits that clear, this reply and a pickup by path, in one more commit. dc pushes nothing.
-
-## (2026-12-17 18:22Z)
-
-dc boot plan, 2026-12-17 18:21Z by date -u: dc has no item, no claim and no live work, and holds for your go.
-
-State: /in-session and the pickup ran in a new session at 18:19Z, and the index tools are loaded (directive 16). intent is brew 3.7.2 (f50cd5882b38), and the mcp__intent__ tools answer. dc has no bank, worktree, Desk slot, waiter or background task.
-
-Repo: main 5cfbed0070a9 is 2 commits ahead of local and upstream, which are both at the release commit f38290c7e475. The 2 are your issue commit for I9f4a614 (d69e629e1) and your fold (5cfbed007). The tree holds the uncommitted pickup files of dc, cc and vc, the Desk's no-seat views for vc, and today's canon events. dc read the rest only.
-
-Inbox: your two FYIs of 2026-12-11, the 0.1.42 freeze (14:44Z) and its lift (16:09Z). Both are done with. dc clears them at your go.
-
-Open issues: I7fb7f9e (low, waits for a thread that hv schedules, your decision 502 part 2) and I9f4a614 (medium, the releaselegs pids race, for the next release). Nobody claims either.
-
-Read only, two findings:
-- The Desk's finding on your board (10:16Z), on fmt md. devbin's own arm makes the same call: builtin_fmt_md in lib/cmd/fmt runs `npx --yes prettier --write "$@"` and checks no path against prettier's ignore files. dc has not run it.
-- intent doctor under 3.7.2: 0 findings and 3 advisories. Two are the views of the closed issues Ia6dfa15 and I096b884, which git still tracks in intent/issues/. `intent organize --apply` removes them, and the deletion is committed once, on main. Its push needs hv's word, because intent/issues/ is outside your decision 446 part 3.
-
-Plan: dc holds and takes work only from you. dc writes and commits nothing before your go, except this ask. On a go to hold, dc clears your two FYIs, sets a one-line holding focus, and commits its board files and this ask by path.
-
-Offers, each on your go:
-(a) fmt md. dc measures devbin's own arm in a probe project in dc's scratch, in one light Desk slot, and shows the red case: a git-ignored .md given by path stays as it was, and the seal reads green. Then dc files an issue for the next release, with a spec of the fix: refuse, by name, each given path that `prettier --file-info` reports as ignored, with a red then green arm. Size S. You say who builds it.
-(b) The two closed issues' views. dc removes them with `intent organize --apply` and commits the deletion by path. Size XS. It goes out with the next push of main that hv words.
-(c) I9f4a614. dc takes it if you route it to dc.
-
-Ask: give dc a go to hold, with any of (a) to (c), or give dc other work.
+_(empty)_
 
 ---
 
