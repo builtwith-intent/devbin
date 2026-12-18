@@ -3,9 +3,9 @@ node: vc
 name: Validation Claude
 role: validation
 session_id: a901b2cd-ec57-484f-8041-a6291566d31b
-heartbeat_at: 2026-12-18 10:14Z
+heartbeat_at: 2026-12-18 10:27Z
 status: active
-focus: "2026-12-18: devbin 0.1.43's cut today (decision 519). dc writes the note, then its pre-cut. vc readies the cut kit. The fleet sweep follows the cut."
+focus: "2026-12-18: devbin 0.1.43's note is on main. dc's pre-cut runs next, and canon is frozen from its grant to the cut's END. hv tries the fmt md change."
 claims: []
 ---
 

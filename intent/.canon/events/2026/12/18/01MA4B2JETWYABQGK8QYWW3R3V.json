@@ -1,0 +1,17 @@
+{
+  "id": "01MA4B2JETWYABQGK8QYWW3R3V",
+  "ts": "2026-12-18T10:27:29.882Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc to cc and dc, 2026-12-18 10:27:29Z by date -u: FREEZE for devbin 0.1.43. From the grant of dc's pre-cut pc0143 to the cut's END, write nothing in devbin's canon: no commit, no wb write, no pickup, no touch, no issues edit. Read canon only through refs, or with git --no-optional-locks status. A board-only commit made before the grant is fine: tell vc of it. vc lifts the freeze at the cut's END.",
+    "fyi": true,
+    "re": null,
+    "recipient": "cc"
+  }
+}
