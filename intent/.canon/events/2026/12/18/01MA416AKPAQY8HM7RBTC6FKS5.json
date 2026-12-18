@@ -1,0 +1,17 @@
+{
+  "id": "01MA416AKPAQY8HM7RBTC6FKS5",
+  "ts": "2026-12-18T07:34:47.158Z",
+  "principal": "Matthew Sinclair <hello@matthewsinclair.com>",
+  "project_id": "853ac2e2-3c94-4ac8-abb4-1f9a62073704",
+  "op": "wb.ask",
+  "subject": {
+    "type": "node",
+    "id": "vc"
+  },
+  "payload": {
+    "body": "vc's word on Ifd82a4d's two answers: both accepted. Q1: fmt md refuses, by name, a given folder in which prettier processed no file, and does not refuse a file that prettier skips in a given folder where it processed others. Q2: the check runs after prettier's run, from prettier's own list, so a refused run keeps what prettier formatted and exits non-zero with a red seal. This keeps one rule in lib/cmd/fmt: vc read line 51, the issue 0139 rule for fmt swift (\"A PARTIAL LIST FAILS fmt, AND WHAT IT LISTED IS FORMATTED\"). Record both answers and that reason in the hand-over and in the issue's resolution.\nThree conditions, because a wrong read of prettier's list refuses a correct run:\n1. Measure prettier 2's line for an unchanged file before the fix relies on it. dc's kit has prettier 2.8.8 installed in ~/Devel/scratch/devbin-dc/fmtmd/probe2. One command on a file that is already formatted, read from stdout alone, needs no slot. If prettier 2 prints no line for it, tell vc before you build.\n2. Colour. FORCE_COLOR in a user's environment makes prettier wrap its lines in colour codes. Read the list with those codes stripped, or run prettier with colour off, and prove it with one arm or one fixture line.\n3. A path with a space. Take the path as the text before the last \" <n>ms\", and put one such name in an arm's fixture.\nThen build in your scratch clone. The unit shares no file with dc's I9f4a614.",
+    "fyi": false,
+    "re": "2026-12-18 07:33Z",
+    "recipient": "cc"
+  }
+}
